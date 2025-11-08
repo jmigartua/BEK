@@ -1,0 +1,753 @@
+---
+bibliography: 06_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 6
+
+## Superfluidity
+
+Superfluidity is strongly related to the phenomenon of Bose-Einstein condensation. Superfluids can flow through narrow capillaries or slits without dissipating energy, their shear viscosity being equal to zero. The superfluidity of liquid ${ }^{4} \mathrm{He}$, below the so-called $\lambda$-point, was discovered by Kapitza (1938) and, independently, by Allen and Misener (1938). The phenomenon was soon explained by Landau (1941) who showed that, if the spectrum of elementary excitations satisfies suitable criteria, the motion of the fluid cannot give rise to dissipation. In the present chapter we develop Landau's argument and discuss the crucial role played by irrotationality in characterizing the superfluid motion. Irrotationality is directly related to Bose-Einstein condensation, being naturally associated with the phase of the order parameter which fixes the shape of the velocity potential. In this chapter we also discuss the main features of the hydrodynamic theory of superfluids which provides a general description of the dynamical behaviour of such systems at a macroscopic level. The hydrodynamic theory permits, in particular, the calculation of the fluctuations of the phase of the order parameter, providing a further link between superfluidity and Bose-Einstein condensation. In the last part of this chapter we will focus on the rotational properties, with special emphasis on the behaviour of quantized vortices. Some of the important features exhibited by superfluids (irrotationality, applicability of hydrodynamic theory, and occurrence of quantized vortices) have already been discussed in the previous chapter, which was devoted to dilute Bose gases. In this chapter we show that these concepts have a broader range of applicability, including the most famous cases of superfluid ${ }^{4} \mathrm{He}$ and of superfluid Fermi gases. This also permits better clarification of the conceptual difference between superfluidity and Bose-Einstein condensation, a distinction which does not always emerge clearly in three-dimensional dilute gases.
+
+### 6.1 Landau's criterion of superfluidity
+
+A major role in Landau's theory of superfluids is played by the transformation laws of energy and momentum under Galilean transformations. Let $E$ and $\mathbf{P}$ be, respectively, the energy and the momentum of the fluid in a reference system $K$. The energy and the momentum in the system $K^{\prime}$, moving with velocity $\mathbf{V}$ with respect to $K$, are given by
+
+$$
+E^{\prime}=E-\mathbf{P} \cdot \mathbf{V}+\frac{1}{2} M V^{2}, \mathbf{P}^{\prime}=\mathbf{P}-M \mathbf{V},
+$$
+
+where $M$ is the total mass of the fluid.
+
+Let us first consider a uniform fluid at zero temperature flowing along a capillary at constant velocity $\mathbf{v}$. If the fluid is viscous the motion will produce dissipation of energy with consequent heating and decrease of the kinetic energy. In the following we will consider only dissipative processes taking place through the creation of elementary excitations. Let us describe the process in the reference frame moving with the fluid. If a single excitation with momentum $\mathbf{p}$ appears in the fluid then the total energy is $E_{0}+\epsilon(\mathbf{p})$, where $E_{0}$ and $\epsilon(\mathbf{p})$ are, respectively, the energy of the ground state and of the excitation, while the momentum carried by the fluid is given by $\mathbf{p}$. Let us now go to the reference system where the capillary is at rest. In this frame, which moves with respect to the fluid with velocity $-\mathbf{v}$, the energy $E^{\prime}$ and momentum $\mathbf{P}^{\prime}$ are given, according to (6.1), by
+
+$$
+E^{\prime}=E_{0}+\epsilon(\mathbf{p})+\mathbf{p} \cdot \mathbf{v}+\frac{1}{2} M v^{2}, \mathbf{P}^{\prime}=\mathbf{p}+M \mathbf{v}
+$$
+
+Equation (6.2) shows that the quantities $\epsilon(\mathbf{p})+\mathbf{p} \cdot \mathbf{v}$ and $\mathbf{p}$ are, respectively, the change in energy and in momentum due to the appearance of the excitation. Thus we can conclude that $\epsilon(\mathbf{p})+\mathbf{p} \cdot \mathbf{v}$ is the energy of an elementary excitation in the frame where the capillary is at rest. The crucial point now is that the process of spontaneous creation of excitations can take place only if it is energetically 'profitable', i.e. if the excitation energy is negative:
+
+$$
+\epsilon(\mathbf{p})+\mathbf{p} \cdot \mathbf{v}<0
+$$
+
+This is possible if $v>\epsilon(\mathbf{p}) / p$ and, of course, we assume that the sample can transfer the momentum $\mathbf{p}$ to the capillary. In this case the flow of the fluid is unstable and its kinetic energy will be transformed into heat. If instead the velocity is smaller than the value
+
+$$
+v_{c}=\min _{\mathbf{p}} \frac{\epsilon(\mathbf{p})}{p}
+$$
+
+where the minimum is calculated over all the values of $\mathbf{p}$, then the condition (6.3) is never satisfied and no excitation will spontaneously grow in the fluid. Landau's criterion for superfluidity can then be written in the form
+
+$$
+v<v_{c}
+$$
+
+and ensures that if the relative velocity between the fluid and the capillary is smaller than the critical value (6.4) then there will be a persistent flow without friction. The realized configuration corresponds to a state of metastable equilibrium. It is in fact stable with respect to the creation of elementary excitations, but differs from full thermodynamic equilibrium where the whole system is at rest. Examples of metastable currents and of possible decay mechanisms will be discussed in Section 14.9 in the context of toroidal configurations.
+
+By looking at the Bogoliubov excitation spectrum (4.31), one easily concludes that the weakly interacting Bose gas fulfils the Landau criterion for superfluidity and that the critical velocity is given by the velocity of sound. Strongly interacting superfluids
+like ${ }^{4} \mathrm{He}$ also meet Landau's criterion, although in this case the critical velocity is smaller than the sound velocity due to the more complex structure of the excitation spectrum. According to the Landau criterion given in (6.4) and (6.5), the ideal Bose gas is instead not superfluid. In fact, in this case $\epsilon(\mathbf{p})=p^{2} / 2 m$ and the value of $v_{c}$ is equal to zero.
+
+Landau's criterion (6.4) for the critical velocity can be also derived using a different approach, based on the inclusion of a heavy impurity moving with velocity $v$ with respect to the fluid at rest and generating a weak perturbation on the fluid of the form $U(\mathbf{r}-\mathbf{v} t)=\int d \mathbf{q} \exp (i \mathbf{q} \cdot(\mathbf{r}-\mathbf{v} t)) U_{\mathbf{q}}$, where $U_{\mathbf{q}}$ is the Fourier transform of the perturbation. Using the formalism of response function theory (see Chapter 7) it is then easy to prove that the Fermi golden rule gives rise to finite transitions in the fluid, generating dissipation, only if $v \geq \epsilon(p) / p$, where $\epsilon(p)$ is the excitation spectrum of the fluid and $\mathbf{p}=\hbar \mathbf{q}$. The approach of the moving impurity will be employed in Section 24.5 to calculate the friction force in a one-dimensional Bose gas.
+
+Let us now consider a uniform fluid at finite, although small, temperature, and let us assume that the thermodynamic properties of the system are equivalent to those of a gas of non-interacting excitations (quasi-particles) in thermal equilibrium. These quasi-particles can transport part of the mass of the system, but, in virtue of the arguments discussed above, no new excitations can be created because of the motion of the superfluid with respect to the capillary. The additional mass flow associated with the thermally excited quasi-particles is not superfluid. These excitations can collide with the walls of the capillary and exchange momentum and energy. Because of these collisions new excitations can be created in the system, and the corresponding motion will exhibit dissipation like in ordinary fluids. Thus we have the following scenario: at non-zero temperature part of the fluid behaves as a normal viscous liquid, while the remaining part behaves as a superfluid without viscosity. Collisions establish thermodynamic equilibrium in the gas of excitations. At equilibrium the velocity $\mathbf{v}_{n}$ of this gas coincides with the velocity of the frame where the capillary is at rest. The relative velocity of the superfluid and the capillary is given by $\mathbf{v}_{s}-\mathbf{v}_{n}$, so that the energy of elementary excitations in the capillary frame is given by $\varepsilon(\mathbf{p})+\mathbf{p} \cdot\left(\mathbf{v}_{s}-\mathbf{v}_{n}\right)$, where $\varepsilon(\mathbf{p})$ and $\mathbf{p}$ are the energy and the momentum of the excitation in the coordinate system where the superfluid is at rest. Correspondingly, the equilibrium distribution function $N_{\mathbf{p}}$ of elementary excitations is
+
+$$
+N_{\mathbf{p}}=\left[\exp \left(\frac{\varepsilon(\mathbf{p})+\mathbf{p} \cdot\left(\mathbf{v}_{s}-\mathbf{v}_{n}\right)}{k_{B} T}\right)-1\right]^{-1} .
+$$
+
+This equation again reveals the consistency of Landau's criterion (6.5). In fact, only if the relative velocity $\left|\mathbf{v}_{s}-\mathbf{v}_{n}\right|$ is smaller than the critical velocity $v_{c}$ will the distribution function (6.6) be positive for all values of $\mathbf{p}$. Notice also that the existence of thermodynamic equilibrium characterized by the function (6.6) implies that there is no friction between the normal and superfluid components of the liquid. The existence of friction would in fact violate even the meaning of (6.6).
+
+According to the picture described above, the mass density of the superfluid liquid can be written as the sum $\rho=\rho_{s}+\rho_{n}$ of a normal and of a superfluid component,
+moving with velocities $\mathbf{v}_{s}$ and $\mathbf{v}_{n}$ respectively (following the standard literature, in this Chapter we will make use of the mass density $\rho=n m$ rather than of the number density $n$ employed in the previous chapters). The mass current of the liquid, i.e. the momentum per unit volume, takes the form
+
+$$
+m \mathbf{j}=\rho_{s} \mathbf{v}_{s}+\rho_{n} \mathbf{v}_{n} .
+$$
+
+Equation (6.7) permits to derive an explicit form for the normal density of the fluid in terms of the elementary excitations present in the system. Let us go to the frame where the superfluid is at rest, i.e. $\mathbf{v}_{s}=0$. Then $m \mathbf{j}=\rho_{n} \mathbf{v}_{n}$. On the other hand the total momentum carried by the fluid in this frame can be written as $\mathbf{P}=\sum_{\mathbf{p}} N_{\mathbf{p}} \mathbf{p}$, where the sum is taken on all the elementary excitations. If we rewrite this equation per unit volume we derive the expression
+
+$$
+m \mathbf{j}=\int \mathbf{p} N_{\mathbf{p}} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}
+$$
+
+Comparison of equation (6.7) with (6.8) yields the following equation for the normal density:
+
+$$
+\rho_{n} \mathbf{v}_{n}=\int \mathbf{p} N_{\mathbf{p}} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}
+$$
+
+with $N_{\mathbf{p}}$ given by eqn (6.6) with $\mathbf{v}_{s}=0$. Let us now assume that velocity $\mathbf{v}_{n}$ is small and expand $N_{\mathbf{p}}$ in powers of $\mathbf{v}_{n}$. The zero-order term vanishes while the linear one, after some straightforward algebra, gives the result
+
+$$
+\rho_{n}=-\frac{1}{3} \int \frac{d N_{\mathbf{p}}(\varepsilon)}{d \varepsilon} p^{2} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}
+$$
+
+where we have used the fact that the distribution function of elementary excitations is an isotropic function of $\mathbf{p}$. Equation (6.10) is the central result of Landau's theory of superfluidity and permits the calculation of the normal component in terms of the distribution function $N_{\mathbf{p}}$ of elementary excitations. We recall, however, that this equation is meaningful only if the elementary excitations are well defined and do not interact. This condition is usually satisfied in uniform systems at low enough temperatures. It is, however, violated at higher temperatures and in particular near the critical point where thermal excitations are numerous and interact each other. Even at low temperatures, however, Landau's formula (6.10) is not applicable in all situations. For example, in the presence of disorder, the concept of elementary excitation is not well defined and the normal component of the fluid should be calculated using different procedures. As a simple application of eqn (6.10) we calculate the normal density of the weakly interacting Bose gas discussed in Chapter 3. In the integration (6.10) only energies of the order of $k_{B} T$ are important and, for low temperatures such that $k_{B} T \ll \mu$, only the phonon part of the spectrum contributes to the integral. Putting $\varepsilon(p)=c p$ in eqn (6.6) and (6.10) and integrating by parts we obtain the result
+
+$$
+\rho_{n}=-\frac{1}{3 u} \int \frac{d N_{\mathbf{p}}}{d p} p^{2} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}=\frac{2 \pi^{2}\left(k_{B} T\right)^{4}}{45 \hbar^{3} c^{5}}
+$$
+
+which shows that the temperature dependence of $\rho_{n}$ differs from the one exhibited by the thermal depletion of the condensate (see eqn 4.53), which is of order $T^{2}$ at low temperatures. In the opposite limit, $k_{B} T \gg \mu$, the integral (6.10) is dominated by the single-particle part of the spectrum $\epsilon(p)=p^{2} / 2 m$. In this regime the particle and quasi-particle occupation numbers coincide and one finds the result
+
+$$
+\rho_{n}=m \int n_{\mathbf{p}} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}=m n_{T},
+$$
+
+showing that, in this case, the normal part coincides with the thermal depletion of the condensate. We stress again, however, that the present calculation is not valid near the critical temperature since it neglects interactions between excitations.
+
+It is worth noticing that expression (6.10), applied to the ideal gas where $\epsilon(\mathbf{p})=p^{2} / 2 m$, would yield result (6.12) for $\rho_{n}$ for all values of $T$, indicating that the system is superfluid below $T_{c}$. This result seems to contradict the fact that the ideal Bose gas does not meet the Landau criterion for the critical velocity. The contradiction is only an apparent one. In fact, result (6.10) for $\rho_{n}$ has been obtained by carrying out a linear expansion of the momentum distribution (6.6) for small values of $\mathbf{v}_{s}-\mathbf{v}_{n}$. While for a superfluid, where $v_{c} \neq 0$, we are always allowed to carry out the expansion and the integral converges uniformly to its linear limit, in the ideal gas not only is the expansion meaningless, but the same definition of $N_{\mathbf{p}}$ given in (6.6) violates the positiveness condition.
+
+### 6.2 Bose-Einstein condensation and superfluidity
+
+Let us now discuss the relation between Bose-Einstein condensation and superfluidity. To understand this important connection it is useful to consider the properties of the condensate wave function $\Psi_{0}$ under Galilean transformations. It is worth noticing that, even if the system is uniform and the condensate density $\left|\Psi_{0}\right|^{2}$ is constant, the function $\Psi_{0}$ itself is not Galilean invariant since it acquires a phase factor. This factor is easily calculated by recalling that, in the Heisenberg representation, the field operator $\hat{\Psi}(\mathbf{r}, t)$ obeys the equation (see eqn (5.1) with $V_{\text {ext }}=0$ )
+
+$$
+i \hbar \frac{\partial}{\partial t} \hat{\Psi}(\mathbf{r}, t)=\left[-\frac{\hbar^{2} \nabla^{2}}{2 m}+\int \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}, t\right) V\left(\mathbf{r}^{\prime}-\mathbf{r}\right) \hat{\Psi}\left(\mathbf{r}^{\prime}, t\right) d \mathbf{r}^{\prime}\right] \hat{\Psi}(\mathbf{r}, t)
+$$
+
+It is immediate to check that if $\hat{\Psi}(\mathbf{r}, t)$ satisfies (6.13) then
+
+$$
+\hat{\Psi}^{\prime}(\mathbf{r}, t)=\hat{\Psi}(\mathbf{r}-\mathbf{v} t, t) \exp \left[\frac{i}{\hbar}\left(m \mathbf{v} \cdot \mathbf{r}-\frac{1}{2} m v^{2} t\right)\right],
+$$
+
+where $\mathbf{v}$, a constant vector, is a solution. This equation gives the Galilean transformation of the field operator that we are looking for. The order parameter, which corresponds to the condensate component of the operator (6.14) or, as discussed in Chapter 2, to its expectation value $\langle\hat{\Psi}\rangle$, obeys the same transformation law. In the coordinate system where the sample is in equilibrium, the condensate wave function of a uniform fluid is given by $\Psi_{0}=\sqrt{n_{0}} e^{-i \mu t / \hbar}$, where $n_{0}$ is a constant independent
+of $\mathbf{r}$. In the frame where the fluid moves with velocity $\mathbf{v}$, the order parameter instead takes the form $\Psi_{0}=\sqrt{n_{0}} e^{i S}$, where
+
+$$
+S(\mathbf{r}, t)=\frac{1}{\hbar}\left[m \mathbf{v} \cdot \mathbf{r}-\left(\frac{1}{2} m v^{2}+\mu\right) t\right]
+$$
+
+is the new phase, while the modulus $\sqrt{n_{0}}$ has not changed. Equation (6.15) shows that the velocity is proportional to the gradient of the phase
+
+$$
+\mathbf{v}_{s}=\frac{\hbar}{m} \boldsymbol{\nabla} S
+$$
+
+and can be identified as the superfluid velocity. Although derived for a constant velocity, eqn (6.16) is also valid for $\mathbf{v}_{s}$ varying slowing in space and time. This equation establishes the irrotationality of the superfluid motion, the phase of the order parameter playing the role of a velocity potential. Notice that in deriving eqn (6.16) we have never assumed that the system is a dilute gas, nor that we work at zero temperature. Result (6.16) is a genuine consequence of Bose-Einstein condensation, i.e. of the existence of the classical field $\Psi_{0}$, associated with the macroscopic component of the field operator. The identification of the superfluid velocity with the gradient of the phase of the order parameter represents a key relationship between Bose-Einstein condensation and superfluidity. It is worth noticing that this relationship does not involve the modulus of the order parameter which, in contrast to the phase $S$, plays a more indirect role in the theory of superfluidity and does not directly affect the thermodynamic properties of the system. In this respect we recall that it would be wrong to identify the condensate density $m n_{0}=m\left|\Psi_{0}\right|^{2}$ with the superfluid density $\rho_{s}$. The distinction between these quantities is already clear at $T=0$, where, according to the above discussions, the whole fluid is superfluid and $\rho_{s}=\rho$, while the condensate density $m\left|\Psi_{0}\right|^{2}$ is smaller than $\rho$ because of the quantum depletion of the condensate.
+
+From a microscopic point of view, the link between BEC and the dynamic behaviour of superfluids has been the object of an extensive literature, based on the development of sophisiticated many-body approaches (see, for example, Griffin, 1993).
+
+### 6.3 Hydrodynamic theory of superfluids: zero temperature
+
+At zero temperature the equations which describe the macroscopic dynamics of superfluids have the classical form of irrotational hydrodynamics. In fact, in the absence of thermal excitations the macroscopic state of a superfluid can be described in terms of two variables, namely the density and the superfluid velocity. The equation for the mass density $\rho=m n$ is given by the continuity equation
+
+$$
+\frac{\partial \rho}{\partial t}+\operatorname{div}\left(\mathbf{v}_{s} \rho\right)=0
+$$
+
+expressing the conservation of mass. To derive the second equation we use the fact that, according to (6.15), the phase of the order parameter obeys the law
+
+$$
+\hbar \frac{\partial S}{\partial t}=-\left(\frac{1}{2} m v_{s}^{2}+\mu\right)
+$$
+
+As already mentioned in the previous section, it is natural to expect that this equation is valid not only at equilibrium, where both members are independent of position and time, but also when $\mathbf{v}_{s}$ and $\rho$ vary sufficiently slowly in space and time. Taking the gradient of the equation for the phase and using expression (6.16) for the superfluid velocity, we find the result
+
+$$
+m \frac{\partial \mathbf{v}_{s}}{\partial t}+\nabla\left(\frac{m}{2} \mathbf{v}_{s}^{2}+\mu(\rho)\right)=0
+$$
+
+where the chemical potential is evaluated locally by taking the value of a uniform fluid at density $\rho$. Equation (6.19) has the same form as the Euler equation for the potential flow of a nonviscous liquid. In the presence of an external potential $V_{\text {ext }}$ the chemical potential of eqn (6.19) should be replaced by $\mu(\rho)+V_{e x t}$, and the equation for the velocity field becomes
+
+$$
+m \frac{\partial \mathbf{v}_{s}}{\partial t}+\nabla\left(\frac{m}{2} \mathbf{v}_{s}^{2}+\mu(\rho)+V_{e x t}\right)=0
+$$
+
+A nontrivial solution of (6.20) is given by the equilibrium configuration where $\mathbf{v}_{\mathbf{s}}=0$. In this case the density profile satisfies the equation
+
+$$
+\mu(\rho(\mathbf{r}))+V_{e x t}(\mathbf{r})=\mu_{0}
+$$
+
+which provides the ground state profile in the so-called Thomas-Fermi approximation. In this equation $\mu_{0}$ fixes the ground state value of the chemical potential in the presence of external trapping and is determined by the normalization condition $\int d \mathbf{r} \rho=N m$. For dilute gases the hydrodynamic equations (6.17)-(6.20) can be derived explicitly starting from the time-dependent Gross-Pitaevskii equations and taking the Thomas-Fermi limit (see Section 5.2). In this case the chemical potential exhibits a linear dependence on the density and eqn (6.20) reduces to (5.23). The validity of the equations of hydrodynamics is, however, more general and also applies to strongly interacting superfluids, like helium, as well as to Fermi superfluids, where the dependence of the chemical potential on the density is very different. Their applicability is always limited to the study of macroscopic phenomena.
+
+### 6.4 Quantum hydrodynamics
+
+According to equations (6.17)-(6.19) the small oscillations of the liquid are sound waves. In quantum mechanics these oscillations correspond to phonons, i.e. to the quanta of sound waves which can be described in the framework of a quantum scheme where the density and the velocity field are replaced by proper operators. With respect to the traditional procedure of quantization of the classical field described in Section 5.6, which is well suited for discussing dilute Bose gases, the quantization of the hydrodynamic equations has the advantage of also being applicable to highly correlated systems. An important application of the method is given by the Beliaev decay of phonons, a phenomenon experimentally observed in superfluid helium and which will be discussed in the next section.
+
+In order to establish the commutation rules between the density and velocity field operators it is convenient to derive the classical equations using the Hamilton formalism. The energy of the liquid, which will be denoted by $H$, can be presented in the form
+
+$$
+H=\int\left(\frac{\rho}{2}(\nabla \phi)^{2}+e(\rho)\right) d \mathbf{r}
+$$
+
+where we have introduced the velocity potential $\phi$ defined by $\mathbf{v}_{s}=\nabla \phi$, while $\rho$ is the density of the fluid and $e(\rho)$ is the internal energy per unit of volume. Since the chemical potential $\mu$ can be obtained from $e(\rho)$ according to the law $\mu=m d e / d \rho$, one gets, for the variation of $H$,
+
+$$
+\delta H=\int\left[-\operatorname{div}\left(\rho \mathbf{v}_{s}\right) \delta \phi+\left(\frac{1}{2}(\nabla \phi)^{2}+\frac{\mu(\rho)}{m}\right) \delta \rho\right] d \mathbf{r}
+$$
+
+Thus the hydrodynamic equations (6.17)-(6.19) can be rewritten in the form
+
+$$
+\frac{\partial \rho}{\partial t}=\frac{\delta H}{\delta \phi}, \frac{\partial \phi}{\partial t}=-\frac{\delta H}{\delta \rho}
+$$
+
+which permits the identification of the variables $\rho$ and $\phi$ as the conjugate variables of the problem. This suggests that the quantization procedure is achieved by replacing these classical observables by operators satisfying the commutation rule (Landau, 1941)
+
+$$
+\hat{\phi}(\mathbf{r}) \hat{\rho}\left(\mathbf{r}^{\prime}\right)-\hat{\rho}\left(\mathbf{r}^{\prime}\right) \hat{\phi}(\mathbf{r})=-i \hbar \delta\left(\mathbf{r}-\mathbf{r}^{\prime}\right)
+$$
+
+The quantization (6.24) transforms classical hydrodynamics into quantum hydrodynamics. Also, in the new scheme the phase $S$ of the condensate, which fixes the velocity potential through the relation (6.16), becomes an operator according to the relationship
+
+$$
+\hat{S}=\frac{m}{\hbar} \hat{\phi}
+$$
+
+The quantum Hamiltonian can be obtained from (6.22) by choosing the proper symmetrized expression
+
+$$
+\hat{H}=\int\left(\nabla \hat{\phi} \frac{\hat{\rho}}{2} \nabla \hat{\phi}+e(\hat{\rho})\right) d \mathbf{r}
+$$
+
+Quantum hydrodynamics, like any local quantum field theory, exhibits ultraviolet divergencies. In our case these divergencies have a clear physical origin. In fact, we know that hydrodynamic theory is valid only in the macroscopic regime of small wave vectors. Despite these divergencies, the theory can be usefully employed to describe important phonon processes and to calculate the infrared behaviour of the relevant
+correlation functions. This is particularly important in systems where Bogoliubov theory is not applicable, such as strongly correlated superfluids or in lower dimensions.
+
+Let us use the commutation relations (6.24) to express the operators $\hat{\rho}$ and $\hat{\phi}$ in terms of the phonon annihilation and creation operators $\hat{b}$ and $\hat{b}^{\dagger}$, respectively. For this purpose it is convenient to introduce the operators corresponding to the density change $\hat{\rho}^{\prime}=\hat{\rho}-\bar{\rho}$, where $\bar{\rho}$ is the constant density of the system (in this section we only consider uniform systems). The operator $\rho^{\prime}$ can be presented in the form
+
+$$
+\hat{\rho}^{\prime}=\frac{1}{\sqrt{2 V}} \sum_{\mathbf{k} \neq 0} A_{\mathbf{k}}\left(\hat{b}_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}}+\hat{b}_{\mathbf{k}}^{\dagger} e^{-i \mathbf{k} \cdot \mathbf{r}}\right),
+$$
+
+where $V$ is the volume of the system and we have used a complete basis of plane wave functions. The operators $\hat{b}_{\mathbf{k}}$ and $\hat{b}_{\mathbf{k}}^{\dagger}$ are required to fulfil the usual Bose commutation relations
+
+$$
+\hat{b}_{\mathbf{k}^{\prime}} \hat{b}_{\mathbf{k}}^{\dagger}-\hat{b}_{\mathbf{k}}^{\dagger} \hat{b}_{\mathbf{k}^{\prime}}=\delta_{\mathbf{k k}^{\prime}}
+$$
+
+while the coefficients $A_{k}$ will be chosen in order to reduce the Hamiltonian in a diagonal form, when expanded up to quadratic terms in $\hat{\rho}^{\prime}$ and $\hat{\phi}$. The operator $\hat{\phi}$, which satisfies the commutation rule (6.24) with the density operator, is given by
+
+$$
+\hat{\phi}=-\frac{1}{\sqrt{2 V}} \sum_{\mathbf{k} \neq 0} i \hbar\left(A_{\mathbf{k}}\right)^{-1}\left(\hat{b}_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}}-\hat{b}_{\mathbf{k}}^{\dagger} e^{-i \mathbf{k} \cdot \mathbf{r}}\right)
+$$
+
+This can easily be checked by using the identity $V^{-1} \sum_{\mathbf{k} \neq 0} e^{i \mathbf{k} \cdot\left(\mathbf{r}-\mathbf{r}^{\prime}\right)}=\delta\left(\mathbf{r}-\mathbf{r}^{\prime}\right)$, holding for large $V$.
+
+Let us expand (6.26) with respect to $\hat{\rho}^{\prime}$. The linear term disappears because of the conservation of the mass ( $\int d \mathbf{r} \hat{\rho}^{\prime}=0$ ). The next term, quadratic in the operators $\hat{\rho}^{\prime}$ and $\hat{\phi}$, is given by
+
+$$
+H^{(2)}=\int\left(\frac{1}{2} \bar{\rho}(\nabla \hat{\phi})^{2}+\frac{c^{2}}{2} \frac{\hat{\rho}^{\prime 2}}{\bar{\rho}}\right) d \mathbf{r}
+$$
+
+where $c^{2}=(\rho / m) d \mu / d \rho$ is the square of the sound velocity. By substituting equations (6.27) and (6.29) into (6.30), one finds that (6.30) takes the diagonal form
+
+$$
+H^{(2)}=\sum_{k} \hbar \omega_{k} \hat{b}_{k}^{\dagger} \hat{b}_{k},
+$$
+
+which is typical of the Hamiltonian of independent phonons with dispersion $\omega_{k}=c k$, if one makes the choice
+
+$$
+A_{\mathbf{k}}=\left(\frac{\hbar k \bar{\rho}}{c}\right)^{1 / 2}
+$$
+
+which fixes the final form of the operators $\hat{\phi}$ and $\hat{\rho}$ in terms of the phonon operators $b$ and $b^{\dagger}$. In deriving eqn (6.31) we have omitted a constant term originating
+from the noncommutativity of the operators $b$ and $b^{\dagger}$. The diagonalization of the hydrodynamic Hamiltonian (6.26) in the form (6.31) has a close relation with the diagonalization of the Bogoliubov Hamiltonian made in Chapter 4 in the context of weakly interacting Bose gases. In particular, the occurrence of the infrared divergency in the velocity potential $\hat{\phi}$ (see eqns (6.29) and (6.32)) is closely related to the one exhibited by the parameters $u$ and $v$ characterizing the Bogoliubov transformation (4.23). In Section 6.7 we will exploit the physical consequences of these divergencies which give rise to interesting features in the fluctuations of the phase of the order parameter.
+
+The next term in the expansion of the Hamiltonian (6.26) describes the interaction between phonons. For example, processes involving three phonons are described by the third-order term
+
+$$
+H^{(3)}=\int\left(\nabla \hat{\phi} \frac{\hat{\rho}}{2} \nabla \hat{\phi}+\frac{1}{6}\left(\frac{d}{d \bar{\rho}} \frac{c^{2}}{\bar{\rho}}\right)(\hat{\rho})^{3}\right) d \mathbf{r}
+$$
+
+which will be used in the next section to calculate the Beliaev damping associated with the decay of one phonon into two phonons.
+
+### 6.5 Beliaev decay of phonons
+
+In this section we apply the formalism of quantum hydrodynamics to discuss the problem of the disintegration of a phonon carrying momentum $\mathbf{p}$ into two phonons with momenta $\mathbf{q}$ and $\mathbf{p}-\mathbf{q}$ respectively. This is a nonlinear process which can only be described by including the third-order term (6.33) in the Hamiltonian. Energy conservation gives the condition
+
+$$
+\epsilon(p)=\epsilon(q)+\epsilon(|\mathbf{p}-\mathbf{q}|)
+$$
+
+where $\epsilon(p)$ is the phonon dispersion law. For phonons with linear dispersion ( $\epsilon=u p$ ) this equation can only be satisfied if the momenta of all the three particles are parallel. Inclusion of the next term in the expansion
+
+$$
+\epsilon(p) \approx c p+\alpha p^{3}
+$$
+
+for small $p$ will generally yield a different result. In fact, in this case eqn (6.34) takes the form $c(p-q-|\mathbf{p}-\mathbf{q}|)=-\alpha\left(p^{3}-q^{3}-|\mathbf{p}-\mathbf{q}|^{3}\right)$. At small $p$ phonons are emitted at a small angle $\vartheta$ with respect to the direction of the initial phonon. On the left-hand side we have
+
+$$
+p-q-|\mathbf{p}-\mathbf{q}| \approx-\frac{p q}{p-q}(1-\cos \vartheta)
+$$
+
+while on right-hand side it is sufficient to put $|\mathbf{p}-\mathbf{q}| \approx(p-q)$. One then obtains the relationship
+
+$$
+1-\cos \vartheta=3 \alpha(p-q)^{2}
+$$
+
+which fixes the value of the emission angle $\vartheta$. This equation can only be satisfied if the coefficient $\alpha$ is positive. In the opposite case the decay process cannot take place. For a
+dilute Bose gas the coefficient $\alpha$ is easily calculated using the Bogoliubov dispersion law (4.31) and is positive: $\alpha=\left(8 m^{2} c\right)^{-1}$. In superfluid ${ }^{4} \mathrm{He} \alpha$ is positive at zero pressure (see Figure 8.5), but becomes negative at higher pressure.
+
+In order to calculate the probability of decay we must evaluate the matrix element of the third-order term (6.33) of the Hamiltonian. The terms in the operator $\hat{\rho}^{\prime}$, responsible for the transition, are
+
+$$
+\hat{\rho}^{\prime} \sim \frac{1}{\sqrt{2 V}}\left(A_{\mathbf{p}} \hat{b}_{\mathbf{p}} e^{i \mathbf{p} \cdot \mathbf{r} / \hbar}+A_{\mathbf{q}} \hat{b}_{\mathbf{q}}^{\dagger} e^{-i \mathbf{q} \cdot \mathbf{r} / \hbar}+A_{\mathbf{p}-\mathbf{q}} \hat{b}_{\mathbf{p}-\mathbf{q}}^{\dagger} e^{-i(\mathbf{p}-\mathbf{q}) \cdot \mathbf{r} / \hbar}\right),
+$$
+
+and analogously for $\hat{\phi}$. Substituting these operators in (6.33) and collecting terms with the combination $\hat{b}_{\mathbf{p}} \hat{b}_{\mathbf{q}}^{\dagger} \hat{b}_{\mathbf{p}-\mathbf{q}}^{\dagger}$ one obtains the result
+
+$$
+H_{i f}^{(3)}=-i \frac{1}{\sqrt{2 V}}\left(\frac{c}{\rho} p q(p-q)\right)^{1 / 2}
+$$
+
+for the relevant matrix element $H_{i f}^{(3)}=\langle\mathbf{p}| H^{(3)}|\mathbf{q}, \mathbf{p}-\mathbf{q}\rangle$. Result (6.38) holds for small values of $p$ where the directions of $\mathbf{p}, \mathbf{q}$ and $\mathbf{p}-\mathbf{q}$ are practically the same. The probability per unit time for one phonon to decay into two phonons is given by the 'golden rule':
+
+$$
+w=\frac{2 \pi}{\hbar} \sum_{\mathbf{q}}\left|H_{i f}^{(3)}\right|^{2} \frac{1}{2} \delta(\varepsilon(p)-\epsilon(q)-\epsilon(|\mathbf{p}-\mathbf{q}|))
+$$
+
+where the factor $1 / 2$ accounts for the double counting of the phonon pairs with momentum $\mathbf{q}$ and $\mathbf{p}-\mathbf{q}$. By substituting the matrix element (6.38) and integrating over $\mathbf{q}$ one obtains the result
+
+$$
+w=p^{5} \frac{3}{320 \pi \rho \hbar^{4}}\left(1+\frac{\rho^{2}}{3 c^{2}} \frac{d}{d \rho} \frac{c^{2}}{\rho}\right)^{2}
+$$
+
+It is worth noticing that this probability does not depend on the explicit value of the parameter $\alpha$, provided that this value is positive.
+
+The finite lifetime of the phonon implies that its energy possesses an imaginary part related to the decay probability by the relation $\operatorname{Im} \epsilon(p)=-\hbar w / 2$. The factor 2 follows from the fact that the normalization integral $\int\left|\psi_{p h}\right|^{2} d^{3} x$ of the excitation depends quadratically on the phonon wave function and hence decays like $e^{-2 \operatorname{Im} \epsilon t / \hbar}$. For a dilute Bose gas the quantity $c^{2}$ is linear in the density so that the second term in the parentheses of the right-hand side of eqn (6.40) vanishes and the imaginary part of the phonon frequency becomes (Beliaev (1958))
+
+$$
+\gamma \equiv-\operatorname{Im} \epsilon(p)=\frac{3 p^{5}}{640 \pi \rho \hbar^{3}}
+$$
+
+The phonon decay discussed above is known in the literature as Beliaev decay. This decay mechanism can also be studied in nonuniform systems. Special care should be given in this case to the discreteness of the spectrum of elementary excitations.
+
+### 6.6 Two-fluid hydrodynamics: first and second sound
+
+This section is devoted to the description of the dynamics of a superfluid at a finite temperature. We will consider situations where the free path of the elementary excitation is small compared to its wavelength and local thermodynamic equilibrium is ensured by collisions. In this case one can define the density and the temperature (or entropy) in every point of the fluid. One has also to define the local superfluid and normal velocities. The general system of equations for these quantities was obtained by Landau (1941) (see also Landau and Lifshitz, 1987a).
+
+In the following we will limit ourselves to the description of the small-amplitude oscillations. The propagation of such oscillations at a finite temperature provides an important tool for investigating the consequences of superfluidity. First of all, the equation for $\mathbf{v}_{s}$ has the same form (6.19) holding at zero temperature. Neglecting the term in $\mathbf{v}_{s}^{2}$, we can write
+
+$$
+m \frac{\partial \mathbf{v}_{s}}{\partial t}+\nabla \mu=0
+$$
+
+where, at a finite temperature, one should take into account that the chemical potential $\mu$ depends not only on $\rho$, but also on $T$.
+
+The equation for the density has the usual form of the continuity equation:
+
+$$
+\frac{\partial \rho}{\partial t}+\operatorname{div}(m \mathbf{j})=0,
+$$
+
+where, according to eqn (6.7), the momentum density can be separated into the normal and superfluid components:
+
+$$
+m \mathbf{j}=\rho_{s} \mathbf{v}_{s}+\rho_{n} \mathbf{v}_{n}
+$$
+
+and the densities $\rho_{s}$ and $\rho_{n}$ can be taken equal to their equilibrium values. The time derivative of the momentum density $m \boldsymbol{j}$ is equal to the force per unit volume which in linear approximation is fixed by the gradient of the pressure (we are here neglecting the presence of external fields). Thus we have the equation
+
+$$
+m \frac{\partial \mathbf{j}}{\partial t}+\nabla P=0
+$$
+
+The last equation is the equation for the entropy per unit volume $s$. This can be derived from general arguments. In fact if, dissipative processes such as viscosity and thermoconductivity are absent, the entropy is conserved and the equation for $s$ takes the form of a continuity equation. Furthermore, only elementary excitations contribute to the entropy whose transport is hence fixed by the normal velocity $\mathbf{v}_{n}$ of the fluid. The equation for the entropy per unit volume then takes the form
+
+$$
+\frac{\partial s}{\partial t}+\operatorname{div}\left(s \mathbf{v}_{n}\right)=0
+$$
+
+where, in the linear regime, the entropy entering the second term should be taken at equilibrium.
+
+The thermodynamic quantities entering the above equations are not independent and obey the Gibbs-Duhem thermodynamic equation
+
+$$
+\rho d \mu=-m s d T+m d P .
+$$
+
+It is also worth mentioning that this thermodynamic identity is valid only in the linear regime. In fact, in general the thermodynamic functions can also exhibit a dependence on the relative velocity $\mathbf{v}_{n}-\mathbf{v}_{s}$ between the normal and the superfluid velocities.
+
+By excluding $\mathbf{j}$ from eqns (6.43) and (6.45) one obtains the important equation
+
+$$
+\frac{\partial^{2} \rho}{\partial t^{2}}=\nabla^{2} P,
+$$
+
+relating the time and space variations of the density and of the pressure, respectively.
+Our purpose now is to derive an equation relating the time and space variations of the temperature and of the entropy. To achieve this it is convenient to rewrite eqn (6.46) in terms of the entropy per unit mass $\widetilde{s}=s / \rho$. Using the equation of continuity (6.43) one can write
+
+$$
+\frac{\partial \widetilde{s}}{\partial t}+\frac{\widetilde{s} \rho_{s}}{\rho} \operatorname{div}\left(\mathbf{v}_{n}-\mathbf{v}_{s}\right)=0
+$$
+
+On the other hand, using the thermodynamic relation (6.47) and eqns (6.42) and (6.45), one finds
+
+$$
+\rho_{n} \frac{\partial}{\partial t}\left(\mathbf{v}_{n}-\mathbf{v}_{s}\right)+\rho \widetilde{s} \nabla T=0
+$$
+
+which, combined with eqn (6.49) yields the required equation
+
+$$
+\frac{\partial^{2} \widetilde{s}}{\partial t^{2}}=\frac{\rho_{s} \widetilde{s}^{2}}{\rho_{n}} \nabla^{2} T
+$$
+
+By using the relationships
+
+$$
+\delta \rho=\frac{\partial \rho}{\partial P} \delta P+\frac{\partial \rho}{\partial T} \delta T, \delta \widetilde{s}=\frac{\partial \widetilde{s}}{\partial p} \delta p+\frac{\partial \widetilde{s}}{\partial T} \delta T
+$$
+
+one finds that equations (6.48) and (6.51) provide coupled equations for the pressure and the temperature. By looking for plane wave solutions varying in time and space like $\mathrm{e}^{-i \omega(t-x / c)}$, one then obtains the following equation for the velocity of sound:
+
+$$
+\left[\frac{\partial \widetilde{s}}{\partial T} \frac{\partial \rho}{\partial P}-\frac{\partial \widetilde{s}}{\partial P} \frac{\partial \rho}{\partial T}\right] c^{4}-\left[\frac{\partial \widetilde{s}}{\partial T}+\frac{\rho_{s} \widetilde{s}^{2}}{\rho_{n}} \frac{\partial \rho}{\partial P}\right] c^{2}+\frac{\rho_{s} \widetilde{s}^{2}}{\rho_{n}}=0
+$$
+
+where the derivatives with respect to $T$ are taken at constant pressure and vice versa. A lengthy but straightforward calculation, based on standard thermodynamic relations, permits us to rewrite equation (6.53) in the more convenient form (Landau, 1941)
+
+$$
+c^{4}-\left[\left(\frac{\partial P}{\partial \rho}\right)_{\widetilde{s}}+\frac{\rho_{s} T \widetilde{s}^{2}}{\rho_{n} \tilde{c}_{v}}\right] c^{2}+\frac{\rho_{s} T \widetilde{s}^{2}}{\rho_{n} \tilde{c}_{v}}\left(\frac{\partial P}{\partial \rho}\right)_{T}=0,
+$$
+
+where $\tilde{c}_{v}=T(\partial \tilde{s} / \partial T)_{\rho}$ is the specific heat at constant volume per unit mass and the derivative at constant $\tilde{s}$ corresponds to an isoentropic transformation since the quantity $N m \tilde{s}$ coincides with the entropy of the system.
+
+Equation (6.54) gives rise to two distinct sound velocities if $\rho_{s} \neq 0$. This is the consequence of the fact that in a superfluid there are two degrees of freedom associated with the normal and superfluid components. The existence of two types of sound waves in a Bose-Einstein condensed system was first noted by Tisza (1940).
+
+Equation (6.54) is easily solved as $T \rightarrow T_{c}$, i.e. close to the transition temperature where $\rho_{s} \rightarrow 0$. In this case the upper solution (first sound) is given by the isoentropic velocity
+
+$$
+c_{1}^{2}=\left(\frac{\partial P}{\partial \rho}\right)_{\widetilde{s}},
+$$
+
+and exhibits a continuous transition to the usual sound velocity above $T_{c}$. In the same limit the lower solution (second sound) takes the form
+
+$$
+c_{2}^{2}=\frac{\rho_{s} T \widetilde{s}^{2}}{\rho_{n} \tilde{C}_{p}},
+$$
+
+and identically vanishes at the transition where $\rho_{s}=0$. In the above equation we have introduced the specific heat at constant pressure, related to $\tilde{C}_{v}$ by the thermodynamic relation $\tilde{C}_{p} / \tilde{C}_{v}=(\partial P / \partial \rho)_{\tilde{s}} /(\partial P / \partial \rho)_{\tilde{T}}$.
+
+Results (6.55) and (6.56) hold also in the $T \rightarrow 0$ limit where one can set $(\partial P / \partial \rho)_{T}= (\partial P / \partial \rho)_{\tilde{s}}$ and $\tilde{C}_{P}=\tilde{C}_{v}$. In this limit all the thermodynamic functions as well as the normal density $\rho_{n}$ are fixed by the thermal excitation of phonons and eqn (6.56) yields result $c_{2}^{2}=c_{1}^{2} / 3$ for the second sound velocity.
+
+For systems characterized by a small thermal expansion coefficient (and hence almost equal values of the isothermal and adiabatic compressibilities), eqn (6.56) provides an excellent approximation to the second sound velocity in the entire superfluid region $0<T<T_{c}$. These systems include the celebrated superfluid ${ }^{4} \mathrm{He}$ and the interacting Fermi gas at unitarity (see Section 16.6). Equation (6.56) points out explicitly the crucial role played by the superfluid density and was actually employed to determine the temperature dependence of the superfluid density in liquid ${ }^{4} \mathrm{He}$ in a wide interval of temperatures (Dash and Taylor, 1957).
+
+However, eqns (6.55) and (6.56) are inadequate to describe the sound velocities in dilute Bose gases at intermediate values of $T$, due to the high isothermal compressibility exhibited by these systems. A simple description is obtained by noticing that, for temperatures $k_{B} T \gg \mu=g n$, all the thermodynamic functions of the weakly interacting Bose gas, except the isothermal compressibility, can be safely evaluated using the ideal Bose gas model. This simplifies significantly the calculation of eqn (6.54). In fact, in the ideal Bose gas model one finds the simple result
+
+$$
+\left(\frac{\partial P}{\partial \rho}\right)_{\tilde{s}}+\frac{\rho_{s} T \tilde{s}^{2}}{\rho_{n} \tilde{C}_{v}}=\frac{\rho T \tilde{s}^{2}}{\rho_{n} \tilde{C}_{v}}
+$$
+
+for the coefficient of the $c^{2}$ term. It is now easy to derive the two solutions satisfying the condition $c_{1} \gg c_{2}$. To obtain the larger velocity $c_{1}$ one can neglect the last term in (6.54). Using the thermodynamic relations of the ideal Bose gas model (see Section 3.2) and identifying the normal density with the thermal density ( $\rho_{n}=m n_{T}= \left.m N_{T} / V\right)$ one obtains the prediction
+
+$$
+c_{1}^{2}=\frac{5}{3} \frac{g_{5 / 2}}{g_{3 / 2}} \frac{k_{B} T}{m}
+$$
+
+for the first sound velocity (Lee and Yang, 1959). Corrections to $c_{1}^{2}$ due to the interaction have been calculated by Griffin and Zaremba (1997). As $T \rightarrow T_{c}$ this branch approaches the usual sound velocity of an ideal Bose gas above $T_{c}$.
+
+To calculate $c_{2}$ we must instead neglect the $c^{4}$ term in (6.54), and using result (6.57) one finds
+
+$$
+c_{2}^{2}=\frac{\rho_{s}}{\rho}\left(\frac{\partial P}{\partial \rho}\right)_{T} .
+$$
+
+To a first approximation the inverse isothermal compressibility $\rho(\partial P / \partial \rho)_{T}$ of a weakly interacting Bose gas, except near the critical temperature, is equal to its zero-temperature value $g \rho^{2} / m^{2}$. This result can easily be understood working in the Hartree-Fock approximation (see Section 13.2) which yields the result $\mu=g\left(n+n_{T}\right)$ for the chemical potential where $n_{T}$ is the thermal density. Using the thermodynamic identity $(\partial P / \partial \rho)_{T}=n(\partial \mu / \partial \rho)_{T}$ and noting that in first approximation $n_{T}$ is independent of the density, we obtain the result $(\partial P / \partial \rho)_{T}=g n / m$ which permits us to rewrite the second sound velocity as
+
+$$
+c_{2}^{2}=\frac{g n_{0}(T)}{m},
+$$
+
+where, consistently with the approximation made above, we have set $\rho_{s}(T)= m n_{0}(T)=m N_{0}(T) / V$.
+
+At temperatures much smaller than $T_{c}$ (where $n_{0}(T) \sim n$ ), but still large compared to $\mu / k_{B} T$, result (6.60) approaches the $T=0$ Bogoliubov sound velocity (4.15). This is a clear signature of a hybridization between the first and second sound modes which is schematically illustrated in Figure 6.1. The occurrence of this hybridization was first identified in the seminal work by Lee and Yang (1959). In order to obtain the results for $c_{1}^{2}$ and $c_{2}^{2}$ in the intermediate region $k_{B} T \sim \mu$ one should calculate the thermodynamic functions using the Bogoliubov spectrum of elementary excitations. This region is conveniently described by introducing the dimensionless variables $\tilde{t}=k_{B} T / g n$ and $\eta=g n / k_{B} T_{c}$ where $T_{c}$ is the critical temperature of the ideal Bose gas. Bogoliubov theory provides the correct thermodynamic functions provided $T \ll T_{c}$, i.e. $\tilde{t} \ll \eta^{-1}$. The hybridization region $\tilde{t} \sim 1$ is consequently compatible with the use of Bogoliubov theory provided $\eta \ll 1$ and hence $T \ll T_{c}$. In this range of temperatures one can safely use the $T=0$ Bogoliubov spectrum of elementary excitations to calculate
+
+![Figure 6.1 Schematic representation of the velocity of first and second sound in a dilute Bose gas as a function of temperature in units of the $T=0$ Bogoliubov velocity $\sqrt{g n / m}$. The figure points out the effect of hybridization between the two modes taking place at low temperature. Above $T_{c}$ only the first sound survives.](figures/06_chapter_figure_01.jpg){#fig-06-01 fig-cap-location="margin"}
+
+the thermodynamic functions. For the free energy one finds the following expression (Verney et al., 2015)
+
+$$
+\frac{A}{g n N}=\frac{E_{0}}{g n N}+\frac{2 \tilde{t}}{\zeta(3 / 2) \sqrt{2 \pi}} \eta^{3 / 2} \int_{0}^{\infty} \tilde{p}^{2} \ln \left(1-e^{-\tilde{p} \sqrt{\tilde{p}^{2}+4} / 2 \tilde{t}}\right) d \tilde{p}
+$$
+
+in terms of $\tilde{t}$ and $\eta$, from which all the thermodynamic functions can be easily calculated. $E_{0}$ is here the ground state energy. The normal density, using the Landau's definition (6.10), instead takes the form
+
+$$
+\frac{\rho_{n}}{\rho}=\frac{2}{3 \zeta(3 / 2) \tilde{t} \sqrt{2 \pi}} \eta^{3 / 2} \int_{0}^{\infty} \frac{\tilde{p}^{4} e^{\tilde{p} \sqrt{\tilde{p}^{2}+4} / 2 \tilde{t}}}{\left(e^{\tilde{p} \sqrt{\tilde{p}^{2}+4} / 2 \tilde{t}}-1\right)^{2}} d \tilde{p}
+$$
+
+The idea now is to calculate the two solutions of (6.54) for a fixed value of $\tilde{t}$ of the order of unity, taking the limit $\eta \rightarrow 0$. Physically this corresponds to considering very low temperatures (of the order of $\mu$ ) and very small values of the gas parameter $n a^{3} \sim \eta^{3}$. By writing the solutions of eqn (6.54) in terms of the $T=0$ Bogoliubov sound velocity $c_{B}=\sqrt{g n / m}$, one finds that in the $\eta \rightarrow 0$ limit the two sound velocities only depend on the dimensionless parameter $\tilde{t}$ and are given by
+
+$$
+c_{+}^{2}=c_{B}^{2} \quad c_{-}^{2}(\tilde{t})=c_{B}^{2} f(\tilde{t}),
+$$
+
+where $f(\tilde{t})$ is a dimensionless function determined by
+
+$$
+f(\tilde{t})=\lim _{\eta \rightarrow 0} \frac{m \rho T \tilde{s}^{2}}{\rho_{n} \tilde{c}_{v} g n} .
+$$
+
+The two velocities coincide (hybridization point) for $\tilde{t}=\tilde{t}_{c r} \sim 0.6$. At lower temperatures $c_{-}^{2}$ approaches, as expected, the zero temperature value $c_{B}^{2} / 3$. Inclusion of finite, although small, values of $\eta$ causes the appearance of a gap between the two branches at the hybridization point, proportional to $\eta^{3 / 4}$. The mechanism of hybridization permits the identification of an upper branch $c_{1}$ (which coincides with $c_{+}$for $\tilde{t}<\tilde{t}_{c r}$ and with $c_{-}$for $\tilde{t}>\tilde{t}_{c r}$ ) and a lower branch $c_{2}$ (which instead coincides with $c_{-}$for $\tilde{t}<\tilde{t}_{c r}$ and with $c_{+}$for $\tilde{t}>\tilde{t}_{c r}$ ). The above discussion explains why, for temperatures larger than $\mu / k_{B}$, the lower branch (second sound) physically coincides with the oscillation of the condensate, sharing the same physical behaviour of the $T=0$ sound mode predicted by Bogoliubov theory. This behavior has been confirmed experimentally by Meppelink et al. (2009).
+
+The results illustrated in this section are valid if all the thermodynamic quantities vary slowly over distances of the order of the mean free path of the elementary excitations. This condition is rather severe at low temperatures where collisions are rare. In this respect an alternative regime that one should investigate is the collisionless regime, which is particularly important at low temperatures (see Section 13.7).
+
+### 6.7 Fluctuations of the phase
+
+By developing the formalism of hydrodynamics in Section 6.4 we have derived the explicit form for the density and the velocity potential operators in terms of the phonon creation and annihilation operators $\hat{b}^{\dagger}$ and $\hat{b}$ (see eqns (6.27) and (6.29)). These results permit us to calculate the fluctuations of the density as well as of the phase of the condensate. In fact, the phase of the order parameter is related to the velocity potential by the relation (6.25). By using result (6.32) the density and phase operators take the following form, holding at low temperature where $\rho_{s} \sim \rho$ :
+
+$$
+\hat{\rho}^{\prime}=\frac{1}{\sqrt{2 V}} \sum_{\mathbf{k}}\left(\frac{\bar{\rho} \hbar k}{c}\right)^{1 / 2}\left(\hat{b}_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}}+\hat{b}_{\mathbf{k}}^{\dagger} e^{-i \mathbf{k} \cdot \mathbf{r}}\right),
+$$
+
+and
+
+$$
+\hat{S}=-\frac{\mu t}{\hbar}-\frac{1}{\sqrt{2 V}} \sum_{\mathbf{k}} i\left(\frac{m c}{\bar{\rho} \hbar k}\right)^{1 / 2}\left(\hat{b}_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}}-\hat{b}_{\mathbf{k}}^{\dagger} e^{-i \mathbf{k} \cdot \mathbf{r}}\right)
+$$
+
+which explicitly show that the Fourier components of the phase operators become increasingly large as $k \rightarrow 0$. It is worth noticing that the kinetic energy term depends on the square of the gradient of the phase, so that the infrared divergency of the phase does not result in any peculiar effect in the energy. Other physical quantities, like the long-range behaviour of the one-body density matrix, are instead strongly affected by this divergency, as we will discuss below.
+
+The one-body density matrix $n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\left\langle\hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}\left(\mathbf{r}^{\prime}\right)\right\rangle$ can be calculated in the long-range limit using the following macroscopic representation of the field operator:
+
+$$
+\hat{\Psi}(\mathbf{r}, t)=\sqrt{n_{0}} e^{i \hat{S}},
+$$
+
+where $n_{0}$ is the condensate density and $\hat{S}$ is the phase operator for which we will use the hydrodynamic expression (6.66). In writing (6.67) we have used the fact that the operatorial nature of $n_{0}$ can be ignored for calculating the one-body matrix at large distances where the leading effects are given by the fluctuations of the phase. By using the fact that the probability distribution for the occurrence of phase fluctuations is Gaussian, the one-body density matrix can be written in the form
+
+$$
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=n_{0}\left\langle e^{-i\left(\hat{S}(\mathbf{r})-\hat{S}\left(\mathbf{r}^{\prime}\right)\right)}\right\rangle=n_{0} e^{-\left\langle\left(\hat{S}(\mathbf{r})-\hat{S}\left(\mathbf{r}^{\prime}\right)\right)^{2}\right\rangle / 2}=n_{0} e^{-(\chi(0)-\chi(s))}
+$$
+
+where we have defined the phase correlation function
+
+$$
+\chi(s)=\left\langle S(\mathbf{r}) S\left(\mathbf{r}^{\prime}\right)\right\rangle
+$$
+
+and $s=\left|\mathbf{r}-\mathbf{r}^{\prime}\right|$. The relation (6.68) between the one-body density matrix and the phase correlation function holds at both zero and a finite temperature. By expanding the exponent up to terms linear in the phase correlation function we find
+
+$$
+n^{(1)}(s) \approx n_{0} e^{-\chi(0)}(1+\chi(s))
+$$
+
+Notice that, in contrast to the one-body density matrix, the phase correlation function is not gauge invariant. In carrying out the expansion (6.69) we have assumed that $\chi$ vanishes when $s \rightarrow \infty$ (this can always be imposed by a proper choice of the absolute value of the phase). According to the general definition (2.10), the quantity $n_{0} e^{-\chi(0)}$ provides the renormalized value of the condensate fraction which differs from unity even at $T=0$ because of quantum depletion (in the following this renormalized value will still be indicated with $n_{0}$ ). Using result (6.66) for the phase operator the function $\chi$ takes, for low temperatures, the form
+
+$$
+\chi(s)=\frac{m^{2} c}{\rho} \int\left(N_{\mathbf{p}}+\frac{1}{2}\right) \frac{e^{i \mathbf{p} \cdot \mathbf{s} / \hbar}}{p} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}
+$$
+
+where $s=\left|\mathbf{r}-\mathbf{r}^{\prime}\right|, \mathbf{p}=\hbar \mathbf{k}$ and $N_{\mathbf{p}}=\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle=\left[e^{c p / k_{B} T}-1\right]$ is the thermal distribution of phonons. The Fourier transform of (6.69) permits us to calculate the particle occupation number (see eqns (2.5) and (2.17)), for which we obtain the result
+
+$$
+n_{\mathbf{p}}=\frac{n_{0} m c}{n p}\left(N_{\mathbf{p}}+\frac{1}{2}\right)
+$$
+
+at small $p$. At zero temperature, where $N_{\mathbf{p}}=0$ one finds the divergent behaviour (Gavoret and Nozières, 1964)
+
+$$
+n_{\mathbf{p}}=\frac{n_{0} m c}{2 n p}
+$$
+
+at small $p$, giving rise to the asymptotic behaviour
+
+$$
+n^{(1)}(s)=n_{0}+n_{0} \frac{m c}{s^{2} 4 \pi^{2} \hbar}
+$$
+
+for large $s$. Results (6.73) and (6.74) agree with eqns (4.46) and (4.51) which were derived for a dilute gas where $n_{0} \approx n$. At finite temperatures one instead finds, for $c p \ll k_{B} T$,
+
+$$
+n_{\mathbf{p}}=\frac{n_{0} m k_{B} T}{n p^{2}}
+$$
+
+(Hohenberg and Martin, 1965). Also this equation is in agreement with result (4.52) derived for a dilute gas.
+
+Equation (6.72) permits the calculation of the thermal depletion of the condensate. In fact, the direct integration of the momentum distribution for the particle with $\mathbf{p} \neq 0$ yields the following result (Ferrell et al., 1968):
+
+$$
+\frac{n_{0}(T)-n_{0}(0)}{n_{0}(0)}=-\frac{m c}{n} \int \frac{N_{\mathbf{p}}}{p} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}=-\frac{m\left(k_{B} T\right)^{2}}{12 n c \hbar^{3}}
+$$
+
+which was already derived in Chapter 4 for a weakly interacting Bose gas (see eqn (4.54)). It is worth noticing that the quantum depletion at zero temperature can not be calculated by this method, since the corresponding integral contains an ultraviolet divergency.
+
+The thermal fluctuations of the phase can be calculated not only at low temperatures where $\rho_{s} \sim \rho$ but also for higher temperatures up to the transition point, starting from the expression
+
+$$
+E_{k i n}=\int d \mathbf{r}\left(\frac{1}{2} \rho_{s} \mathbf{v}_{s}^{2}+\frac{1}{2} \rho_{n} \mathbf{v}_{n}^{2}\right)
+$$
+
+for the kinetic energy. To this purpose it is convenient to write the phase of the order parameter in the form
+
+$$
+S(\mathbf{r})=\frac{1}{V} \sum_{\mathbf{k}} S_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}},
+$$
+
+so that, using the expression $\mathbf{v}_{s}=\hbar / m \nabla S$ for the superfluid velocity, the superfluid contribution to (6.77) can be written as
+
+$$
+\frac{1}{2} \int \rho_{s} \mathbf{v}_{s}^{2} d \mathbf{r}=\left(\frac{\hbar}{m}\right)^{2} \frac{\rho_{s}}{2} \frac{1}{V} \sum_{\mathbf{k}} k^{2}\left|S_{\mathbf{k}}\right|^{2}
+$$
+
+This equation implies that the probability $P\left(S_{k}\right)$ of generating a fluctuation of the phase with Fourier component $S_{\mathrm{k}}$ is given by
+
+$$
+P\left(S_{k}\right)=e^{-\delta E / k T}=\exp \left[-\frac{\hbar^{2} \rho_{s} k^{2}}{2 m^{2} k_{B} T} \frac{\left.\left.\langle | S_{\mathbf{k}}\right|^{2}\right\rangle}{V}\right],
+$$
+
+and the corresponding average of $\left|S_{\mathbf{k}}\right|^{2}$ takes the value
+
+$$
+\frac{\left.\left.\langle | S_{k}\right|^{2}\right\rangle}{V}=\frac{k_{B} T m^{2}}{k^{2} \hbar^{2} \rho_{s}} .
+$$
+
+By using the relationship
+
+$$
+\left\langle S(\mathbf{r}) S\left(\mathbf{r}^{\prime}\right)\right\rangle=\frac{1}{V} \sum_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{s}} \frac{\left.\left.\langle | S_{\mathbf{k}}\right|^{2}\right\rangle}{V}
+$$
+
+and result (6.81) one can evaluate the long-range behaviour of the one-body density matrix (6.68). One finds
+
+$$
+n^{(1)}(s)_{s \rightarrow \infty}=n_{0}\left(1+\frac{k_{B} T m^{2}}{s 4 \pi \hbar^{2} \rho_{s}}\right)
+$$
+
+or, equivalently, the particle occupation number
+
+$$
+\left(n_{\mathbf{p}}\right)_{\mathbf{p} \rightarrow 0}=\frac{k_{B} T n_{0} m^{2}}{p^{2} \rho_{s}}
+$$
+
+where $\mathbf{p}=\hbar \mathbf{k}$. This equation generalizes result (6.75) to higher temperatures where $\rho_{s} \neq \rho$ and is even valid near the transition point where both $n_{0}$ and $\rho_{s}$ tend to zero. However, the condition of applicability near the transition point becomes severe since the healing length is very large and the applicability of the hydrodynamic approach is restricted to extremely small values of $p$.
+
+Let us conclude this session by discussing the behaviour of the thermal fluctuations of the velocity field. Equation (6.81) permits us to calculate directly the fluctuations of the superfluid velocity $\mathbf{v}_{s}$. In fact, defining the Fourier component of the velocity field according to $v_{\ell}=(1 / V) \sum_{\mathbf{k}}\left(v_{\mathbf{k}}\right)_{\ell} e^{i \mathbf{k} \cdot \mathbf{r}}$, one finds that the Fourier transform of the superfluid velocity is given by $i \mathbf{k} S_{\mathbf{k}} \hbar / m$, and hence
+
+$$
+\left\langle\left(v_{s \mathbf{k}}\right)_{\ell}\left(v_{s \mathbf{k}}\right)_{m}^{*}\right\rangle=\frac{k_{B} T}{k^{2} \rho_{s}} k_{\ell} k_{m} V
+$$
+
+The fluctuations of the normal velocity $\mathbf{v}_{n}$ can instead be calculated directly from the contribution of the normal component to the kinetic energy (6.77). They are given by
+
+$$
+\left\langle\left(v_{n \mathbf{k}}\right)_{\ell}\left(v_{n \mathbf{k}}\right)_{m}^{*}\right\rangle=\frac{k_{B} T}{\rho_{n}} \delta_{\ell m} V
+$$
+
+and exhibit a different tensorial structure with respect to (6.85). The difference is the consequence of the irrotationality constraint obeyed by the superfluid velocity field. Using expression (6.7) for the current one can finally obtain the following result for the fluctuations of the $k$-th component of the current:
+
+$$
+\left\langle\left(j_{\mathbf{k}}\right)_{\ell}\left(j_{\mathbf{k}}\right)_{m}^{*}\right\rangle=\frac{\rho_{s}}{m^{2}} \frac{k_{B} T}{k^{2}} k_{\ell} k_{m} V+\frac{\rho_{n}}{m^{2}} k_{B} T \delta_{\ell m} V
+$$
+
+This relationship holds in the regime of 'high' temperatures $k_{B} T \gg \epsilon(p)$ where $\epsilon$ is the energy of the elementary excitations and $p=\hbar k$. Under these conditions the fluctuations of the phase are dominated by thermal effects and one can safely ignore the quantum fluctuations which only become important at lower temperatures.
+
+### 6.8 Rotation of superfluids
+
+We have already mentioned that a superfluid cannot rotate as an ordinary liquid. If the liquid is enclosed in a cylindrical container rotating around its axis of symmetry, only the normal component will be brought into rotation. At a low enough angular velocity the superfluid part will instead remain at rest. However, for a sufficiently large angular velocity such a state becomes energetically unfavourable. The reason is that, in the frame rotating with the angular velocity of the container where thermal equilibrium is expected to take place, the physical quantity to minimize is
+
+$$
+E_{r}=E-\boldsymbol{\Omega} \cdot \mathbf{L}
+$$
+
+where $E$ and $\mathbf{L}$ are, respectively, the energy and angular momentum in the coordinate frame of the laboratory and $\boldsymbol{\Omega}$ is the angular velocity of the container. From eqn (6.88) one can deduce that, for sufficiently large $\Omega$, states with $\boldsymbol{\Omega} \cdot \mathbf{L}>0$ will be thermodynamically more favourable than the state with $\mathbf{L}=0$, corresponding to the superfluid at rest. Since a superfluid cannot rotate in a rigid way the rotation will eventually be realized through the creation of quantized vortex lines. In Section 5.3 we investigated such configurations in a dilute Bose gas. In this section we provide a generalization to arbitrary superfluids.
+
+Let us first calculate the circulation of the superfluid velocity around such a line. The superfluid velocity can be expressed by equation (6.16) in terms of the phase $S$ of the condensate wave function. This implies that the circulation takes the form
+
+$$
+\oint \mathbf{v}_{s} \cdot d \mathbf{l}=\oint \frac{\hbar}{m} \nabla S \cdot d \mathbf{l}=2 \pi \frac{\hbar}{m} s
+$$
+
+where $s$ should be an integer in order to ensure that the wave function be single valued. This implies that the circulation is quantized in units of $h / m$.
+
+Let us consider a single straight vortex line along the symmetry axis of a cylindrical vessel. In this case the streamlines of $\mathbf{v}_{s}$ are circles lying on planes perpendicular to the symmetry axis, and from equation (6.89) one has
+
+$$
+v_{s}=s \frac{\hbar}{m r},
+$$
+
+where $r$ is the distance from the line. This law should be compared with the velocity field $v=\Omega r$ associated with a rigid rotation. The angular momentum $L_{z}$ of the fluid is easily calculated and is given by
+
+$$
+L_{z}=\int \rho_{s} v_{s} r d \mathbf{r}=\pi R^{2} L s \rho_{s} \frac{\hbar}{m}
+$$
+
+where $L$ is the length of the vessel and $R$ its radius. In deriving the last equality we have assumed that the size $r_{c}$ of the vortex core, characterizing the region where the superfluid density is significantly perturbed, is small compared to $R$, and $\rho_{s}$ is the value of the superfluid density far from the core.
+
+The energy associated with the vortex line is dominated by the kinetic energy term. A simple calculation yields
+
+$$
+E_{v}=\int \frac{1}{2} \rho_{s} v_{s}^{2} d \mathbf{r}=L \pi \rho_{s} s^{2}\left(\frac{\hbar}{m}\right)^{2} \ln \left(\frac{R}{r_{c}}\right)
+$$
+
+where the integration with respect to the radial variable has been taken between the size $r_{c}$ of the vortex core and the radius $R$ of the sample. In the case of superfluid helium the size of the core is of the order of the interatomic distance, while in a dilute gas it is fixed by the healing length ( $r_{c}=\xi / 1.46$ ). Notice, however, that the dependence of (6.92) on $r_{c}$ is logarithmic and hence the energy of the vortex depends very weakly on the actual value of the core size. Equations (6.91) and (6.92) also explain why vortices with $|s|>1$ are energetically unstable. This follows from the fact that the energy $E_{v}$ scales like $s^{2}$ while $L_{z}$ increases linearly with $s$.
+
+Using result (6.92) we can easily find the critical value $\Omega_{c}$ for the existence of an energetically stable vortex line. This value is obtained by imposing that the change in the energy $E_{r}$ (6.88) due to the creation of the vortex be equal to $E_{v}$. Using (6.91) and (6.92) we find
+
+$$
+\Omega_{c}=\frac{E_{v}}{L_{z}}=\frac{\hbar}{m R^{2}} \ln \left(\frac{R}{r_{c}}\right)
+$$
+
+for vortices with a single quantum of circulation, $s=1$ (Feynman, 1954). It is worth stressing that vortex lines can exist as a stationary configuration only in a superfluid. In fact, even in the presence of an small shear viscosity, the vorticity
+
+$$
+\operatorname{curl}_{s}=2 \pi \frac{\hbar}{m} \delta^{(2)}\left(\mathbf{r}_{\perp}\right) \hat{\mathbf{z}}
+$$
+
+characterizing the vortex will diffuse from the $z$-axis and will eventually spread over the whole volume of the vessel resulting in a solid-like rotation. It follows that the existence of quantized vortex lines can be considered a proof of the absence of viscosity and consequently of superfluidity.
+
+If one considers angular velocities significantly larger than $\Omega_{c}$ then more vortices will appear in the fluid. For very large $\Omega$ the rotation of the system will then look similar to the one of a rigid body characterized by the law $\operatorname{curlv}_{s}=2 \boldsymbol{\Omega}$. Using result (6.94) one finds that the average vorticity per unit area is given by curlv ${ }_{s}=(h / m) n_{v} \hat{\mathbf{z}}$, where $n_{v}$ is the number of vortices per unit area, so that the density of vortices is related to the angular velocity $\Omega$ by the relation
+
+$$
+n_{v}=\frac{m}{\pi \hbar} \Omega
+$$
+
+Equation (6.95) can be used to evaluate the maximum number of vortices that can be hosted in a given area as a function of the angular velocity.
+
+At a finite temperature the presence of vortices changes the properties of a superfluid in a substantial way. A vortex line is at rest with respect to the superfluid and
+actually represents a defect. Elementary excitations of the normal part can scatter on it, transferring momentum. As a result, in the presence of a relative motion $\mathbf{v}_{s}-\mathbf{v}_{n}$ in the plane perpendicular to the line, such collisions give rise to a mutual friction force between the normal and the superfluid components, causing energy dissipation. This implies that, in the presence of vortex lines, the equilibrium distribution (6.6) of elementary excitations cannot be achieved, unless $\mathbf{v}_{s}=\mathbf{v}_{n}$. The concept of mutual friction was introduced empirically by Gorter and Mellink (1949) and measured in rotating superfluid ${ }^{4} \mathrm{He}$ by Hall and Vinen (1956).
+
+The vortex configurations discussed above correspond to a uniform rotation of the system. Different rotational motions can occur if the vortex lines have a more complicated form. As in the case of a dilute gas one can generate, for example, vortex rings whose macroscopic description, presented in the first part of Section 5.4, also holds for a generic superfluid. In the following we will discuss the behaviour of the longwave oscillations of a slightly deformed vortex line. In these oscillations the vortex line takes the form of a rotating spiral. The coordinates of the line can be represented as
+
+$$
+x=d \cos (k z-\omega t), y=d \sin (k x-\omega t)
+$$
+
+and correspond to a wave of length $\lambda 2 \pi / k$ propagating along the $z$-th axis. The value of the angular velocity $\omega$ fixes the precession of the spiral and can be calculated from the knowledge of the energy and of the angular momentum carried by the spiral vortical line.
+
+The kinetic energy $(1 / 2) \int \rho_{s} v_{s}^{2} d \mathbf{r}$ associated with the deformed line should be calculated starting from the expression $\mathbf{v}=(\hbar / 2 m) \int d \mathbf{l} \times \mathbf{r} / r^{3}$ for the velocity field, where $d \mathbf{l}$ is an element of the line. The problem is equivalent to the calculation of the magnetic energy associated with a curved wire carrying a stationary current, the superfluid velocity field playing the role of the magnetic field. Within logarithmic accuracy the energy can be obtained starting from result (6.92) derived for a straight line. The length $L$ entering eqn (6.92) becomes the length of the deformed line and is given by the simple expression
+
+$$
+L=\int \sqrt{1+\left(\frac{\partial x}{\partial z}\right)^{2}+\left(\frac{\partial y}{\partial z}\right)^{2}} d z \simeq L_{0}\left(1+\frac{1}{2} d^{2} k^{2}\right)
+$$
+
+where $L_{0}$ is the length of the line at rest. In the following we will consider oscillations satisfying the condition $\lambda=2 \pi / k \ll R$, where $R$ is the radial size of the sample. In this case the region of space contributing to the energy change caused by the deformation extends up to radial distances of the order of $\lambda$. In fact, for larger distances the changes in the velocity field vanish rapidly and the spiral behaves like a straight line. In conclusion, the energy change due to the deformation is given by the simple law
+
+$$
+\delta E_{v}=L_{0} d^{2} \frac{\pi}{2} \rho_{s}\left(\frac{\hbar}{m}\right)^{2} k^{2} \ln \left(\frac{1}{k \tilde{r}_{c}}\right),
+$$
+
+where the actual value of $\tilde{r}_{c}$ is sensitive to both the short-range cut-off fixed by the size of the vortex core as well as to the long-range cut-off of the order of the wavelength of
+the oscillation. If $\lambda$ is comparable to or larger than the radial size, the radial integration needed to calculate $\delta E_{v}$ extends up to $R$ and in this case the value of $\delta E_{v}$ would depend explicitly on the radial size of the sample.
+
+Let us now calculate the angular momentum of the spiral. This calculation is simplified by the fact that, in the limit of large wavelengths, the result is independent of $k$ and can consequently be derived by considering a straight vortex line displaced from the $z$-th axis by the distance $d$. By writing the integral (6.91) in cylindrical coordinates $r, \varphi$, and $z$ with respect to the axis of the cylinder, i.e. with respect to the axis of the vortical line at rest, one finds
+
+$$
+L_{z}=\rho_{s} L_{0} \int r d r_{\perp} d \varphi r v_{\varphi}=\rho_{s} L_{0} \int r d r \oint \mathbf{v} \cdot d \mathbf{l}
+$$
+
+where the countour of the integration $\oint$ corresponds to a circle of radius $r$. The corresponding integral vanishes if $r<d$ since in this case the circuit does not enclose the vortex line. Conversely for $r>d$ one has $\oint \mathbf{v} \cdot d \mathbf{l}=2 \pi \hbar / m$. In conclusion, one simply finds the result
+
+$$
+\delta L_{z}=-\pi d^{2} L_{0} \rho_{s} \frac{\hbar}{m}
+$$
+
+showing that the deformation of the vortex line always reduces the value of angular momentum. The angular velocity of the precession can now be calculated using the general equation $\omega=\partial E_{v} / \partial L_{z}$. One finds
+
+$$
+\omega=\frac{\partial E_{v} / \partial d}{\partial L_{z} / \partial d}=-\frac{\hbar}{2 m} k^{2} \ln \left(\frac{1}{k r_{c}}\right)
+$$
+
+and this turns out to be negative. This means that the spiral rotates in a direction opposite to the rotation of the liquid. The dispersion law (6.101) was first derived by Lord Kelvin, who studied the small oscillations (Kelvin waves) of a classical vortex (Thomson, 1880). In a dilute Bose gas it is possible to calculate the exact value of $\tilde{r}_{c}$ by solving the Gross-Pitaevskii equation. The result is that the value of $\tilde{r}_{c}$ practically coincides with the healing length (Roberts, 2001 and 2003).
+
+The harmonic oscillations of the vortex line discussed above can be naturally quantized. This provides an interesting class of elementary excitations exhibited by superfluids in the presence of a vortex line. In the quantum picture each excitation has energy $\hbar|\omega|$. By comparing eqn (6.101) with (6.98) one finds that the value of $d^{2}$ associated with a single quantum of excitation is fixed by the relation $\pi d^{2} L_{0} \rho_{s} / m=1$. According to (6.100) this implies that the angular momentum carried by each quantum of excitation is given by $(-\hbar)$.

@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">19</a></li>
+  <li><a href="#dynamics-and-superfluidity-of-fermi-gases" id="toc-dynamics-and-superfluidity-of-fermi-gases" class="nav-link" data-scroll-target="#dynamics-and-superfluidity-of-fermi-gases">Dynamics and Superfluidity of Fermi Gases</a>
+  <ul>
+  <li><a href="#hydrodynamics-at-zero-temperature-sound-and-collective-oscillations" id="toc-hydrodynamics-at-zero-temperature-sound-and-collective-oscillations" class="nav-link" data-scroll-target="#hydrodynamics-at-zero-temperature-sound-and-collective-oscillations">19.1 Hydrodynamics at zero temperature: sound and collective oscillations</a></li>
+  <li><a href="#expansion-of-a-superfluid-fermi-gas" id="toc-expansion-of-a-superfluid-fermi-gas" class="nav-link" data-scroll-target="#expansion-of-a-superfluid-fermi-gas">19.2 Expansion of a superfluid Fermi gas</a></li>
+  <li><a href="#phonon-versus-pair-breaking-excitations-and-landaus-critical-velocity" id="toc-phonon-versus-pair-breaking-excitations-and-landaus-critical-velocity" class="nav-link" data-scroll-target="#phonon-versus-pair-breaking-excitations-and-landaus-critical-velocity">19.3 Phonon versus pair-breaking excitations and Landau’s critical velocity</a></li>
+  <li><a href="#dynamic-structure-factor" id="toc-dynamic-structure-factor" class="nav-link" data-scroll-target="#dynamic-structure-factor">19.4 Dynamic structure factor</a></li>
+  <li><a href="#radiofrequency-transitions" id="toc-radiofrequency-transitions" class="nav-link" data-scroll-target="#radiofrequency-transitions">19.5 Radiofrequency transitions</a></li>
+  <li><a href="#two-fluid-hydrodynamics-first-and-second-sound" id="toc-two-fluid-hydrodynamics-first-and-second-sound" class="nav-link" data-scroll-target="#two-fluid-hydrodynamics-first-and-second-sound">19.6 Two-fluid hydrodynamics: first and second sound</a></li>
+  <li><a href="#rotations-and-vortices" id="toc-rotations-and-vortices" class="nav-link" data-scroll-target="#rotations-and-vortices">19.7 Rotations and vortices</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">19</h2>
+</section>
+<section id="dynamics-and-superfluidity-of-fermi-gases" class="level2">
+<h2 class="anchored" data-anchor-id="dynamics-and-superfluidity-of-fermi-gases">Dynamics and Superfluidity of Fermi Gases</h2>
+<p>Superfluidity is one of the most striking properties exhibited by ultracold Fermi gases, similar to superconductivity in charged Fermi systems. Interacting Fermi gases provide excellent opportunities to investigate superfluid phenomena. This is due to the large available values of the scattering length and to the possibility of exploring the whole BCS-BEC crossover. Among the most noticeable manifestations of superfluidity one should recall the absence of shear viscosity, the two-fluid hydrodynamic nature of macroscopic dynamics, the irrotational quenching of the moment of inertia, and the existence of quantized vortices. The possibility of exploring these phenomena in ultracold gases is providing a unique opportunity for us to complement our present knowledge of superfluidity in neutral Fermi systems, previously limited to liquid <span class="math inline">\({ }^{3} \mathrm{He}\)</span>, where pairing occurs in a <span class="math inline">\(p\)</span>-wave state. In Section 19.1 we investigate the hydrodynamic behaviour exhibited by superfluids at zero temperature and its implications on the dynamics of uniform and trapped Fermi gases. In Section 19.2 we discuss the problem of the expansion of a Fermi gas, and in Section 19.3 we look at the Landau criterion for the critical velocity applied to a superfluid Fermi gas. In Section 19.4 we examine some consequences of superfluidity on the behaviour of the dynamic structure factor. In Section 19.5 we discuss the physical information that can be extracted on pairing phenomena, like the appearance of the gap in the superfluid phase, from the study of radiofrequency transitions. In Section 19.6 we apply Landau’s theory of twofluid hydrodynamics to discuss superfluid phenomena at finite temperatures. Finally, in Section 19.7 we discuss the rotational properties of Fermi superfluids. There are other important manifestations of pairing phenomena in Fermi gases, like the behaviour of the pseudo-gap above the critical temperature, which are not discussed here. We refer to other review papers (see, for example, Zwerger (2012) for a discussion of these topics).</p>
+<section id="hydrodynamics-at-zero-temperature-sound-and-collective-oscillations" class="level3">
+<h3 class="anchored" data-anchor-id="hydrodynamics-at-zero-temperature-sound-and-collective-oscillations">19.1 Hydrodynamics at zero temperature: sound and collective oscillations</h3>
+<p>A remarkable property of superfluids is that their macroscopic dynamic behaviour at zero temperature is governed by the equations of hydrodynamics. In contrast to normal fluids at finite temperatures, where the hydrodynamic behaviour is ensured by collisions, in a superfluid it is the consequence of the occurrence of an order parameter, whose phase characterizes the superfluid velocity field according to the law</p>
+<p><span class="math display">\[
+\mathbf{v}=\frac{\hbar}{2 m} \nabla S,
+\]</span></p>
+<p>where the factor 2 accounts for the fact that we are here considering a system of fermions where the relevant constituents which are responsible for the superfluid motion are pairs and the order parameter is associated with the off-diagonal long-range behaviour of the two-body density matrix. Equation (19.1) implies, in particular, the irrotationality of the superfluid motion; a feature with important consequences on the rotational behaviour. At zero temperature the hydrodynamic equations of superfluids consist of coupled and closed equations for the density and the velocity field. Actually, in the absence of disorder or of modulated external potentials, the superfluid density coincides with the total density and the superfluid current coincides with the total current. The hydrodynamic picture assumes that the densities of the two spin components are equal and move in phase <span class="math inline">\(\left[n_{\uparrow}(\mathbf{r}, t)=n_{\downarrow}(\mathbf{r}, t) \equiv n(\mathbf{r}, t) / 2\right.\)</span> and <span class="math inline">\(\left.\mathbf{v}_{\uparrow}(\mathbf{r}, t)=\mathbf{v}_{\downarrow}(\mathbf{r}, t) \equiv \mathbf{v}(\mathbf{r}, t)\right]\)</span> and that the current is hence given by <span class="math inline">\(\mathbf{j}=n \mathbf{v}\)</span>. The hydrodynamic equations of <span class="math inline">\(T=0\)</span> superfluids take the usual form</p>
+<p><span class="math display">\[
+\frac{\partial}{\partial t} n+\nabla \cdot(n \mathbf{v})=0
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+m \frac{\partial}{\partial t} \mathbf{v}+\nabla\left(\frac{1}{2} m \mathbf{v}^{2}+\mu(n)+V_{h o}\right)=0
+\]</span></p>
+<p>already systematically employed to discuss the dynamics of Bose superfluids. Here <span class="math inline">\(\mu(n)\)</span> is the atomic chemical potential, fixed by the equation of state of uniform matter. At equilibrium ( <span class="math inline">\(\mathbf{v}=0\)</span> ) equation (19.3) reduces to the LDA equation (17.11) for the ground state density profile at <span class="math inline">\(T=0\)</span>.</p>
+<p>Despite the quantum nature underlying the superfluid behaviour, the hydrodynamic equations have a classical form and do not depend explicitly on the Planck constant. This peculiarity raises the question whether the hydrodynamic behaviour of a cold gas can be used to probe the superfluid regime. In fact, as we will see, Fermi gases with resonantly enhanced interactions can easily enter a collisional regime above the critical temperature, where the dynamic behaviour describing an irrotational flow is governed by the same equations (19.2) and (19.3). In this respect it is important to stress that collisional hydrodynamics admits the possibility of rotational components in the velocity field which are strictly absent in the superfluid. A distinction between classical and superfluid hydrodynamics is consequently possible studying the rotational properties of the gas (Cozzini and Stringari, 2003b). Another possibility is provided by the study of the hydrodynamic behaviour at finite temperatures below the critical temperature where the hydrodynamic theory of superfluids describes the coupled motion of two fluids associated with the normal and the superfluid components (see Section 19.6). It is also worth emphasizing that the hydrodynamic equations of superfluids have the same form both for Bose and Fermi systems, the effects of statistics entering only the form of <span class="math inline">\(\mu(n)\)</span>. The conditions of applicability can however be very different in the two cases. The applicability of the hydrodynamic equations is in general limited to the study of macroscopic phenomena, characterized by long-wavelength excitations. In particular, the wavelengths should be larger than the healing length <span class="math inline">\(\xi\)</span>. The value of <span class="math inline">\(\xi\)</span> is easily estimated in the BEC limit where the Bogoliubov spectrum approaches the phonon dispersion law for wavelengths larger than <span class="math inline">\(\xi \sim \hbar / m c\)</span>. In the opposite BCS regime, the healing length is instead fixed by the pairing gap. In fact, the Bogoliubov-Anderson phonon mode is defined up to energies of the order <span class="math inline">\(\hbar c k \sim \Delta_{g a p}\)</span>, corresponding to <span class="math inline">\(\xi \sim \hbar v_{F} / \Delta_{g a p}\)</span>. In both the BEC and BCS limits the healing length becomes increasingly large as <span class="math inline">\(k_{F}|a| \rightarrow 0\)</span>. Near resonance the only characteristic length is fixed by the average interatomic distance, and the hydrodynamic theory can be applied for all wavelengths larger than <span class="math inline">\(k_{F}^{-1}\)</span>.</p>
+<p>The hydrodynamic equations (19.2) and (19.3) can be linearized to describe the small oscillations with respect to equilibrium. Looking for small oscillations of the density, <span class="math inline">\(n(\mathbf{r}, t)=n(\mathbf{r})+\delta n(\mathbf{r}) \exp (-i \omega t)\)</span>, where <span class="math inline">\(n(\mathbf{r})\)</span> is the ground state density, the linearized equations take the form</p>
+<p><span class="math display">\[
+-\omega^{2} \delta n=\frac{1}{m} \nabla \cdot\left[n \nabla\left(\frac{\partial \mu}{\partial n} \delta n\right)\right]
+\]</span></p>
+<p>In the absence of external confinement the equilibrium density <span class="math inline">\(n_{0}\)</span> is uniform and the solutions correspond to sound waves with dispersion <span class="math inline">\(\omega=c q\)</span> and <span class="math inline">\(m c^{2}=n \partial \mu / \partial n\)</span>. In the BEC limit of the crossover one recovers the Bogoliubov result <span class="math inline">\(c=\sqrt{\pi \hbar^{2} a_{d d} n_{d} / m^{2}}\)</span> for the sound velocity, where <span class="math inline">\(a_{d d}\)</span> is the dimer-dimer scattering length and <span class="math inline">\(n_{d}=n / 2\)</span> is the molecular density. In the BCS limit one instead approaches the ideal gas value <span class="math inline">\(c=v_{F} / \sqrt{3}\)</span>. Finally, at unitarity one has the result <span class="math inline">\(c=\sqrt{\xi_{B}} v_{F} / \sqrt{3}\)</span> (see eqn (16.22)).</p>
+<p>The propagation of sound is affected by the inhomogeneity of the medium. In a cylindrical configuration ( <span class="math inline">\(\omega_{z}=0\)</span> ) the radial confinement gives rise to a radial modulation of the density. For sound waves propagating with wavelengths larger than the radial size, the sound velocity can simply be calculated using the one-dimensional hydrodynamic result <span class="math inline">\(m c_{1 D}^{2}=n_{1 D} \partial \mu_{1 D} / \partial n_{1 D}\)</span>, where <span class="math inline">\(n_{1 D}=\int d x d y n\)</span> is the one-dimensional density and the one-dimensional chemical potential <span class="math inline">\(\mu_{1 D}\left(n_{1 D}\right)\)</span> corresponds to the value of <span class="math inline">\(\mu(n)\)</span> calculated on the axis of the trap, where <span class="math inline">\(V_{\text {ext }}=0\)</span>, as a function of <span class="math inline">\(n_{1 D}\)</span> (see also Chapter 24). One finds (Capuzzi et al., 2006)</p>
+<p><span class="math display">\[
+c_{1 D}=\left(\frac{1}{m} \frac{\int d x d y n}{\int d x d y(\partial \mu / \partial n)^{-1}}\right)^{1 / 2}
+\]</span></p>
+<p>where we have used the identity <span class="math inline">\(\partial n_{1 D} / \partial \mu_{1 D}=\int(\partial n / \partial \mu) d x d y\)</span>. Let us consider the case of radial harmonic confinement. On the BEC side, where <span class="math inline">\(\mu \propto n\)</span>, one recovers the result <span class="math inline">\(c_{1 D}=c / \sqrt{2}\)</span>, where <span class="math inline">\(c=\sqrt{n(\partial \mu / \partial n) / m}\)</span> is the sound velocity calculated in uniform systems, with the value of the density calculated on the axis of the trap (see</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.1 Sound velocity in the centre of the trap measured along the BCS-BEC crossover (circles). The theory curves are obtained using eqn (19.5) and are based on different equations of state: BCS mean-field (dotted line), quantum Monte Carlo (solid line), and Thomas-Fermi molecular BEC with <span class="math inline">\(a_{d d}=0.60 a\)</span> (dashed line). The Fermi momentum <span class="math inline">\(k_{F}\)</span> corresponds to the value (17.9). From Joseph et al.&nbsp;(2007). Reprinted with permission from Physical Review Letters, 98, 170401; © 2007, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>also Section 12.2). At unitarity, where <span class="math inline">\(\mu \propto n^{2 / 3}\)</span>, one instead finds <span class="math inline">\(c_{1 D}=\sqrt{3 / 5}\)</span>. The propagation of sound waves in interacting Fermi gases confined by very elongated traps has been measured by Joseph et al.&nbsp;(2007) at very low temperatures. The experimental results are in good agreement with the estimate of <span class="math inline">\(c_{1 D}\)</span> based on the QMC equation of state (see Figure 19.1).</p>
+<p>In the presence of three-dimensional harmonic trapping the lowest-frequency solutions of the hydrodynamic equations are discretized, their frequencies being of the order of the trapping frequencies. These modes correspond to wavelengths of the order of the size of the cloud. The classification of the normal modes follows a procedure similar to the one employed in the case of Bose-Einstein condensed gases (see Chapter 12).</p>
+<p>Let us first consider the case of isotropic trapping. At unitarity, by linearizing the hydrodynamic equations of motion, one finds the result</p>
+<p><span class="math display">\[
+\omega\left(n_{r}, \ell\right)=\omega_{h o}\left(\ell+\frac{4}{3} n_{r}\left(2+\ell+n_{r}\right)\right)^{1 / 2}
+\]</span></p>
+<p>for the frequencies of the discretized oscillations. This result was first obtained by Bruun and Clark (1999) and by Baranov and Petrov (2000) for a weakly interacting Fermi gas in the BCS regime where the equation of state has the same density dependence as at unitarity. The frequency of the monopole mode is equal to <span class="math inline">\(2 \omega_{h o}\)</span>, while in the Bose case it was <span class="math inline">\(\sqrt{5} \omega_{h o}\)</span>. The surface modes ( <span class="math inline">\(n_{r}=0\)</span> ) have instead the same dependence on the quantum number <span class="math inline">\(\ell\)</span> as in the Bose case. They are in fact insensitive to the density dependence exhibited by the equation of state.</p>
+<p>Another interesting case is the one of axisymmetric trapping ( <span class="math inline">\(\omega_{x}=\omega_{y} \equiv \omega_{\perp} \neq \omega_{z}\)</span> ), where the solutions can be classified in terms of the third component of angular momentum <span class="math inline">\(m\)</span>. A general analytic solution of the hydrodynamic equations is again available for the surface modes with <span class="math inline">\(m= \pm 2\)</span>, characterized by the divergency-free <span class="math inline">\((\nabla \cdot \mathbf{v}=0)\)</span> velocity field of the form <span class="math inline">\(\mathbf{v} \propto \nabla(x \pm i y)^{2}\)</span> (or, equivalently, <span class="math inline">\((\partial \mu / \partial n) \delta n \propto \left.(x \pm i y)^{2}\right)\)</span>. The frequency of these surface modes, also called quadrupole oscillations, is given by <span class="math inline">\(\omega(m= \pm 2)=\sqrt{2} \omega_{\perp}\)</span>. Another class of divergency-free oscillations, corresponding to <span class="math inline">\(m= \pm 1\)</span>, is associated with the velocity field <span class="math inline">\(\mathbf{v} \propto \nabla z(x \pm i y)\)</span>. In this case one finds <span class="math inline">\(\omega(m= \pm 1)=\sqrt{\omega_{\perp}^{2}+\omega_{z}^{2}}\)</span>. Like in BEC gases, the modes associated with the velocity fields <span class="math inline">\(\nabla(x z)\)</span> and <span class="math inline">\(\nabla(y z)\)</span>, which correspond to linear combinations of the above <span class="math inline">\(m= \pm 1\)</span> modes, can be also regarded as a rigid rotation of the atomic cloud oscillating around the symmetry axis of the confining trap. For this reason they are also called the scissors modes (see Section 14.3) and are easily excited through a sudden rotation of the symmetry axis of the trap. Both the frequencies of the <span class="math inline">\(m= \pm 2\)</span> and <span class="math inline">\(\pm 1\)</span> modes are insensitive to the equation of state and consequently coincide with the values predicted in Bose-Einstein condensates (see eqns (12.13) and (12.14)). They provide a useful criterion to characterize the occurrence of the hydrodynamic regime. For example, the frequency of the quadrupole <span class="math inline">\(m= \pm 2\)</span> mode differs from the prediction <span class="math inline">\(2 \omega_{\perp}\)</span> of the collisionless regime characterizing the ideal gas model, revealing the importance of interactions accounted for by the hydrodynamic description. Both the quadrupole and the scissors modes have been the object of systematic experimental measurements in Fermi gases (see, for example, Altmeyer et al., 2007; Wright et al., 2007). These experiments reveal that, while at resonance and on the BEC side of the resonance the hydrodynamic regime is easily achieved in interacting Fermi gases, when one moves towards the BCS side the conditions for superfluidity are much more difficult to attain, likely because of the low values of the critical temperature, and the behaviour of these modes approaches the collisionless regime.</p>
+<p>Unlike the divergency-free <span class="math inline">\(m= \pm 2\)</span> and <span class="math inline">\(m= \pm 1\)</span> modes discussed above, the <span class="math inline">\(m=0\)</span> modes depend instead on the equation of state and have a compressional nature. Their frequency consequently varies along the BCS-BEC crossover and cannot be calculated in an analytic form except in some special cases. For example, at unitarity, where the equation of state at <span class="math inline">\(T=0\)</span> has the power law dependence <span class="math inline">\(\mu \propto n^{2 / 3}\)</span> on the density, the solutions of the linearized equations (19.2) and (19.3) are characterized by a velocity field of the form <span class="math inline">\(\mathbf{v} \propto \nabla\left[a\left(x^{2}+y^{2}\right)+b z^{2}\right]\)</span> and their frequency is given by</p>
+<p><span class="math display">\[
+\omega^{2}(m=0)=\frac{5}{3} \omega_{\perp}^{2}+\frac{4}{3} \omega_{z}^{2} \pm \frac{1}{3} \sqrt{16 \omega_{z}^{4}-32 \omega_{\perp}^{2} \omega_{z}^{2}+25 \omega_{\perp}^{4}}
+\]</span></p>
+<p>In the isotropic limit ( <span class="math inline">\(\omega_{\perp}=\omega_{z}=\omega_{h o}\)</span> ) the frequencies approach the values <span class="math inline">\(\omega=2 \omega_{h o}\)</span> and <span class="math inline">\(\omega=\sqrt{2} \omega_{h o}\)</span>, corresponding to the monopole ( <span class="math inline">\(\ell=0, m=0\)</span> ) and quadrupole ( <span class="math inline">\(\ell=2, m=0\)</span> ) frequencies, respectively. In the limit of elongated traps ( <span class="math inline">\(\omega_{z} \ll \omega_{\perp}\)</span> ) the two solutions instead reduce to the radial ( <span class="math inline">\(\omega=\sqrt{10 / 3} \omega_{\perp}\)</span> ) and axial ( <span class="math inline">\(\omega=\sqrt{12 / 5} \omega_{z}\)</span> ) breathing modes. It is worth noticing that these values differ from the corresponding results holding for a Bose-Einstein condensate, due to the different density dependence exhibited by the equation of state (see eqn (12.15)).</p>
+<p>Experimentally, both the radial and axial compression modes have been investigated (Kinast et al., 2004; Bartenstein et al., 2004b; Altmeyer et al., 2007) along the BCS-BEC crossover. In Figure 19.2 we show the experimental results of Altmeyer</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.2 Frequency of the radial compression mode for an elongated Fermi gas in units of the radial frequency. The curves refer to the equation of state based on the Bogoliubiov-de Gennes mean-field theory (lower line) and Monte Carlo simulations (upper line). The Fermi momentum <span class="math inline">\(k_{F}\)</span> corresponds to the value (17.9). From Altmeyer et al.&nbsp;(2007). Reprinted with permission from Physical Review Letters, 98, 040401; © 2007, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>et al.&nbsp;(2007) for the radial breathing mode. At unitarity the agreement between theory and experiment is remarkably good. It is also worth noticing that the damping of the oscillation is smallest near unitarity. When we move from unitarity the collective oscillations exhibit other interesting features. Theory predicts that in the deep BEC regime the frequencies of both the axial and radial modes are higher than at unitarity. Furthermore, the first corrections (also called Lee-Huang-Yang (LHY) correction) with respect to the mean-field prediction can be calculated analytically, by accounting for the first correction to the equation of state <span class="math inline">\(\mu_{d}=g_{d} n_{d}\)</span> produced by quantum fluctuations. The resulting shifts (see Section 12.5) in the collective frequencies are positive and consequently, when one moves from the BEC regime towards unitarity, the dispersion law of the radial breathing mode in highly elongated traps exhibits a typical nonmonotonic behaviour, since it first increases, due to the LHY effect, and eventually decreases to reach the universal value <span class="math inline">\(\sqrt{10 / 3} \omega_{\perp}\)</span> at unitarity (Stringari, 2004).</p>
+<p>In general, the collective frequencies can be calculated numerically along the crossover by solving the hydrodynamic equations once the equation of state is known. Figure 19.2 also shows the predictions (Astrakharchik et al., 2005b) for the radial breathing mode in highly elongated traps, obtained using the equation of state of a diffusion Monte Carlo simulation and of the BdG mean-field theory of Section 16.8. The Monte Carlo equation of state accounts for the LHY effect, while the mean-field theory misses it and provides a monotonic behaviour for the compressional frequency as one moves from the BEC regime to unitarity. The accurate measurements of the radial compression mode reported in the figure confirm the Monte Carlo predictions and provide an important test of the equation of state of interacting Fermi gases at zero temperature. The behaviour of the breathing mode on the BCS side of the resonance exhibits different features. Similarly to the case of the quadrupole mode, one expects that the system will soon lose superfluidity and eventually behave like a dilute collisionless gas whose collective frequencies are given by <span class="math inline">\(2 \omega_{\perp}\)</span> and <span class="math inline">\(2 \omega_{z}\)</span> for the radial and axial modes, respectively. Experimentally, the transition was clearly observed in the radial mode (Kinast et al., 2004; Bartenstein et al., 2004b), where it occurs at about <span class="math inline">\(k_{F}|a| \sim 1\)</span>. It is also associated with a strong increase of the damping of the collective oscillation.</p>
+<p>A case which deserves special attention is the breathing mode of the unitary gas for isotropic harmonic trapping. In this case an exact solution of the many-body problem is available (Castin, 2004) without invoking the hydrodynamic picture. One makes use of the following scaling ansatz for the normalized many-body wavefunction:</p>
+<p><span class="math display">\[
+\Psi\left(\mathbf{r}_{1}, \ldots \mathbf{r}_{N}, t\right)=b^{-3 N / 2} e^{i\left(\sum_{j} r_{j}^{2} m \dot{b} / 2 \hbar b-c\right)} \Psi_{0}\left(\mathbf{r}_{1} / b, \ldots \mathbf{r}_{N} / b\right),
+\]</span></p>
+<p>where <span class="math inline">\(\Psi_{0}\)</span> is the many-body wavefunction with energy <span class="math inline">\(E, b(t)\)</span> is a time-dependent scaling variable and <span class="math inline">\(c(t)=E \int d t / b^{2} \hbar\)</span>. Equation (19.8) satisfies the Bethe-Peierls boundary condition (9.18) if one works at unitarity where <span class="math inline">\(1 / a=0\)</span>. At the same time, for distances larger than the range of the force, where the Hamiltonian coincides with the kinetic energy, the Schrödinger equation is exactly satisfied by eqn (19.8), provided</p>
+<p><span class="math display">\[
+\ddot{b}=\frac{\omega_{h o}^{2}}{b^{3}}-\omega_{h o}^{2} b,
+\]</span></p>
+<p>the initial equilibrium configuration corresponding to the value <span class="math inline">\(b=1\)</span>. This equation can be conveniently transformed into the equation <span class="math inline">\(\dddot{B}+4 \omega_{0}^{2} \dot{B}=0\)</span> with <span class="math inline">\(B \equiv b^{2}= \left\langle r^{2}\right\rangle /\left\langle r^{2}\right\rangle_{0}\)</span>, where <span class="math inline">\(\left\langle r^{2}\right\rangle_{0}\)</span> is the value of the square radius calculated with the wave function <span class="math inline">\(\Psi_{0}\)</span>. The general solution of eqn (19.9) has the form <span class="math inline">\(B(t)=A \sin \left(2 \omega_{h o} t+\phi\right)+c\)</span> with <span class="math inline">\(c^{2}=A^{2}+1\)</span>, the value of <span class="math inline">\(A\)</span> fixing the amplitude of the oscillation. One then finds that the square radius oscillates around the equilibrium value with the frequency <span class="math inline">\(\omega=2 \omega_{h o}\)</span>, in agreement with the prediction of the hydrodynamic equations discussed above. Furthermore, the frequency of the oscillation is independent of its amplitude and the oscillation does not exhibit any damping. The same equation (19.9) also describes the breathing oscillation of two-dimensional Bose gases (see eqn (23.15)).</p>
+</section>
+<section id="expansion-of-a-superfluid-fermi-gas" class="level3">
+<h3 class="anchored" data-anchor-id="expansion-of-a-superfluid-fermi-gas">19.2 Expansion of a superfluid Fermi gas</h3>
+<p>In most experiments with ultracold atomic gases images are taken after expansion. These measurements provide information on the state of the gas in the trap and it is consequently of crucial importance to have an accurate theory describing the expansion. As discussed in Section 17.1, in the absence of interactions the expansion of a</p>
+<p>Fermi gas is asymptotically isotropic even if it is initially confined by an anisotropic potential. Deviations from isotropy are consequently an important signature of the role of interactions. Hydrodynamic theory has been extensively used to analyse the expansion of Bose-Einstein condensed gases (see Section 12.7). The same theory has also been applied to investigate the expansion of an interacting Fermi gas at <span class="math inline">\(T=0\)</span> (Menotti, Pedri, and Stringari, 2002). The hydrodynamic solutions are obtained starting from the equilibrium configuration, corresponding to a Thomas-Fermi profile, and then solving the equations (19.2) and (19.3) by setting <span class="math inline">\(V_{h o}=0\)</span> for <span class="math inline">\(t&gt;0\)</span>. In general, the hydrodynamic equations should be solved numerically. However, at unitarity, where the equation of state has a power law dependence on the density, analytic solutions can be found, as in the case of a BEC gas, using a scaling ansatz</p>
+<p><span class="math display">\[
+n(x, y, z, t)=\left(b_{x} b_{y} b_{z}\right)^{-1} n\left(\frac{x}{b_{x}}, \frac{y}{b_{y}}, \frac{z}{b_{z}}\right),
+\]</span></p>
+<p>for the density, where <span class="math inline">\(n(x, y, z)\)</span> is the ground state density. The scaling parameters <span class="math inline">\(b_{i}\)</span> obey the simple time-dependent equations:</p>
+<p><span class="math display">\[
+\ddot{b}_{i}-\frac{\omega_{i}^{2}}{b_{i}\left(b_{x} b_{y} b_{z}\right)^{2 / 3}}=0 .
+\]</span></p>
+<p>The above equation is the fermionic analogue of the scaling law (12.42)-(12.43) introduced in Section 12.7 in the case of an expanding Bose gas. It is worth noticing that in the case of isotropic trapping this equation coincides with eqn (19.9), once the last term in (19.9), arising form the trapping potential, is set equal to zero. Differently from (19.9), eqn (19.11), which includes the case of anisotropic trapping, is valid only within the hydrodynamic approximation. From the solutions of eqn (19.11) one can calculate the aspect ratio as a function of time. For an axially symmetric trap ( <span class="math inline">\(\omega_{x}=\omega_{y} \equiv \omega_{\perp}\)</span> ) this is defined as the ratio between the radial and axial radii. In terms of the scaling parameters <span class="math inline">\(b_{i}\)</span> it can be written as</p>
+<p><span class="math display">\[
+\frac{R_{\perp}(t)}{Z(t)}=\frac{b_{\perp}(t)}{b_{z}(t)} \frac{\omega_{z}}{\omega_{\perp}} .
+\]</span></p>
+<p>For an ideal gas the aspect ratio tends to unity, while the hydrodynamic equations yield an asymptotic value <span class="math inline">\(\neq 1\)</span>. Furthermore, hydrodynamics predicts a peculiar inversion of shape during the expansion, caused by the hydrodynamic forces which are larger in the direction of larger density gradients. As a consequence, an initial cigar-shaped configuration is brought into a disk shaped profile at large times, and vice versa. One can easily estimate the typical time at which the inversion of shape takes place. For a highly elongated trap ( <span class="math inline">\(\omega_{\perp} \gg \omega_{z}\)</span> ) the axial radius is practically unchanged for short times, since the relevant expansion time along the <span class="math inline">\(z\)</span>-axis is fixed by <span class="math inline">\(1 / \omega_{z}\)</span>. Conversely, the radial size increases rapidly and, for <span class="math inline">\(\omega_{\perp} t \gg 1\)</span> one expects <span class="math inline">\(R_{\perp}(t) \sim R_{\perp}(0) \omega_{\perp} t\)</span>. One then finds that the aspect ratio is equal to unity when <span class="math inline">\(\omega_{z} t \sim 1\)</span>.</p>
+<p>In Figure 19.3 we show the predictions for the aspect ratio given by eqns (19.11) and (19.12) at unitarity, together with the experimental results of O’Hara et al.&nbsp;(2002)</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.3 Aspect ratio as a function of time measured during the expansion of an ultracold Fermi gas at unitarity (upper points) and for a noninteracting Fermi gas (lower points). The corresponding theoretical predictions, based respectively on hydrodynamic theory and ballistic expansion, compare well with experiments. From O’Hara et al.&nbsp;(2002). Reprinted by permission from Science, 298, 2179; © 2002, AAAS.</figcaption>
+</figure>
+</div>
+<p>and the predictions of the ideal Fermi gas. The configuration shown in the figure corresponds to an initial aspect ratio equal to <span class="math inline">\(R_{\perp} / Z=0.035\)</span>. The comparison strongly supports the hydrodynamic nature of the expansion of these ultracold Fermi gases. The experiment was repeated at higher temperatures and found to exhibit a similar hydrodynamic behaviour even at temperatures of the order of the Fermi temperature, where the system can not be superfluid. One then concludes that even in the normal phase the hydrodynamic regime can easily be reached as a consequence of collisions. This is especially plausible close to unitarity where the scattering length is very large and the free path of atoms is of the order of the interatomic distances. The anisotropic expansion exhibited by ultracold gases shares important analogies with the expansion observed in the quark gluon plasma produced in heavy ion collisions (see, for example, Kolb et al., 2001; Shuryak, 2004).</p>
+</section>
+<section id="phonon-versus-pair-breaking-excitations-and-landaus-critical-velocity" class="level3">
+<h3 class="anchored" data-anchor-id="phonon-versus-pair-breaking-excitations-and-landaus-critical-velocity">19.3 Phonon versus pair-breaking excitations and Landau’s critical velocity</h3>
+<p>In the previous section we described the discretized modes predicted by hydrodynamic theory in the presence of harmonic trapping. This theory describes correctly only the low-frequency oscillations of the system, corresponding to sound waves in a uniform body. When one considers higher excitation energies the dynamic response should also include dispersive corrections to the phononic branch and the breaking of pairs into two fermionic excitations.</p>
+<p>The interplay between phonon and pair-breaking excitations gives rise to different scenarios along the crossover. In the BCS regime the threshold occurs at low frequencies and the phonon branch very soon reaches the continuum of single-particle excitations. The behaviour is quite different in the opposite, BEC regime where the phonon branch extends up to high frequencies. At large momenta this branch actually loses its phononic character and approaches the dispersion <span class="math inline">\(\hbar^{2} q^{2} / 4 m\)</span>, typical of a free molecule. In the deep BEC limit the phonon branch coincides with the Bogoliubov spectrum of a dilute gas of bosonic molecules. At unitarity the system is expected to exhibit an intermediate behaviour, the phonon branch surviving up to momenta of the order of the Fermi momentum. A detailed calculation of the excitation spectrum, based on a time-dependent formulation of the BdG mean-field equations, was carried out by Combescot et al.&nbsp;(2006b).</p>
+<p>The results for the excitation spectrum provide a useful insight into the superfluid behaviour of the gas in terms of the Landau criterion, according to which a system can not give rise to energy dissipation if its velocity, with respect to a container or to a weakly interacting impurity at rest, is smaller than the Landau critical velocity defined by the equation (see Section 6.1)</p>
+<p><span class="math display">\[
+v_{c}=\min _{q}\left(\frac{\omega_{q}}{q}\right),
+\]</span></p>
+<p>where <span class="math inline">\(\hbar \omega_{q}\)</span> is the energy of an excitation carrying momentum <span class="math inline">\(\hbar \mathbf{q}\)</span>. According to this criterion the ideal Fermi gas is not superfluid because of the absence of a threshold for the single-particle excitations, which yields <span class="math inline">\(v_{c}=0\)</span>. The interacting Fermi gas is instead superfluid, at <span class="math inline">\(T=0\)</span>, in all regimes. By inserting in (19.13) the single-particle dispersion law <span class="math inline">\(\epsilon_{q}\)</span> of eqn (16.50), predicted by the approximate Bogoliubov-de Gennes mean-field theory, one finds the result</p>
+<p><span class="math display">\[
+m\left(v_{c}^{p b}\right)^{2}=\sqrt{\Delta^{2}+\mu^{2}}-\mu
+\]</span></p>
+<p>for the critical velocity associated with pair breaking. In the deep BCS limit <span class="math inline">\(k_{F}|a| \rightarrow 0\)</span>, corresponding to <span class="math inline">\(\Delta \ll \mu\)</span>, eqn (19.14) approaches the exponentially small value <span class="math inline">\(v_{c}=\Delta / \hbar k_{F}\)</span>. On the BEC side of the crossover, however, the value (19.14) becomes increasingly large and the relevant excitations giving rise to Landau’s instability are no longer single-particle excitations but phonons and the critical velocity coincides with the sound velocity: <span class="math inline">\(v_{c}=c\)</span>. A simple estimate of the critical velocity along the whole crossover is then given by the expression</p>
+<p><span class="math display">\[
+v_{c}=\min \left(c, v_{c}^{p b}\right) .
+\]</span></p>
+<p>Remarkably, one sees that <span class="math inline">\(v_{c}\)</span> has a maximum near unitarity (see Figure 19.4), further confirming the robustness of superfluidity in this regime. The critical velocity has been measured by Miller et al.&nbsp;(2007) by moving a one-dimensional optical lattice at tunable velocity in a trapped gas (see Figure 19.5). Figure 19.6 shows the measured critical velocity along the BCS-BEC crossover, revealing a maximum near unitarity, as expected theoretically. An accurate theoretical prediction for the critical velocity</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_04.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.4 Landau’s critical velocity (in units of the Fermi velocity) calculated along the crossover using BCS mean-field theory. The figure clearly shows that the critical velocity is largest near unitarity. The dashed line is the sound velocity. From Combescot et al.&nbsp;(2006b).</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_05.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.5 Onset of dissipation for superfluid fermions in a moving optical lattice. (inset) Schematic of the experiment in which two intersecting laser beams produced a moving optical lattice at the centre of an optically trapped cloud (trapping beams not shown). Number of fermion pairs which remained in the condensate <span class="math inline">\(N_{c}\)</span> after being subjected to a <span class="math inline">\(V_{0}=0.2 E_{F}\)</span> deep optical lattice for 500 ms , moving with velocity <span class="math inline">\(v_{L}\)</span>, at a magnetic field of <span class="math inline">\(822 \mathrm{G}\left(1 / k_{F} a=\right.\)</span> 0.15). An abrupt onset of dissipation occurs at <span class="math inline">\(v_{c} \sim 6 m m / s\)</span>. From Miller et al.&nbsp;(2007). Reprinted with permission from Physical Review Letters, 99, 070402; © 2007, American Physical Society.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_06.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.6 Measured critical velocity along the BCS-BEC crossover. The solid line is a guide to the eye. From Miller et al.&nbsp;(2007). Reprinted with permission from Physical Review Letters, 99, 070402; © 2007, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>should also include the possible excitation of vortex rings, whose role is known to be very important in the case of superfluid helium as well as the nonuniformity of the fluid.</p>
+<p>A recent investigation of the critical velocity has focused on a pancake Fermi superfluid along the BEC-BCS crossover and has been implemented by rotating at different velocities a focused laser beam of size of the order of the healing length (Weimer et al., 2015). Both the sound velocity and the critical velocity <span class="math inline">\(v_{c}\)</span> were measured in this experiment, and the value of <span class="math inline">\(v_{c}\)</span> turns out to be significantly smaller than the value of the sound velocity. The observed reduction has been theoretically understood in the BEC regime in terms of the nonlinearity of the laser perturbation, finite temperature effects, and the finite curvature of the rotating laser beam.</p>
+</section>
+<section id="dynamic-structure-factor" class="level3">
+<h3 class="anchored" data-anchor-id="dynamic-structure-factor">19.4 Dynamic structure factor</h3>
+<p>The dynamic structure factor provides an important characterization of many-body systems (see Section 7.1). In a Fermi superfluid, at low energy transfer, it gives information on the spectrum of collective oscillations, including the propagation of sound, while at higher energies it is sensitive to the behaviour of single-particle excitations and in particular to the pair-breaking mechanism. The dynamic structure factor is measured through inelastic scattering experiments in which the probe particle is weakly coupled to the many-body system so that the scattering may be described within the</p>
+<p>Born approximation. In dilute gases it can be accessed with stimulated light scattering by using two-photon Bragg spectroscopy (Stamper-Kurn et al., 1999), as extensively discussed in Section 12.8. The dynamic structure factor <span class="math inline">\(S(\mathbf{q}, \omega)\)</span> is defined by the general expression (7.31) and depends on the momentum <span class="math inline">\(\hbar \mathbf{q}\)</span> and energy <span class="math inline">\(\hbar \omega\)</span> transferred by the probe to the sample. It provides useful information on the excitation spectrum associated with the density operator <span class="math inline">\(\hat{\rho}_{q}=\sum_{j} \exp \left(-i \mathbf{q} \cdot \mathbf{r}_{j}\right)\)</span>. Its definition is immediately generalized to other excitation operators like, for example, the spin density operator.</p>
+<p>The main features of the dynamic structure factor are best understood in uniform matter, where the excitations are classified in terms of their momentum. From the results of the previous sections one expects that, for sufficiently small momenta, the dynamic structure factor relative to the density operator will be characterized by a sharp phonon peak and by a continuum of single-particle excitations above the threshold energy <span class="math inline">\(\hbar \omega_{\text {thr }}\)</span> equal to <span class="math inline">\(2 \Delta_{\text {gap }}\)</span> as <span class="math inline">\(q \rightarrow 0\)</span>. The behaviour of the spin dynamic structure factor, relative to the spin density operator <span class="math inline">\(\hat{s}_{q}=\sum_{j \uparrow} \exp \left(-i \mathbf{q} \cdot \mathbf{r}_{j \uparrow}\right)-\sum_{j \downarrow} \exp \left(-i \mathbf{q} \cdot \mathbf{r}_{j \downarrow}\right)\)</span> is not instead sensitive to the phonon excitation and could consequently provide a more direct identification of the gap. At higher momentum transfer the behaviour of the density dynamic structure factor depends crucially on the regime considered. In fact, for values of <span class="math inline">\(q\)</span> of the order of the Fermi momentum the discretized phonon branch no longer survives on the BCS side of the resonance. At even higher momenta, corresponding to <span class="math inline">\(k_{F} \ll q \ll 1 / a\)</span>, a regime achievable only on the BEC side of the resonance, the response is dominated by a sharp peak corresponding to the excitation of free molecules with energy <span class="math inline">\(\hbar^{2} q^{2} / 4 m\)</span> (Combescot, Giorgini, and Stringari, 2006a). The molecular-like peak becomes less and less pronounced as one approaches the unitary point and disappears on the BCS side of the resonance where the response is expected to be similar to the one of an ideal Fermi gas. Experimental evidence for the excitation of the ‘molecular’ peak at energy <span class="math inline">\(\sim \hbar^{2} q^{2} / 4 m\)</span> has been reported by Hoinka et al.&nbsp;(2012) and Lingham et al.&nbsp;(2014).</p>
+<p>From the knowledge of the dynamic structure factor one can evaluate the static structure factor, given by <span class="math inline">\(N S(q)=\hbar \int_{0}^{\infty} d \omega S(\mathbf{q}, \omega)\)</span>, a quantity directly related to the Fourier transform of the pair correlation function (see eqn (7.41)). For small values of <span class="math inline">\(q\)</span> the density static structure factor of a uniform Fermi superfluid at <span class="math inline">\(T=0\)</span> behaves like <span class="math inline">\(S(q)=\hbar q /(2 m c)\)</span> (see Section 7.4). The behaviour of the spin structure factor can instead be inferred from the inequality (7.64) with <span class="math inline">\(p=0\)</span> yielding, for <span class="math inline">\(q \rightarrow 0\)</span> where <span class="math inline">\(\hbar \omega_{\text {min }} \rightarrow 2 \Delta_{\text {gap }}\)</span>, the result <span class="math inline">\(S_{\text {spin }}(q) \leq q^{2} /\left(4 m \Delta_{\text {gap }}\right)\)</span>. The density structure factor of a superfluid Fermi gas has been measured by Hoinka et al.&nbsp;(2013) for large values of <span class="math inline">\(q\)</span>, where the leading contribution to <span class="math inline">\(S(q)-1\)</span> is fixed by the contact parameter (see Section 18.5) and the static structure decreases for large q , as is clearly shown in Figure 18.1.</p>
+</section>
+<section id="radiofrequency-transitions" class="level3">
+<h3 class="anchored" data-anchor-id="radiofrequency-transitions">19.5 Radiofrequency transitions</h3>
+<p>As pointed out in Chapter 16, a challenging feature exhibited by Fermi superfluids is the occurrence of a gap in the single-particle excitation spectrum. In Section 19.3 we have shown that pair-breaking transitions characterize the excitation spectrum associated with the density-density response function and are directly visible in the dynamic structure factor. In principle, accurate measurements of the dynamic structure factor at small momentum transfer can give direct access to the threshold of pair-breaking transitions and hence to the value of <span class="math inline">\(\Delta_{\text {gap }}\)</span>. Information on pair-breaking effects is also provided by transitions which outcouple atoms to a third internal state. Experiments using radiofrequency (rf) excitations were first performed in a Fermi superfluid by Chin et al.&nbsp;(2004) in different conditions of temperature and magnetic field.</p>
+<p>The basic idea of these experiments is the same as for the measurement of the binding energy of free molecules. The structure of the rf transitions is determined by the Zeeman diagram of the hyperfine states in the presence of an external magnetic field. Starting from a sample where two hyperfine states (hereafter called 1 and 2 ) are occupied, one considers single-particle transitions from state 2 (with energy <span class="math inline">\(E_{2}\)</span> ) to a third, initially unoccupied, state 3 with energy <span class="math inline">\(E_{3}\)</span>. The typical excitation operator characterizing these rf transitions has the form <span class="math inline">\(V_{R F}=\lambda \int d \mathbf{r}\left[\hat{\psi}_{3}^{\dagger}(\mathbf{r}) \hat{\psi}_{2}(\mathbf{r})+h . c.\right]\)</span>, where we have ignored the (small) momentum carried by the rf field. The experimental signature of the transition is given by the appearance of atoms in state 3 or in the reduction of the number of atoms in state 2 . In the absence of interatomic forces the transition is resonant at the frequency <span class="math inline">\(\omega_{23}=\left(E_{3}-E_{2}\right) / \hbar\)</span>. If instead the two atoms interact and form a molecule, the frequency required to induce the transition is higher since part of the energy carried by the radiation is needed to break the molecule. The threshold for the transition is given by the frequency <span class="math inline">\(\omega=\omega_{23}+\left|\epsilon_{b}\right| / \hbar\)</span>, where <span class="math inline">\(\left|\epsilon_{b}\right| \sim \hbar^{2} / m a^{2}\)</span> is the binding energy of the molecule (we are assuming here that no molecule is formed in the 1-3 channel). The actual dissociation line shape is determined by the overlap of the molecular state with the continuum and is affected by the final-state interaction between the atom occupying state 3 and the atom occupying state 1 . In particular, the relationship between the value of the frequency where the signal is maximum and the threshold frequency depends on the value of the scattering length <span class="math inline">\(a_{31}\)</span> characterizing the interaction between state 3 and state 1 (Chin and Julienne, 2005).</p>
+<p>For interacting many-body configurations along the BCS-BEC crossover a similar scenario takes place. In this case breaking pairs also costs energy so that the frequency shifts of the RF transitions provide information on the behaviour of the gap, although this information is less direct than in the case of free molecules. The ideal situation would take place if the interaction between the atoms in the final state 3 and in the initial states 1 and 2 were negligible. The absorption of a photon then results in the transfer of an atom from the superfluid made of particles 1 and 2 to a final state where we have a free atom in state 3 carrying momentum <span class="math inline">\(\mathbf{k}\)</span> while the system <span class="math inline">\(1+2\)</span> (with one atom less in 2 ) occupies a many-body state with momentum <span class="math inline">\(-\mathbf{k}\)</span> (we can safely ignore the small momentum carried by the photon). Using the notation introduced in Section 16.7, the energy of the whole system, after the transition, will be <span class="math inline">\(E_{\text {final }}=E_{k}(N / 2, N / 2-1)+E_{3}+\hbar^{2} k^{2} / 2 m=E(N / 2, N / 2)-\mu+\epsilon_{k}+E_{3}+\hbar^{2} k^{2} / 2 m\)</span>, so that the threshold frequency is provided by the formula</p>
+<p><span class="math display">\[
+\hbar \delta \omega \equiv \hbar\left(\omega-\omega_{23}\right)=\min _{k}\left[\epsilon_{k}+\hbar^{2} k^{2} / 2 m-\mu\right]
+\]</span></p>
+<p>where <span class="math inline">\(\epsilon_{k}\)</span> is the quasi-particle excitation energy defined in Section 16.8. In the BdG mean-field theory <span class="math inline">\(\epsilon_{k}=\sqrt{\Delta^{2}+\left(\hbar^{2} k^{2} / 2 m-\mu\right)^{2}}\)</span> (see (16.50)). Then minimization gives <span class="math inline">\(k=0\)</span> and the threshold takes the simple form <span class="math inline">\(\hbar \delta \omega=\sqrt{\Delta^{2}+\mu^{2}}-\mu\)</span>. Notice that the threshold does not correspond to the minimum of <span class="math inline">\(\epsilon_{k}\)</span> which, in general, takes place at finite values of <span class="math inline">\(k\)</span>. In the deep BEC limit of free molecules, where <span class="math inline">\(\mu\)</span> approaches the value <span class="math inline">\(-\left|\epsilon_{b}\right| / 2\)</span> and <span class="math inline">\(\Delta \ll|\mu|\)</span>, the threshold (19.16) actually reproduces the result <span class="math inline">\(\hbar \delta \omega=\left|\epsilon_{b}\right|\)</span>. In the opposite, BCS regime, where <span class="math inline">\(\mu \rightarrow E_{F}\)</span>, the single-particle gap <span class="math inline">\(\Delta_{\text {gap }}\)</span> is much smaller than the Fermi energy and one has instead <span class="math inline">\(\hbar \delta \omega=\Delta_{g a p}^{2} / 2 E_{F}\)</span>.</p>
+<p>Typical experimental results on <span class="math inline">\({ }^{6} \mathrm{Li}\)</span> are shown in Figure 19.7, where the observed line shapes are presented for different values of the temperature along the BCS-BEC crossover. In <span class="math inline">\({ }^{6} \mathrm{Li}\)</span> the relevant scattering lengths <span class="math inline">\(a_{13}(&lt;0)\)</span> and <span class="math inline">\(a_{12}\)</span> are both large in modulus and final-state interactions can not be ignored. On the BEC side of the resonance (lowest magnetic field in Figure 19.7) one recognizes the emergence of the typical molecular line shape at low temperatures with the clear threshold effect for the rf transition. In the most interesting region where <span class="math inline">\(k_{F}|a| \sim 1\)</span> many-body effects become important and change the scenario of the rf transitions. While at high temperatures (upper row in Figure 19.7) the measured spectra still reveal the typical feature of the</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_07.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.7 rf spectra measured in <span class="math inline">\({ }^{6} \mathrm{Li}\)</span> for various magnetic fields along the BCS-BEC crossover and for different temperatures. The rf offset <span class="math inline">\(\delta \nu=\nu-\nu_{23}\)</span> is given relative to the atomic transition <span class="math inline">\(2 \rightarrow 3\)</span>. The molecular limit is realized for <span class="math inline">\(B=720 \mathrm{G}\)</span> (first column). The resonance regime is studied for <span class="math inline">\(B=822 \mathrm{G}\)</span> and 837 G (second and third columns). The data at 875 G (fourth column) correspond to the BCS side of the crossover. Upper row-signals of unpaired atoms at high temperatures (larger than <span class="math inline">\(T_{F}\)</span> ); middle row-signals for a mixture of unpaired and paired atoms at intermediate temperatures (fraction of <span class="math inline">\(T_{F}\)</span> ); lower row-signals for paired atoms at low temperatures (much smaller than <span class="math inline">\(T_{F}\)</span> ). From Chin et al.&nbsp;(2004). Reprinted by permission from Science, 305, 1128; © 2004, AAAS.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_08.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.8 Frequency shift <span class="math inline">\(\delta \nu_{\text {max }}\)</span> measured in <span class="math inline">\({ }^{6} \mathrm{Li}\)</span> at low temperatures as a function of the magnetic field for two different configurations corresponding to <span class="math inline">\(T_{F}=1.2 \mu \mathrm{~K}\)</span> (black triangles) and <span class="math inline">\(3.6 \mu \mathrm{~K}\)</span> (white triangles). The solid line shows the value <span class="math inline">\(\delta \nu_{\max }\)</span> predicted in the free molecular regime where it is essentially given by the molecular binding energy. From Chin et al.&nbsp;(2004). Reprinted by permission from Science, 305, 1128; © 2004, AAAS.</figcaption>
+</figure>
+</div>
+<p>free atom transition, at lower temperatures the line shapes are modified by interactions in a nontrivial way. This is shown in Figure 19.8, where the shift <span class="math inline">\(\delta \omega_{\max }=\omega_{\max }-\omega_{23}\)</span>, defined in terms of the frequency <span class="math inline">\(\omega_{\max }\)</span> where the rf signal is maximum, is reported for two different values of <span class="math inline">\(T_{F}\)</span>. In the deep BEC regime the value of <span class="math inline">\(\delta \omega_{\text {max }}\)</span> is independent of the density and is directly related to the binding energy of the molecule. In contrast, at unitarity and on the BCS side it shows a clear density dependence. The dependence on the density is even more dramatic in the BCS regime due to the exponential decrease of pairing effects as <span class="math inline">\(k_{F}|a| \rightarrow 0\)</span>.</p>
+<p>Since pairing effects are density dependent and become increasingly weak as one approaches the border of the atomic cloud, one can not observe any gap in Figure 19.8 except on the BEC side of the resonance where the gap is density independent. Spatially resolved and three-dimensional reconstructed rf spectroscopy has now become available (Shin et al., 2007). This approach allows for a local identification of the rf signal, thereby avoiding the problem of the density integration. Using this novel technique and choosing single-particle transitions which minimize the effect of the final state interaction, Schirotzek et al.&nbsp;(2008) were eventually able to extract the value of the pairing gap at unitarity <span class="math inline">\(\left(\Delta=(0.44 \pm 0.02) E_{F}\right)\)</span>, in remarkable agreement with the best Monte Carlo prediction <span class="math inline">\(\Delta=(0.5 \pm 0.03) E_{F}\)</span> at <span class="math inline">\(T=0\)</span> (Carlson et al., 2003; Carlson and Reddy, 2005).</p>
+<p>A crucial improvement in the field has been also provided by momentum-resolved rf spectroscopy (Stewart et al., 2008), obtained by directly measuring the energy and momenta of the outcoupled atoms. This approach allows, in principle, for the direct measurement of the spectral function (for a theoretical discussion see, for example, Haussman et al., 2009).</p>
+<p>A question is whether the energy gap persists above the critical temperature where pair correlations can be important even in the absence of off-diagonal long-range order and superfluidity. The problem is clearly formulated in the BEC regime, where molecules are formed at temperatures much higher than the critical temperature for their Bose-Einstein condensation, the typical transition temperature <span class="math inline">\(T^{*}\)</span> for molecular dissociation being of the order of the binding energy and hence much larger than <span class="math inline">\(T_{c}\)</span> as <span class="math inline">\(\left|\epsilon_{b}\right| / k_{B} T_{c} \sim 1 /\left(k_{F} a\right)^{2} \gg 1\)</span>. On the BCS side, the formation of pairs and their condensation instead occur simultaneously ( <span class="math inline">\(T^{*} \sim T_{c}\)</span> ). The behaviour of the spectral function along the crossover, and in particular at unitarity, has attracted significant theoretical and experimental attention, in view also of the important analogies with the problem of the pseudo-gap in superconductors, and still remains a subject of great debate in the literature (see Randeria et al., 2012 and references therein).</p>
+</section>
+<section id="two-fluid-hydrodynamics-first-and-second-sound" class="level3">
+<h3 class="anchored" data-anchor-id="two-fluid-hydrodynamics-first-and-second-sound">19.6 Two-fluid hydrodynamics: first and second sound</h3>
+<p>The hydrodynamic theory developed in Section 11.1 describes effectively the macroscopic behaviour of a superfluid Fermi gas at zero temperature. At finite temperatures the theory can be naturally generalized to include the dynamic description of the normal part. This gives rise to the hydrodynamic theory of two fluids, whose equations were derived by Landau (1941) with special focus on liquid Helium (see Section 6.6). The equations of two-fluid hydrodynamics consist, in addition to the equations of continuity</p>
+<p><span class="math display">\[
+\partial_{t} \rho+\nabla \cdot \mathbf{j}=0
+\]</span></p>
+<p>and the equation for the superfluid velocity</p>
+<p><span class="math display">\[
+m \partial_{t} \mathbf{v}_{s}=-\nabla\left(\mu+V_{e x t}\right)
+\]</span></p>
+<p>of the equation for the entropy density</p>
+<p><span class="math display">\[
+\partial_{t} s+\nabla \cdot\left(s \mathbf{v}_{n}\right)=0
+\]</span></p>
+<p>and for the current (Euler equation)</p>
+<p><span class="math display">\[
+\partial_{t} \mathbf{j}=-\nabla P-n \nabla V_{e x t}
+\]</span></p>
+<p>Equation (19.19), in particular, states that the entropy transport is provided by the normal component of the fluid. In the above equations <span class="math inline">\(m \mathbf{j}=\rho_{s} \mathbf{v}_{s}+\rho_{n} \mathbf{v}_{n}\)</span> is the total current, given by the sum of the normal and superfluid contribution, and <span class="math inline">\(\rho=\rho_{n}+\rho_{s}\)</span> is the total density. We have furthermore ignored nonlinear terms as well as dissipative effects, which modify the equation for the entropy and for the current. The two-fluid hydrodynamic equations are expected to hold if the collisional condition <span class="math inline">\(\omega \tau \ll 1\)</span> is ensured for the normal component of the gas, where <span class="math inline">\(\tau\)</span> is a typical collisional time accounting for thermal conductivity and viscosity effects. General features of the twofluid hydrodynamic equations have already been discussed in Section 6.6. In general, one expects solutions where the two fluids move in phase (first sound modes) and solutions where they move out of phase (second sound). Here we consider some specific applications of special interest for trapped Fermi gases. A major importance of these equations is due to the possibility of exploiting the role of the superfluid density, whose behaviour at finite temperatures is far from being understood in a strongly interacting Fermi gas.</p>
+<p>At <span class="math inline">\(T=0\)</span> (where <span class="math inline">\(\rho_{n}=0\)</span> ), the above equations reduce to the irrotational hydrodynamic equations discussed in Section 19.1. In fact, in this case the equation for the entropy identically vanishes, while the equation for the current coincides with the equation (19.18) for the superfluid velocity field since, at thermal equilibrium, the Gibbs-Duhem thermodynamic equation <span class="math inline">\(d P=n d \mu+s d T\)</span> reduces to <span class="math inline">\(d P=n d \mu\)</span>. Above <span class="math inline">\(T_{c}\)</span>, where the equation for the superfluid velocity field disappears and <span class="math inline">\(\rho_{s}=0\)</span>, the other three equations coincide with the usual dissipationless equations of standard hydrodynamics.</p>
+<p>A first useful application of the two-fluid hydrodynamic equations in the presence of an axisymmetric harmonic potential concerns the derivation of exact analytic solutions at unitarity (Hou et al., 2013a) corresponding to the ansatz <span class="math inline">\(\mathbf{v}_{s}=\mathbf{v}_{n} \equiv \mathbf{v}=\nabla\left(\beta(t)\left(x^{2}+y^{2}\right)+\delta(t) z^{2}\right)\)</span>. This solution corresponds to the compressional <span class="math inline">\(m=0\)</span> modes discussed in Section 19.1 at zero temperature. It is useful to show that this choice for the velocity field is consistent with the scaling anstaz <span class="math inline">\(n(\mathbf{r}, t)=e^{2 \alpha(t)+\gamma(t)} n\left(\mathbf{r}^{\prime}\right), s(\mathbf{r}, t)=e^{2 \alpha(t)+\gamma(t)} s\left(\mathbf{r}^{\prime}\right)\)</span> and <span class="math inline">\(T(t)=e^{(2 \alpha(t)+\gamma(t)) 2 / 3} T\)</span> with <span class="math inline">\(\mathbf{r}^{\prime}=\left(e^{\alpha} x, e^{\alpha} y, e^{\gamma} z\right)\)</span>, where <span class="math inline">\(n(\mathbf{r}), s(\mathbf{r})\)</span> and <span class="math inline">\(T\)</span> are the equilibrium values of the density, entropy density, and temperature. By inserting the above anstaz in the two-fluid hydrodynamic equations, and taking into account the fact that the chemical potential, at unitarity, can be written as <span class="math inline">\(\mu(T, n)=\epsilon_{F}(n) \tilde{\mu}\left(T / T_{F}\right)\)</span> where <span class="math inline">\(\tilde{\mu}\)</span> is a dimensionless function, one can easily prove that the two fluid hydrodynamic equations admit, in the linear limit of small oscillations, the same result (19.7), which holds for the <span class="math inline">\(m=0\)</span> frequencies at zero temperature. With a similar procedure one can prove that the results for the surface modes with <span class="math inline">\(m= \pm 2\)</span> and <span class="math inline">\(m= \pm 1\)</span> also hold at finite temperatures. Actually, the results for the <span class="math inline">\(m= \pm 2\)</span> and <span class="math inline">\(m= \pm 1\)</span> surface modes are not restricted to unitarity, but are a general prediction of the hydrodynamic equations (19.17)-(19.20) applied to divergency-free modes ( <span class="math inline">\(\nabla \cdot \mathbf{v}=0\)</span> ) in the presence of harmonic trapping, holding for any form of the equation of state.</p>
+<p>The above discussion shows that, at unitarity, the collective frequencies of scaling nature have a temperature-independent frequency in the hydrodynamic regime and cannot consequently be employed to investigate the thermal effect on the equation of state. This feature was confirmed experimentally by Tey et al.&nbsp;(2013). In this work the consequences of the temperature dependence of the equation of state on the frequencies of the collective modes were actually investigated (both theoretically and experimentally) at unitarity looking at higher nodal compression modes where the above scaling considerations do not apply and the collective frequencies do actually exhibit a nontrivial temperature dependence.</p>
+<p>A major application of the two-fluid hydrodynamic equations concerns the study of second sound and the role of the superfluid density. While some general discussions on the second sound solutions were discussed in Section 6.6 for uniform fluids, here we discuss the propagation of sound in the presence of a tight radial trapping, a configuration well suited to the current experimental possibilities. To this purpose we consider a gas in a highly elongated geometry, confined radially by a tight harmonic potential with frequency <span class="math inline">\(\omega_{\perp}\)</span>. The effect of the tight confinement has the important consequence that the variations of the temperature <span class="math inline">\(\delta T(z, t)\)</span> and of the chemical potential <span class="math inline">\(\delta \mu(z, T)\)</span>, as well as the axial velocity field <span class="math inline">\(v_{n}^{z}(z, t)\)</span>, do not exhibit any dependence on the radial coordinate. The propagation of sound waves can then be considered one-dimensional in nature. The validity of this assumption is ensured by collisional effects, which restore a radial local thermodynamic equilibrium and require the condition that the viscous penetration depth <span class="math inline">\(\sqrt{\eta / \rho_{n_{1}} \omega}\)</span> is larger than the radial size of the system. Here <span class="math inline">\(\rho_{n 1}\)</span> is the one-dimensional normal density, obtained by radial integration of the normal density, <span class="math inline">\(\eta\)</span> is the shear viscosity, and <span class="math inline">\(\omega\)</span> is the frequency of the sound wave. In terms of the radial trapping frequency <span class="math inline">\(\omega_{\perp}\)</span> the condition can be written in the form <span class="math inline">\(\omega \ll \omega_{\perp}^{2} \tau\)</span> where <span class="math inline">\(\tau\)</span> is a typical collisional time, here assumed, for simplicity, to characterize both the effects of viscosity and thermal conductivity. The condition of radial local thermodynamic equilibrium, which implies that the velocity field of the normal component does not depend on the radial coordinates, would have a dramatic consequence in the presence of a tube geometry with hard walls. In fact, in this case the viscosity effect near the wall would cause the vanishing of the normal velocity field, with the consequent blocking of the normal fluid. The resulting motion, involving only the superfluid with the normal component at rest, is called fourth sound, and was observed in liquid helium confined in narrow capillaries. In the presence of radial harmonic trapping, this effect is absent and the normal component can also propagate, allowing for the propagation of both first and second sound.</p>
+<p>Under the above conditions of local radial equilibrium one can easily integrate radially the hydrodynamic equations (19.17)-(19.20) which then keep the same form as for the three-dimensional uniform gas (Bertaina et al., 2010):</p>
+<p><span class="math display">\[
+\begin{gathered}
+m \partial_{t} n_{1}+\partial_{z} j_{z}=0 \\
+m \partial_{t} v_{s}^{z}=-\partial_{z}\left(\mu_{1}(z)+V_{e x t}(z)\right) \\
+\partial_{t} s_{1}+\partial_{z}\left(s_{1} v_{n}\right)=0 \\
+\partial_{t} j_{z}=-\partial P_{1}-n \partial_{z} V_{e x t}(z)
+\end{gathered}
+\]</span></p>
+<p>where <span class="math inline">\(n_{1}(z, t)=\int d x d y n(\mathbf{r}, t), s_{1}(z, t)=\int d x d y s(\mathbf{r}, t)\)</span>, and <span class="math inline">\(P_{1}(z, t)=\int d x d y P(\mathbf{r}, t)\)</span> are the radial integrals of their three-dimensional counterparts, namely the particle density, the entropy density, and the local pressure, the integration accounting for the inhomogeneity caused by the radial component of the trapping potential. In the above equations <span class="math inline">\(j_{z}=m\left(n_{n 1} v_{n}^{z}+n_{s 1} v_{s}^{z}\right)\)</span> is the current density, <span class="math inline">\(n_{s 1}=\int d x d y n_{s}\)</span> and <span class="math inline">\(n_{n 1}=\int d x d y n_{n}\)</span> are the superfluid and the normal one-dimensional densities, respectively, with <span class="math inline">\(n=n_{n 1}+n_{s 1}\)</span>, while <span class="math inline">\(v_{s}^{z}\)</span> and <span class="math inline">\(v_{n}^{z}\)</span> are the corresponding velocity fields.</p>
+<p>In eqn (19.22) <span class="math inline">\(\mu_{1}(z, t) \equiv \mu\left(\mathbf{r}_{\perp}=0, z, t\right)\)</span> is the chemical potential calculated on the symmetry axis of the trapped gas. Its dependence on the one-dimensional density and on the temperature is determined by the knowledge of the radial profile, which can be calculated employing the equation of state of uniform matter in the local density approximation.</p>
+<p>By setting the axial trapping <span class="math inline">\(V_{\text {ext }}(z)\)</span> equal to zero, which corresponds to considering a cylindrical geometry, we can look for sound wave solutions propagating with a phase factor of the form <span class="math inline">\(e^{i(q z-\omega t)}\)</span>. One then derives the following equation for the sound velocity in this one-dimensional geometry:</p>
+<p><span class="math display">\[
+c^{4}-c^{2}\left[\frac{1}{m}\left(\frac{\partial P_{1}}{\partial n_{1}}\right)_{\bar{s}_{1}}+\frac{1}{m} \frac{n_{s 1} T \bar{s}_{1}^{2}}{n_{n 1} \bar{c}_{V 1}}\right]+\frac{1}{m^{2}} \frac{n_{s 1} T \bar{s}_{1}^{2}}{n_{n 1} \bar{c}_{V 1}}\left(\frac{\partial P_{1}}{\partial n_{1}}\right)_{T}=0
+\]</span></p>
+<p>where <span class="math inline">\(\bar{s}_{1}=s_{1} / n_{1}\)</span> is the local one-dimensional entropy per particle and <span class="math inline">\(\bar{c}_{V 1}= T\left(\partial \bar{s}_{1} / \partial T\right)_{n_{1}}\)</span> is the one-dimensional specific heat at constant volume. Equation (19.25) represents the one-dimensional counterpart of the most famous Landau equation (6.54) holding for uniform fluids and yields two solutions, corresponding to the first ( <span class="math inline">\(c_{1}\)</span> ) and second ( <span class="math inline">\(c_{2}\)</span> ) sound velocities. Simple results for the solutions of eqn (19.25) are obtained under the condition</p>
+<p><span class="math display">\[
+\frac{c_{2}^{2}}{c_{1}^{2}} \frac{\bar{c}_{P 1}-\bar{c}_{V 1}}{\bar{c}_{V 1}} \ll 1,
+\]</span></p>
+<p>where <span class="math inline">\(\bar{c}_{P 1}=T\left(\partial \bar{s}_{1} / \partial T\right)_{P_{1}}\)</span> is the one-dimensional specific heat at constant pressure. In this case one finds</p>
+<p><span class="math display">\[
+m c_{1}^{2}=\left(\frac{\partial P_{1}}{\partial n_{1}}\right)_{\bar{s}_{1}}
+\]</span></p>
+<p>for the first sound velocity, corresponding to an adiabatic compression wave, and</p>
+<p><span class="math display">\[
+m c_{2}^{2}=T \frac{n_{s 1} \bar{s}_{1}^{2}}{n_{n 1} \bar{c}_{P 1}}
+\]</span></p>
+<p>for the second sound velocity. Notice that, under the condition (19.26), the first sound velocity is independent of the superfluid density. In contrast the second sound velocity crucially depends on the superfluid density and consequently vanishes at the critical point.</p>
+<p>Some comments are in order here: (i) The assumption (19.26), yielding results (19.27) and (19.28), is well satisfied in strongly interacting superfluid Fermi gases in the whole temperature interval below <span class="math inline">\(T_{c}\)</span> due to their small compressibility (from this point of view the behaviour of the solutions of the hydrodynamic equations deeply differs from the case of dilute Bose gases discussed in Section 6.6). (ii) The expression (19.28) for the second sound velocity contains the specific heat at constant pressure. This reflects the fact that second sound actually corresponds to a wave propagating at constant pressure rather than at constant density. This difference is very important from the experimental point of view. In fact, even a small value of the compressibility is crucial in order to give rise to measurable density fluctuations during the propagation of second sound (Sidorenkov et al., 2013). (iii) The thermodynamic ingredients <span class="math inline">\(P_{1}\)</span>, <span class="math inline">\(\bar{s}_{1}, \bar{c}_{V 1}\)</span>, and <span class="math inline">\(\bar{c}_{P 1}\)</span> are known with good precision at unitarity in a useful range of temperatures below the critical point. In fact, from the three-dimensional universal functions determined experimentally at unitarity (see Section 16.6), one can extract the relevant one-dimensional ingredients (Hou et al., 2013b).</p>
+<p>Figure 19.9 shows the propagation of first and second sound measured in a highly elongated Fermi gas at unitarity. The excitation of first and second sounds was obtained by generating, respectively, a sudden local perturbation of the density and of the temperature in the centre of the trapped gas. Due to the finite, although small, value of the thermal expansion coefficient of the unitary Fermi gas the thermal perturbation, generating the second sound wave, also gives rise to a measurable density pulse. In this experiment, both the first and second sound velocities were obtained by measuring, for a fixed value of <span class="math inline">\(T\)</span>, the time-dependence position of the density pulses generated by the perturbation. These measurements give access to the dependence of the sound velocity on the ratio <span class="math inline">\(T / T_{F}^{1 D}\)</span>, where</p>
+<p><span class="math display">\[
+T_{F}^{1 D}=\frac{1}{k_{B}}\left(\frac{15 \pi}{8}\right)^{2 / 5}\left(\hbar \omega_{\perp}\right)^{4 / 5}\left(\frac{\hbar^{2} n_{1}^{2}}{2 m}\right)^{1 / 5}
+\]</span></p>
+<p>is a natural definition for Fermi temperature in one-dimensional cylindrically trapped configurations (Sidorenkov et al., 2013; Hou et al., 2013b). If <span class="math inline">\(n_{1}\)</span> is calculated for an ideal Fermi gas at zero temperature, <span class="math inline">\(T_{F}^{1 D}\)</span> coincides with the usual three-dimensional definition <span class="math inline">\(T_{F}=\left(\hbar^{2} / 2 m k_{B}\right)\left(3 \pi^{2} n\right)^{2 / 3}\)</span> of the Fermi temperature with <span class="math inline">\(n\)</span> calculated on the symmetry axis. In the presence of axial trapping the value of <span class="math inline">\(T / T_{F}^{1 D}\)</span> actually increases as one moves from the centre, because of the density decrease, and eventually the density pulse reaches the transition point, where the superfluid vanishes. The figure actually shows that while the first sound pulse propagates beyond the critical point and penetrates in the region where there is no superfluid (see dashed lines for the normal-superfluid boundary) the second sound pulse instead slows down when approaching the superfluid boundary without penetrating into the non-superfluid region. The corresponding values of the sound velocities are reported in Figure 19.10a. The dashed line in the upper part of the figure corresponds to the prediction (19.27) for the first sound velocity which agrees remarkably well with the experimental results, showing that the temperature dependence of the first sound velocity is now well understood. At zero temperature this value corresponds to <span class="math inline">\(c=\sqrt{\xi_{B} / 5} v_{F}^{1 D}\)</span>, with <span class="math inline">\(v_{F}^{1 D}=\sqrt{2 k_{B} T_{F}^{1 D} / m}\)</span>. In the lower part of the figure we show instead the measured values of the second sound velocity. These values have been employed to extract the value of the one-dimensional superfluid density, through eqn (19.28) (see Figure 19.10b). From these measurements it is possible to reconstruct the threedimensional superfluid density as a function of the ratio <span class="math inline">\(T / T_{c}\)</span>, which is reported in Figure 16.4.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_09.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.9 Observing the propagation of first and second sound. (a) The basic geometry of exciting the optically trapped cloud with a weak, power-modulated repulsive laser beam, which perpendicularly intersects the trapping beam. The trapped cloud has a superfluid core, surrounded by a normal region. (b) and (c) Normalized differential axial density profiles <span class="math inline">\(\delta n_{1}(z, t) / n_{1, \text { max }}\)</span> taken for variable delay times after the excitation show the propagation of first sound (local density increase, bright) and second sound (local decrease, dark). The temperature of the atomic cloud is <span class="math inline">\(T=0.135(10) T_{F}^{\text {trap }}\)</span>. The vertical dashed lines indicate the axial region where superfluid is expected to exist according to a recent determination of the critical temperature (Ku et al., 2012). From Sidorenkov et al.&nbsp;(2013).</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_10.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.10 First and second sound speeds and the superfluid fraction. (a) Speeds of first and second sound, normalized to the local Fermi speed and plotted as a function of the reduced temperature. The data points and the solid lines refer to the data set of Figure 19.8. The shaded regions indicate the maximum range of variations from analysing different data sets. The dashed line is a prediction for the first sound velocity based on eqn (19.27) and the EOS from Hou et al.&nbsp;(2013b). The dotted horizontal line is the corresponding <span class="math inline">\(T=0\)</span> value (16.22). Velocities are given in units of the one-dimensional Fermi velocity <span class="math inline">\(v_{1 D}=\sqrt{2 k_{B} T_{F}^{1 D} / m}\)</span>. (b) Temperature dependence of the one-dimensional superfluid fraction <span class="math inline">\(n_{s 1} / n_{1}\)</span>. In both panels, the grey shaded area indicates the uncertainty range of the superfluid phase transition according to Ku et al.&nbsp;(2012). From Sidorenkov et al.&nbsp;(2013).</figcaption>
+</figure>
+</div>
+</section>
+<section id="rotations-and-vortices" class="level3">
+<h3 class="anchored" data-anchor-id="rotations-and-vortices">19.7 Rotations and vortices</h3>
+<p>Superfluidity shows up in spectacular rotational properties. In fact, a superfluid cannot rotate like a rigid body, due to the irrotationality constraint (19.1) imposed by the existence of the order parameter. At low angular velocities an important macroscopic consequence of superfluidity is the quenching of the moment of inertia. At higher angular velocities the superfluid can instead carry angular momentum via the formation of vortex lines. The circulation around these vortex lines is quantized. When many vortex lines are created, a regular vortex lattice is formed and the angular momentum acquired by the system approaches the classical rigid-body value. By further increasing the angular velocity and approaching the radial trapping frequency, the centrifugal effect becomes increasingly important and the system enters a new superfluid two-dimensional regime (lowest Landau level regime). Eventually, the rotating gas is expected to exhibit a phase transition to non-superfluid, quantum Hall configurations. Many of the features exhibited by rotating Fermi superfluids share important analogies with those of Bose-Einstein condensates (see Chapter 14), being the direct consequence of the irrotationality constraint imposed by superfluidity on the velocity field. In this section we summarize some features exhibited by dilute Fermi gases in connection with the moment of inertia and the behaviour of the vortex lines.</p>
+<p>The moment of inertia <span class="math inline">\(\Theta\)</span> relative to the <span class="math inline">\(z\)</span>-axis is defined as the response of the system to a rotational field <span class="math inline">\(-\Omega \hat{L}_{z}\)</span> according to <span class="math inline">\(L_{z}=\left\langle\hat{L}_{z}\right\rangle=\Omega \Theta\)</span>, where <span class="math inline">\(\hat{L}_{z}\)</span> is the <span class="math inline">\(z\)</span>-component of the angular momentum operator and the average is taken on the stationary configuration in the presence of the perturbation. For a noninteracting gas trapped by a deformed harmonic potential, the moment of inertia can be calculated exactly. In the small- <span class="math inline">\(\Omega\)</span> limit (linear response) one finds the result</p>
+<p><span class="math display">\[
+\Theta=\frac{m N}{\omega_{x}^{2}-\omega_{y}^{2}}\left[\left(\left\langle y^{2}\right\rangle-\left\langle x^{2}\right\rangle\right)\left(\omega_{x}^{2}+\omega_{y}^{2}\right)+2\left(\omega_{y}^{2}\left\langle y^{2}\right\rangle-\omega_{x}^{2}\left\langle x^{2}\right\rangle\right)\right]
+\]</span></p>
+<p>already discussed in Section 14.2, in the context of Bose gases (see eqn (14.16)). This result actually applies to both bosonic and fermionic ideal gases trapped by a harmonic potential. It assumes <span class="math inline">\(\omega_{x} \neq \omega_{y}\)</span>, but admits a well-defined limit when <span class="math inline">\(\omega_{x} \rightarrow \omega_{y}\)</span>. In the ideal Fermi gas, when the number of particles is large, one can use the Thomas-Fermi relationships <span class="math inline">\(\left\langle x^{2}\right\rangle \propto 1 / \omega_{x}^{2}\)</span> and <span class="math inline">\(\left\langle y^{2}\right\rangle \propto 1 / \omega_{x}^{2}\)</span> for the radii. In this case the moment of inertia reduces to the rigid value of the moment of inertia:</p>
+<p><span class="math display">\[
+\Theta_{r i g}=N m\left\langle x^{2}+y^{2}\right\rangle .
+\]</span></p>
+<p>For a noninteracting Bose-Einstein condensed gas at <span class="math inline">\(T=0\)</span>, where the radii scale according to <span class="math inline">\(\left\langle x^{2}\right\rangle \propto 1 / \omega_{x}\)</span> and <span class="math inline">\(\left\langle y^{2}\right\rangle \propto 1 / \omega_{x}\)</span>, one instead finds that <span class="math inline">\(\Theta \rightarrow 0\)</span> as <span class="math inline">\(\omega_{x} \rightarrow \omega_{y}\)</span>.</p>
+<p>Interactions change the value of the moment of inertia of a Fermi gas in a profound way. To calculate <span class="math inline">\(\Theta\)</span> in the superfluid phase one can use the equations of two-fluid hydrodynamics developed in the previous section, by considering a trap rotating with angular velocity <span class="math inline">\(\Omega\)</span> and looking for the stationary solution in the rotating frame. The equations of motion in the rotating frame are obtained by including the term <span class="math inline">\(-\Omega \hat{L}_{z}\)</span> in the Hamiltonian. For small values of <span class="math inline">\(\Omega\)</span> the new term in the Hamiltonian affects only the equation of continuity for the density and the equation for the entropy density which take the form</p>
+<p><span class="math display">\[
+\partial_{t} n+\nabla \cdot(\mathbf{j}-\boldsymbol{\Omega} \times \boldsymbol{r} n),
+\]</span></p>
+<p>where <span class="math inline">\(\mathbf{j}=n_{n} \mathbf{v}_{n}+n_{s} \mathbf{v}_{s}\)</span>, and</p>
+<p><span class="math display">\[
+\partial_{t} s+\nabla \cdot\left(\left(\mathbf{v}_{n}-\boldsymbol{\Omega} \times \boldsymbol{r}\right) n_{n}\right) .
+\]</span></p>
+<p>In the rotating frame the trap is described by the time-independent harmonic potential <span class="math inline">\(V_{h o}\)</span> and the hydrodynamic equations admit stationary solutions characterized by the irrotational velocity field</p>
+<p><span class="math display">\[
+\mathbf{v}_{s}=-\delta \Omega \nabla(x y)
+\]</span></p>
+<p>where <span class="math inline">\(\delta=\left(\omega_{y}^{2}-\omega_{x}^{2}\right) /\left(\omega_{y}^{2}+\omega_{x}^{2}\right)\)</span> is the deformation of the rotating potential, which coincides with the deformation of the atomic cloud if <span class="math inline">\(\Omega\)</span> is small. At equilibrium, the normal component of the velocity field is instead given by</p>
+<p><span class="math display">\[
+\mathbf{v}_{n}=\boldsymbol{\Omega} \times \mathbf{r}
+\]</span></p>
+<p>and corresponds to a rigid flow. In experiments, the rigid value of the rotation is induced by viscosity which drives the normal component into the rigid rotation (19.35). By evaluating the angular momentum <span class="math inline">\(L_{z}=m \int d \mathbf{r}(\mathbf{r} \times \mathbf{v}) n\)</span> one then finds that the moment of inertia takes the form</p>
+<p><span class="math display">\[
+\Theta=\frac{L_{z}}{\Omega}=m \delta^{2} \int d x d y\left(x^{2}+y^{2}\right) n_{s}+m \int d x d y\left(x^{2}+y^{2}\right) n_{n}
+\]</span></p>
+<p>At zero temperature, where the system is fully superfluid, the moment of inertia identically vanishes for axisymmetric configurations, pointing out the crucial role played by superfluidity, which makes the moment of inertia completely different from the rigid value predicted by the noninteracting model. At finite temperatures, the moment of inertia is fixed by the normal component and only above <span class="math inline">\(T_{c}\)</span> does it coincide with the rigid value. First measurements of the moment of inertia of a Fermi superfluid gas at finite temperatures were reported by Riedl et al.&nbsp;(2011) at unitarity. The moment of inertia was measured by producing a sudden quadrupole deformation in the <span class="math inline">\(x-y\)</span> plane and imaging its subsequent precession around the <span class="math inline">\(z\)</span>-axis. Using the relationship (14.52) for the precession of the angle <span class="math inline">\(\phi\)</span> fixing the axis of the quadrupole deformation in the <span class="math inline">\(x-y\)</span> plane, Riedl et al.&nbsp;(2011) were able to extract the angular momentum of the rotating fluid and observe the quenching of the moment of inertia due to superfluidity.</p>
+<p>The irrotational nature of the moment of inertia predicted at zero temperature by superfluid hydrodynamics has important consequences on the behaviour of the scissors mode. This is an oscillation of the system caused by the sudden rotation of a deformed trap which, in the superfluid case, has frequency <span class="math inline">\(\omega=\sqrt{\omega_{x}^{2}+\omega_{y}^{2}}\)</span> and was discussed in Section 19.1. This result should be compared with the prediction of the normal gas in the collisionless regime where two modes with frequencies <span class="math inline">\(\omega_{ \pm}=\left|\omega_{x} \pm \omega_{y}\right|\)</span> are found. The occurrence of the low-frequency mode <span class="math inline">\(\left|\omega_{x}-\omega_{y}\right|\)</span> reflects the rigid value of the moment of inertia in the normal phase. The scissors mode, previously observed in a Bose-Einstein condensed gas (Maragò et al., 2000), has also been investigated in ultracold Fermi gases (see Figure 19.11) along the BCS-BEC crossover (Wright et al., 2007). At unitarity and on the BEC side of the resonance one clearly observes the hydrodynamic oscillation, while when <span class="math inline">\(a\)</span> becomes negative and small the beating between the frequencies <span class="math inline">\(\omega_{ \pm}=\left|\omega_{x} \pm \omega_{y}\right|\)</span> reveals the transition to the normal collisionless regime. If the gas is normal but strongly collisional, as happens at unitarity above</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_11.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.11 Time evolution of the angle characterizing the scissors mode in a Fermi gas at unitarity (left panel) and on the BCS side of the resonance (right panel). The measured frequencies agree well with the theoretical predictions (see text). From Wright et al.&nbsp;(2007).</figcaption>
+</figure>
+</div>
+<p>the critical temperature, classical hydrodynamics predicts an oscillation with the same frequency <span class="math inline">\(\sqrt{\omega_{x}^{2}+\omega_{y}^{2}}\)</span>. The persistence of the scissors frequency has been observed at unitarity by Wright et al.&nbsp;(2007), even above <span class="math inline">\(T_{c}\)</span>. This result confirms that near resonance the gas behaves hydrodynamically in a wide range of temperatures, below as well as above the critical temperature.</p>
+<p>One of the most important properties of superfluids, caused by the irrotationality condition for the velocity field, concerns quantized vortices. Their existence was also confirmed in ultracold Fermi gases along the BCS-BEC crossover (see Figure 19.12), providing undisputed evidence of the superfluidity of these systems. In these experiments, vortices are produced by spinning the atomic cloud with two laser beams and</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/19_chapter_figure_12.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 19.12 Experimental observation of quantized vortices in a superfluid Fermi gas along the BCS-BEC crossover. From Zwierlein et al.&nbsp;(2005b).</figcaption>
+</figure>
+</div>
+<p>are then observed by imaging the released cloud of molecules, which are stabilized through a rapid sweep of the scattering length to small and positive values during the first millisecond of the expansion. This technique, which is similar to the one employed to measure the condensate fraction of pairs (see Section 16.9), increases the contrast of the vortex cores and therefore their visibility, thereby allowing for the observation of the vortex structure at unitarity as well as on the BCS of the resonance.</p>
+<p>A quantized vortex along the <span class="math inline">\(z\)</span>-axis is associated with the appearance of a phase in the order parameter (16.41) in the form</p>
+<p><span class="math display">\[
+\Delta(\mathbf{r})=\Delta\left(r_{\perp}, z\right) e^{i \phi}
+\]</span></p>
+<p>where <span class="math inline">\(\phi\)</span> is the azimuthal angle. A major difference with respect to vortices in Bose superfluids is that the velocity field <span class="math inline">\(\mathbf{v}=(\hbar / 2 m) \nabla \phi\)</span> depends on the mass of pairs in the denominator rather than on the mass of single atoms. This implies a different quantization rule for the circulation of the vortex line</p>
+<p><span class="math display">\[
+\oint \boldsymbol{v} \cdot d \boldsymbol{l}=\frac{\pi \hbar}{m}
+\]</span></p>
+<p>and for the angular momentum carried by the vortex</p>
+<p><span class="math display">\[
+\left\langle\hat{L}_{z}\right\rangle=m \int d \mathbf{r}(\mathbf{r} \times \mathbf{v})_{z} n(\mathbf{r})=\frac{N}{2} \hbar
+\]</span></p>
+<p>holding if the vortex line coincides with the symmetry axis of the density profile. If the vortex is displaced towards the periphery of a trapped gas, the angular momentum takes a smaller value. The value of the circulation is instead independent of the position of the vortex and the radius of the contour.</p>
+<p>At higher angular velocities more vortices can be formed, giving rise to a regular vortex lattice (Abrikosov lattice, 1957). In this limit the angular momentum acquired by the system approaches the classical rigid-body value and the rotation is similar to that of a rigid body, characterized by the law <span class="math inline">\(\nabla \times \mathbf{v}=2 \boldsymbol{\Omega}\)</span>. Using result (19.38) and averaging the vorticity over several vortex lines one finds <span class="math inline">\(\nabla \times \mathbf{v}=(\pi \hbar / m) n_{v} \hat{\mathbf{z}}\)</span>, where <span class="math inline">\(n_{v}\)</span> is the number of vortices per unit area. It then follows that the density of vortices <span class="math inline">\(n_{v}\)</span> (number of vortices per unit area) is related to the angular velocity <span class="math inline">\(\Omega\)</span> by the relation</p>
+<p><span class="math display">\[
+n_{v}=\frac{2 m}{\pi \hbar} \Omega
+\]</span></p>
+<p>showing, in particular, that the distance between vortices (proportional to <span class="math inline">\(1 / \sqrt{n_{v}}\)</span> ) depends on the angular velocity but not on the density of the gas. By measuring the number of vortices and the size of the cloud and using eqn (19.40), Zwierlein et al.&nbsp;(2005) were actually able to check that the value of the stirring frequency employed in their experiments is consistent with the quantum of circulation <span class="math inline">\(h / 2 m\)</span>, excluding the value <span class="math inline">\(h / m\)</span> predicted for a bosonic superfluid. It is also worth noting that, due to the repulsive quantum pressure effect characterizing Fermi gases, one can realize trapped configurations with a large size <span class="math inline">\(R_{\perp}\)</span> hosting a large number of vortices <span class="math inline">\(N_{v}=\pi R_{\perp}^{2} n_{v}\)</span>, even with relatively small values of <span class="math inline">\(\Omega\)</span>. For example, choosing <span class="math inline">\(\Omega=\omega_{\perp} / 3\)</span>, <span class="math inline">\(\omega_{z} \simeq \omega_{\perp}\)</span> and <span class="math inline">\(N=10^{6}\)</span>, one predicts <span class="math inline">\(N_{v} \sim 130\)</span> at unitarity, which is significantly larger than the number of vortices that one can produce in a dilute Bose gas with the same angular velocity.</p>
+<p>Similarly to the Bose case at large angular velocities the vortex lattice is responsible for a bulge effect associated with the increase of the radial size of the cloud and consequently with a modification of the aspect ratio. In fact, in the presence of an average rigid rotation, the effective potential felt by the atoms is given by <span class="math inline">\(V_{h o}- (m / 2) \Omega^{2} r_{\perp}^{2}\)</span> and the new Thomas-Fermi radii satisfy the relationship</p>
+<p><span class="math display">\[
+\frac{R_{z}^{2}}{R_{\perp}^{2}}=\frac{\omega_{\perp}^{2}-\Omega^{2}}{\omega_{z}^{2}}
+\]</span></p>
+<p>showing that at equilibrium the angular velocity can not overcome the radial trapping frequency. This formula can be used to determine directly the value of <span class="math inline">\(\Omega\)</span> by just measuring the in situ aspect ratio of the atomic cloud.</p>
+<p>A challenging problem concerns the visibility of the vortex lines. As we have already pointed out, due to the smallness of the healing length, especially at unitarity, they can not be observed in situ, but only after expansion. Furthermore the contrast in the density is reduced with respect to the case of Bose-Einstein condensed gases. Actually, while the order parameter vanishes on the vortex line the density does not, unless one works in the deep BEC regime. In the opposite BCS regime the order parameter is exponentially small and the density profile is practically unaffected by the presence of the vortex.</p>
+<p>The explicit behaviour of the density near the vortex line requires the implementation of a microscopic calculation. This can be carried out along the lines of the mean-field theory developed in Section 16.8. While this approach is approximate, it nevertheless provides a useful, consistent description of the vortical structure along the whole crossover. The vortex is described by the solution of the Bogoliubov-de Gennes equation (16.48), corresponding to the ansatz</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp; u_{i}(\mathbf{r})=u_{n}\left(r_{\perp}\right) e^{-i m \phi} e^{i k_{z} z} / \sqrt{2 \pi L} \\
+&amp; v_{i}(\mathbf{r})=v_{n}\left(r_{\perp}\right) e^{-i(m+1) \phi} e^{i k_{z} z} / \sqrt{2 \pi L}
+\end{aligned}
+\]</span></p>
+<p>for the normalized functions <span class="math inline">\(u_{i}\)</span> and <span class="math inline">\(v_{i}\)</span>, where <span class="math inline">\(\left(n, m, k_{z}\right)\)</span> are the usual quantum numbers of cylindrical symmetry and <span class="math inline">\(L\)</span> is the length of the box in the <span class="math inline">\(z\)</span>-direction. The ansatz (19.42) is consistent with the dependence (19.37) of the order parameter <span class="math inline">\(\Delta\)</span> on the phase <span class="math inline">\(\phi\)</span>. Calculations of the vortex structure based on the above approach have been carried out by several authors (see, for example, Nygaard et al., 2003; Sensarma et al., 2006). An important feature emerging from these calculations is that, near the vortex line, the density contrast is reduced at unitarity with respect to the BEC limit.</p>
+<p>It is finally worth observing that the achievement of the centrifugal limit for a superfluid containing a vortex lattice can not be ensured on the BCS side of the resonance. In fact, due to the bulge effect (19.41), the centrifugal limit is associated with a strong decrease of the density and hence, for <span class="math inline">\(a&lt;0\)</span>, with an exponential decrease of the order parameter <span class="math inline">\(\Delta\)</span>. It follows that the superfluid cannot support rotations with values of <span class="math inline">\(\Omega\)</span> too close to <span class="math inline">\(\omega_{\perp}\)</span> and that the system will exhibit a transition to the normal phase (Zhai and Ho, 2006; Veillette et al., 2006). If <span class="math inline">\(\Omega\)</span> becomes too close to <span class="math inline">\(\omega_{\perp}\)</span>, superfluidity will eventually also be lost at resonance and on the BEC side of the resonance because the system enters the quantum Hall regime (see Section 23.3).</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

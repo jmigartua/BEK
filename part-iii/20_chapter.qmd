@@ -1,0 +1,235 @@
+---
+bibliography: 20_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 20
+
+## Spin-polarized Fermi Gases
+
+The description of Fermi superfluidity presented in the previous sections was based on the assumption that the gas has an equal number of atoms occupying two different spin states. One can also consider more complex configurations of spin imbalance where the number of atoms in the two spin states is different ( $N_{\uparrow} \neq N_{\downarrow}$ ) as well as mixtures of atomic species with different masses $\left(m_{\uparrow} \neq m_{\downarrow}\right)$, including Fermi-Fermi and Bose-Fermi mixtures. This chapter is mainly devoted to the discussion of the magnetic properties of the repulsive Fermi gas (Section 20.1), the competition between superfluidity and spin polarization (Sections 20.2-20.4) and the problem of the Fermi polaron (Section 20.5).
+
+### 20.1 Magnetic properties of the weakly repulsive Fermi gas
+
+In Section 16.3 we discussed the behaviour of a weakly repulsive Fermi gas. In the presence of a Feshbach resonance the resulting configuration corresponds to a metastable branch with positive values of the scattering length. Experimentally, it can be produced by switching the scattering length on adiabatically starting from a noninteracting configuration ( $a=0$ ). This branch is metastable since a more stable configuration corresponds to the formation of dimers, resulting, at low temperatures, in a BoseEinstein condensed phase, corresponding to the BEC limit of the BCS-BEC crossover discussed in Chapter 16.
+
+An interesting question concerns the magnetic properties of the repulsive branch. In fact, systems interacting with a sufficiently strong repulsive force are expected to undergo a phase transition to a ferromagnetic phase (itinerant ferromagnetism). First experimental attempts to realize such a phase were reported by Jo et al. (2009). The emergence of the phase transition is associated with the occurrence of the socalled Stoner instability (Stoner, 1933), initially introduced to describe itinerant ferromagnetism in an electron gas with screened Coulomb interaction (see, for example, Snoke, 2008).
+
+A simple model which captures the qualitative features of the expected phase transition is provided by the expression $E=E_{\text {kin }}+E_{\text {int }}$, with $E_{\text {kin }}=(3 / 5) N_{\uparrow} E_{F}^{\uparrow}+ (3 / 5) N_{\downarrow} E_{F}^{\downarrow}$ and $E_{\text {int }}=g N_{\uparrow} N_{\downarrow} / V$ with $g=4 \pi \hbar^{2} a / m$. In terms of the magnetization $\eta=\left(n_{\uparrow}-n_{\downarrow}\right) / n$ of the gas, where $n_{\uparrow, \downarrow}=(n / 2)(1 \pm \eta)$ are the densities of the two
+spin components and $n=n_{\uparrow}+n_{\downarrow}$ is the total density, the energy per particle of the interacting configuration takes the simple form
+
+$$
+\frac{E}{N}=\frac{3}{5} E_{F}\left[\frac{1}{2}(1+\eta)^{5 / 3}+\frac{1}{2}(1-\eta)^{5 / 3}+\frac{10}{9 \pi} k_{F} a(1+\eta)(1-\eta)\right]
+$$
+
+which reduces to the first two terms of the expansion (16.8) in the absence of magnetization ( $\eta=0$ ). In this simple model the lowest energy configuration is the result of the competition between the repulsive term which favours magnetization, and the kinetic energy which instead favours equal population of the two spin states. If the repulsive term $k_{F} a$ is too large the system undergoes phase separation characterized by the formation of spin domains (itinerant ferromagnetism). The corresponding (secondorder) phase transition takes place when the second derivative of $E$ with respect to the magnetization becomes negative, corresponding to the onset of a negative value of the magnetic susceptibility.
+
+Using eqn (20.1) it can immediately be found that the instability takes place for $k_{F} a_{c}=\pi / 2 \sim 1.57$. For smaller values of $k_{F} a$ the energy (20.1) exhibits a minimum at $\eta=0$. For larger values of $k_{F} a$ the value $\eta=0$ instead corresponds to a local maximum and the system exhibits spontaneous magnetization. One should, however, point out that the mean-field description (20.1) is expected to be accurate only for small values of the interaction parameter $k_{F} a$ and consequently this theory can provide only a rough estimate of the ferromagnetic phase transition. A better insight into the problem is obtained by evaluating the inverse magnetic susceptibility $\chi$ of the repulsive Fermi gas up to quadratic terms in the scattering length $a$, taking into account beyond-mean-field corrections, in analogy with the second-order expansion (16.5) of the energy in terms of the scattering length. The result is (see, for example, Recati and Stringari, 2011)
+
+$$
+\frac{\chi_{0}}{\chi}=1-\frac{2}{\pi} k_{F} a-\frac{16(2+\ln 2)}{15 \pi^{2}}\left(k_{F} a\right)^{2},
+$$
+
+where $\chi_{0}=3 n / 2 E_{F}$ is the susceptibility of the ideal Fermi gas. If extrapolated to the critical point where $\chi^{-1}=0$, the second-order expansion (20.2) gives a smaller critical value $k_{F} a_{c} \sim 1.05$. Quantum Monte Carlo simulations (Pilati et al., 2010; Chang et al., 2011), applied to a Fermi gas interacting with repulsive forces, predict the ferromagnetic phase transition for even smaller critical values ( $k_{F} a_{c} \sim 0.8$ ). The precise determination of the critical value of $k_{F} a$ actually depends on the explicit model assumption for the interatomic potential, as the thermodynamic properties of the system cannot be expressed in a universal form as a function of the parameter $k_{F} a$ unless one limits the analysis to the small-a expansion (20.2). The nature of the phase transition, including second-order effects in the scattering length, was investigated by Duine and MacDonald (2005) who concluded that the transition is of first-order nature, different from the prediction of mean-field theory.
+
+In the presence of a Feshbach resonance the fate of the system for large values of $k_{F} a$ is dominated by collisional effects, which bring the system into the energetically
+more favourable molecular configuration belonging to the superfluid branch of the BCS-BEC crossover. Through a careful analysis of the spin fluctuations exhibited by the repulsive Fermi gas for large values of the scattering length, Sanner et al. (2012) have actually shown that the instability observed in the experiment of Jo et al. (2009) is not due to the onset of itinerant ferromagnetism and that the system exhibits a transition to the more stable molecular configuration of dimers (see Section 16.4) before reaching the ferromagnetic instability.
+
+More promising perspectives to observe the Stoner instability are provided by finitetemperature configurations. He et al. (2014) have predicted that the unitary Fermi gas undergoes the ferromagnetic transition at above $1.5 T_{F}$, above which the decay rate into pair formation becomes vanishingly small.
+
+### 20.2 Superfluidity and magnetization
+
+The problem of spin imbalance has a long history in the context of BCS theory of superconductivity. In superconductors, due to the fast relaxation between different spin states leading to balanced spin populations, the only possibility for creating the asymmetry is to add an external magnetic field. However, in bulk superconductors this field is screened by the orbital motion of electrons (Meissner effect). The situation in superfluid Fermi gases is more favourable. In fact, in this case, the relaxation time is very long and the numbers of atoms occupying different spin states can be considered as independent variables.
+
+Let us recall that the mechanism of BCS superfluidity, in the regime of small and negative scattering lengths, arises from the pairing of particles of different spinoccupying states with opposite momenta, close to the Fermi surface. This mechanism is inhibited by the presence of spin imbalance, since the Fermi surfaces of the two components do not coincide and pairs with zero total momentum are difficult to form. Eventually, if the gap between the two Fermi surfaces is too large, superfluidity is broken and the system undergoes a quantum phase transition towards a normal state. The existence of a critical value for the polarization is easily understood by noticing that, at zero temperature, the unpolarized gas is superfluid, while a fully polarized gas is normal due to the absence of interactions. The occurrence of such a transition was first suggested by Clogston (1962) and Chandrasekhar (1962) who predicted the occurrence of a first-order transition from the normal to the superfluid state. This transition takes place when the gain in the grand-canonical energy $E\left(N_{\uparrow}, N_{\downarrow}\right)-\mu_{\uparrow} N_{\uparrow}- \mu_{\downarrow} N_{\downarrow}$ associated with the finite polarization of the normal phase is equal to the energy difference between the normal and the superfluid unpolarized states. In the BCS regime one finds the critical condition
+
+$$
+h \equiv \frac{\mu_{\uparrow}-\mu_{\downarrow}}{2}=\frac{\Delta_{\mathrm{g} a p}}{\sqrt{2}},
+$$
+
+where we have used expression (16.20) for the ground state energy in the superfluid phase and $\Delta_{g a p}=(2 / e)^{7 / 3} E_{F} e^{\pi / 2 k_{F} a}$ is the BCS gap. We have also assumed the spindown particles to be the minority component. The chemical potential difference $h$
+in the above equation plays the role of an effective magnetic field. In terms of the polarization
+
+$$
+P=\frac{N_{\uparrow}-N_{\downarrow}}{N_{\uparrow}+N_{\downarrow}},
+$$
+
+it can be expressed through the relationship $h=2 E_{F} P / 3$, which holds if $P \ll 1$. The condition (20.3) then immediately yields the critical value of $P$ at which the system phase separates:
+
+$$
+P_{c}=\frac{3}{\sqrt{8}}\left(\frac{2}{e}\right)^{7 / 3} e^{-\pi / 2 k_{F}|a|}
+$$
+
+For $P>P_{c}$ the system is normal and corresponds to a uniform mixture of the two spin components. For $P<P_{c}$ the system is instead in a mixed state, where the unpolarized BCS superfluid coexists with the normal phase which accommodates the excess polarization. In this mixed state, the chemical potential difference of the normal phase retains the critical value (20.3) irrespective of polarization, a decrease in $P$ being accounted for by an increase in the volume fraction of the superfluid phase which eventually occupies the entire volume for $P=0$. An important remark concerning the Clogston-Chandrasekhar condition (20.3) is that the critical effective magnetic field $h$ is smaller than the superfluid gap $\Delta_{g a p}$. If one had $h>\Delta_{g a p}$ the above scenario would not apply because the system would prefer to accommodate the excess polarization by breaking pairs and creating quasi-particles. The gapless superfluid realized in this way would be homogeneous and the transition to the normal state would be continuous. Such a uniform phase is indeed expected to occur in the deep BEC regime.
+
+The physical understanding of polarized Fermi gases became more complicated when exotic superfluid phases were proposed, such as the inhomogeneous superfluid Fulde-Ferrell-Larkin-Ovchinnikov (FFLO) state (Fulde and Ferrell, 1964; Larkin and Ovchinnikov, 1964). In the FFLO state the superfluid exhibits a spontaneous breaking of translational symmetry with a periodic structure of the order parameter of the form $\Delta(x) \propto \cos (q x)$, where the direction of the $x$-axis is arbitrary (Fulde and Ferrell actually predicted the occurrence of an order parameter of the form $\exp (i q x)$ causing the appearance of a current in the ground state wave function). The wave vector $q$ is proportional to the difference of the two Fermi wave vectors $q \propto k_{F \uparrow}-k_{F \downarrow}$ with a proportionality coefficient of order unity. The excess spin-up atoms are concentrated near the zeros of the order parameter $\Delta(x)$. One can show that in the BCS limit the FFLO phase exists for $h<0.754 \Delta_{\text {gap }}$, corresponding to the tiny interval of polarization $0<P<1.13 \Delta_{g a p} / E_{F}$, while for $P>1.13 \Delta_{g a p} / E_{F}$ the system is normal (see, for example, Takada and Izuyama, 1969). In the deep BCS regime this scenario is more energetically favourable compared to the Clogston-Chandrasekhar transition which would take place at $P_{c}=1.06 \Delta_{g a p} / E_{F}$. The FFLO state is of interest both in condensed matter physics and in elementary particle physics, even though direct experimental evidence of this phase is still lacking (for reviews, see Casalbuoni and Nardulli (2004) and Combescot (2007)).
+
+In ultracold gases the BCS regime is not easily achieved due to the smallness of the gap parameter and one is naturally led to explore configurations with larger values of $k_{F}|a|$, where the concept of Fermi surface loses its meaning due to the broadening produced by pairing. A major question is whether the FFLO phase survives when correlations are stronger and if it can be realized in trapped configurations. Its existence at unitarity is still a debated question (for a recent review see Zwerger, 2012). An important region of the phase diagram is also the deep BEC regime of small and positive scattering lengths, where the energetically favourable phase consists of a uniform mixture of a superfluid gas of bosonic dimers and of a normal gas of spin-polarized fermions. The general problem of an interacting mixture of bosons and fermions was investigated by Viverit, Pethick, and Smith (2000) who derived the conditions of miscibility in terms of the values of the densities and masses of the two components and of the boson-boson and boson-fermion scattering lengths (see Section 21.5).
+
+### 20.3 Phase separation at unitarity
+
+A possible scenario for the equation of state of spin-imbalanced configurations at unitarity is based on the phase separation between an unpolarized superfluid and a polarized normal gas similar to the Clogston-Chandrasekhar transition discussed in the previous section (De Silva and Mueller, 2006a; Haque and Stoof 2006; Chevy, 2006a). An important ingredient of this scenario, not accounted for by the mean-field description, is the proper inclusion of interaction effects in the normal phase (Chevy 2006b; Lobo et al., 2006; Bulgac and Forbes, 2007). While there is not at present a formal proof that the phase-separated state is the most energetically favourable, the resulting predictions agree well with the experimental findings (see next section).
+
+The unpolarized superfluid phase was described in detail in Section 16.6 and is characterized, at unitarity, by the $T=0$ equation of state
+
+$$
+\frac{E_{S}}{N}=\frac{3}{5} \xi_{B} E_{F}
+$$
+
+where $E_{S}$ is the energy of the system, $N$ is the total number of atoms, $\xi_{B}$ is the Bertsch parameter, and $E_{F}=\left(\hbar^{2} / 2 m\right)\left(3 \pi^{2} n_{S}\right)^{2 / 3}$ is the Fermi energy with $n_{S}=2 n_{\uparrow}=2 n_{\downarrow}$ the total density of the gas. Starting from (20.6) one can derive the pressure $P_{S}=-\partial E / \partial V$ and the chemical potential $\mu_{S}=\partial E_{S} / \partial N$.
+
+In contrast to the superfluid, the normal phase is polarized and consequently its equation of state will also depend on the concentration
+
+$$
+x=n_{\downarrow} / n_{\uparrow}
+$$
+
+which, in the following, will be assumed to be smaller or equal to 1 , corresponding to $N_{\uparrow} \geq N_{\downarrow}$. A convenient way to build the $x$-dependence of the equation of state is to take the point of view of a dilute mixture where a few spin-down atoms are added to a non-interacting gas of spin-up particles. When $x \ll 1$, the energy of the system can be written in the form (Lobo et al., 2006)
+
+$$
+\frac{E_{N}\left(n_{\uparrow}, x\right)}{N_{\uparrow}}=\frac{3}{5} E_{F \uparrow}\left[1-A x+\frac{m}{m^{*}} x^{5 / 3}+\ldots\right]
+$$
+
+where $E_{F \uparrow}=\left(\hbar^{2} / 2 m\right)\left(6 \pi^{2} n_{\uparrow}\right)^{2 / 3}$ is the Fermi energy of the spin-up particles. The first term in eqn (20.8) corresponds to the energy per particle of the noninteracting gas, while the term linear in $x$ gives the binding energy of the spin-down particles. Equation (20.8) assumes that, when we add spin-down particles creating a small finite density $n_{\downarrow}$, they form a Fermi gas of quasi-particles with effective mass $m^{*}$ occupying, at zero temperature, all the states with wave vector $k$ up to $k_{F_{\downarrow}}=\left(6 \pi^{2} n_{\downarrow}\right)^{1 / 3}$ and contributing to the total energy (20.8) with the quantum pressure term proportional to $x^{5 / 3}$. The interaction between the spin-down and spin-up particles is accounted for by the dimensionless parameters $A$ and $m / m^{*}$. The expansion (20.8) should in principle include additional terms originating from the interaction between quasi-particles and exhibiting a higher-order dependence on $x$.
+
+The values of the coefficients entering (20.8) can be calculated using fixed-node diffusion Monte Carlo simulations where one spin-down atom is added to a noninteracting Fermi gas of spin-up particles. The results of these calculations are $A=0.97(2)$ and $m^{*} / m=1.04(3)$ (Lobo et al., 2006). The same value of $A$ has been obtained from a diagrammatic Monte Carlo calculation (Prokof'ev and Svistunov, 2007) and also employing a simple variational approach based on a single particle-hole wave function (Chevy, 2006b; Combescot et al., 2007). These latter approaches provide a larger value of the effective mass ( $m^{*} / m \sim 1.2$ ). The prediction of eqn (20.8) for the equation of state is reported in Figure 20.1, where we also show the FN-DMC results obtained for
+
+![Figure 20.1 Equation of state of a normal Fermi gas as a function of the concentration $x$. The solid line is a polynomial best fit to the QMC results (circles). The dashed line corresponds to the expansion (20.8). The dot-dash line is the coexistence line between the normal and the unpolarized superfluid states, and the arrow indicates the critical concentration $x_{c}$ above which the system phase separates. For $x=1$, both the energy of the normal and of the superfluid (diamond) states are shown. From Giorgini et al. (2008).](figures/20_chapter_figure_01.jpg){#fig-20-01 fig-cap-location="margin"}
+
+finite values of the concentration $x$. It is remarkable to see that the expansion (20.8) reproduces quite well the best fit to the FN-DMC results, up to the large values of $x$ where the transition to the superfluid phase takes place. In particular, the repulsive term in $x^{5 / 3}$, associated with the Fermi quantum pressure of the minority species, plays a crucial role in determining the $x$-dependence of the equation of state. Notice that when $x=1\left(N_{\uparrow}=N_{\downarrow}=N / 2\right)$ the energy per particle in the normal phase is smaller than the ideal gas value $3 E_{F \uparrow} / 5$, reflecting the attractive nature of the force, but larger than the value in the superfluid phase $(0.42) 3 E_{F \uparrow} / 5$ predicted by the same Monte Carlo algorithm.
+
+We can now determine the conditions of equilibrium between the normal and the superfluid phase. A first condition is obtained by imposing that the pressures of the two phases are equal:
+
+$$
+\frac{\partial E_{S}}{\partial V_{S}}=\frac{\partial E_{N}}{\partial V_{N}},
+$$
+
+where $V_{S}$ and $V_{N}$ are the volumes occupied by the two phases, respectively. A second condition is obtained by requiring that the chemical potential of each pair of spin-up-spin-down particles is the same in the two phases. In order to exploit this latter condition one takes advantage of the thermodynamic identity $\mu_{S}=\left(\mu_{\uparrow}+\mu_{\downarrow}\right) / 2$ for the chemical potential in the superfluid phase, yielding the additional relation
+
+$$
+\frac{\partial E_{S}}{\partial N}=\frac{1}{2}\left(\frac{\partial E_{N}}{\partial N_{\uparrow}}+\frac{\partial E_{N}}{\partial N_{\downarrow}}\right),
+$$
+
+where we have used the expression $\mu_{\uparrow(\downarrow)}=\partial E_{N} / \partial N_{\uparrow(\downarrow)}$ for the chemical potentials of the spin-up and spin-down particles calculated in the normal phase. Equation (20.10), combined with (20.9), permits us to determine the critical values of the thermodynamic parameters characterizing the equilibrium between the two phases. For example, if applied to the BCS regime where $E_{N}=3 / 5\left(N_{\uparrow} E_{F \uparrow}+N_{\downarrow} E_{F \downarrow}\right)$ and $E_{S}=E_{N}-3 N \Delta_{g a p}^{2} / 8 E_{F}$ (see eqn (16.20)), this approach reproduces the ClogstonChandrasekhar condition (20.5) (Bedaque, Caldas, and Rupak, 2003). In contrast, at unitarity, a calculation based on the QMC values of $E_{N}$ and $E_{S}$ yields the values $x_{c}=0.44$, corresponding to $P_{c}=\left(1-x_{c}\right) /\left(1+x_{c}\right)=0.39$, and $\left(n_{N} / n_{S}\right)_{c}=0.73$, where $n_{N}=n_{\uparrow}+n_{\downarrow}$ is the density of the normal phase in equilibrium with the superfluid (Lobo et al., 2006). For values of the polarization larger than $P_{c}=0.39$ the stable configuration is the uniform normal phase, while if we increase the number of the spin-down particles (corresponding to a reduction of $P$ ) there will be a phase separation between a normal phase with the concentration $x_{c}=0.44$ and a superfluid unpolarized phase. The phase transition has first-order character, consistent with the critical value $h=0.81 \Delta_{\text {gap }}$ being smaller than the superfluid gap. In particular, while the spin-up density is practically continuous, the density of the spin-down particles exhibits a significant jump at the transition. Let us finally point out that the parameters characterizing the transition between the superfluid and the normal phases depend in a crucial way on the many-body scheme employed for the calculation. For example, if instead of the Monte Carlo results we use the BCS mean-field theory of Section 16.8
+and the noninteracting expression $E_{N}=3 / 5\left(N_{\uparrow} E_{F \uparrow}+N_{\downarrow} E_{F \downarrow}\right)$ for the energy of the normal phase, we find the very different value $x_{c}=0.04$ for the critical concentration.
+
+### 20.4 Phase separation in harmonic traps at unitarity
+
+The results presented in the previous section can be used to calculate the density profiles in the presence of harmonic trapping. We make use of the local density approximation, which permits us to express the local value of the chemical potential of each spin species as
+
+$$
+\mu_{\uparrow(\downarrow)}(\mathbf{r})=\mu_{\uparrow(\downarrow)}^{0}-V_{h o}(\mathbf{r}),
+$$
+
+the values of $\mu_{\uparrow(\downarrow)}^{0}$ being fixed by the proper normalization of the spin-up and spin-down densities.
+
+For small concentrations of the spin-down particles ( $N_{\downarrow} \ll N_{\uparrow}$ ) only the normal state is present and one can ignore the change in the chemical potential $\mu_{\uparrow}^{0}$ of the majority component due to the interaction with the spin-down atoms. In this case, $n_{\uparrow}$ reduces to the Thomas-Fermi profile (17.7) of an ideal Fermi gas. The density profile of the minority component is instead affected by the interaction with the spin-up atoms. Using the expansion (20.8) one can easily calculate the first correction to the equation of state of the spin-down particles. One finds $\left(\mu_{\downarrow}(\mathbf{r})\right)=-(3 / 5) A \mu_{\uparrow}(\mathbf{r})=-(3 / 5) A\left(\mu_{\uparrow}^{0}-V_{h o}(\mathbf{r})\right)$, so that the spin-down particles feel an effective potential given by $V_{h o}^{e f f}=(1+3 A / 5) V_{h o}$, corresponding to renormalized effective oscillator frequencies $\omega_{i}=\omega_{i}^{0} \sqrt{1+3 A / 5}$. The confining potential felt by the spin-down atoms is stronger due to the attraction produced by the spin-up atoms.
+
+When in the centre of the trap the local concentration of spin-down particles reaches the critical value $x_{c}=0.44$ (see previous section) a superfluid core starts to nucleate in equilibrium with a polarized normal gas outside the superfluid. The radius $R_{S F}$ of the superfluid is determined by the equilibrium conditions between the two phases discussed in the previous section (we assume here isotropic trapping in order to simplify the discussion). Towards the periphery of the polarized normal phase the density of the spin-down particles will eventually approach a vanishing value corresponding to $R_{\downarrow}$. For even larger values of the radial coordinate, only the density of the spin-up particles will be different from zero up to the radius $R_{\uparrow}$. In this peripherical region the normal phase corresponds to a fully polarized, noninteracting Fermi gas.
+
+By using the Monte Carlo equation of state discussed in the previous section one finds that the superfluid core disappears for polarizations $P>P_{c}^{\text {trap }}=0.77$ (Lobo et al., 2006). The sizable difference between the critical value $P_{c}^{\text {trap }}$ and the value $P_{c}=0.39$ obtained for uniform gases (see previous section) reflects the inhomogeneity of the trapping potential. In Figure 20.2 we show the calculated radii of the superfluid and of the spin-down and spin-up components as a function of $P$. The radii are given in units of the noninteracting radius of the majority component $R_{\uparrow}^{0}=a_{h o}\left(48 N_{\uparrow}\right)^{1 / 6}$. The figure explicitly points out the relevant features of the problem. When $P \rightarrow 0$ one approaches the standard unpolarized superfluid phase, where the three radii ( $R_{S F}, R_{\uparrow}$ and $R_{\downarrow}$ ) coincide with the value $\xi_{B}^{1 / 4} R_{\uparrow}^{0} \simeq 0.81 R_{\uparrow}^{0}$ (see eqn (17.12)). By increasing $P$ one
+
+![Figure 20.2 Radii of the three phases in the trap in units of the radius $R_{\uparrow}^{0}=a_{h o}\left(48 N_{\uparrow}\right)^{1 / 6}$ of a noninteracting fully polarized gas. From Giorgini et al. (2008).](figures/20_chapter_figure_02.jpg){#fig-20-02 fig-cap-location="margin"}
+
+observes the typical shell structure with $R_{S F}<R_{\downarrow}<R_{\uparrow}$. The spin-up radius increases and eventually approaches the noninteracting value when $P \rightarrow 1$. The spin-down radius instead decreases and eventually vanishes as $P \rightarrow 1$. Finally, the radius $R_{S F}$ of the superfluid component decreases and vanishes for $P_{c}^{\text {trap }}=0.77$, corresponding to the disappearance of the superfluid phase.
+
+The predicted value for the critical polarization is in good agreement with the findings of the MIT experiments (Zwierlein et al., 2006a; Shin et al., 2006), where the interplay between the superfluid and the normal phase was investigated by varying the polarization $P$ of the gas (the value of $P_{c}^{\text {trap }}$ is independent of the deformation of the trap, provided one can apply the local density approximation). The experimental evidence for superfluidity in a spin-imbalanced gas emerges from measurements of the condensate fraction and of the vortex structure in fast-rotating configurations (Zwierlein et al., 2006a). Shin et al. (2006) directly measured the in situ density difference $n_{\uparrow}(\mathbf{r})-n_{\downarrow}(\mathbf{r})$ with phase contrast techniques. Phase separation was observed by correlating the presence of a core region with $n_{\uparrow}-n_{\downarrow}=0$ with the presence of a condensate of pairs. At unitarity these results reveal that the superfluid core appears for $P \leq 0.75$. An interesting quantity that can be directly extracted from these measurements is the doubly integrated density difference
+
+$$
+n_{d}^{(1)}(z)=\int d x d y\left[n^{\uparrow}(\mathbf{r})-n^{\downarrow}(\mathbf{r})\right]
+$$
+
+which is reported in Figure 20.3 for a unitary gas with $P=0.58$. The figure reveals the occurrence of a characteristic central region where $n_{d}^{(1)}(z)$ is constant. The physical
+
+![Figure 20.3 Double integrated density difference measured at unitarity in an ultracold trapped Fermi gas of ${ }^{6} \mathrm{Li}$ with polarization $P=0.58$ (from Shin et al., 2006). The theoretical curves correspond to the theory of Sections 20.3 and 20.4 based on the local density approximation (solid line) and to the predictions of a noninteracting gas with the same value of $P$ (dashed line). From Recati et al. (2008).](figures/20_chapter_figure_03.jpg){#fig-20-03 fig-cap-location="margin"}
+
+origin of this plateau can be understood using the local density approximation (De Silva and Mueller, 2006a; Haque and Stoof, 2006): it is a consequence of the existence of a core region with $n^{\uparrow}(\mathbf{r})=n^{\downarrow}(\mathbf{r})$, which is naturally interpreted as the superfluid core. Furthermore, the value of $z$ where the density exhibits the small cusp corresponds to the Thomas-Fermi radius $R_{S F}$ of the superfluid. In the same figure we show the theoretical predictions, based on the Monte Carlo results for the equation of state of the superfluid and normal phases (solid line), which agree well with the experimental data (Recati et al., 2008).
+
+The theoretical predictions discussed above are based on a zero-temperature assumption and on the local density approximation applied to the various phases of the trapped Fermi gas. While the applicability of the LDA seems to be adequate to describe the MIT data, the Rice experiments (Partridge et al., 2006), carried out with a very elongated trap, have revealed the occurrence of important surface tension effects (De Silva and Mueller, 2006b; Haque and Stoof, 2007).
+
+Valuable information on the nature of the spin-polarized phase is also provided by its dynamic behaviour. A first important case is that of high polarization, where the gas is in the normal phase and, according to the discussion after eqn (20.11), the effective trapping frequency, felt by the minority component, is renormalized by the factor $\sqrt{1+3 A / 5}$. This results in the value
+
+$$
+\omega_{i}^{d i p o l e}=\omega_{i} \sqrt{\left(1+\frac{3}{5} A\right) \frac{m}{m^{*}}} \simeq 1.23 \omega_{i}
+$$
+
+with $i=x, y, z$, for the frequency of the dipole oscillation of the spin-down particles, where we have included an additional effective mass term caused by the interaction with the spin-up particles. In this regime the impurities behave like polarons (see next section). The effective mass $m^{*}$ also enters the expansion (20.8). Also, the excitations of higher multipolarity, like the axial breathing mode of the spin-down particles, will be affected by the same factor $\sqrt{\left(1+\frac{3}{5} A\right) \frac{m}{m^{*}}}$ with respect to the noninteracting prediction. In the experiment of Nascimbene et al. (2009) the value $m^{*} / m=1.17$ was extracted from the study of the axial breathing mode of the minority component at unitarity. The same experiment also confirmed that in the regime of high polarization the spin-up component behaves like a noninteracting Fermi gas whose axial breathing frequency is given by the ideal gas value $2 \omega_{i}$.
+
+As the polarization of the gas decreases and the system enters the superfluid regime below $P \sim 0.77$, the dynamic behaviour of the superfluid component is governed by hydrodynamic theory. In this case, the axial breathing mode of the minority component is expected to exhibit the same superfluid collective frequency as in the absence of polarization. Nascimbene et al. (2009) actually used the sum rule estimate (Menotti and Stringari, 2002)
+
+$$
+\omega^{2}=-2 \frac{\left\langle z^{2}\right\rangle}{\partial\left\langle z^{2}\right\rangle / \partial \omega_{z}^{2}}
+$$
+
+for the frequency of the axial breathing mode. At unitarity the LDA imposes that the radii scale with the trapping frequencies in the same way as in the ideal Fermi gas, irrespective of the value of polarization. One then finds the same value $\omega=\sqrt{12 / 5} \omega_{z}$ for the frequency of the axial breathing mode, already derived for an unpolarized
+
+![Figure 20.4 Frequency of the breathing mode normalized to the axial trapping frequency $\omega_{z}$ as a function of the population imbalance. The frequencies in the superfluid ( $\omega_{H D}= \sqrt{12 / 5} \omega_{z}$ ) and collisionless ( $\omega_{C L}=2 \omega_{z}$ ) limits are indicated by the dashed lines. The axial (radial) trap frequency is $28.9(1) \mathrm{Hz}(420 \mathrm{~Hz})$. From Nascimbene et al. (2009). Reprinted with permission from Physical Review Letters, 103, 170402; © 2009, American Physical Society.](figures/20_chapter_figure_04.jpg){#fig-20-04 fig-cap-location="margin"}
+
+Fermi gas in the limit of highly elongated traps (see Section 19.1). Experimentally, the hydrodynamic formula is found to be very accurate except for high values of the polarization, close to the critical value for the transition to the normal phase, where a large damping is observed and the frequency moves towards the collisionless value $2 \omega_{z}$ (see Figure 20.4).
+
+### 20.5 The Fermi polaron
+
+Result (20.8) shows that in the limit of very high polarization the energy of a single spin-down impurity embedded in the Fermi sea of spin-up particles is equal to $\mu_{\downarrow}= -(3 / 5) A E_{F}^{\uparrow} \sim-0.6 E_{F}^{\uparrow}$ at unitarity. The impurity is also characterized by an effective mass $m^{*} \sim 1.2 m$. The negative sign in the energy reflects the attractive nature of the force between the impurity and the Fermi sea. The dressed particle is called the Fermi polaron, in analogy with solid-state physics concepts used to describe electrons dressed by optical phonons. The polaron concept is not, of course, limited to the strongly interacting conditions of unitarity. In particular, for a weakly interacting regime of small scattering lengths, one can use perturbation theory, yielding, up to second order in $k_{F} a$, the results
+
+$$
+\mu_{\downarrow}=-E_{F}^{\uparrow}\left(\frac{4 k_{F} a}{3 \pi}+\frac{2\left(k_{F} a\right)^{2}}{\pi^{2}}\right)
+$$
+
+and
+
+$$
+m^{*}=m\left(1+\frac{4}{3 \pi^{2}}\left(k_{F} a\right)^{2}\right)
+$$
+
+A nontrivial many-body problem concerns the evaluation of the chemical potential, and the effective mass of the polaron along the whole BEC-BCS crossover as a function of the dimensionless parameter $1 / k_{F} a$. A very insightful ansatz for the wave function $\Psi$ of the polaron was provided by Chevy (2006b), who suggested the form
+
+$$
+|\Psi\rangle=\phi_{0}|0\rangle_{\downarrow}|0\rangle_{\uparrow}+\sum_{|\mathbf{q}|<k_{F}}^{|\mathbf{k}|>k_{F}} \phi_{\mathbf{q k}}|\mathbf{q}-\mathbf{k}\rangle_{\downarrow} c_{\mathbf{k} \uparrow}^{\dagger} c_{\mathbf{q} \uparrow}|0\rangle_{\uparrow}
+$$
+
+for a configuration with zero total momentum, where $c_{\mathbf{k} \uparrow}^{\dagger}$ and $c_{\mathbf{q} \uparrow}$ are the creation and annihilation operators of atoms in the spin-up bath with momentum $\mathbf{k}$ and $\mathbf{q}$, respectively. In the first term both the spin-up atoms and the impurity occupy the ground state of the noninteracting model, the value $\left|\phi_{0}\right|^{2}$ providing the quasi-particle residue associated with the impurity. The coefficients $\phi_{0}$ and $\phi_{\mathbf{q k}}$ are found by minimizing the total energy, employing, as usual, the zero range potential and the corresponding regularization in terms of the scattering length. The result is
+
+$$
+\mu_{\downarrow}=\sum_{|\mathbf{q}|<k_{F}} f\left(\mu_{\downarrow}, \mathbf{q}\right),
+$$
+
+with
+
+$$
+\frac{1}{f\left(\mu_{\downarrow}, \mathbf{q}\right)}=\frac{m}{4 \pi a}-\sum_{|\mathbf{k}|} \frac{m}{k^{2}}+\sum_{|\mathbf{k}|>k_{F}} \frac{1}{\epsilon_{k}+\epsilon_{|\mathbf{q}-\mathbf{k}|}-\epsilon_{q}-\mu_{\downarrow}},
+$$
+
+where $\epsilon_{k}=k^{2} / 2 m$ is the single-particle energy. The formalism is easily extended to include configurations with total momentum different from zero, allowing for the determination of the effective mass of the impurity.
+
+The predictions of the above variational procedure for the energy of the polaron turn out to be in close agreement with the predictions of FN-DMC and diagrammatic Monte Carlo simulations (Prokof'ev and Svistunov, 2008). On the BEC side of the Feshbach resonance, for positive values of the scattering length, the polaron does not correspond to the lowest energy configuration since in this case the spin-down impurity may like to couple with one spin-up particle and form a molecule. The diagrammatic Monte Carlo simulations by Prokof'ev and Svistunov (2008) have actually shown that this happens for values of $1 / k_{F} a$ larger than 0.9 .
+
+In Figure 20.5 we show the predictions of the solution of eqn (20.18)-(20.19) as a function of the dimensionless parameter $1 / k_{F} a$, together with the experimental results of Schirotzek et al. (2009), based on radiofrequency (rf) spectroscopy measurements.
+
+The structure of the rf transitions is determined by the Zeeman diagram of the hyperfine states in the presence of an external magnetic field. Starting from a sample where two hyperfine states $\uparrow$ and $\downarrow$ are occupied, corresponding in our case to the majority and minority components, respectively, one considers single-particle transitions
+
+![Figure 20.5 Peak position of the impurity spectrum as a measure of the polaron energy $E_{\downarrow}$ for various interaction strengths in the limit of low concentration $x=5(2) \%$ (solid circles). Dotted line: polaron energy from the variational ansatz (20.18)-(20.19); the solid line including weak final state interactions. Solid (open) diamonds: diagrammatic MC energy of the polaron (molecule) (Prokof'ev and Svistunov, 2008). From Schirotzek et al. (2009). Reprinted with permission from Physical Review Letters, 102, 230402; © 2009, American Physical Society.](figures/20_chapter_figure_05.jpg){#fig-20-05 fig-cap-location="margin"}
+
+from the spin-down state $|\downarrow\rangle$ to a third, initially unoccupied state $|f\rangle$. The typical excitation operator characterizing these rf transitions has the form
+
+$$
+\hat{O}=\hbar \Omega_{R} \int d \mathbf{r} \hat{\psi}_{f}^{\dagger}(\mathbf{r}) \hat{\psi}_{\downarrow}(\mathbf{r})+h . c .
+$$
+
+where $\Omega_{R}$ is the Rabi frequency and $\hat{\psi}_{f}^{\dagger}(\mathbf{r})$ and $\hat{\psi}_{\downarrow}(\mathbf{r})$ are the field operators for the atoms in the internal states $|f\rangle$ and $|\downarrow\rangle$, respectively. The rf operator $\hat{O}$ promotes the impurity into the final state $|f\rangle$, which is assumed to be free of interactions, without momentum transfer. The experimental signature of the transition is given by the appearance of atoms in the final state $|f\rangle$ or by the reduction of atoms in the initial state $|\downarrow\rangle$. In the absence of interatomic forces between the spin-up and spindown particles, the transition is resonant at the difference between the corresponding values of the Zeeman energies (free atom transition). In the presence of interactions the rf cross section provides information on the energy of the impurity in the initial configuration. In fact, according to Fermi's golden rule, the rf strength for the system prepared initially in the state $\left|\Psi_{i}\right\rangle$ is given by
+
+$$
+\left.\Gamma(\omega)=\frac{2 \pi}{\hbar} \sum_{f}\left|\left\langle\psi_{f}\right| \hat{O}\right| \Psi_{i}\right\rangle\left.\right|^{2} \delta\left(\hbar \omega-E_{f}+E_{i}\right)
+$$
+
+where the sum is over all the possible final states and $\omega$ is measured with respect to the bare frequency of the $|\downarrow\rangle \rightarrow|f\rangle$ atomic transition, $E_{f}$ and $E_{i}$ here being the final and initial energies of the many-body system calculated without the hyperfine contribution. The strength is easily calculated assuming the variational wave function (20.17). One finds:
+
+$$
+\Gamma(\omega)=2 \pi \hbar \Omega_{R}^{2}\left[\left|\phi_{0}\right|^{2} \delta\left(\hbar \omega+\mu_{\downarrow}\right)+\sum_{q<k_{F}}^{k>k_{F}}\left|\phi_{\mathbf{q k}}\right|^{2} \delta\left(\hbar \omega+\mu_{\downarrow}-\epsilon_{k}+\epsilon_{q}-\epsilon_{|\mathbf{q}-\mathbf{k}|}\right)\right]
+$$
+
+The first term corresponds to the so-called coherent contribution, and is responsible for the position of the peak in the rf signal. The second term instead consists of a continuum of excitation frequencies. In practice, the coherent contribution is also broadened, due to the fact that we have a Fermi gas of impurities which occupy states with momenta different from zero. The resulting broadening of the coherent part can be used to extract information on the effective mass of the impurity (Schirotzek et al., 2009). The rf measurements of Schirotzek et al. (2009) have provided direct measurement of the residue $Z=\left|\phi_{0}\right|^{2}$ along the BEC-BCS crossover, as well as evidence for the transition from polaronic to molecular binding. For sufficiently small and positive values of the scattering length $a$, the impurity in fact energetically prefers to couple to an atom of the majority species, thereby forming a molecule. The transition from polarons to molecules is evident in a different frequency distribution of the residue $Z$ for the majority component. While for a polaron only the minority component exhibits
+the coherent term at the energy $\mu_{\downarrow}$, according to (20.22), the emergence of molecular binding is associated with an equal residue of the spin-up and spin-down components at the same energy. According to the predictions of Prokof'ev and Svistunov (2008), based on a diagrammatic Monte Carlo calculation, the transition between the polaron and the molecular regime takes place at the value $k_{F} a \sim 0.9$. This calculation does not, however, take into account the fact that, even for small concentrations of the minority components, these molecules form a Bose-Einstein condensed gas interacting with the polarized Fermi gas. Experimentally, a significantly smaller value ( $k_{F} a \sim 0.76$ ) was actually found for the vanishing of the polaron peak in the rf spectrum. The experimental value is close to the prediction $k_{F} a \sim 0.73$ (Pilati and Giorgini, 2008) for the occurrence of a critical point where a phase separation takes place between mixtures of fermionic polarons and bosonic molecules immersed in a Fermi sea. For a recent review paper on the physics of impurities in ultracold Fermi gases, including polarons and dressed molecules, see Massignan et al. (2014). The equation of state of the zerotemperature spin-imbalanced unitary gas was measured by Nascimbene et al. (2010a).
+
+Part IV

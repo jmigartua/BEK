@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">22</a></li>
+  <li><a href="#quantum-gases-in-optical-lattices" id="toc-quantum-gases-in-optical-lattices" class="nav-link" data-scroll-target="#quantum-gases-in-optical-lattices">Quantum Gases in Optical Lattices</a>
+  <ul>
+  <li><a href="#single-particle-properties-in-an-optical-lattice" id="toc-single-particle-properties-in-an-optical-lattice" class="nav-link" data-scroll-target="#single-particle-properties-in-an-optical-lattice">22.1 Single-particle properties in an optical lattice</a></li>
+  <li><a href="#equilibrium-properties-of-a-bose-einstein-condensate" id="toc-equilibrium-properties-of-a-bose-einstein-condensate" class="nav-link" data-scroll-target="#equilibrium-properties-of-a-bose-einstein-condensate">22.2 Equilibrium properties of a Bose-Einstein condensate</a></li>
+  <li><a href="#localization-in-one-dimensional-quasiperiodic-potentials" id="toc-localization-in-one-dimensional-quasiperiodic-potentials" class="nav-link" data-scroll-target="#localization-in-one-dimensional-quasiperiodic-potentials">22.3 Localization in one-dimensional quasiperiodic potentials</a></li>
+  <li><a href="#equilibrium-properties-of-a-fermi-gas-in-a-lattice" id="toc-equilibrium-properties-of-a-fermi-gas-in-a-lattice" class="nav-link" data-scroll-target="#equilibrium-properties-of-a-fermi-gas-in-a-lattice">22.4 Equilibrium properties of a Fermi gas in a lattice</a></li>
+  <li><a href="#bloch-oscillations" id="toc-bloch-oscillations" class="nav-link" data-scroll-target="#bloch-oscillations">22.5 Bloch oscillations</a></li>
+  <li><a href="#elementary-excitations-of-bec-gases-in-an-optical-lattice" id="toc-elementary-excitations-of-bec-gases-in-an-optical-lattice" class="nav-link" data-scroll-target="#elementary-excitations-of-bec-gases-in-an-optical-lattice">22.6 Elementary excitations of BEC gases in an optical lattice</a></li>
+  <li><a href="#centre-of-mass-oscillation-of-a-fermi-gas-in-an-optical-lattice" id="toc-centre-of-mass-oscillation-of-a-fermi-gas-in-an-optical-lattice" class="nav-link" data-scroll-target="#centre-of-mass-oscillation-of-a-fermi-gas-in-an-optical-lattice">22.7 Centre-of-mass oscillation of a Fermi gas in an optical lattice</a></li>
+  <li><a href="#dimer-formation-in-periodic-potentials" id="toc-dimer-formation-in-periodic-potentials" class="nav-link" data-scroll-target="#dimer-formation-in-periodic-potentials">22.8 Dimer formation in periodic potentials</a></li>
+  <li><a href="#quantum-fluctuations-in-optical-lattices-and-the-bose-hubbard-model" id="toc-quantum-fluctuations-in-optical-lattices-and-the-bose-hubbard-model" class="nav-link" data-scroll-target="#quantum-fluctuations-in-optical-lattices-and-the-bose-hubbard-model">22.9 Quantum fluctuations in optical lattices and the Bose-Hubbard model</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">22</h2>
+</section>
+<section id="quantum-gases-in-optical-lattices" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="quantum-gases-in-optical-lattices">Quantum Gases in Optical Lattices</h2>
+<p>The availability of optical lattices has opened new frontiers of research in the physics of ultracold atomic gases. Optical lattices differ from traditional crystals in many important aspects. The period of the optical lattice is macroscopically large, which simplifies experimental observation. The lattice can be switched off, and its intensity can be tuned at will. Atoms, unlike electrons, are neutral, and furthermore their interaction is tunable thanks to the existence of Feshbach resonances. Lattices are static and practically perfect, being free of defects. Their shaking can give rise to artificial gauge fields and spin-orbit configurations. Disorder can be added in a controllable way by including random components in the optical field. Lastly, it is easy to produce one- and two-dimensional structures (see Chapters 23 and 24). In this chapter we present some basic properties exhibited by Bose and Fermi gases in the presence of optical lattices. After recalling some key features of the single-particle energies and wave functions in a periodic potential (Section 22.1), in Section 22.2 we discuss the equilibrium properties of BECs, while in Section 22.3 we consider localization effects caused by quasi-periodical configurations. The equilibrium properties of a Fermi gas in a periodic lattice are discussed in Section 22.4, while in Section 22.5 we address the problem of Bloch oscillations. Some features of the collective oscillations exhibited by quantum gases in the presence of periodic potentials are discussed in Sections 22.6 and 22.7. The formation of dimers in the presence of periodic potentials is the subject of Section 22. Finally, in Section 22.9 we briefly introduce some general features of Bose and Fermi Hubbard models.</p>
+<p>The study of periodic potentials in the physics of quantum gases has become an extremely popular subject of research for both theoretical and experimental studies in years. For more advanced and systematic discussions we refer to focused reviews and books (Morsch and Oberthaler, 2006; Lewenstein et al.&nbsp;(2012); Georges and Giamarchi (2012); Barmettler and Kollath (2014).</p>
+<section id="single-particle-properties-in-an-optical-lattice" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="single-particle-properties-in-an-optical-lattice">22.1 Single-particle properties in an optical lattice</h3>
+<p>An atom in a monochromatic electric field feels a time-averaged potential proportional to the square of the field amplitude, as discussed in Section 9.5. It is useful to work sufficiently close to the frequency <span class="math inline">\(\omega_{0}\)</span> of the absorption line of an atom, where the force on the atom becomes strong. The atoms are pulled into the strong-field region for <span class="math inline">\(\omega&lt;\omega_{0}\)</span> (‘red detuning’) and pushed out of it for <span class="math inline">\(\omega&gt;\omega_{0}\)</span> (‘blue detuning’).</p>
+<p>One-dimensional periodic potentials can be produced by a standing light wave. In this case, the potential energy is conveniently written as</p>
+<p><span class="math display">\[
+V_{o p t}(z)=s E_{R} \sin ^{2}(q z),
+\]</span></p>
+<p>where <span class="math inline">\(q=2 \pi / \lambda\)</span> is the wave vector of the laser, <span class="math inline">\(E_{R}=\hbar^{2} q^{2} / 2 m\)</span> is the ‘recoil energy’ (i.e.&nbsp;the energy acquired by the atom after absorbing a photon with momentum <span class="math inline">\(\hbar q\)</span> ), and <span class="math inline">\(s\)</span> is the dimensionless parameter proportional to the laser field intensity. The potential has a period <span class="math inline">\(d=\lambda / 2=\pi / q\)</span>. If the two counter-propagating laser beams interfere under an angle <span class="math inline">\(\theta\)</span> less than <span class="math inline">\(180^{\circ}\)</span>, the period is increased by the factor <span class="math inline">\(\sin (\theta / 2)^{-1}\)</span>. Typical values of <span class="math inline">\(s\)</span> in experiments range from 1 to 20 . The quadratic expansion of the optical potential around the local minima gives rise to a harmonic potential with frequency</p>
+<p><span class="math display">\[
+\omega_{z}^{o p t}=\frac{2 \sqrt{s} E_{R}}{\hbar},
+\]</span></p>
+<p>which will be assumed to be much larger than magnetic trapping frequency <span class="math inline">\(\omega_{z}\)</span>. This permits us to neglect, in first approximation, the magnetic trapping along the <span class="math inline">\(z\)</span> direction.</p>
+<p>In the presence of the one-dimensional periodic potential (22.1) the system exhibits a typical band structure (see Figure 22.1), the eigen solutions of the single-particle Schrödinger equation being characterized by the typical Bloch form (extension to three-dimensional periodic potentials is straightforward)</p>
+<p><span class="math display">\[
+\varphi_{p}(z)=e^{i p z / \hbar} u_{p}(z),
+\]</span></p>
+<p>where <span class="math inline">\(p\)</span> is the quasi-momentum and <span class="math inline">\(u_{p}(z)\)</span> is a periodic function of period <span class="math inline">\(d\)</span>. According to definition (22.3), values of <span class="math inline">\(p\)</span> differing by <span class="math inline">\(n 2 \pi \hbar / d\)</span>, with <span class="math inline">\(n\)</span> integers, are physically equivalent. This means that the value of the quasi-momentum <span class="math inline">\(p\)</span> can be restricted to the first Brillouin zone: <span class="math inline">\(-\pi \hbar / d \leq p \leq \pi \hbar / d\)</span>.</p>
+<p>The <span class="math inline">\(p\)</span>-dependence exhibited by the single-particle excitation energy is provided by the solution of the Schrödinger equation</p>
+<p><span class="math display">\[
+-\frac{\hbar^{2}}{2 m} \frac{d^{2}}{d z} \varphi_{p}(z)+V_{o p t}(z) \varphi_{p}(z)=\epsilon(p) \varphi_{p}(z),
+\]</span></p>
+<p>which can conveniently be written as the sum of Wannier functions <span class="math inline">\(f(z)\)</span> localized near the minima of the external potential</p>
+<p><span class="math display">\[
+\varphi_{p}(z)=\sum_{k=0, \pm 1 . . \pm k_{M}} e^{i p k d / \hbar} f(z-k d) .
+\]</span></p>
+<p>Equivalently, the Schrödinger equation for the periodic function <span class="math inline">\(u_{p}(z)\)</span> takes the form</p>
+<p><span class="math display">\[
+-\frac{\hbar^{2}}{2 m}\left(\frac{d}{d z}-i \frac{p}{\hbar}\right)^{2} u_{p}(z)+V_{o p t}(z) u_{p}(z)=\epsilon(p) u_{p}(z),
+\]</span></p>
+<div id="fig-22-01" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_01.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Figure 22.1 Bloch energy (22.7) as a function of the quasi-momentum <span class="math inline">\(p\)</span> in the presence of an optical potential of the form (22.1) with <span class="math inline">\(s=3\)</span>. The first three bands are shown. The results correspond to the solution of eqn (22.4) in the absence of the interaction term. Energy and momentum are given, respectively, in units of the recoil energy <span class="math inline">\(E_{r}\)</span> and <span class="math inline">\(q=\pi \hbar / d\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>which can easily be solved numerically, for example by expanding <span class="math inline">\(u_{p}(z)\)</span> in a Fourier series.</p>
+<p>In the following we will be interested only in the solutions corresponding to the lowest energy band where, in the tight binding limit (large <span class="math inline">\(s\)</span> ) one finds the result</p>
+<p><span class="math display">\[
+\varepsilon_{0}(p) \equiv \varepsilon(p)-\varepsilon(0)=2 \delta_{J} \sin ^{2} \frac{p d}{2 \hbar},
+\]</span></p>
+<p>with <span class="math inline">\(\delta_{J}\)</span> defined by</p>
+<p><span class="math display">\[
+\delta_{J}=-2 \frac{\hbar^{2}}{m}\left[f(z) \frac{d}{d z} f(z)\right]_{z=d / 2} .
+\]</span></p>
+<p>It is easy to check that this definition of <span class="math inline">\(\delta_{J}\)</span> coincides with the tunnelling energy defined in eqn (15.47). This directly follows from the fact that in the noninteracting case the radial and axial components of the wave functions <span class="math inline">\(\varphi_{a, b}\)</span> entering that equation are factorized. The energy gap between the first and second band coincides with the energy splitting (22.2) between the states in the harmonic potential produced by the optical potential around each local minimum.</p>
+<p>In the tight binding limit one can show (see, for example, Zwerger, 2003) that the tunnelling energy <span class="math inline">\(\delta_{j}\)</span> exhibits the asymptotic dependence <span class="math inline">\(\delta_{j}=8 E_{R} s^{3 / 4} \exp (-2 \sqrt{s}) / \sqrt{\pi}\)</span> on the intensity <span class="math inline">\(s\)</span> of the periodic potential. For large intensities of the laser field, the quantity <span class="math inline">\(\delta_{J}\)</span> becomes exponentially small revealing that the band width becomes increasingly small, approaching a flat configuration (see Figure 22.1).</p>
+<p>Equation (22.7) replaces the usual free-particle dispersion law <span class="math inline">\(p^{2} / 2 m\)</span>, holding in the absence of periodic potentials. By expanding (22.7) for small <span class="math inline">\(p\)</span> one finds the law</p>
+<p><span class="math display">\[
+\epsilon_{0}(p) \rightarrow \frac{p^{2}}{2 m^{*}},
+\]</span></p>
+<p>which provides a definition of the effective mass. In the tight binding limit one finds</p>
+<p><span class="math display">\[
+m^{*}=\frac{\hbar^{2}}{\delta_{J} d^{2}},
+\]</span></p>
+<p>showing that, in this limit, <span class="math inline">\(m^{*}\)</span> is directly related to the probability of tunnelling crossing the barrier between two consecutive wells. Numerical results for <span class="math inline">\(m^{*}\)</span>, obtained from the small <span class="math inline">\(p\)</span> dependence of the single-particle excitation energy, are reported in Figure 22.2 as a function of the laser intensity <span class="math inline">\(s\)</span>. The concept of effective mass can be generalized to finite values of quasi-momentum, according to the general definition</p>
+<div id="fig-22-02" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_02.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Figure 22.2 Effective mass as a function of the laser intensity <span class="math inline">\(s\)</span>, calculated by neglecting the effects of interaction and harmonic trapping. From Krämer et al.&nbsp;(2002).
+</figcaption>
+</figure>
+</div>
+<p><span class="math inline">\(1 / m^{*}(p)=d^{2} \epsilon_{0}(p) / d p^{2}\)</span>, where <span class="math inline">\(\epsilon_{0}\)</span> is the single-particle excitation spectrum. In the tight binding limit one finds</p>
+<p><span class="math display">\[
+\frac{1}{m^{*}(p)}=\frac{1}{m^{*}(p=0)} \cos \frac{p d}{\hbar}
+\]</span></p>
+<p>showing that the effective mass becomes negative for <span class="math inline">\(\pi \hbar / 2 d&lt;|p|&lt;\pi \hbar / d\)</span>. This has important consequences on the stability of a moving gas (see Section 22.6).</p>
+<p>In the results discussed so far the effects of two-body interactions are ignored and the energy <span class="math inline">\(\epsilon_{0}(p)\)</span>, and hence the effective mass, do not depend on the density of the system, but only on the explicit form of <span class="math inline">\(V_{o p t}\)</span>. The effects of two-body interactions on <span class="math inline">\(\epsilon_{0}(p)\)</span> are small for moderately interacting systems and will always be ignored in the following discussions. The accuracy of the quasi-momentum dependence of <span class="math inline">\(\epsilon_{0}(p)\)</span> predicted by the tight binding approximation (22.7) can be checked by comparison with the exact numerical solution of eqn (22.4). The comparison shows that the tight binding approximation is already accurate for <span class="math inline">\(s \geq 5\)</span>.</p>
+<p>Direct information on the band structure of the excitation energy of a quantum gas trapped by an optical lattice, and in particular on the behaviour of the group velocity</p>
+<p><span class="math display">\[
+v_{g}=\frac{\partial \epsilon_{0}(p)}{\partial p},
+\]</span></p>
+<p>can be obtained from the study of Bloch oscillations (see Section 22.5). The results of this Section can be generalized to 3D periodic potentials (see eqn (22.32) below) yielding the expression (22.33) for the single particle dispersion law in the tight binding limit.</p>
+</section>
+<section id="equilibrium-properties-of-a-bose-einstein-condensate" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="equilibrium-properties-of-a-bose-einstein-condensate">22.2 Equilibrium properties of a Bose-Einstein condensate</h3>
+<p>As a consequence of the periodic potential (22.1), the ground state solution <span class="math inline">\(\varphi_{0}\)</span>, corresponding to quasi-momentum <span class="math inline">\(p=0\)</span>, of the Schrödinger equation (22.4) is not a constant function and contains high-wavevector components at values <span class="math inline">\(k_{z}=2 \pi \ell / d\)</span> with <span class="math inline">\(\ell= \pm 1, \pm 2 \ldots\)</span>. The use of the ideal gas model for the study of the high-momentum components of a Bose-Einstein condensate is justified because the inclusion of twobody interactions and of the additional harmonic trapping of magnetic nature are only important in determining the behaviour of the momentum distribution at a much smaller momentum scale, of the order of <span class="math inline">\(\hbar / R\)</span> where <span class="math inline">\(R\)</span> is the size of the condensate (see Section 11.2).</p>
+<p>The order parameter of the Bose-Einstein condensate, described by the singleparticle Hamiltonian <span class="math inline">\(H=\mathbf{p}^{2} / 2 m+V_{\text {opt }}(z)\)</span> and evaluated in a box of volume <span class="math inline">\(L_{x} L_{y} L_{z}\)</span>, can be expanded in Fourier series as</p>
+<p><span class="math display">\[
+\Psi_{0}(z)=\frac{1}{\sqrt{L_{x} L_{y}}} \sum_{l=0, \pm 1, \ldots} f_{l} e^{i l 2 \pi z / d}
+\]</span></p>
+<p>with <span class="math inline">\(f_{l}=(R / d) \int_{-d / 2}^{+d / 2} \Psi_{0}(z) e^{-i l 2 \pi z / d} d z\)</span>. The Fourier transform of (22.13) takes the form</p>
+<p><span class="math display">\[
+\Psi_{0}\left(p_{z}\right)=(2 \pi \hbar)^{1 / 2} \sum_{l=0, \pm 1, \ldots} f_{l} \delta\left(p_{z}-2 \pi \hbar l / d\right)
+\]</span></p>
+<p>with <span class="math inline">\(p_{z}=\hbar k_{z}\)</span> and, using the relation <span class="math inline">\(\left[\delta\left(p_{z}-2 \pi \hbar l / d\right)\right]^{2}=(L / 2 \pi \hbar) \delta\left(p_{z}-2 \pi \hbar l / d\right)\)</span>, one finds that the longitudinal momentum distribution <span class="math inline">\(\int d x d y\left|\Psi_{0}\left(p_{z}\right)\right|^{2}\)</span> is given by the sum of delta peaks:</p>
+<p><span class="math display">\[
+n\left(p_{z}\right)=L_{z} \sum_{l=0, \pm 1, \ldots} P_{l} \delta\left(p_{z}-2 \pi \hbar l / d\right)
+\]</span></p>
+<p>located at <span class="math inline">\(p_{z}=2 \pi \hbar l / d\)</span>, whose weights are given by <span class="math inline">\(P_{l}=\left|f_{\ell}\right|^{2}\)</span>. In order to calculate the weights <span class="math inline">\(P_{l}\)</span> it is convenient to write the order parameter in the form</p>
+<p><span class="math display">\[
+\Psi_{0}(z)=\frac{1}{\sqrt{L_{x} L_{y}}} \sum_{k=0, \pm 1 \ldots \pm k_{M}} f(z-k d),
+\]</span></p>
+<p>where <span class="math inline">\(k\)</span> indicates the sites of the optical lattice. In the tight binding limit the Wannier wave functions <span class="math inline">\(f(z-k d)\)</span> turn out to be localized near the minima of <span class="math inline">\(V_{o p t}\)</span> and the wave function can consequently be regarded as a coherent array of condensates separated by the distance <span class="math inline">\(d\)</span>. The actual value of <span class="math inline">\(k_{M}\)</span> fixes the number of wells and the length of the system according to <span class="math inline">\(N_{w}=2 k_{M}+1\)</span> and <span class="math inline">\(L_{z}=d N_{w}\)</span>. A simple estimate for the function <span class="math inline">\(f(z)\)</span> can be obtained by using the Gaussian ansatz</p>
+<p><span class="math display">\[
+f(z)=\frac{1}{\pi^{1 / 4} \sigma^{1 / 2}} \exp \left(-z^{2} / 2 \sigma^{2}\right),
+\]</span></p>
+<p>and the value of <span class="math inline">\(\sigma\)</span> can be obtained by minimizing the energy <span class="math inline">\(\int d z\left(\frac{\hbar^{2}}{2 m}\left(\partial_{z} f\right)^{2}+f^{2} V_{\text {opt }}\right)\)</span>, corresponding to the kinetic and optical trapping terms. In Figure 22.3 we show the resulting predictions for the ratio <span class="math inline">\(\sigma / d\)</span> as a function of the laser intensity <span class="math inline">\(s\)</span>. These predictions are significant only for large laser intensities when the Gaussians occupying</p>
+<div id="fig-22-03" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_03.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Figure 22.3 Gaussian width of the condensate wave function relative to each well of the optical lattice, calculated by neglecting the effects of two-body interactions and magnetic trapping, as a function of the laser intensity factor <span class="math inline">\(s\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>adjacent sites are well separated. For <span class="math inline">\(s \gg 1\)</span> one can expand <span class="math inline">\(V_{\text {opt }}\)</span> around its minima, yielding the asymptotic law <span class="math inline">\(\sigma / d=1 /\left(\pi s^{1 / 4}\right)\)</span>.</p>
+<p>Using the Gaussian ansatz (22.17) and evaluating explicitly the Fourier components <span class="math inline">\(f_{l}\)</span>, one finds that the relative weight of the <span class="math inline">\(l\)</span>-peaks in momentum space is given by the law</p>
+<p><span class="math display">\[
+P_{l} / P_{0}=\exp \left(-\frac{4 \pi^{2} l^{2} \sigma^{2}}{d^{2}}\right),
+\]</span></p>
+<p>where <span class="math inline">\(P_{0}\)</span> is the weight of the <span class="math inline">\(l=0\)</span> peak. The population <span class="math inline">\(P_{l}\)</span> of the relative peaks can be measured by switching off the trapping potential and imaging the expanding cloud (Pedri et al., 2001). Atoms with momenta <span class="math inline">\(p_{z}=2 \pi \hbar l / d\)</span> and <span class="math inline">\(l \neq 0\)</span> expand fast along the <span class="math inline">\(z\)</span>-direction according to the asymptotic law</p>
+<p><span class="math display">\[
+z_{l}(t)=l \frac{2 \pi \hbar}{d m} t,
+\]</span></p>
+<p>giving rise to visible lateral peaks (see Figure 22.4). The motion of these atoms is scarcely affected by two-body forces provided the kinetic energy <span class="math inline">\(p_{z}^{2} / 2 m\)</span> is significantly larger than the interaction energy which usually determines the expansion of the gas in the absence of the lattice (see Section 12.8). In this experiment the number of wells was about 200 and the relative population of the <span class="math inline">\(l= \pm 1\)</span> peak was measured for different laser intensities, finding good agreement with the theoretical prediction (22.18). The interference fringes exhibited by the expansion of the condensate array are the analogue of the Fraunhofer diffraction of light from a periodic grid.</p>
+<div id="fig-22-04" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_04.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Figure 22.4 Experimental density profile (crosses, arbitrary units) obtained from an absorption image integrated along the vertical direction. The continuous line corresponds to the calculated density profile for the expanded array of condensates for the experimental parameters <span class="math inline">\(s=5\)</span> and <span class="math inline">\(t=29.5 \mathrm{~ms}\)</span>. From Pedri et al.&nbsp;(2001).
+</figcaption>
+</figure>
+</div>
+<p>While the solution of the one-dimensional Schrödinger equation (22.4) is expected to be adequate to calculate the high momentum tails of the momentum distribution, the inclusion of the three-dimensional harmonic trapping and the interaction is crucial in estimating the effect of the optical lattice on the density profile of the condensate. In order to include these effects we generalize the ansatz (22.16) for the order parameter to the form</p>
+<p><span class="math display">\[
+\Psi_{0}(\mathbf{r})=\sum_{k=0, \pm 1 \ldots \pm k_{M}} \Psi_{k}\left(\mathbf{r}_{\perp}\right) f(z-k d),
+\]</span></p>
+<p>which accounts for the dependence of the order parameter on the radial coordinate <span class="math inline">\(\mathbf{r}_{\perp}\)</span> through the functions <span class="math inline">\(\Psi_{k}\left(\mathbf{r}_{\perp}\right)\)</span> which vary from site to site. For sufficiently intense optical fields the shape of the Wannier function <span class="math inline">\(f\)</span> is not affected by two-body interactions nor by magnetic trapping, and one can still use the Gaussian ansatz (22.17) with the value of <span class="math inline">\(\sigma\)</span> of Figure 22.3. On the other hand, interactions are important for fixing the shape of the wave function in the radial direction. Neglecting the small overlap between condensates occupying different sites as well as the quantum pressure term along the radial direction, the Gross-Pitaevskii energy functional (11.19) takes the form</p>
+<p><span class="math display">\[
+\begin{aligned}
+E= &amp; {\left[\int d z\left(\frac{\hbar^{2}}{2 m}\left(\partial_{z} f\right)^{2}+f^{2} V_{o p t}\right)\right] \sum_{k} \int d \mathbf{r}_{\perp}\left|\Psi_{k}\right|^{2} } \\
+&amp; +\frac{g}{2}\left[\int d z f^{4}\right] \sum_{k} \int d \mathbf{r}\left|\Psi_{k}\right|^{4}+\left[\int d z f^{2}\right] \sum_{k} \int d \mathbf{r} V_{h o}\left(\mathbf{r}_{\perp}, k d\right)\left|\Psi_{k}\right|^{2}
+\end{aligned}
+\]</span></p>
+<p>In the following we will always assume <span class="math inline">\(f\)</span> to be normalized to unity ( <span class="math inline">\(\int d z f^{2}=1\)</span> ). Minimization with respect to <span class="math inline">\(\Psi_{k}\)</span> yields the Thomas-Fermi profile for the radial wave function:</p>
+<p><span class="math display">\[
+\left|\Psi_{k}\left(\mathbf{r}_{\perp}\right)\right|^{2}=\frac{d}{\tilde{g}}\left(\mu-\frac{1}{2} m \omega_{z}^{2} k^{2} d^{2}-\frac{1}{2} m \omega_{\perp}^{2} r_{\perp}^{2}\right)
+\]</span></p>
+<p>where <span class="math inline">\(r_{\perp}^{2}=x^{2}+y^{2}, \mu\)</span> is the chemical potential, and <span class="math inline">\(\tilde{g}=g d \int f^{4}(z) d z\)</span> is a renormalized effective constant whose value depends explicitly on the actual shape of <span class="math inline">\(f\)</span>. Using the Gaussian ansatz (22.17) one finds the result</p>
+<p><span class="math display">\[
+\frac{\tilde{g}}{g}=\frac{d}{\sqrt{2 \pi} \sigma} .
+\]</span></p>
+<p>As expected, the coupling constant increases by increasing the height of the barrier, which causes a squeezing of the function <span class="math inline">\(f\)</span> and a consequent enhancement of the interaction effects. By integrating (22.22) in the radial direction one can calculate the number of atoms occupying each site:</p>
+<p><span class="math display">\[
+N_{k}=\int d \mathbf{r}_{\perp}\left|\Psi_{k}\right|^{2}=N_{0}\left(1-\frac{k^{2}}{k_{M}^{2}}\right)^{2} .
+\]</span></p>
+<p>The <span class="math inline">\(k\)</span>-dependence exhibited by <span class="math inline">\(N_{k}\)</span> is the consequence of the axial harmonic trapping. Here, <span class="math inline">\(N_{0}\)</span> is the number of atoms occupying the central site. By requiring <span class="math inline">\(\sum_{k} N_{k}=N\)</span> and replacing the sum with an integral one finds <span class="math inline">\(N_{0}=(15 / 16) N / k_{M}\)</span>. The value of <span class="math inline">\(k_{M}\)</span>, which fixes the number <span class="math inline">\(N_{w}\)</span> of occupied wells according to <span class="math inline">\(N_{w}=2 k_{M}+1\)</span>, is related to the chemical potential by the relation</p>
+<p><span class="math display">\[
+\mu=\frac{1}{2} m \omega_{z}^{2} d^{2} k_{M}^{2}
+\]</span></p>
+<p>On the other hand, the value of the chemical potential <span class="math inline">\(\mu\)</span> is fixed by the normalization condition and is given by</p>
+<p><span class="math display">\[
+\mu=\frac{1}{2} \hbar \omega_{h o}\left(15 N \frac{a}{a_{h o}} \frac{\tilde{g}}{g}\right)^{2 / 5}
+\]</span></p>
+<p>Equation (22.26) has the same form as the usual Thomas-Fermi result (11.8) with a renormalized value of the coupling constant.</p>
+<p>Equation (22.22) has the typical form of an inverted parabola and generalizes the well-known Thomas-Fermi result holding for magnetically trapped condensates. By introducing a smoothed, ‘macroscopic’ density <span class="math inline">\(n_{M}\)</span> defined by the average of <span class="math inline">\(\left|\Psi_{0}\right|^{2}\)</span> taken over the distance <span class="math inline">\(d\)</span> separating two consecutive wells and recalling that <span class="math inline">\(\int d z f^{2}=1\)</span>, one can write the density equilibrium profile as (see eqn (22.22))</p>
+<p><span class="math display">\[
+n(\mathbf{r})=\frac{\mu}{\tilde{g}}\left(1-\frac{r_{\perp}^{2}}{R_{\perp}^{2}}-\frac{z^{2}}{Z^{2}}\right)
+\]</span></p>
+<p>with the Thomas-Fermi radii defined by <span class="math inline">\(\mu=(1 / 2) m \omega_{\perp}^{2} R_{\perp}^{2}=(1 / 2) \omega_{z}^{2} Z^{2}\)</span>. Equation (22.27) shows that, on this ‘macroscopic’ scale, the periodic potential only has the effect of renormalizing the coupling constant, leaving the shape of the condensate (and in particular the aspect ratio) unchanged. This is equivalent to saying that the equation of state of the system, expressed in terms of the smoothed density introduced above, is still given by the linear law</p>
+<p><span class="math display">\[
+\mu=\tilde{g} n
+\]</span></p>
+<p>with the coupling constant (22.23) replacing the old value <span class="math inline">\(g=4 \pi \hbar^{2} a / m\)</span>. Another useful quantity to discuss is the relative increase in the size of the condensate, caused by the presence of the optical lattice. This quantity can be measured either in situ or through the analysis of the radial expansion following the sudden switching off of the magnetic trap (Morsch et al., 2002). Using result (22.26) for the chemical potential, one immediately finds the result</p>
+<p><span class="math display">\[
+\frac{R_{\perp}(s)}{R_{\perp}(0)}=\frac{Z(s)}{Z(0)}=\left(\frac{\tilde{g}}{g}\right)^{1 / 5}
+\]</span></p>
+<p>The above results for the solution of the GP equation have been obtained assuming full separation between the wave functions relative to each well and neglecting the effect of the two-body interaction in the determination of the function <span class="math inline">\(f(z)\)</span> characterizing the <span class="math inline">\(z\)</span> dependence of the condensate wave function within each well. This is a good approximation only if the interaction energy, of order <span class="math inline">\(\mu\)</span> is significantly smaller than the energy <span class="math inline">\(\hbar \omega_{z}^{\text {opt }}\)</span> fixed by the axial trapping frequency (22.2) produced by the optical lattice in each well. This condition is easily satisfied even for small values of <span class="math inline">\(s\)</span>, due the large value of the recoil energy <span class="math inline">\(E_{r}\)</span>.</p>
+</section>
+<section id="localization-in-one-dimensional-quasiperiodic-potentials" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="localization-in-one-dimensional-quasiperiodic-potentials">22.3 Localization in one-dimensional quasiperiodic potentials</h3>
+<p>We have so far assumed that, even in the presence of an optical lattice, the ground state of the gas is a Bose-Einstein condensate, extended over the lattice and possessing a well-defined phase. However, delocalization and phase coherence are not always guaranteed. For instance, if the particles are confined in a tight optical lattice and the interaction strength exceeds a critical value, the system can undergo a transition to a Mott insulating phase (Mott, 1949), where particles are localized in each lattice site and phase coherence is lost (see Section 22.9). Localization can even occur in the absence of interactions, as in the case of Anderson localization (Anderson, 1958) in a random external potential, where the wave function is exponentially localized due purely to quantum mechanical effects induced by disorder. The investigation of Anderson localization in ultracold gases was boosted by experiments with atoms in disordered potentials generated by a laser speckle (Billy et al., 2008) and in quasiperiodic optical lattices (Roati et al., 2008).</p>
+<p>A one-dimensional quasiperiodic potential can be realized by superimposing two optical lattices of different intensities and wavelengths:</p>
+<p><span class="math display">\[
+V_{o p t}=s_{1} E_{R 1} \sin ^{2}\left(k_{1} z\right)+s_{2} E_{R 2} \sin ^{2}\left(k_{2} z+\phi\right) .
+\]</span></p>
+<p>Here we assume that the first (primary) lattice, with wave vector <span class="math inline">\(k_{1}\)</span> and period <span class="math inline">\(d=\pi / k_{1}\)</span>, is much stronger than the second (secondary) lattice. The primary lattice is strong enough to apply the tight binding approximation, while the secondary lattice acts as a source of disorder. The potential is periodic for rational values of <span class="math inline">\(\beta=k_{2} / k_{1}\)</span>, but the period diverges when <span class="math inline">\(\beta\)</span> approaches an irrational number, that is, when the two lattices are incommensurate. In practice, real systems have a finite size and experimentally the wavelengths can be given with a finite number of digits so that the actual value of <span class="math inline">\(\beta\)</span> is always rational. This means that what really matters is not the distinction between commensurable and incommensurable, but the actual degree of commensurability fixed by the ratio between the periodicity of the potential and the system size.</p>
+<p>By expanding the wave function <span class="math inline">\(\Psi(z)=\sum_{k} \psi_{k} f(z-k d)\)</span> over a set of Wannier functions localized at the minima of the primary lattice, the Hamiltonian takes the form</p>
+<p><span class="math display">\[
+H=-J \sum_{k}\left(\psi_{k+1} \psi_{k}^{*}+\psi_{k+1}^{*} \psi_{k}\right)+\Delta \sum_{k} \cos (2 \pi \beta k+\phi)\left|\psi_{k}\right|^{2}
+\]</span></p>
+<p>This is known as the Aubry-André model (Aubry and André, 1980) or Harper model (Harper, 1955). The parameter <span class="math inline">\(J=\delta_{J} / 2\)</span> is determined by the tunnelling energy (22.8) while the parameter <span class="math inline">\(\Delta\)</span>, accounting for the disorder, is given by <span class="math inline">\(\Delta=\left(s_{2} \beta^{2} / 2\right) E_{R 1} \exp \left(-\beta^{2} / \sqrt{s_{1}}\right)\)</span> (Boers et al., 2007; see also Modugno, 2009). The model can be further generalized to include an external trapping potential as well as the mean-field interaction term proportional to <span class="math inline">\(\sum_{k}\left|\psi_{k}\right|^{4}\)</span>.</p>
+<p>Under the action of the quasiperiodic potential, a noninteracting gas described by the Aubry-André model (22.31) undergoes a transition from extended to exponentially localized states analogous to Anderson localization. In contrast to Anderson localization, where in a purely random one-dimensional potential all states are localized for any value of the disorder strength, in the Aubry-André model the states are delocalized below a critical value of the ratio <span class="math inline">\(\Delta / J\)</span> and localized above it.</p>
+<p>In typical experiments, the optical lattice is superimposed onto a harmonic confinement and the transition from extended to localized states can then be seen by</p>
+<div id="fig-22-05" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-05-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_05.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-05-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Figure 22.5 Probing the localization with transport. In situ absorption images of a BoseEinstein condensate diffusing along the quasi-periodic lattice for different values of <span class="math inline">\(\Delta\)</span> and <span class="math inline">\(J / \hbar=2 \pi \times 153 \mathrm{~Hz}\)</span>. For <span class="math inline">\(\Delta / J&gt;7\)</span> the size of the condensate remains at its original value, reflecting the effect of localization. From Roati et al.&nbsp;(2008). Reprinted by permission from Nature, 453, 895; © 2008, Macmillan Publishers Ltd.
+</figcaption>
+</figure>
+</div>
+<p>looking at the shape of the ground state wave function of the gas, which is Gaussian for extended states and exponentially decaying for localized states (Roati et al., 2008).</p>
+<p>Localization also dramatically affects the expansion of the condensate in the presence of the disordered optical potential (22.30), after release of the harmonic trap. The effects are shown in Figure 22.5. For large values of the disorder, accounted for by large values of the ratio <span class="math inline">\(\Delta / J\)</span>, the expansion is strongly quenched. Figure 22.6 instead shows the behaviour of the momentum distribution, which is obtained by imaging the expanding cloud after switching off both the harmonic and the optical potential. In the absence of disorder one recovers the typical peaked structure already discussed in in the previous section (see Figure 22.4). By increasing <span class="math inline">\(\Delta / J\)</span>, the momentum distribution broadens and its width eventually becomes comparable with that of the Brillouin zone, signalling that the extension of the localized states becomes comparable with the lattice spacing. For incommensurate ratios the Aubry-André model predicts a sharp transition from extended to localized states at <span class="math inline">\(\Delta / J=2\)</span> (Aubry and André, 1980). For the experimental parameters relevant for Figures 22.5 and 22.6, corresponding to <span class="math inline">\(\beta=1.1972\)</span>, the transition is significantly broadened.</p>
+<p>An important question concerns the role of interaction in the interplay between diffusion and localization. In particular, depending on the strength of the interparticle</p>
+<div id="fig-22-06" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-06-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_06.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-06-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Figure 22.6 Momentum distribution. Experimental (a) and theoretical (b) momentum distributions <span class="math inline">\(P(k)\)</span> for increasing <span class="math inline">\(\Delta / J\)</span> values ( <span class="math inline">\(0,1.1,7.2\)</span>, and 25 , from top to bottom). The interference pattern of a regular lattice observed at <span class="math inline">\(\Delta=0\)</span> is at first modified by the appearance of peaks at the beating between the two lattices, and then increasingly broadened. Momentum is measured along the horizontal axes in units of <span class="math inline">\(k_{1}\)</span>. From Roati et al.&nbsp;(2008). Reprinted by permission from Nature, 453, 895; © 2008, Macmillan Publishers Ltd.
+</figcaption>
+</figure>
+</div>
+<p>interaction, localized states can delocalize leading to a diffusive or sub-diffusive regime, or remain partially localized due to self-trapping (Larcher et al., 2009). The problem has been addressed experimentally by using Feshbach resonances to tune the interaction strength (Deissler et al., 2010; Lucioni et al., 2011).</p>
+<p>As already mentioned, a different way to produce a disordered potential is the use of speckles (Billy et al., 2008). The first experiments aimed at studying the role of disorder in Bose-Einstein condensates were reported by Lye et al.&nbsp;(2005), Clement et al.&nbsp;(2005), Fort et al.&nbsp;(2005), and Schulte et al.&nbsp;(2005). More recently, disordered configurations in higher dimensions have been realized (Kondov et al., 2011; Jendrzejewski et al., 2012; Semeghini et al., 2015). Major and still open questions concern the competition between disorder and interactions at finite temperatures and the general determination of the resulting phase diagram, which is now beginning to be addressed experimentally (Fallani et al., 2007; Pasienski et al., 2010; D’Errico et al., 2014).</p>
+<p>For general discussions and reviews on disorder and localization in ultracold atomic gases, see, for example, Aspect and Inguscio (2009), Modugno (2010) and SanchezPalencia and Lewenstein (2010).</p>
+</section>
+<section id="equilibrium-properties-of-a-fermi-gas-in-a-lattice" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="equilibrium-properties-of-a-fermi-gas-in-a-lattice">22.4 Equilibrium properties of a Fermi gas in a lattice</h3>
+<p>As discussed in Section 22.1 the solution of the Schrödinger equation (22.4) in the tight binding limit of large <span class="math inline">\(s\)</span> is available analytically. The result is straightforwardly generalized to the three-dimensional periodic potential</p>
+<p><span class="math display">\[
+V_{o p t}(\mathbf{r})=s E_{R}\left[\sin ^{2}(q x)+\sin ^{2}(q y)+\sin ^{2}(q z)\right]
+\]</span></p>
+<p>generated by three mutually orthogonal laser beams. The single-particle dispersion law, in the lowest band and in the tight binding limit, takes the form</p>
+<p><span class="math display">\[
+\epsilon_{\mathbf{p}}=\epsilon(\mathbf{p})-\epsilon(0)=2 \delta_{J}\left[\sin ^{2} \frac{p_{x} d}{2 \hbar}+\sin ^{2} \frac{p_{y} d}{2 \hbar}+\sin ^{2} \frac{p_{z} d}{2 \hbar}\right]
+\]</span></p>
+<p>When <span class="math inline">\(\mathbf{p} \rightarrow 0\)</span>, eqn (22.33) takes the simple form <span class="math inline">\(\epsilon_{\mathbf{p}}=\mathbf{p}^{2} / 2 m^{*}\)</span> where <span class="math inline">\(m^{*}=\hbar^{2} /\left(\delta_{J} d^{2}\right)\)</span> is the effective mass, directly related to the probability of tunnelling across the barrier between two consecutive wells (see Section 22.1).</p>
+<p>In an ideal Fermi gas at zero temperature all the states with excitation energy <span class="math inline">\(\epsilon(\mathbf{p})\)</span> are occupied up to values such that <span class="math inline">\(\epsilon(\mathbf{p})=E_{F}\)</span>, where <span class="math inline">\(E_{F}\)</span> is the Fermi energy. The corresponding values of <span class="math inline">\(\mathbf{p}\)</span> characterize the Fermi surface.</p>
+<p>As with case of Bosons, it is important to distinguish between the quasimomentum <span class="math inline">\(\mathbf{p}\)</span> which labels the single-particle states and the true momentum fixed by the Fourier transform of the single-particle wave function <span class="math inline">\(\varphi_{\mathbf{p}}(\mathbf{r})\)</span>. Experimentally, one can measure the momentum distribution by imaging the atomic cloud after release from the trapping potential. In fact, the spatial distribution <span class="math inline">\(n(\mathbf{r})\)</span> of a noninteracting expanding gas reproduces asymptotically the initial momentum distribution <span class="math inline">\(n(\mathbf{p})\)</span> according to the law <span class="math inline">\(n(\mathbf{r}, t) \rightarrow(m / t)^{3} n(\mathbf{p}=m \mathbf{r} / t)\)</span>. This procedure is particularly appropriate for measuring the high-momentum components caused by the external periodic potential (interactions affect in a minor way the fast expansion of the highly energetic particles). In order to have access to the quasi-momentum distribution, a practical procedure instead consists of switching off the lattice potential in an adiabatic way so that each state in the lowest energy band with quasi-momentum <span class="math inline">\(\mathbf{p}\)</span> is adiabatically transformed into a state with momentum <span class="math inline">\(\mathbf{p}\)</span>. The condition of adiabaticity requires that the lattice potential is switched off in times longer than the inverse of the energy gap between the first and second band. This procedure is actually employed to detect the Bloch oscillations (see next section).</p>
+<p>The inclusion of harmonic trapping can be accounted for by introducing the semiclassical distribution function which, at zero temperature, takes the form <span class="math inline">\(f(\mathbf{p}, \mathbf{r})= \Theta\left[E_{F}-H(\mathbf{p}, \mathbf{r})\right]\)</span>, where <span class="math inline">\(E_{F}\)</span> is the Fermi energy and <span class="math inline">\(\Theta\)</span> is the usual Heaviside function. In the above equation <span class="math inline">\(\mathbf{p}\)</span> is the quasi-momentum variable and <span class="math inline">\(H=\epsilon_{\mathbf{p}}+V_{h o}(\mathbf{r})\)</span>, with <span class="math inline">\(\epsilon_{\mathbf{p}}\)</span> given by (22.33). Starting from the distribution function, one can evaluate the quasi-momentum ( <span class="math inline">\(q m\)</span> ) distribution by integrating over <span class="math inline">\(\mathbf{r}\)</span> :</p>
+<p><span class="math display">\[
+n^{(q m)}(\mathbf{p})=\frac{\sqrt{2}}{3 \pi^{2} \hbar^{3}}\left(\frac{E_{F}-\epsilon_{\mathbf{p}}}{m \omega_{h o}^{2}}\right)^{3 / 2} \Theta\left(E_{F}-\epsilon_{\mathbf{p}}\right)
+\]</span></p>
+<p>where <span class="math inline">\(\omega_{h o} \ll \omega_{\text {opt }}\)</span> is the usual geometrical average of the harmonic frequencies of the potential <span class="math inline">\(V_{h o}(\mathbf{r})\)</span> and <span class="math inline">\(\mathbf{p}\)</span> is restricted to the first Brillouin zone.</p>
+<p>If the Fermi energy is much smaller than the band width <span class="math inline">\(2 \delta_{J}\)</span>, one can expand the dispersion energy <span class="math inline">\(\epsilon(\mathbf{p})\)</span> up to terms quadratic in <span class="math inline">\(\mathbf{p}\)</span>. In this case one recovers the same Thomas-Fermi form (17.8) that holds for the momentum distribution in the absence of the optical potential, the only difference being the presence of an effective-mass term, which renormalizes the trapping frequencies. In the opposite regime <span class="math inline">\(E_{F} \gg 2 \delta_{J}\)</span>, but still <span class="math inline">\(E_{F}&lt;\hbar \omega_{o p t}\)</span>, the quasi-momentum distribution becomes flat within the first Brillouin zone, giving rise to a characteristic cubic shape for the Fermi surface. In this limit we find</p>
+<p><span class="math display">\[
+E_{F}=\left(\frac{3 \pi^{2}}{32}\right)^{2 / 3} \frac{\left(\hbar \omega_{h o}\right)^{2}}{E_{R}} N_{\sigma}^{2 / 3}
+\]</span></p>
+<p>where <span class="math inline">\(N_{\sigma}\)</span> is the number of fermions in each spin state. The experimental investigation of the Fermi surface in a three-dimensional optical lattice was carried out by Köhl et al.&nbsp;(2005), who observed the transition from the spherical to the cubic shape by increasing the intensity of the laser generating the optical lattice (see Figure 22.7). For the value <span class="math inline">\(s=12\)</span> (panel (e) in the figure), corresponding to <span class="math inline">\(\delta_{J} \sim 10 \mathrm{nK}\)</span>, the values of the relevant parameters were <span class="math inline">\(E_{R}=348 \mathrm{nK}, \hbar \omega_{h o}=2 \pi \hbar 191 \mathrm{~Hz}=9.2 \mathrm{nK}\)</span> and <span class="math inline">\(N=15000\)</span>, so that the conditions <span class="math inline">\(\hbar \omega_{o p t} \gg E_{F} \gg 2 \delta_{J}\)</span>, needed to reach the cubic shape for the Fermi surface, were well satisfied.</p>
+<p>In the same limit <span class="math inline">\(E_{F} \gg 2 \delta\)</span> the coarse-grained density distribution takes the constant value <span class="math inline">\(n_{\sigma}^{\max }=1 / d^{3}\)</span> within the ellipsoid fixed by the radii ( <span class="math inline">\(i=x, y, z\)</span> )</p>
+<p><span class="math display">\[
+R_{i}=\left(\frac{3}{4 \pi}\right)^{1 / 3} N^{1 / 3} d \frac{\omega_{h o}}{\omega_{i}}
+\]</span></p>
+<p>where <span class="math inline">\(d\)</span> is the periodicity of the laser field. The constant value of the density reflects the insulating nature of the system. If the number of particles is further increased, the</p>
+<div id="fig-22-07" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-07-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_07.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-07-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Figure 22.7 Time-of-flight images obtained after adiabatically ramping down the optical lattice. Image (a) is obtained with <span class="math inline">\(N_{\sigma}=3500\)</span> and <span class="math inline">\(s=5 E_{R}\)</span>. Images (b)-(e) are obtained with <span class="math inline">\(N_{\sigma}=15000\)</span> and correspond o <span class="math inline">\(s=5 E_{R}\)</span> (b), <span class="math inline">\(s=6 E_{R}\)</span> (c), <span class="math inline">\(s=8 E_{R}\)</span> (d) and <span class="math inline">\(s=12 E_{R}\)</span> (e). The images show the optical density (OD) integrated along the vertically oriented <span class="math inline">\(z\)</span>-axis after 9 ms of ballistic expansion. From Köhl et al.&nbsp;(2005). Reprinted with permission from Physical Review Letters, 94, 080403; © 2005, American Physical Society.
+</figcaption>
+</figure>
+</div>
+<p>Fermi energy (22.35) eventually becomes larger than <span class="math inline">\(\hbar \omega_{o p t}\)</span> and one starts filling the second band.</p>
+</section>
+<section id="bloch-oscillations" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="bloch-oscillations">22.5 Bloch oscillations</h3>
+<p>Bloch oscillations are oscillations of a quantum gas in momentum space. They occur in both Bose and Fermi gases in the presence of periodic potentials, and are driven by the application of a uniform force causing the time evolution of the quasi-momentum of particles.</p>
+<p>A first strategy to excite Bloch oscillations is based on the adiabatic acceleration of the optical lattice. In this experiment one switches on linearly (in time) the detuning <span class="math inline">\(\delta \omega\)</span> of the frequencies of the two counter-propagating laser beams generating the lattice. This results in an acceleration <span class="math inline">\(g\)</span> of the lattice along the <span class="math inline">\(z\)</span> th direction, producing a lattice velocity given by <span class="math inline">\(v_{L}=\delta \omega / q=g t\)</span>.</p>
+<p>The acceleration of the lattice gives rise to a time evolution of the quasi-momentum that can easily be calculated starting from the dynamic equation</p>
+<p><span class="math display">\[
+\frac{d p}{d t}=F,
+\]</span></p>
+<p>written in the noninertial frame of the lattice where atoms feel the inertial force <span class="math inline">\(F= -m d v_{L} / d t\)</span>. In this problem it is convenient not to restrict <span class="math inline">\(p\)</span> to the first Brillouin zone and to allow <span class="math inline">\(p\)</span> to take arbitrary values, given by the simple law <span class="math inline">\(p=-m v_{L}=-m g t\)</span>. Due to the periodicity of the wave function (22.3) one predicts that all the physical quantities will be periodic functions of <span class="math inline">\(p\)</span> with period <span class="math inline">\(2 \pi \hbar / d\)</span> and hence oscillate in time with the Bloch frequency</p>
+<p><span class="math display">\[
+\omega_{B}=\frac{m g d}{\hbar} .
+\]</span></p>
+<p>The periodicity of these Bloch oscillations is ensured by the periodicity of the optical lattice, and the theory is applicable if <span class="math inline">\(\omega_{B} \ll \omega_{\text {opt }}\)</span> in order to avoid Landau-Zener transitions.</p>
+<p>The current driven by the lattice is given, in the laboratory frame, by the expression <span class="math inline">\(I_{l a b}=N v_{L}+N v_{g}\)</span>, where <span class="math inline">\(v_{g}\)</span> is the group velocity (22.12). The value of the measurable mean velocity in the laboratory frame can then be written in the useful form</p>
+<p><span class="math display">\[
+v_{m}=v_{L}+v_{g}(p) .
+\]</span></p>
+<p>In the presence of a very weak optical potential ( <span class="math inline">\(s \rightarrow 0\)</span> ) the group velocity approaches the free value <span class="math inline">\(v_{g}=p / m=-v_{L}\)</span>. In this case the atoms are not driven by the lattice and <span class="math inline">\(v_{m}=0\)</span>. In the opposite limit where the tunnelling is small, one has <span class="math inline">\(v_{g} \rightarrow 0\)</span> and the whole system is instead driven by the lattice and <span class="math inline">\(v_{m}=v_{L}\)</span>.</p>
+<p>Experimentally, one can measure the mean velocity <span class="math inline">\(v_{m}=I_{l a b} / N\)</span> by imaging the expanding cloud after releasing the optical potential (see Figure 22.8a). By subtracting the instantaneous velocity of the lattice <span class="math inline">\(v_{L}\)</span> from <span class="math inline">\(v_{m}\)</span> one observes (Morsch et al., 2001) a typical Bloch oscillation (see Fig. 22.8b), in fair agreement with the theoretical prediction (22.12) for the group velocity.</p>
+<p>An alternative way to excite Bloch oscillations can be obtained by profiting from the presence of an external uniform force oriented along the direction of the lattice and generated, for example, by the field <span class="math inline">\(V_{e x t}=-m g z\)</span>, where <span class="math inline">\(g\)</span> is now the acceleration caused by gravity.</p>
+<div id="fig-22-08" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-08-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_08.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-08-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Figure 22.8 Bloch oscillation of the condensate in an optical lattice with <span class="math inline">\(s=2.3\)</span>. (a) Mean velocity <span class="math inline">\(v_{m}\)</span> in the laboratory frame as a function of the lattice velocity <span class="math inline">\(v_{L}\)</span>. (b) Mean velocity <span class="math inline">\(v_{m}-v_{L}\)</span> in the rest frame of the lattice as a function of the lattice velocity <span class="math inline">\(v_{L}\)</span>. Velocities are given in units of the Bloch velocity <span class="math inline">\(v_{B}=2 q / m=2 \pi \hbar / d m\)</span>. The solid lines are the theoretical curves derived from the shape of the lowest Bloch band. From Morsch et al.&nbsp;(2001). Reprinted with permission from Physical Review Letters, 87, 140402; © 2001, American Physical Society.
+</figcaption>
+</figure>
+</div>
+<p>In these experiments the vertical harmonic confinement is suddenly switched off and the atoms evolve in the presence of the lattice and gravitational potentials (Roati et al., 2004; Fattori et al., 2008a). The evolution of the quasi-momentum is dictated by the same law (22.37) as in the case of the adiabatic acceleration of the lattice discussed above. At the initial time the quasi-momentum distribution is centred at <span class="math inline">\(p_{z}=0\)</span>. It will later move according to the law <span class="math inline">\(n^{(q m)}\left(p_{z}, t\right)=n^{(q m)}\left(p_{z}-m g t\right)\)</span>. When the cloud reaches the edge of the Brillouin zone, it reappears on the opposite side and the quasi-momentum distribution acquires a two-peak character. At <span class="math inline">\(t=2 \pi / \omega_{B}\)</span> it regains its initial shape. After a given evolution time the lattice potential is adiabatically switched off in order to transfer the quasi-momentum distribution into the true momentum one. The cloud is then imaged after a given time of free expansion.</p>
+<p>It is worth observing that Bloch oscillations take place in momentum space and, for large values of <span class="math inline">\(s\)</span> do not produce significant changes in coordinate space. This is easily understood recalling that, if the system moves within the lowest band, the maximum kinetic energy <span class="math inline">\(\epsilon_{p}\)</span> acquired by the system at the border of the Brillouin zone is given by <span class="math inline">\(2 \delta_{J}\)</span> (see eqn (22.7)) and, due to energy conservation, the corresponding change <span class="math inline">\(\Delta z\)</span> in the position of the atomic cloud is given by <span class="math inline">\(\delta V(z)=m g \Delta z=2 \delta_{J}\)</span>, resulting in an exponentially small amplitude of the spatial oscillation.</p>
+<div id="fig-22-09" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-09-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_09.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-09-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Figure 22.9 Bloch oscillations from 0 to 4 ms , in steps of 0.4 ms , for a condensate with (a) <span class="math inline">\(100 a_{0}\)</span>, and (b) <span class="math inline">\(1 a_{0}\)</span> scattering length. The picture shows absorption images of the cloud after release from the lattice. The expansion lasts 12.5 ms and the scattering length is changed to <span class="math inline">\(-33 a_{0}\)</span> only 3 ms before image acquisition. The arrow shows the momentum separation <span class="math inline">\(2 \hbar k\)</span> between the interference peaks, where <span class="math inline">\(k=2 \pi / \lambda\)</span>, with <span class="math inline">\(\lambda\)</span> the lattice wavelength. From Fattori et al.&nbsp;(2008a). Reprinted with permission from Physical Review Letters, 100, 080405; © 2008, American Physical Society.
+</figcaption>
+</figure>
+</div>
+<p>Bloch oscillations have been observed in Bose gases both above (Ben Dahan et al., 1996; Cladé et al., 2006; Ferrari et al., 2006) and below (Anderson and Kasevich, 1998; Morsch et al., 2001) the critical temperature for Bose-Einstein condensation. A general limitation in the study of Bloch oscillations with bosons is caused by instabilities and damping effects produced by the interactions (see next section). This problem is overcome if one works with spin-polarized Fermi gases because of the absence of <span class="math inline">\(s\)</span>-wave collisions (Roati et al., 2004). In the case of the Fermi gas it is important that the Fermi energy <span class="math inline">\(E_{F}\)</span> is smaller than <span class="math inline">\(2 \delta\)</span>. Only in this case will the quasi-momentum distribution be localized in a narrow region around <span class="math inline">\(p_{z}=0\)</span>, while the contrast deteriorates for larger values of <span class="math inline">\(E_{F}\)</span>. Highly precise measurements have also been achieved in a dense BEC gas of <span class="math inline">\({ }^{39} \mathrm{~K}\)</span> near a Feshbach resonance, which permits the tuning of the scattering length to vanishing values (Roati et al., 2007). In this case it was possible to strongly reduce the effects of instability caused by the interaction and observe several hundreds of oscillations, allowing for a very precise measurement of the Bloch frequency (see Figure 22.9).</p>
+<p>Highly precise measurements of Bloch oscillations are opening new perspectives in sensitive measurements of weak forces, like residual dipolar forces (Roati et al., 2007) or the Casimir-Polder force between atoms and a solid substrate (Carusotto et al., 2005).</p>
+</section>
+<section id="elementary-excitations-of-bec-gases-in-an-optical-lattice" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="elementary-excitations-of-bec-gases-in-an-optical-lattice">22.6 Elementary excitations of BEC gases in an optical lattice</h3>
+<p>The dynamic behaviour of Bose-Einstein condensates in the presence of an optical trap exhibits many interesting features, including linear and nonlinear phenomena. In this section we will discuss some of the main properties regarding the elementary excitations of the system, which correspond to the linearized solutions of the time-dependent Gross-Pitaevskii equations. Unlike the single-particle excitation energies, which for moderately interacting systems are not significantly affected by two-body interactions, the spectrum of elementary excitations is affected by dynamic correlations in a profound way. In particular, the low <span class="math inline">\(p\)</span> behaviour is predicted to exhibit a linear phononic dispersion, like the Bogoliubov sound in uniform media.</p>
+<p>Let us consider a one-dimensional optical lattice and let us neglect the coupling with the radial degrees of freedom. The description is simplified if one assumes that the barriers between different wells are large enough to treat the system as an array of separated condensates coupled with each other through Josephson junctions (tight binding approximation). These form a set of canonically conjugate variables ( <span class="math inline">\(N_{k}\)</span> and <span class="math inline">\(S_{k}\)</span> ) in terms of which the order parameter can be written in the form</p>
+<p><span class="math display">\[
+\Psi(z, t)=\sum_{k=0, \pm 1, \ldots k_{M}} \sqrt{\frac{N_{k}(t)}{N_{0}}} f(z-k d) e^{i S_{k}(t)}
+\]</span></p>
+<p>where <span class="math inline">\(N_{0}=N /\left(2 k_{m}+1\right)\)</span> is the number of atoms occupying each site at equilibrium. This equation generalizes eqn (22.16) accounting for a modulation of the number of atoms in each well as well as for the occurrence of current terms generated by the phase difference between different sites. Both <span class="math inline">\(N_{k}\)</span> and <span class="math inline">\(S_{k}\)</span> are assumed to depend on time.</p>
+<p>By repeating the same considerations used to derive the Josephson Hamiltonian (15.48) in the double-well potential, one can build the multi-condensate Hamiltonian</p>
+<p><span class="math display">\[
+H_{J}=\frac{E_{C}}{4} \sum_{k}\left(N_{k}^{\prime}\right)^{2}-\delta_{J} \sum_{k} \sqrt{\left(N_{0}+N_{k+1}^{\prime}\right)\left(N_{0}+N_{k}^{\prime}\right)} \cos \left(S_{k+1}-S_{k}\right),
+\]</span></p>
+<p>where <span class="math inline">\(N_{k}^{\prime}=N_{k}-N_{0}\)</span> is the deviation of the number of particles occupying the <span class="math inline">\(k\)</span> th well from the equilibrium value <span class="math inline">\(N_{0}\)</span> and only tunnelling between adjacent wells has been considered. The quantities <span class="math inline">\(E_{C}\)</span> and <span class="math inline">\(\delta_{J}\)</span> are given by equations (15.38) and (15.47) with the wells <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> replaced by two adjacent wells in the array. In deriving the second term of eqn (22.41) we have accounted for the dependence of the Josephson parameter <span class="math inline">\(E_{J}\)</span> on the variables <span class="math inline">\(N^{\prime}\)</span>. The <span class="math inline">\(N^{\prime}\)</span> dependence of <span class="math inline">\(E_{J}\)</span> is the analogue of the quantum pressure term in the usual derivation of the Bogoliubov equations. The formalism can be generalized to include magnetic trapping and employed to investigate nonlinear phenomena (Trombettoni and Smerzi, 2001).</p>
+<p>In the following we will consider the classical description, which is applicable if the phase fluctuations are small, i.e.&nbsp;if <span class="math inline">\(E_{J} \gg E_{C}\)</span>. By taking the harmonic expansion of the Hamiltonian (22.41) around equilibrium ( <span class="math inline">\(N_{k}^{\prime}=S_{k}=0\)</span> ), the Josephson equations <span class="math inline">\(\partial S_{k} / \partial t=\partial H_{J} / \partial\left(\hbar N_{k}^{\prime}\right)\)</span> and <span class="math inline">\(\partial\left(\hbar N_{k}^{\prime}\right) / \partial t=-\partial H_{J} / \partial S_{k}\)</span> take the form</p>
+<p><span class="math display">\[
+\frac{\partial S_{k}}{\partial t}=-\frac{E_{C}}{2 \hbar} N_{k}^{\prime}+\frac{\delta_{J}}{4 N_{0}}\left(N_{k+1}^{\prime}-2 N_{k}^{\prime}+N_{k-1}^{\prime}\right)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\hbar \frac{\partial N_{k}^{\prime}}{\partial t}=-N_{0} \delta_{J}\left(S_{k+1}-2 S_{k}+S_{k-1}\right)
+\]</span></p>
+<p>By combining the two equations and looking for solutions of the form <span class="math inline">\(S_{k} \propto \exp [i(k p d- \varepsilon(p) t) / \hbar]\)</span> (and analogously for <span class="math inline">\(N_{k}^{\prime}\)</span> ) with the values of <span class="math inline">\(p\)</span> fixed by the boundary conditions, it is easy to find that the linearized Josephson equations (22.42) and (22.43) admit the dispersion relation (Javanainen, 1999)</p>
+<p><span class="math display">\[
+\varepsilon^{2}(p)=N_{0} E_{C} \varepsilon_{0}(p)+\varepsilon_{0}^{2}(p),
+\]</span></p>
+<p>with <span class="math inline">\(\varepsilon_{0}(p)\)</span> defined by eqn (22.7). Some comments are in order here: i) In the limit of the noninteracting gas ( <span class="math inline">\(E_{C}=0\)</span> ) one recovers the single-particle dispersion law <span class="math inline">\(\varepsilon_{0}(p)\)</span>. Notice that in order to derive this limit the inclusion of the second term in the right-hand side of eqn (22.42) (quantum pressure term) is crucial. ii) The dispersion law (22.44) has the typical structure (4.31) of the Bogoliubov dispersion derived in uniform media, the single-particle energy <span class="math inline">\(p^{2} / 2 m\)</span> being replaced by <span class="math inline">\(\varepsilon_{0}(p)\)</span>. In the long-wave limit one can neglect the second term and one recovers the phonon dispersion law <span class="math inline">\(\varepsilon(p)=c p\)</span>, with the sound velocity given by</p>
+<p><span class="math display">\[
+c=\sqrt{\frac{N_{0} E_{C}}{2} \frac{\delta_{J} d^{2}}{\hbar^{2}}}
+\]</span></p>
+<p>Using definition (22.10) for the effective mass and the relation <span class="math inline">\(E_{C}=2 \partial \mu / \partial N_{0}\)</span>, the sound velocity can be recast in the more familiar form</p>
+<p><span class="math display">\[
+c=\sqrt{\frac{n}{m^{*}} \frac{\partial \mu}{\partial n}},
+\]</span></p>
+<p>where we have used the identity <span class="math inline">\(N_{0} \partial \mu / \partial N_{0}=n(\partial \mu / \partial n), n\)</span> being the average density calculated in the interval separating two consecutive wells, and the expression (22.10) for <span class="math inline">\(m^{*}\)</span>. The presence of the periodic lattice modifies the sound velocity both through the renormalization of <span class="math inline">\(m^{*}\)</span> and the change of the compressibility <span class="math inline">\(\partial \mu / \partial n\)</span> (see eqn (22.28)). iii) Due to the band structure exhibited by <span class="math inline">\(\varepsilon_{0}(p)\)</span>, the ‘free particle’ regime <span class="math inline">\(\varepsilon(p)=\varepsilon_{0}(p)\)</span> is not always reachable in the lowest band. Indeed, the term in <span class="math inline">\(\varepsilon_{0}^{2}(p)\)</span> in (22.44) contributes to the dispersion law only if <span class="math inline">\(\delta_{J} \geq N_{0} E_{C}\)</span> or <span class="math inline">\(E_{J} \geq N_{0}^{2} E_{C}\)</span>. If this condition is not satisfied the dispersion is always affected by the interaction term and in particular in the large interaction limit one finds <span class="math inline">\(\varepsilon(p)=\sqrt{2 E_{J} E_{C}} \sin (p d / 2 \hbar)\)</span>. This should be compared with the result <span class="math inline">\(\sqrt{E_{J} E_{C}}\)</span> obtained for the plasma oscillation in the double-well potential (see eqn (15.40)). With respect to the double-well potential, the number of atoms per well in the case of the optical lattice is much smaller, with the consequence that the free-particle regime can more easily be reached. For example, in the experiment of Pedri et al.&nbsp;(2001) one has <span class="math inline">\(N_{0} \sim 500, \delta_{J} / \hbar \sim 2 \pi 500 H z\)</span> and <span class="math inline">\(E_{C} / \hbar \sim 2 \pi H z\)</span> and hence <span class="math inline">\(E_{J} \simeq N_{0}^{2} E_{C}\)</span>. In Figure 22.10 we compare the dispersion law <span class="math inline">\(\varepsilon(p)\)</span> with the single-particle excitation energy <span class="math inline">\(\varepsilon_{0}(p)\)</span> for the choice <span class="math inline">\(\delta_{J}=N_{0} E_{C}\)</span>.</p>
+<div id="fig-22-10" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_10.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Figure 22.10 Dispersion relation of elementary excitations in the presence of an optical lattice, calculated in the tight binding approximation. The dotted line is the prediction of the noninteracting model, while the solid line includes the effects of two-body forces for the choice <span class="math inline">\(N_{0} E_{C} / \delta_{J}=1\)</span> (see text).
+</figcaption>
+</figure>
+</div>
+<p>Another interesting question is to understand how the Bogoliubov-like dispersion (22.44) is modified if the Bose-Einstein condensate, instead of staying in the <span class="math inline">\(p=0\)</span> state, occupies a state of finite quasi-momentum <span class="math inline">\(p\)</span>. The problem is directly connected with the question of the critical velocity for the onset of an instability in a moving superfluid. The dispersion law relative to a fluid moving with quasi-momentum <span class="math inline">\(p\)</span> in the presence of a periodic potential was investigated by Wu and Niu (2001) and Smerzi et al.&nbsp;(2002). The result can be presented in the form</p>
+<p><span class="math display">\[
+\hbar \omega(q)=\sqrt{\cos ^{2}\left(\frac{p d}{\hbar}\right) \epsilon_{0}^{2}(q)+N_{0} E_{C} \cos \left(\frac{p d}{\hbar}\right) \epsilon_{0}(q)}-\sin \left(\frac{p d}{\hbar}\right) \epsilon_{0}(q)
+\]</span></p>
+<p>where <span class="math inline">\(\epsilon_{0}(q)=2 \delta_{J} \sin ^{2}(q d / 2)\)</span> is the single-particle dispersion law. If the quasimomentum <span class="math inline">\(p\)</span> is equal to zero, the dispersion reduces to (22.44). For finite values of <span class="math inline">\(p\)</span> it exhibits novel important features. In addition to the Doppler-like effect accounted for by the second term in (22.47) and depending on the sign of <span class="math inline">\(p\)</span>, the frequency of the oscillation with small <span class="math inline">\(q\)</span> becomes complex for <span class="math inline">\(p&gt;\hbar \pi / 2 d\)</span>, giving rise to dynamic instability. The physical reason is that for such values of <span class="math inline">\(p\)</span> the effective mass of the gas, given in eqn (22.11), becomes negative. Experimentally, one can probe this behaviour by generating an optical lattice moving at constant velocity. By increasing the velocity of the lattice, Fallani et al.&nbsp;(2004) were actually able to identify the appearance of dynamic instability for velocities exceeding the critical value <span class="math inline">\(v_{c r}=\hbar \pi / 2 d m\)</span> (see Figure 22.11). This behaviour differs from that exhibited by a uniform system, where the analogue of eqn (22.47) takes the form <span class="math inline">\(\hbar \omega(q)=\epsilon(q)-\hbar q p / m\)</span>, where <span class="math inline">\(\epsilon(q)\)</span> is the dispersion law of elementary excitations. In the uniform case, the momentum <span class="math inline">\(p\)</span> of the fluid is responsible for a simple Doppler effect and the system exhibits an energetic instability for values of <span class="math inline">\(p\)</span> larger than the critical value <span class="math inline">\(p_{c}\)</span> fixed by the well-known Landau criterion <span class="math inline">\(v_{c}=p_{c} / m=\min (\epsilon(q) / q\)</span> (see eqn (6.4)).</p>
+<p>So far, we have discussed the dynamic behaviour of the gas confined in a periodic potential. It is important to understand what happens in the presence of the additional harmonic trapping generated by the magnetic field. A simple description of the lowenergy dynamic behaviour is provided by a proper generalization of the hydrodynamic formalism. This approach is applicable to those oscillations whose space variations take place on lengths much larger than the separation distance <span class="math inline">\(d\)</span> between consecutive wells. An example of such oscillations, in the absence of magnetic trapping, is given by the propagation of one-dimensional sound waves corresponding to the low <span class="math inline">\(p\)</span> limit of eqn (22.44). The main changes introduced by the presence of a periodic potential in the hydrodynamic approach are caused by the replacement of the atomic mass with the effective mass (22.10) and by the renormalization of the coupling constant (see eqn 22.23)) and hence of the chemical potential. In the presence of a one-dimensional optical lattice, oriented along the <span class="math inline">\(z\)</span>-direction, the equation of continuity is modified according to</p>
+<p><span class="math display">\[
+\frac{\partial n}{\partial t}+\partial_{x}\left(n v_{x}\right)+\partial_{y}\left(n v_{y}\right)+\partial_{z}\left(\frac{m}{m^{*}} n v_{z}\right)=0
+\]</span></p>
+<div id="fig-22-11" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_11.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: Figure 22.11 Loss rates for a trapped BEC loaded in a moving optical lattice with <span class="math inline">\(s=0.2\)</span>. The vertical line corresponds to the calculated threshold for the onset of dynamical instability (Modugno et al., 2004). The images show the density distribution of the expanded cloud. Near the zone boundary, where instability is faster, we observe the appearance of some complex structures, evidencing the loss of coherence in the BEC. From Fallani et al.&nbsp;(2004). Reprinted with permission from Physical Review Letters, 93, 140406; © 2004, American Physical Society.
+</figcaption>
+</figure>
+</div>
+<p>and the hydrodynamic equations, in the linearized limit of small-amplitude oscillations, take the form ( <span class="math inline">\(\delta n\)</span> is the density change during the oscillation)</p>
+<p><span class="math display">\[
+\frac{\partial^{2} \delta n}{\partial t^{2}}-\partial_{x}\left(\frac{n}{m} \partial_{x}\left(\frac{\partial \mu}{\partial n} \delta n\right)\right)-\partial_{y}\left(\frac{n}{m} \partial_{y}\left(\frac{\partial \mu}{\partial n} \delta n\right)\right)-\partial_{z}\left(\frac{n}{m^{*}} \partial_{z}\left(\frac{\partial \mu}{\partial n} \delta n\right)\right)=0 .
+\]</span></p>
+<p>The generalization to two-dimensional or three-dimensional lattices is trivial. By setting <span class="math inline">\(m^{*}=m\)</span> and choosing <span class="math inline">\(\mu=g n\)</span>, these equations reduce to the usual hydrodynamic equation (12.9) that was derived in Section 12.2 starting from the GP equations in the Thomas-Fermi approximation. By neglecting the density dependence of the effective mass and assuming the linear law (22.28) for the chemical potential, the frequencies of the collective oscillations are easily obtained from the ones derived in Section 12.2 by a simple replacement of the relevant parameters <span class="math inline">\(m \rightarrow m^{*}\)</span> and <span class="math inline">\(g \rightarrow \tilde{g}\)</span>. In the presence of harmonic trapping, the collective frequencies do not actually depend on the value of the coupling constant and are hence obtained by the simple rescaling <span class="math inline">\(\omega_{z} \rightarrow \sqrt{\left(m / m^{*}\right.} \omega_{z}\)</span> of the oscillator frequency along <span class="math inline">\(z\)</span>. In the case of the dipole oscillation, one finds the simple result</p>
+<p><span class="math display">\[
+\omega_{D}=\sqrt{\frac{m}{m^{*}}} \omega_{z} .
+\]</span></p>
+<p>The other modes involving a motion along <span class="math inline">\(z\)</span> will also be accordingly renormalized. For example, in an axial trap the frequency of the lowest axial compression mode is predicted to be equal to <span class="math inline">\((m / m *) \sqrt{5 / 2} \omega_{z}\)</span> and scales with the simple <span class="math inline">\(\sqrt{5 / 2}\)</span> factor with respect to the dipole frequency.</p>
+<p>The centre-of-mass mode in the presence of the optical lattice was investigated experimentally by Cataliotti et al.&nbsp;(2001). The observed frequencies are reported in Figure 22.12 as a function of the laser intensity <span class="math inline">\(s\)</span> and compared with expression (22.50) based on the prediction of the noninteracting model for <span class="math inline">\(m^{*}\)</span>. The agreement is reasonably good. The fact that the oscillation of the centre of mass in this experiment corresponds to a Josephson penetration of the condensate through the barriers generated by the optical lattice is further supported by Figure 22.13, where both the condensate and the thermal components of the gas are imaged at different times during the oscillation. The thermal part remains at rest, confirming that only the condensate component can tunnel in a coherent way. This oscillation provides further evidence of the superfluid behaviour of BEC systems. Also, the factor <span class="math inline">\(\sqrt{5 / 2}\)</span> predicted for quadrupole oscillation with respect to dipole oscillation was confirmed experimentally (Fort et al., 2003).</p>
+<p>Let us conclude this discussion by pointing out that the hydrodynamic equations (22.48) and (22.49) keep their validity in the description of the low macroscopic</p>
+<div id="fig-22-12" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_12.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: Figure 22.12 Frequency of the centre-of-mass motion for a condensate trapped by the combined magnetic and optical potential (22.1) as a function of the laser intensity <span class="math inline">\(s\)</span>. The solid circles and triangles are, respectively, the experimental and theoretical data of Cataliotti et al.&nbsp;(2001). The solid line is the prediction (22.50), with the effective mass calculated from Figure 22.2, From Krämer et al.&nbsp;(2002).
+</figcaption>
+</figure>
+</div>
+<div id="fig-22-13" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_13.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: Figure 22.13 Time-of-flight images of the centre-of-mass oscillation of a Bose gas in the presence of an optical lattice. The oscillation is initially produced by a sudden displacement of the magnetic trap. The condensate oscillates with the reduced frequency ( 22.50 ), while the thermal component remains at rest. The different behaviour exhibited by the two components confirms the Josephson-like nature of the oscillation. From Burger et al.&nbsp;(2002). Reprinted with permission from Proceedings ‘Ernis Fermi’ International School, course CXLVIII; © 2002, Societa Italiana di Fisica.
+</figcaption>
+</figure>
+</div>
+<p>oscillations of the system not only in the tight binding limit of large <span class="math inline">\(s\)</span> where the effective mass is directly related to the Josephson tunnelling energy <span class="math inline">\(\delta_{J}\)</span>, but also for smaller values of <span class="math inline">\(s\)</span> where the renormalization of the effective mass is simply the consequence of the periodicity of the external potential.</p>
+</section>
+<section id="centre-of-mass-oscillation-of-a-fermi-gas-in-an-optical-lattice" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="centre-of-mass-oscillation-of-a-fermi-gas-in-an-optical-lattice">22.7 Centre-of-mass oscillation of a Fermi gas in an optical lattice</h3>
+<p>In the presence of a periodic potential, the behaviour of the centre-of-mass oscillation of a harmonically trapped ideal Fermi gas differs in a profound way from the one of a Bose gas discussed in the preceding section.</p>
+<p>To understand the origin of the differences let us consider the simplest case of a one-dimensional Fermi gas characterized by the dispersion law <span class="math inline">\(\epsilon_{p_{z}}=2 \delta_{J} \sin ^{2}\left(p_{z} d / 2 \hbar\right)\)</span> and trapped by the harmonic potential <span class="math inline">\(m \omega_{z}^{2} z^{2} / 2\)</span>. Atoms with energy smaller than <span class="math inline">\(2 \delta_{J}\)</span> can perform closed orbits in the <span class="math inline">\(z-p_{z}\)</span> phase plane. These atoms oscillate around the centre of the trap. In contrast, atoms with energy higher than <span class="math inline">\(2 \delta_{J}\)</span> perform open orbits, being unable to fully transfer the potential energy into the Bloch energy <span class="math inline">\(\epsilon_{p_{z}}\)</span>. They consequently perform small oscillations in space, remaining localized on one side of the harmonic potential. As a consequence, if <span class="math inline">\(E_{F}&gt;2 \delta_{J}\)</span> the cloud no longer oscillates around the new centre of the trap but is trapped outside the centre and performs small oscillations around an offset point, reflecting the insulating nature of the system.</p>
+<p>In order to investigate a three-dimensional case, one can use a semiclassical collisionless kinetic equation for the distribution function (Pezzè et al., 2004). The results of the calculations show that, if <span class="math inline">\(E_{F}&gt;2 \delta_{J}\)</span>, in three dimensions the cloud is also unable to oscillate around the new equilibrium position, but exhibits damped oscillations around an offset point, similar to the one-dimensional case. The damping is due to the fact that different atoms oscillate with different frequencies as a consequence of the non-harmonic nature of the Hamiltonian. These phenomena were investigated experimentally using a Fermi gas of <span class="math inline">\({ }^{40} \mathrm{~K}\)</span> atoms. In Figure 22.14 we show the observed time</p>
+<div id="fig-22-14" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_14.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14: Figure 22.14 Dipole oscillations of a Fermi gas of <span class="math inline">\({ }^{40} \mathrm{~K}\)</span> atoms at <span class="math inline">\(T=0.3 T_{F}\)</span> in the presence (solid symbols and solid line) and in the absence (open symbols and dashed line) of a lattice with height <span class="math inline">\(s=3\)</span>. The lines correspond to the theoretical predictions and the symbols to the experimental results. The horizontal dot-dash line represents the trap minimum. From Pezzè et al.&nbsp;(2004).
+</figcaption>
+</figure>
+</div>
+<p>dependence of the <span class="math inline">\(z\)</span>-coordinate of the cloud at <span class="math inline">\(T=0.3 T_{F}\)</span>, both without and in the presence of the lattice. One clearly sees the offset of the oscillations as well as their damping. The interaction between spin-up and spin-down fermions is not expected to significantly modify the above scenario unless the system enters the superfluid phase. In a superfluid these oscillations are also predicted to exist in the presence of the lattice, thanks to the coherent tunnelling of atoms through the barriers separating consecutive wells. The main consequence of the lattice is a renormalization of the collective frequency determined by the effective mass of the superfluid (Pitaevskii, Stringari, and Orso, 2005), similar to the behaviour discussed in the preceding section in the case of a Bose-Einstein condensate.</p>
+</section>
+<section id="dimer-formation-in-periodic-potentials" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="dimer-formation-in-periodic-potentials">22.8 Dimer formation in periodic potentials</h3>
+<p>In this section we discuss how the formation of a dimer, associated with the occurrence of Feshbach resonance (see Section 9.2), is perturbed by the presence of a periodic potential. The problem is nontrivial because, unlike with free space or harmonic trapping, the two-body problem can not simply be solved by separating the relative and centre-of-mass coordinates in the Schrödinger equation. In particular, the centre-of-mass motion affects the binding energy of the molecule.</p>
+<p>The problem of calculating the binding energy was considered by Fedichev, Bijlsma, and Zoller (2004) in the tight binding limit. For arbitrary laser intensities of the one-dimensional lattice it was solved by Orso et al.&nbsp;(2005). In contrast to free space, where dimers are created only for positive values of the scattering length, in the presence of the periodic potential bound dimers also exist for negative values of the scattering length, starting from a critical value <span class="math inline">\(a_{c r}&lt;0\)</span>. When the laser intensity becomes very large the dimer enters a quasi-two-dimensional regime. In this limit the two interacting atoms are localized at the bottom of the same optical well where, in first approximation, the potential is harmonic with frequency <span class="math inline">\(\omega_{\text {opt }}\)</span>. Then the two-body problem can be solved analytically yielding, in particular, the value <span class="math inline">\(\epsilon_{b}=-0.244 \hbar \omega_{o p t}=-0.488 \sqrt{s} E_{R}\)</span> at unitarity (Petrov, Holzmann, and Shlyapnikov, 2000c; Idziaszek and Calarco, 2006).</p>
+<p>The formation of dimers also dramatically affects the tunnelling of particles through the barriers produced by the optical lattice, particularly the effective mass <span class="math inline">\(M^{*}\)</span>, defined through the dispersion law <span class="math inline">\(E\left(p_{z}\right)\)</span> of a molecule as <span class="math inline">\(1 / M^{*}=\left[\partial^{2} E\left(p_{z}\right) / \partial p_{z}^{2}\right]_{p_{z}=0}\)</span>. As a result, the effective mass <span class="math inline">\(M^{*}\)</span> of the dimer is significantly larger than the value <span class="math inline">\(2 m^{*}\)</span>, where <span class="math inline">\(m^{*}\)</span> is the effective mass of a single atom in the presence of the same lattice potential (see Section 22.1). The difference is caused by the exponential dependence of the tunnelling rate on the mass of a tunnelling particle. Near the threshold <span class="math inline">\(a=a_{\text {cr }}\)</span> for the molecular formation <span class="math inline">\(M^{*}\)</span> approaches the noninteracting value <span class="math inline">\(2 m^{*}\)</span>.</p>
+<p>We will now discuss the case of a three-dimensional lattice potential of the form (22.32), restricting the analysis to a lattice of high intensity <span class="math inline">\(s\)</span>. In this case the atomic pair is confined near one of the minima of the lattice, where the potential can be considered harmonic and isotropic with frequency <span class="math inline">\(\omega_{o p t}\)</span>, and the two-body problem</p>
+<div id="fig-22-15" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_15.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15: Figure 22.15 Binding energy of molecules measured with <span class="math inline">\({ }^{40} \mathrm{~K}\)</span> atoms in a three-dimensional optical lattice. The data correspond to different intensities of the optical lattice: <span class="math inline">\(s=6 E_{R}\)</span> (triangles), <span class="math inline">\(s=10 E_{R}\)</span> (stars), <span class="math inline">\(s=15 E_{R}\)</span> (circles), and <span class="math inline">\(s=22 E_{R}\)</span> (squares). The solid line corresponds to eqn (22.51) with no free parameters. At the position of the Feshbach resonance ( <span class="math inline">\(a \rightarrow \pm \infty\)</span> ) the binding energy takes the value <span class="math inline">\(\epsilon_{b}=-\hbar \omega_{o p t}\)</span>. From Stöferle et al.&nbsp;(2006). Reprinted with permission from Physical Review Letters, 96, 030401; © 2006, American Physical Society.
+</figcaption>
+</figure>
+</div>
+<p>can be solved analytically (Bush et al., 1998). A bound state is found for any value of the scattering length, the binding energy being given by the solution of the equation</p>
+<p><span class="math display">\[
+\sqrt{2} \frac{\Gamma\left(-\epsilon_{b} / 2 \hbar \omega_{o p t}\right)}{\Gamma\left(-\epsilon_{b} / 2 \hbar \omega_{o p t}-1 / 2\right)}=\frac{a_{o p t}}{a}
+\]</span></p>
+<p>where <span class="math inline">\(\Gamma\)</span> is the Gamma function and <span class="math inline">\(a_{\text {opt }}=\sqrt{\hbar / m \omega_{\text {opt }}}\)</span>. The resulting predictions are shown in Figure 22.15. For small and positive scattering lengths ( <span class="math inline">\(a \ll a_{\text {opt }}\)</span> ) eqn (22.51) yields the binding energy <span class="math inline">\(\epsilon_{b}=-\hbar^{2} / m a^{2}\)</span> relative to free space, while at unitarity one finds the result <span class="math inline">\(\epsilon_{b}=-\hbar \omega_{\text {opt }}\)</span>. The formation of molecules driven by the presence of the lattice was observed in the experiment of Stöferle et al.&nbsp;(2006), where the lattice was formed by three orthogonal standing waves and the binding energy was measured by radio-frequency spectroscopy. The radio-frequency pulse dissociates dimers and transfers atoms in a different hyperfine state which does not exhibit a Feshbach resonance. Therefore, the fragments after dissociation are essentially noninteracting. The results are presented in Figure 22.15 for different values of <span class="math inline">\(s\)</span> and show excellent agreement with theory. In particular, one can clearly see the existence of bound states for negative values of <span class="math inline">\(a\)</span> which would be impossible in the absence of the lattice.</p>
+</section>
+<section id="quantum-fluctuations-in-optical-lattices-and-the-bose-hubbard-model" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="quantum-fluctuations-in-optical-lattices-and-the-bose-hubbard-model">22.9 Quantum fluctuations in optical lattices and the Bose-Hubbard model</h3>
+<p>In the preceding sections we have discussed the properties of Bose gases in the presence of an optical lattice on the basis of Gross-Pitaevskii and Bogoliubov mean-field theories. By increasing the intensity of the laser beams producing the optical lattice one enhances the role of quantum fluctuations and eventually the mean-field picture is no longer adequate. The occurrence of this important scenario was pointed out in Section 15.6 in the context of the double-well problem, where we have shown that the smallness of the quantum depletion of the condensate, caused by the emergence of quantum fluctuations in the phase of the order parameter, requires the condition <span class="math inline">\(E_{J} \ll N \delta_{J}\)</span>. A similar scenario takes place in the presence of an optical lattice. In general, the energetic balance is fixed by the competition between the kinetic and the interaction energies. If the tunnelling between adjacent sites is large enough, the system prefers to reduce the cost of the kinetic energy and the favoured phase corresponds to a uniform phase yielding Bose-Einstein condensation and superfluidity. In the opposite limit of very small tunnelling the effect of two-body interactions prevails, favouring the localization of atoms and the formation of a crystal phase (Mott insulator). In the latter regime the mean-field picture based on Gross-Pitaevskii theory is no longer applicable and consequently one should employ a different many-body scheme accounting for the transition between the two regimes.</p>
+<p>An efficient scheme is provided by the generalization of the Bose-Hubbard model, already introduced in Section 15.6, to the three-dimensional case in the presence of a periodic potential. This can be derived starting from the quantized version (5.83) of the Gross-Pitaevskii energy functional, written in terms of the field operators <span class="math inline">\(\hat{\Psi}(\mathbf{r})\)</span> and <span class="math inline">\(\hat{\Psi}^{\dagger}(\mathbf{r})\)</span>, and expanding <span class="math inline">\(\hat{\Psi}(\mathbf{r})\)</span> in terms of the Wannier functions as <span class="math inline">\(\hat{\Psi}(\mathbf{r})=\sum_{\mathbf{R}, n} f_{n}(\mathbf{r}-\mathbf{R}) \hat{a}_{\mathbf{R}, n}\)</span>. Here <span class="math inline">\(\mathbf{R}\)</span> are the lattice sites and the operator <span class="math inline">\(\hat{a}_{\mathbf{R}, n}\)</span> annihilates an atom in the <span class="math inline">\(n\)</span>th Bloch band at a lattice site <span class="math inline">\(\mathbf{R}\)</span> and fulfils the commutation relation <span class="math inline">\(\left[\hat{a}_{\mathbf{R}, n}, \hat{a}_{\mathbf{R}^{\prime}, n^{\prime}}^{\dagger}\right]=\delta_{\mathbf{R}, \mathbf{R}^{\prime}} \delta_{n, n^{\prime}}\)</span>.</p>
+<p>Restricting terms to the lowest band and neglecting the small overlap between the Wannier functions relative to different sites, the resulting many-body Hamiltonian takes the famous Bose-Hubbard form</p>
+<p><span class="math display">\[
+\hat{H}_{B H}=-\frac{1}{2} \delta_{J} \sum_{\left\langle\mathbf{R}, \mathbf{R}^{\prime}\right\rangle} \hat{a}_{\mathbf{R}}^{\dagger} \hat{a}_{\mathbf{R}^{\prime}}+\frac{E_{C}}{4} \sum_{\mathbf{R}} \hat{N}_{\mathbf{R}}\left(\hat{N}_{\mathbf{R}}-1\right),
+\]</span></p>
+<p>where <span class="math inline">\(\hat{N}_{\mathbf{R}}=\hat{a}_{\mathbf{R}}^{\dagger} \hat{a}_{\mathbf{R}}\)</span> is the number operator on the <span class="math inline">\(\mathbf{R}\)</span> th site. The sum over <span class="math inline">\(\mathbf{R}\)</span> in the second term runs over the sites of the lattice, while the sum <span class="math inline">\(\left\langle\mathbf{R}, \mathbf{R}^{\prime}\right\rangle\)</span> runs over pairs of first neighbours. The on-site energy coefficient <span class="math inline">\(E_{C}\)</span> is given by <span class="math inline">\(E_{C}=2 g \int d \mathbf{r}|f(\mathbf{r})|^{4}\)</span>, while the tunnelling parameter <span class="math inline">\(\delta_{J}\)</span> can be safely calculated using the noninteracting model (see eqn (22.8)).</p>
+<p>It is instructive to consider the ground state of the Bose-Hubbard Hamiltonian in the two opposite limits of vanishing on-site interaction ( <span class="math inline">\(V_{C}=0\)</span> ) and of vanishing hopping amplitude ( <span class="math inline">\(\delta_{J}=0\)</span> ). In the first case the ground state corresponds to the condensate configuration where all the atoms occupy the single particle state:</p>
+<p><span class="math display">\[
+|\Psi\rangle=\frac{\left(\hat{a}_{\mathbf{p}=0}^{\dagger}\right)^{N}}{\sqrt{N!}}|0\rangle,
+\]</span></p>
+<p>where <span class="math inline">\(\hat{a}_{\mathbf{p}=0}^{\dagger}=\left(1 / \sqrt{N_{\text {sites }}}\right) \sum_{\mathbf{R}} \hat{a}_{\mathbf{R}}^{\dagger}\)</span> is the single-particle creation operator with zero quasi-momentum and <span class="math inline">\(|0\rangle\)</span> is the particle vacuum. This regime is compatible with the superfluid behaviour of the system. In the opposite limit of vanishing hopping the ground state corresponds to the so-called Mott insulator state</p>
+<p><span class="math display">\[
+|\Psi\rangle=\Pi_{R} \frac{\left(\hat{a}_{\mathbf{R}}^{\dagger}\right)^{\bar{n}}}{\sqrt{\bar{n}!}}|0\rangle,
+\]</span></p>
+<p>characterized by the occupation of <span class="math inline">\(\bar{n}\)</span> atoms per site. The value of <span class="math inline">\(\bar{n}\)</span> defines the filling factor.</p>
+<p>A typical prediction for the mean-field phase diagram of the Bose-Hubbard model is presented in Figure 22.16 as a function of the interaction and of the chemical potential. The superfluid vs insulating behaviour depends in a crucial way on the filling factor. The dark regions mark Mott lobes at different integer filling (MI). The grey region corresponds to the superfluid phase (SF). The dashed lines represent constant integer fillings which enter the Mott phase at different values of the critical parameter <span class="math inline">\(z \delta_{J} / E_{C}\)</span> ( <span class="math inline">\(z\)</span> is the number of first neighbours), depending on the filling factor. According to the prediction of mean-field theory applied to the Bose-Hubbard model, the phase transition between the superfluid and the Mott insulator regimes, if <span class="math inline">\(z=6\)</span> and the filling factor is equal to unity, takes place for <span class="math inline">\(E_{C} / \delta_{J}=34.8\)</span> (Fisher et al., 1989).</p>
+<div id="fig-22-16" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-16-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_16.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-16-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16: Figure 22.16 Mean-field phase diagram for the ground state of the Bose-Hubbard Hamiltonian (see text). From Barmettler and Kollath (2014). Reprinted with permission from Quantum Gas Experiments, ch3, P. Torma and K. Sengstock eds.; © 2014, Imperial College Press.
+</figcaption>
+</figure>
+</div>
+<p>In the experiment of Greiner et al.&nbsp;(2002) the trapping potential was suddenly turned off after realizing the system choosing different values of the laser intensity. The atomic wave functions expand freely and interfere with each other. In the superfluid phase, where coherence takes place, one observes sharp interference maxima (see Figure 22.17). For values of <span class="math inline">\(s\)</span> larger than 13 one observes a noncoherent background, produced by the fluctuations of the phase. The critical value <span class="math inline">\(s=13\)</span> agrees well with the value predicted by calculating the ratio <span class="math inline">\(E_{C} / \delta_{J}\)</span> as a function of the intensity <span class="math inline">\(s\)</span> and setting <span class="math inline">\(E_{C} / \delta_{J}=34.8\)</span>. One should, however, take into account that, due to the presence of harmonic trapping, the system is not uniform and is characterized by alternating regions of superfluid and insulator phases (Jaksch et al., 1998).</p>
+<p>The existence of the insulator phase can be experimentally tested in a very direct way, by measuring the gap in the excitation spectrum. If the system is in the insulator phase with one atom per site ( <span class="math inline">\(N_{0}=1\)</span> ) its lowest excitation corresponds to moving one atom from one site to its neighbour. This costs an energy <span class="math inline">\(E_{C} / 2\)</span>. If an external potential gradient is applied, this excitation will be created when the potential difference between two sites is exactly equal to <span class="math inline">\(E_{C} / 2\)</span>. The production of such excitations generates an effective heating of the system, which gives rise to a broadening of the interference peaks when the system is again brought into the superfluid phase by a suitable lowering of the laser intensity. The values of <span class="math inline">\(E_{C}\)</span> observed in this experiment well agree with the predictions of theory.</p>
+<div id="fig-22-17" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-22-17-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/22_chapter_figure_17.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-22-17-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17: Figure 22.17 Interference patterns observed after expanding a gas initially confined in a three-dimensional optical lattice with different values for <span class="math inline">\(s\)</span> : (a) 0 , (b) 3 , (c) 7 , (d) 10 , (e) 13 , (f) 14, (g) 16, (h) 20. The disappearance of fringes for <span class="math inline">\(s&gt;13\)</span> reveals the occurrence of the transition to the Mott insulator regime, where the relative phase between different lattice sites exhibits strong fluctuations. From Greiner et al.&nbsp;(2002). Reprinted by permission from Nature, 415, 41; © 2002, Macmillan Publishers Ltd.
+</figcaption>
+</figure>
+</div>
+<p>A similar description holds also for a gas of interacting Fermi particles occupying two different spin states. In the simplest version, the Fermi-Hubbard Hamiltonian has the form:</p>
+<p><span class="math display">\[
+\hat{H}_{B H}=-\delta_{J} \sum_{\left\langle\mathbf{R}, \mathbf{R}^{\prime}\right\rangle}\left(\hat{c}_{\mathbf{R} \uparrow}^{\dagger} \hat{c}_{\mathbf{R} \uparrow}+\hat{c}_{\mathbf{R} \downarrow}^{\dagger} \hat{c}_{\mathbf{R} \downarrow}\right)+\frac{E_{C}}{2} \sum_{\mathbf{R}} \hat{N}_{\mathbf{R} \uparrow} \hat{N}_{\mathbf{R} \downarrow},
+\]</span></p>
+<p>where, according to Fermi statistics, only terms with opposite spin contribute to the on-site interaction term. Here <span class="math inline">\(\hat{N}_{\mathbf{R} \sigma}=\hat{c}_{\mathbf{R} \sigma}^{\dagger} \hat{c}_{\mathbf{R} \sigma}\)</span> is the number operator relative to the particles with spin <span class="math inline">\(\sigma\)</span> occupying the site <span class="math inline">\(\mathbf{R}\)</span>. If <span class="math inline">\(E_{C}=0\)</span>, the Hamiltonian gives rise to the dispersion law (22.33). The interaction parameter <span class="math inline">\(E_{C}\)</span> can have both positive and negative sign. This term corresponds to the energy shift produced by the interaction when two atoms of opposite spin are localized in one of the lattice sites. The perturbative calculation of the shift yields <span class="math inline">\(E_{C}=\left(8 \pi \hbar^{2} a / m\right) \int d \mathbf{r}|f|^{4}\)</span>, where <span class="math inline">\(f\)</span> is the ground state wave function of an atom in the individual potential well and, in tight binding limit, one finds <span class="math inline">\(E_{C}=\sqrt{32 / \pi} E_{R} s^{3 / 4} \pi a / d\)</span>. The use of perturbation theory is justified if the shift is small compared to the optical oscillator energy <span class="math inline">\(|U| \ll \hbar \omega_{o p t}\)</span>, or equivalently if <span class="math inline">\(|a| \ll a_{\text {opt }}\)</span>. This condition is equivalent to the requirement that the energy <span class="math inline">\(U\)</span> is small compared to the gap between the first and second bands. For higher values of <span class="math inline">\(U\)</span> the applicability of the Hubbard model (22.55) is questionable, since in this case the Hamiltonian should account also for higher bands.</p>
+<p>At zero temperature both the Bose- and the Fermi-Hubbard models are characterized by two parameters: the ratio <span class="math inline">\(E_{C} / \delta_{J}\)</span> between the interaction and the hopping coefficients and the average occupancy which, in the Fermi case, should be smaller or equal to 2 due to Fermi statistics. For repulsive Fermi gases the Hubbard model predicts the evolution of the system for increasing confinement from a compressible dilute metal into an insulating state. First experimental evidence for this transition was reported by Jördens et al.&nbsp;(2008) and Schneider et al.&nbsp;(2008).</p>
+<p>The phase diagram predicted by the Hubbard model is very rich, including the superfluid, the Mott insulator, and, in the Fermi case, various magnetic phases. Furthermore, the resulting phases are sensitive to the geometry of the lattice as well as to the dimensionality of the problem. The detailed theoretical discussion of the various phases available in interacting Bose and Fermi gases trapped by a periodic potential lies outside the scope of this work, so we refer to the recent reviews by Lewenstein et al.&nbsp;(2012) and Georges and Giamarchi (2012).</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

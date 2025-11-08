@@ -1,0 +1,470 @@
+---
+bibliography: 23_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 23
+
+## Quantum Gases in Pancake and Two-dimensional Regimes
+
+In the previous chapters we have mainly considered three-dimensional configurations. For harmonically trapped gases this is well accomplished, at zero temperature, on condition that the chemical potential is much larger than the trapping oscillator frequencies: $\mu \gg \omega_{i}$ with $i=x, y, z$. Under this condition, the equation of state of three-dimensional uniform matter can be used in the local density approximation, which properly accounts for the inhomogeneities caused by the trapping potential. By modulating the shape and the intensity of the trapping potential it is possible to realize experimentally dilute and cold gases in highly anisotropic configurations where the motion of particles is quenched in one or two directions. This can be achieved with the use of optical and magnetic techniques (see Chapter 9) which are very flexible and are well adapted to both Bose and Fermi gases. These new low-dimensional configurations can exhibit a deeply different behaviour, both concerning the equilibrium and the dynamic properties.
+
+When discussing low-dimensional systems one should keep in mind that they always live in the three-dimensional world and that their actual realization is based on suitable trapping conditions. It is then important to distinguish between configurations which look low-dimensional only from a geometrical point of view (in the sense that the ratio between the axial and radial sizes is much smaller or larger than unity, but from a local point of view they have a three-dimensional character) and true lowdimensional configurations whose quantum and thermal motion is frozen in one or two directions. In the former case we use the notation of pancake ( $R_{z} \ll R_{\perp}$ ) and cigar ( $R_{z} \gg R_{\perp}$ ) configurations, while in the latter case we used the notation of twoand one-dimensional quantum gases.
+
+The main purpose of this chapter and the next is to discuss some new physical features which take place in these novel trapping conditions. In particular, we will discuss to what extent the mean-field picture, widely employed in the case of Bose-Einstein condensates, can be pushed to investigate low-dimensional configurations where both thermal and quantum fluctuations play a crucial role. The possibility of describing two- and one-dimensional systems employing the concept of order parameter should be considered with care. In fact, it is well known that low-dimensional systems cannot exhibit long-range order. At finite temperatures the Hohenberg inequality (7.79) permits us to rule out the existence of BEC in both one and two dimensions, since the normalization condition for the particle distribution function $n_{\mathbf{p}}$ is incompatible,
+in the thermodynamic limit, with its $1 / p^{2}$ divergent behaviour in the presence of Bose-Einstein condensation (a similar proof permits the exclusion of pairing order in Fermi systems). Analogously, the uncertainty principle inequality (7.81)-(7.82) permits us to rule out BEC in one-dimensional systems with finite compressibility at zero temperature.
+
+In Sections 23.1 and 23.2 we investigate the behaviour of Bose gases in two dimensions, at zero as well as at finite temperatures, pointing out the conditions of applicability of mean-field theories. Section 23.3 will be devoted to discussing the behaviour of a fast-rotating two-dimensional Bose gas, while in Section 23.4 we will focus on the behaviour of two-dimensional Fermi gases.
+
+### 23.1 From three-dimensional pancakes to the two-dimensional regime
+
+Let us consider a three-dimensional Bose gas occupying a surface $A$ and axially confined by the harmonic potential $m \omega_{z}^{2} z^{2} / 2$, and let us apply Gross-Pitaevskii theory to calculate the order parameter along the $z$ th direction. In this planar geometry the three-dimensional order parameter is conveniently written, at equilibrium, in the form $\Psi(z)=\sqrt{n_{2}} f\left(z^{\prime}\right) / \sqrt{a_{z}}$, where $n_{2}=\int d z n(z)=N / A$ is the two-dimensional density, $n(z)=|\Psi(z)|^{2}$ and $z^{\prime}=z / a_{z}$ is the dimensionless axial coordinate. The GP equation for the order parameter can then be recast in the dimensionless form
+
+$$
+\left(-\frac{1}{2} \frac{\partial^{2}}{\partial z^{\prime 2}}+\frac{1}{2} z^{\prime 2}+4 \pi a_{z} a n_{2} f^{2}\right) f=\frac{\mu}{\hbar \omega_{z}} f
+$$
+
+where $a$ is the three-dimensional scattering length and the function $f$ should fulfil the normalization condition $\int\left|f\left(z^{\prime 2}\right)\right| d z^{\prime}=1$. In eqn (23.1) $\mu / \hbar \omega_{z}$ is the chemical potential in units of the axial quantum oscillator energy. Notice that the relevant dimensionless parameter governing the solutions of (23.1) is $a_{z} a n_{2}$. In general, eqn (23.1) has to be solved numerically. It is worth considering two important limits.
+
+If $a_{z} a n_{2} \gg 1$, one enters the axial Thomas-Fermi (pancake) regime where the system is effectively three-dimensional and many states of the harmonic oscillator Hamiltonian are excited in the axial direction. In this case the wave function can be found by neglecting the quantum pressure term in (23.1) and the density takes the typical form
+
+$$
+n(z)=n(z=0)\left(1-\frac{z^{2}}{R_{z}^{2}}\right)
+$$
+
+of an inverted parabola as a function of $z, R_{z}$ being the Thomas-Fermi radius where the density vanishes. In this regime the dependence of the chemical potential on the two-dimensional density takes form
+
+$$
+\mu=g n(z=0)=\left(\frac{3 \pi \hbar^{2} \omega_{z} a n_{2}}{2^{1 / 2} m^{1 / 2}}\right)^{2 / 3}
+$$
+
+and the Thomas-Fermi radius obeys the relation
+
+$$
+\mu=\frac{1}{2} m \omega_{z}^{2} R_{z}^{2} .
+$$
+
+In this Thomas-Fermi regime the system locally keeps a three-dimensional nature, although, from a geometrical point of view, it looks two-dimensional if $\sqrt{A} \gg R_{z}$. Using eqn (23.3) one can easily calculate the sound velocity using the hydrodynamic relationship $m c^{2}=n_{2} \partial \mu / \partial n_{2}$, yielding the result $m c^{2}=(2 / 3) \mu$ which is a factor $2 / 3$ smaller than the value $m c^{2}=g n(z=0)$ calculated for a uniform Bose at the peak value $n(0)$ of the density. The reduction of the sound velocity is simply due to the fact that the average density is smaller than in the centre of the trap.
+
+A second important case is when $a_{z} a n_{2} \ll 1$ (hereafter called two-dimensional mean-field regime). In this case the solution of (23.1) approaches the Gaussian ground state of the axial harmonic oscillator and the chemical potential, including the first linear correction in the scattering length, takes the form
+
+$$
+\mu=\frac{\hbar \omega_{z}}{2}+g_{2 D} n_{2} \equiv \frac{\hbar \omega_{z}}{2}+\mu^{\prime}
+$$
+
+where we have introduced the two-dimensional coupling constant
+
+$$
+g_{2 D}=\sqrt{8 \pi} \frac{\hbar^{2}}{m} \frac{a}{a_{z}},
+$$
+
+characterizing the interaction term $\left(g_{2 D} / 2\right) \int d \mathbf{r}_{\perp} n_{2}^{2}$ to be used in the two-dimensional Gross-Pitaevskii energy functional. In the following we will refer to the second term $\mu^{\prime}=g_{2 D} n_{2}$ in eqn (23.5) as the two-dimensional chemical potential which should satisfy the two-dimensional condition $\mu^{\prime} \ll \hbar \omega_{z}$. The different density dependence exhibited by the chemical potential in the two limits (see eqns (23.3) and (23.5)) is at the origin of different values of the sound velocity and of the dispersion of the elementary excitations (see discussion below).
+
+It is important to discuss the conditions of applicability of the mean-field expression (23.5) for the two-dimensional equation of state. To this purpose it is useful to compare the healing length $\xi=\hbar /(\sqrt{2} m c)$ (see eqn (4.39)) with the interparticle distance $d$ given, in the two-dimensional planar geometry, by $d=1 / \sqrt{n_{2}}$. Using the expression $m c^{2}=n_{2} \partial \mu / \partial n_{2}=g_{2 D} n_{2}$ for the sound velocity in the two-dimensional mean-field regime, one finds that the ratio $\xi / d$ scales like $\sqrt{a_{z} / a}$ and turns out to be density independent, unlike the three-dimensional case where the ratio $\xi / d$ behaves like $\left(n a^{3}\right)^{-1 / 6}$. Applicability of the mean-field approach requires that the healing length is larger than the interparticle distance
+
+$$
+\xi \gg d
+$$
+
+and hence that $a \ll a_{z}$. By applying Bogoliubov theory (see Sections 4.2 and 4.3) to the two-dimensional problem, with the expression $g_{2 D} n_{2}$ for the chemical potential,
+one can calculate the quantum depletion of the condensate at $T=0$, obtaining a formula similar to eqn (4.48). The result is
+
+$$
+\delta N_{0} / N=\frac{m}{4 \pi \hbar^{2}} g_{2}=\frac{1}{\sqrt{2 \pi}} \frac{a}{a_{z}}
+$$
+
+showing that the mean-field condition $a \ll a_{z}$ is consistent with the requirement that the quantum depletion is small. If the condition $\delta N_{0} / N \ll 1$ is not satisfied, one should take into account beyond-mean-field effects in the equation of state (see, for example, Mora and Castin (2009)).
+
+Let us now consider a gas trapped in the plane by a harmonic potential of the form $V_{\text {ext }}\left(\mathbf{r}_{\perp}\right)=(1 / 2) m \omega_{\perp}^{2} r_{\perp}^{2}$. The study of the equilibrium profiles and of the collective excitations of these two-dimensional Bose-Einstein condensed gases follows a procedure similar to the three-dimensional case. The equilibrium density profiles $n\left(r_{\perp}\right)$ are obtained by inverting the LDA equation
+
+$$
+\mu_{0}=\mu^{\prime}\left(n_{2}\left(r_{\perp}\right)\right)+V_{e x t}\left(r_{\perp}\right)
+$$
+
+where $\mu^{\prime}$ is given by eqn (23.3) in the axial Thomas-Fermi regime and by eqn (23.5) in the two-dimensional mean-field regime discussed above, while $\mu_{0}$ is fixed by the normalization condition $\int d \mathbf{r}_{\perp} n_{2}=N$. Of course, the LDA relationship (23.9) holds for large enough samples, satisfying the condition $\mu_{0} \gg \hbar \omega_{\perp}$ or, equivalently, $R_{\perp} \gg a_{\perp}$. In the two-dimensional mean-field regime this corresponds to assuming $N a / a_{\perp} \gg 1$, a condition similar to the usual Thomas-Fermi condition (11.11).
+
+The dispersion of the collective oscillations with frequency $\omega$ can conveniently be derived by solving the hydrodynamic equations, which can be recast in the form
+
+$$
+\omega^{2} \delta n_{2}\left(r_{\perp}\right)=-\frac{1}{m} \nabla_{\perp}\left[n_{2}\left(r_{\perp}\right) \nabla_{\perp}\left(\frac{\partial \mu}{\partial n_{2}} \delta n_{2}\left(r_{\perp}\right)\right)\right]
+$$
+
+with the unperturbed density $n_{2}\left(r_{\perp}\right)$ defined by the solution of eqn (23.9). Both the axial Thomas-Fermi and the two-dimensional mean-field regimes are characterized by a chemical potential proportional to the power law $\left(n_{2}\right)^{p}$ of the two-dimensional density. With such a dependence, one can look for solutions of eqn (23.10) in the form
+
+$$
+\delta \mu^{\prime}=\frac{\partial \mu^{\prime}}{\partial n_{2}} \delta n_{2}=\left(r_{\perp}^{2 n_{r}}+\alpha r_{\perp}^{2 n_{r}-2}+\ldots\right) r_{\perp}^{|m|} e^{i m \varphi}
+$$
+
+for the chemical potential changes with respect to equilibrium, where $m$ is the $z$ th component of angular momentum and $n_{r}$ fixes the number of radial nodes. One then obtains the dispersion relation
+
+$$
+\omega^{2}=\left(2 p\left(n_{r}^{2}+n_{r}|m|\right)+2 n_{r}+|m|\right) \omega_{\perp}^{2}
+$$
+
+which holds both in the axial Thomas-Fermi regime (Stringari, 1998) where $p=2 / 3$, and in the two-dimensional mean-field limit (Ho and Ma, 1999) where $p=1$.
+
+In the former case the lowest compressional ( $n_{r}=1, m=0$ ) mode has frequency $\omega=\sqrt{10 / 3} \omega_{\perp}$. It coincides with the lowest solution of the three-dimensional hydrodynamic dispersion law (12.15) for the $m=0$ modes in the limit $\omega_{\perp} \ll \omega_{z}$ and was first investigated experimentally by Jin et al. (1996) (see Figure 12.1). In the twodimensional mean-field regime ( $p=1$ ) the frequency of the same mode is instead equal to $2 \omega_{\perp}$. It is worth mentioning that this latter result holds not only in the hydrodynamic regime described by eqn (23.10), but corresponds to an exact scaling solution of the two-dimensional time dependent Gross-Pitaevskii equation
+
+$$
+i \hbar \frac{\partial}{\partial t} \Psi_{2}\left(\mathbf{r}_{\perp}\right)=\left(-\frac{\hbar^{2} \nabla_{\perp}^{2}}{2 m}+\frac{m \omega_{\perp}^{2} r_{\perp}^{2}}{2}+g_{2 D}\left|\Psi_{2}\left(\mathbf{r}_{\perp}\right)\right|^{2}\right) \Psi_{2}\left(\mathbf{r}_{\perp}\right)=0,
+$$
+
+where the function $\Psi_{2}\left(\mathbf{r}_{\perp}\right)$ is related to the two-dimensional density by the relation $n_{2}=\left|\Psi_{2}\right|^{2}$ and the coupling constant $g_{2}$ is given by (23.6). The scaling solution has the normalized form:
+
+$$
+\Psi\left(r_{\perp}, t\right)=b^{-1} e^{i\left(r_{\perp}^{2} m \dot{b} / 2 \hbar b-c\right)} \Psi_{0}\left(r_{\perp} / b\right),
+$$
+
+where $\Psi_{0}$ is the wave function corresponding to the equilibrium configuration with chemical potential $\mu, b(t)$ is a time-dependent scaling variable and $c(t)=\mu \int d t / b^{2} \hbar$. The ansatz (23.14) actually exactly satisfies the time-dependent two-dimensional Gross-Pitaevskii equation (23.13) if the scaling variable $b(t)$ satisfies the equation (Kagan et al., 1996)
+
+$$
+\ddot{b}=\frac{\omega_{h o}^{2}}{b^{3}}-\omega_{h o}^{2} b .
+$$
+
+This equation coincides with eqn (19.8) derived for the unitary Fermi gas in the presence of a three-dimensional spherical harmonic trapping. The solution of the equation was discussed at the end of Section 19.1 and is characterized by an oscillation of frequency $2 \omega_{h o}$, independent of the amplitude. The scaling nature of this solution also characterizes the radial breathing oscillation in the three-dimensional highly elongated cylindrical geometry discussed in Section 12.2, and was first exploited by Kagan et al. (1996), Pitaevskii (1996), and Pitaevskii and Rosch (1997).
+
+Let us finally point out that the expression (23.6) for the two-dimensional coupling constant is no longer correct at extremely low densities. In fact, the scattering of slow particles in three and two dimensions behaves quite differently (see Section 9.3). In three dimensions, the scattering amplitude tends to the constant limit $-a$ when the relative momentum $k$ of the colliding particles tends to zero. On the contrary, in two dimensions it tends to zero as $\ln ^{-1}(1 / k) / \sqrt{k}$. As a consequence, at very low densities the coupling constant to be used in the mean-field description of a two-dimensional weakly interacting Bose gas exhibits a logarithmic dependence on the density given, within logarithmic accuracy, by the expression (Schick, 1971)
+
+$$
+g_{2 D}=\frac{4 \pi \hbar^{2}}{m} \frac{1}{\ln \left(1 / n_{2} a_{2 D}^{2}\right)},
+$$
+
+where $a_{2 D}$ is the two-dimensional scattering length defined in Section 9.3. In the presence of axial confinement of harmonic form, $a_{2 D}$ is related to the three-dimensional scattering length $a$ by the relation (Petrov and Shlyapnikov, 2001)
+
+$$
+a_{2 D}=a_{z}\left(2 \sqrt{\frac{\pi}{B}} e^{-\gamma_{E}}\right) \exp \left(-\sqrt{\frac{\pi}{2}} \frac{a_{z}}{a}\right)
+$$
+
+with $\gamma_{E} \sim 0.58$ the Euler constant and $B \sim 0.91$, obtained by solving the low-energy two-body scattering problem. In the limit
+
+$$
+\left|\ln \left(n_{2} a_{z}^{2}\right)\right| \ll \frac{a_{z}}{a}
+$$
+
+one can neglect the density dependence in (23.16) and one recovers the usual Gross-Pitaevskii result (23.6) for the two-dimensional coupling constant. In the opposite limit the coupling constant takes the density-dependent value (Schick, 1971; Shevchenko, 1992; Petrov et al., 2000a; Lieb and Yingvanson, 2001)
+
+$$
+g_{2 D}=4 \pi \frac{\hbar^{2}}{m} \frac{1}{\left|\ln \left(n_{2} a_{z}^{2}\right)\right|}
+$$
+
+In this limit one finds that the Gross-Pitaevskii equation for the order parameter takes a universal form which no longer depends on the interaction coupling constant $a$. From this point of view this regime is the analogue of the Tonks-Girardeau regime in one dimension (see Section 24.4), although in two dimensions we can still employ a meanfield equation to describe the order parameter. As already pointed out the equation of state, $\mu^{\prime}=g_{2 D} n_{2}$ of the weakly interacting Bose gas, with $g_{2 D}(n)$ given by (23.16), holds with logarithmic accuracy. Actually, it is possible to derive the exact expression for the equation of state (see Mora and Castin (2009) for an exhaustive discussion)
+
+$$
+n=\frac{m \mu^{\prime}}{4 \pi \hbar^{2}} \ln \left(\frac{4 \hbar^{2}}{m \mu^{\prime} a_{2 D}^{2} e^{2 \gamma_{E}+1}}\right)
+$$
+
+whose validity, beyond logarithmic accuracy, relies on the smallness of the quantity $\mu^{\prime} m a_{2 D}^{2} / \hbar^{2}$ and, more precisely, on the smallness of the parameter $\epsilon=1 / \ln \left[4 \hbar^{2} /\left(\mu^{\prime} m a_{2 D}^{2} \exp \left(2 \gamma_{E}+1\right)\right)\right]$. This corresponds to the applicability of the mean-field Bogoliubov regime, beyond-mean-field terms in the equation of state being associated with the presence, in (23.20), of higher-order corrections in the parameter $\epsilon$. By inserting expression (23.17) for $a_{2 D}$ into eqn (23.20) one finds the useful expression
+
+$$
+n_{2}=\frac{m \mu^{\prime}}{\sqrt{8 \pi} \hbar^{2}} \frac{a_{z}}{a}+\frac{m \mu^{\prime}}{4 \pi \hbar^{2}} \ln \left(\frac{B \hbar^{2}}{m \mu^{\prime} a_{z}^{2} \pi e}\right)
+$$
+
+for the equation of state $n_{2}\left(\mu^{\prime}\right)$ in terms of the three-dimensional scattering length $a$. The logarithmic corrections to the two-dimensional coupling constant and to the equation of state play an important role in the case of the interacting two-dimensional Fermi gas, as discussed in Section 23.4.
+
+### 23.2 Two-dimensional Bose gas at finite temperatures
+
+In this section we discuss the behaviour of a two-dimensional Bose gas at finite temperatures. According to the Hohenberg theorem (Hohenberg, 1967), in a uniform system the thermal fluctuations of the phase will destroy the condensate and the one-body density matrix does not approach a constant value at large distances, but vanishes according to a power law. To establish the corresponding law, let us use the formalism developed in Section 6.7 to calculate the behaviour of the one-body density matrix in terms of the phase correlation function $\chi(s)=\langle S(\mathbf{r}) S(\mathbf{r}+\mathbf{s})\rangle$, with $s=|\mathbf{s}|$, which governs the long-range behaviour of the one-body density according to the law
+
+$$
+n^{(1)}(s) \propto e^{-(\chi(0)-\chi(s))}
+$$
+
+At finite temperatures, by applying the hydrodynamic formalism of Section 6.7 to the two-dimensional case we find
+
+$$
+\chi(0)-\chi(s)=\frac{k_{B} T m^{2}}{\rho_{2 s}(T)} \int \frac{1-\cos (\mathbf{p} \cdot \mathbf{s} / \hbar)}{p^{2}} \frac{d^{2} p}{(2 \pi \hbar)^{2}}
+$$
+
+where $\rho_{2 s}$ is the superfluid two-dimensional density which only coincides with $m n_{2}$ at very low temperatures. The integral (23.23) converges at small $p$. The divergency at large $p$ is related to the violation of the hydrodynamic procedure which holds only for momenta smaller than $k_{B} T / c$. The value $k_{B} T / c$ then provides the natural ultraviolet cut-off of the integral (23.23). The integral takes the main contribution from the region $p>\hbar / s$ so that one finds, within logarithmic accuracy, the result
+
+$$
+\chi(0)-\chi(s)=\frac{k_{B} T m^{2}}{2 \pi \hbar^{2} \rho_{2 s}} \ln \frac{s}{s_{T}}
+$$
+
+with $s_{T}=\hbar c / k_{B} T$. The density matrix then decays according to the power law
+
+$$
+n^{(1)}(s) \propto\left(\frac{s_{T}}{s}\right)^{\nu}
+$$
+
+with
+
+$$
+\nu=\frac{k_{B} T m^{2}}{2 \pi \hbar^{2} \rho_{2 s}}
+$$
+
+(Kane and Kadanoff, 1967). The temperature dependence of the exponent $\nu$ explicitly reflects the crucial role played by thermal fluctuations. The power law decay (23.25) of the one-body density matrix results in the divergent behaviour $n(p) \propto 1 / p^{(2-\nu)}$ of the momentum distribution at small momenta. The momentum distribution in two dimensions then exhibits a weaker divergence with respect to the $1 / p^{2}$ behaviour exhibited by three-dimensional Bose-Einstein condensed gases at finite temperatures.
+
+It is important to point out that systems with algebraic decay in the density matrix are qualitatively different from normal gases. It is natural to think that such systems are superfluid. This was already assumed in the derivation of (23.25), which is based
+on the hydrodynamic theory of superfluids. Actually, the long-wavelength fluctuations of the phase destroy the condensate but do not violate the fundamental property of irrotationality of the flow which is at the basis of superfluid phenomena. However, the two-dimensional nature of the system plays a crucial role in characterizing the behaviour of the transition to the normal phase.
+
+Unlike in the three dimensions, in a uniform two-dimensional ideal Bose gas there is no phase transition at finite temperatures. All the atoms are in the condensate at $T=0$, while the gas is normal at any $T>0$. Interactions change the situation in a deep way, allowing for the phenomenon of superfluidity. Let us make a first estimate of the superfluid density using the Landau equation (6.10) for the normal part, which in two dimensions takes the form
+
+$$
+\rho_{2 n}=\frac{1}{2} \int\left(-\frac{d N_{\mathbf{p}}}{d \varepsilon}\right) p^{2} \frac{d^{2} p}{(2 \pi \hbar)^{2}}
+$$
+
+Assuming that the excitation spectrum is given by the Bogoliubov law $\epsilon^{2}(p)=p^{2} c^{2}+ \left(p^{2} / 2 m\right)^{2}$, we find, for $k_{B} T \gg m c^{2}$, that the integral takes its main contribution from the interval $m c \leq p \leq \sqrt{m k_{B} T}$. In this interval the excitation energy takes the free value $p^{2} / 2 m$ and the integral, within logarithmic accuracy, yields the result
+
+$$
+\rho_{2 n}(T)=\frac{m^{2} k_{B} T}{2 \pi \hbar^{2}} \ln \frac{k_{B} T}{m c^{2}}
+$$
+
+By defining the transition temperature through the condition $\rho_{2 n}=m n_{2}$, or, equivalently, $\rho_{2 s}=0$, we find the following estimate for the critical temperature (Fisher and Hohenberg, 1988):
+
+$$
+k_{B} \tilde{T}_{c}=\frac{2 \pi \hbar^{2} n_{2}}{m} \frac{1}{\ln \left(\hbar^{2} n_{2} / m^{2} c^{2}\right)}
+$$
+
+As expected, this critical temperature tends to zero when $c \rightarrow 0$ (ideal gas). The above estimate, however, neglects a crucial phenomenon which takes place below $\tilde{T}_{c}$ : the spontaneous creation of vortices.
+
+In a three-dimensional superfluid quantized vortex, lines cost a macroscopic energy, proportional to their length. Because of this, the thermal creation of vortex lines is not possible and vortices can be ignored in all thermodynamic considerations. The situation is very different in two dimensions where vortices can be thermally excited. Even in two dimensions, however, vortices behave differently from ordinary elementary excitations, since their energy depends logarithmically on the area occupied by the system. As a result, vortices can be thermally created only at temperatures larger than a critical value, hereafter called $T_{B K T}$ (Berezinskii, 1971, 1972; Kosterlitz and Thouless, 1973, 1974). The creation of a vortex is thermodynamically profitable only if it is associated with a decrease of the total free energy of the system $A_{v}=E_{v}-T S_{v}$, where $E_{v}$ is the energy of the vortex and $S_{v}$ is its entropy. The energy of a twodimensional vortex can be written, within logarithmic accuracy, as (see eqn (6.92)) $E_{v}=\pi \rho_{2 s}\left(\hbar^{2} / m^{2}\right) \ln R_{\perp} / \xi$. The entropy $S_{v}$ is the logarithm of the number of possible
+states available to the vortical line. This number is proportional to the area of the system. Within logarithmic accuracy one can then write $S_{v}=k_{B} \ln R^{2} / \xi^{2}$, so that the final result is
+
+$$
+F_{v}=\left(\pi \rho_{2 s} \frac{\hbar^{2}}{m^{2}}-2 k_{B} T\right) \ln \frac{R_{\perp}}{\xi} .
+$$
+
+Equation (23.30) shows that the spontaneous creation of vortices is only possible if $T>T_{B K T}$, where (Nelson and Kosterlitz, 1977)
+
+$$
+T_{B K T}=\frac{\pi}{2 k_{B}} \rho_{2 s} \frac{\hbar^{2}}{m^{2}}
+$$
+
+is the critical temperature associated with the Berezinskii-Kosterlitz-Thoulesss (BKT) transition. It is also possible to say that if $T<T_{B K T}$ vortices with opposite direction of circulation are bound in pairs, while above $T_{B K T}$ they transit to a free state. The BKT phase transition always precedes the transition described by eqn (23.29). In fact, near $\tilde{T}_{c}$, corresponding to $\rho_{2 s}=0$, the condition (23.31) would be always fulfilled, with the consequence that the appearance of vortices necessarily takes place at a lower temperature. The number of vortices is exponentially small for $T$ just above $T_{B K T}$, so that the BKT transition has a continuous nature in the sense that all the thermodynamic functions have a continuous behaviour at the critical point. Nevertheless, the fluid above $T_{B K T}$ is normal. Indeed, let us consider a slow rotation of the fluid. Since there is no free energy cost to create vortex lines, vortices will be created in such a way to ensure the classical value of the moment of inertia and consequently the superfluid density will vanish above $T_{B K T}$. One then concludes that the superfluid density exhibits a discontinuity at the BKT transition.
+
+One should remember that the superfluid density $\rho_{2 s}$ depends on the temperature itself and that eqn (23.31) does not provide the actual value of $T_{B K T}$, but just a relationship between $T_{B K T}$ and the value of $\rho_{2 s}$ at the transition point. When inserted into eqn (23.25) it can nevertheless be used to derive the nontrivial universal value $\eta= 1 / 4$ for the exponent of decay of the density matrix at the BKT critical temperature. Above $T_{B K T}$ the matrix instead decays according to an exponential law. The relation (23.31) was checked with good accuracy in experiments on liquid Helium films (Bishop and Reppy, 1980) (see Figure 23.1). Experimental evidence for quasi-condensation in a two-dimensional atomic hydrogen gas has been reported by Safonov et al. (1998).
+
+In a weakly interacting Bose gas $\left(g_{2 D} \ll \hbar^{2} / m\right)$ one expects that, within logarithmic accuracy, the BKT critical temperature has the same density dependence exhibited by eqn (23.29). Actually, the Monte Carlo calculations of Prokof'ev et al. (2001) have provided an explicit determination of the coefficient inside the logarithm, yielding the following expression for the critical temperature in terms of the $g_{2 D}$ coupling constant (23.6):
+
+$$
+k_{B} T_{B K T}=\frac{2 \pi \hbar^{2} n_{2}}{m} \frac{1}{\ln \left(C \hbar^{2} / m g_{2 D}\right)}
+$$
+
+![Figure 23.1 Evidence of the BKT transition in two-dimensional liquid helium. Relationship between the superfluid density evaluated at the critical temperature and $T_{c}$. the solid line is the prediction (23.31) of BKT theory. The points represent the results of different types of experiments. From Bishop and Reppy (1980). Reprinted with permission from Physical Review B, 22, 5171; © 1980, American Physical Society.](figures/23_chapter_figure_01.jpg){#fig-23-01 fig-cap-location="margin"}
+
+with $C \sim 380$. Equation (23.32), together with the Nelson-Kosterlitz result (23.31), can be used to express the value of the superfluid density at the BKT transition as a function of the two-dimensional coupling constant $g_{2}$ :
+
+$$
+\frac{\rho_{2 s}\left(T_{B K T}\right)}{\rho}=\frac{4}{\ln \left(C \hbar^{2} / m g_{2 D}\right)}
+$$
+
+For example, choosing the value $g_{2 D}=0.1 \hbar^{2} / m$, one finds the value at $\rho_{2 s} / \rho=0.48$ at the transition. The same Monte Carlo calculation has actually provided a full description of the thermodynamic behaviour of a diluted two-dimensional Bose gas below and above the critical region characterizing the BKT transition. These calculations emphasize the peculiar scaling features exhibited by these systems. In fact, according to dimensionality arguments, for a given value of the parameter $g_{2 D}$, all the thermodynamic functions can be written in terms of the dimensionless parameter $x=\mu / k_{B} T$, where $\mu$ is the two-dimensional chemical potential, equal to $g_{2 D} n_{2}$ at $T=0$. To this purpose it is convenient to introduce the dimensionless reduced pressure $\mathcal{P}$ and phase space density $\mathcal{D}$ according to the definitions
+
+$$
+\mathcal{P}\left(x, g_{2 D}\right) \equiv \frac{\lambda_{T}^{2} P_{2}}{T}, \quad \mathcal{D}\left(x, g_{2 D}\right) \equiv \lambda_{T}^{2} n_{2}
+$$
+
+where $\lambda_{T} \equiv \sqrt{2 \pi \hbar^{2} / m k_{B} T}$ is the thermal de Broglie wavelength, $P_{2}$ is the ordinary pressure, and $n_{2}$ is the two-dimensional particle number density. The simple relation $\partial \mathcal{P} / \partial x=\mathcal{D}$ follows from the thermodynamic relation $n_{2}=\partial P_{2} /\left.\partial \mu\right|_{T}$. All the thermodynamic functions can be calculated in terms of the functions $\mathcal{P}$ and $\mathcal{D}$. For example, the entropy per particle is given by
+
+$$
+\frac{S}{k_{B}}=2 \frac{\mathcal{P}}{\mathcal{D}}-\frac{\mu}{k_{B} T}
+$$
+
+which follows from the definition of entropy per unit area $s_{2}=\left(\partial P_{2} / \partial T\right)_{\mu}$. The functions $\mathcal{P}$ and $\mathcal{D}$ have been theoretically calculated for small $g_{2 D}$ by Prokof'ev and Svistunov (2002) and by Rancon and Dupuis (2012) around the superfluid transition. They have also been determined experimentally by Hung et al. (2011a) and by Yefsah et al. (2011) in a two-dimensional gas of Rubidium atoms. Actually, in the presence of harmonic trapping, the pressure $P_{2}$ of the two-dimensional gas in the centre of the trap is directly related to the total number of atoms through the simple relationship
+
+$$
+P_{2}=N \frac{m \omega_{\perp}^{2}}{2 \pi}
+$$
+
+which follows from the integration at constant temperature of the Gibbs-Duhem relation $d P=n d \mu=-n d \mathrm{~V}_{h o}$ (see eqn 13.48). By measuring the in situ density of a harmonically trapped two-dimensional Bose gas and identifying the chemical potential and the temperature from the behaviour of the density in the classical region of the tails, it is then possible to extract both the functions $\mathcal{P}$ and $\mathcal{D}$ for different values of $\mu$ and $T$. The experimental results agree with good precision (see Figure 23.2) with the theoretical predictions in the region where one expects the occurrence of the critical transition to the superfluid regime ( $x \approx 0.16$ for $g_{2 D} \approx 0.1 \hbar^{2} / m$, see discussion below) and confirm the absence of discontinuities in the thermodynamic functions. An even more precise derivation of the two-dimensional equation of state was recently achieved by Desbuquois et al. (2014), following the procedure introduced by Ku et al. (2012). This method is based on the measurement of the local value of density, pressure, and compressibility and avoids the direct identification of the temperature and of the chemical potential, which introduces larger inaccuracies in the experimental analysis.
+
+The superfluid density $n_{s}$ cannot be calculated in terms of the universal functions introduced above, but can nevertheless be expressed in terms of another dimensionless function $\mathcal{D}_{s}\left(x, g_{2 D}\right) \equiv \lambda_{T}^{2} n_{s}$, which is known close to the transition (Prokof'ev et al., 2002) as well as in the highly degenerate phonon regime (large and positive $x$ ). At the critical point one has $\mathcal{D}_{s}=4$, as follows from the universal result (23.31) for the BKT transition temperature. Furthermore, the same authors have found that at the superfluid transition the parameter $x=\mu / k_{B} T$ takes the value $x_{c}=\left(m g_{2 D} / \pi \hbar^{2}\right) \ln \left(\xi_{\mu} \hbar^{2} / m g_{2 D}\right)$, with $\xi_{\mu} \approx 13.2$. For example, for $g_{2 D}=0.1 \hbar^{2} / m$, a value relevant for the experiment reported in Figure 23.2, the critical point corresponds to $x_{c} \approx 0.16$.
+
+In a recent experiment, Desbuquois et al. (2012) have investigated the superfluid behaviour of a harmonically trapped two-dimensional Bose gas by stirring a laser
+
+![Figure 23.2 Equations of state of a two-dimensional Bose gas for (a) the reduced pressure $\mathcal{P}$ and (b) the phase space density $\mathcal{D}$. The Hartree-Fock mean-field prediction is plotted in full line and extended in dotted line beyond the expected superfluid transition. The dashed line indicates the low $T$ expansion. In (a) the grey area indicates the region of parameter space accessible to an ideal gas. In (b) the thick grey line indicates the prediction from Prokof'ev and Svistunov (2002). From Yefsah et al. (2011). Reprinted with permission from Physical Review Letters, 107, 130401; © 2011, American Physical Society.](figures/23_chapter_figure_02.jpg){#fig-23-02 fig-cap-location="margin"}
+
+beam and observing a critical velocity above which the gas exhibits dissipation. The critical velocity exhibits a typical jump when one crosses the transition to the superfluid phase, confirming the existence of a discontinuous behaviour of the superfluid density at the transition. This experiment does not provide the temperature dependence of the superfluid density, which could instead be determined through the measurement of second sound (see Section 6.6). Actually, in two dimensions the second sound velocity is expected to exhibit a discontinuity at the BKT transition as a consequence of the jump in the superfluid density. Ozawa and Stringari (2014) calculated the velocities of first and second sound as a function of temperature using the two-fluid hydrodynamic formalism of Section 6.6 and employing the predictions of Prokof'ev et al. (2002) for the various thermodynamic functions. The predicted value for the second sound velocity at the transition turns out to be in reasonable agreement with the critical value of the velocity measured by Desbuquois et al. (2012) just before the transition to the normal phase, thereby suggesting that the excitation of second sound might be a possible mechanism for the onset of dissipation in this experiment.
+
+Let us conclude this section recalling that in a two-dimensional uniform gas Bose-Einstein condensation is absent at finite temperatures as a consequence of the Hohenberg-Mermin-Wagner theorem (see Section 7.4). However, in the presence of harmonic trapping, the ideal gas model predicts the occurrence of a transition temperature $k_{B} T_{C}=\sqrt{\pi^{2} / 6} \hbar \omega_{h o}$, below which the gas is Bose-Einstein condensed. The crucial difference with respect to the case of a uniform two-dimensional system is due to the
+different energy dependence exhibited by the density of single-particle states (see Section 10.2). An important question is to understand how, in a harmonically trapped two-dimensional Bose gas, the behaviour of the system and the critical temperature evolve from the noninteracting to the BKT regime discussed in this section, as one increases the value of the two-dimensional coupling constant. In these two-dimensional configurations the emergence of the phase transition cannot be inferred by looking at in-trap density distribution, but can be revealed looking at the behaviour of the coherence length and at the proliferation of free vortices above a critical temperature (Hadzibabic et al. 2006) and at the peculiar behaviour exhibited by the momentum distribution (Cladé et al., 2009; Tung et al., 2010), a quantity directly sensitive to the effects of coherence. By tuning the value of the coupling constant in a wide range of interaction strengths, $0.05<g_{2 D} m / \hbar^{2}<0.5$, Fletcher et al. (2015) have recently experimentally investigated the crossover between the BKT and the BEC regime in a quantitative way, showing that the interaction-driven BKT transition smoothly converges onto the BEC transition in the limit of vanishing interaction.
+
+The in situ pair correlation function of two-dimensional Bose gases at finite temperatures has also been the object of recent measurements (Hung et al., 2011b) for different values of the two-dimensional coupling constant. In particular, the static structure factor has been shown to exhibit the typical structure discussed in Section 7.6, which is crucially sensitive to the thermal excitation of the Bogoliubov modes.
+
+### 23.3 Fast-rotating Bose gases and the lowest Landau level regime
+
+In Section 14.6 we showed that, when a vortex lattice is formed, the velocity flow is responsible for a centrifugal force and the effective potential felt by atoms is given by $V_{e f f}=V_{h o}-(m / 2) \omega_{\perp}^{2} r_{\perp}^{2}$. As a consequence, the density of the gas exhibits a bulge effect and, in the three-dimensional regime, the new Thomas-Fermi radii satisfy the relationship eqn (14.41). At the same time, the Thomas-Fermi chemical potential and the angular momentum per particle of the rotating gas take the value (Cozzini and Stringari, 2003a)
+
+$$
+\mu(\Omega)=\mu(0)\left(1-\frac{\Omega^{2}}{\omega_{\perp}^{2}}\right)^{2 / 5}
+$$
+
+and
+
+$$
+l_{z}(\Omega)=m \Omega\left\langle x^{2}+y^{2}\right\rangle=\frac{4}{7} \frac{\Omega}{\omega_{\perp}^{2}-\Omega^{2}} \mu(\Omega),
+$$
+
+where $\mu(0)$ is the three-dimensional Thomas-Fermi value (11.8) of the chemical potential in the absence of rotation. The above equations show that, as $\Omega \rightarrow \omega_{\perp}$, the three-dimensional Thomas-Fermi chemical potential becomes increasingly small, while the angular momentum becomes increasingly large. Eventually the validity of the three-dimensional Thomas-Fermi assumption $\mu \gg \omega_{z}$ breaks down along the axial direction and the system becomes two-dimensional.
+
+In the following we will focus on the two-dimensional regime, where novel and interesting features associated with the fast rotation of the gas emerge. In particular, as we will soon show, even at the mean-field level the interacting Bose gas exhibits various regimes worth investigating. Let us first discuss the predictions of the two-dimensional ideal Bose gas described by the single-particle Hamiltonian
+
+$$
+H=\frac{1}{2 m} p^{2}+\frac{1}{2} m \omega_{\perp}^{2} r_{\perp}^{2}-\Omega L_{z}=\frac{1}{2 m}(\mathbf{p}-\mathbf{A})^{2}+\frac{1}{2} m\left(\omega_{\perp}^{2}-\Omega\right)^{2} r_{\perp}^{2}
+$$
+
+where $L_{z}$ is the third component of angular momentum and $\mathbf{A}=m \boldsymbol{\Omega} \times \mathbf{r}$ plays the role of a vector potential generating an effective uniform magnetic field $2 m \Omega \hat{\mathbf{z}}$. The eigenfunctions of the Hamiltonian (23.39) have the form of (not normalized) Hermite functions
+
+$$
+\left.\phi_{j, k}(x, y)=e^{r_{\perp}^{2} / 2 a^{2}}\left(\partial_{x}+i \partial_{y}\right)^{j}\right)\left(\partial_{x}-i \partial_{y}\right)^{k}\left(e^{-r_{\perp}^{2} / a_{\perp}^{2}}\right)
+$$
+
+with $j$ and $k$ non-negative integers. The eigenvalues of $L_{z}$ are $\hbar(j-k)$, while the eigenenergies are
+
+$$
+E_{j, k}=\hbar \omega_{\perp}+\hbar\left(\omega_{\perp}-\Omega\right) j+\hbar\left(\omega_{\perp}+\Omega\right) k
+$$
+
+The simplest case to consider is when $\Omega=\omega_{\perp}$, which corresponds to an exact compensation between the external confinement and the centrifugal potential. In this limit the energy levels group in series of states with a given $k$, corresponding to the infinitely degenerate Landau levels. Let us now consider the role of interactions within the mean-field approach based on Gross-Pitaevskii theory. In the limit of exact compensation the ground sate wave function corresponds to an infinite periodic triangular vortex lattice (Cozzini et al., 2006). The length $l_{\Omega}=\sqrt{\hbar / m \Omega}$ fixes the equilibrium intervortex distance, according to the Feynman expression $n_{v}=m \Omega /(\pi \hbar)$ for the vortex density (see eqn (14.40)). Two relevant limits can be considered, depending on whether the chemical potential $\mu-\hbar \omega$ is larger or smaller than the oscillator energy $\hbar \Omega \equiv \hbar \omega_{\perp}$.
+
+In the former case ( $\mu-\hbar \omega_{\perp} \gg \hbar \omega_{\perp}$ ) many Landau levels with different values of $k$ should be included in the determination of the condensate wave function and one can use the Thomas-Fermi approximation to calculate the chemical potential, which takes the simple form $\mu_{T F}=g_{2 d} \bar{n}$, where $g_{2 D}$ is the two-dimensional coupling constant (23.6) and $\bar{n}=\langle n\rangle$ is the coarse-grained density. The equation of state coinciding with that of a uniform two-dimensional configuration is the consequence of the fact that in the Thomas-Fermi limit the size of the vortex, fixed in this regime by the healing length $\xi=\hbar / \sqrt{2 m \mu}$, is much smaller than the intervortex distance $l_{\Omega}$ and hence the density is uniform everywhere except in the very narrow region of the vortex core (see Figure 23.3b).
+
+In the latter case ( $\mu-\hbar \omega_{\perp} \ll \hbar \omega_{\perp}$ ) only the lowest Landau level $k=0$ is relevant and the ground states can be obtained using perturbation theory applied to the highly degenerate $k=0$ configuration, yielding the result $\mu=\hbar \Omega\left(1+\beta g_{2 D} \bar{n}\right)$ with $\beta=1.1596$ (Kleiner et al., 1964; Aftalion et al., 2005). The linear slope fixing the
+
+![Figure 23.3 Density distribution of a two-dimensional condensate containing a triangular vortex lattice for different values of the dimensionless coupling constant $g=\pi g_{2 D}\langle n\rangle / \hbar \Omega$. Darker regions correspond to lower density. (a) $g=0$. (b) $g=200$. From Cozzini et al. (2006).](figures/23_chapter_figure_03.jpg){#fig-23-03 fig-cap-location="margin"}
+
+density dependence turns out to be very similar to the one holding in the ThomasFermi regime, so that deviations from linearity in intermediate regimes are expected to be small. In order to achieve the LLL regime it is convenient to work with small values of the two-dimensional coupling constant $g_{2 D}$, corresponding to $a \ll a_{z}$, where $a$ is the three-dimensional scattering length and $a_{z}$ is the oscillator length along the axial direction.
+
+The density dependence $\mu(\bar{n})$ of the chemical potential can be used to evaluate the coarse-grained density profile of the trapped rotating gas in terms of the residual effective oscillator potential $V_{e f f}=(m / 2)\left(\omega_{\perp}^{2}-\Omega^{2}\right) r_{\perp}^{2}$ using the LDA relationship $\mu(\bar{n})+V_{e f f}=\mu_{0}$. In particular, in the deep LLL regime one finds the result
+
+$$
+R_{\perp}=a_{\perp}\left(\frac{2 \beta g_{2 D}}{\pi} \frac{N}{1-\Omega / \omega_{\perp}}\right)^{1 / 4}
+$$
+
+for the radius of the cloud, where we have approximated $\omega_{\perp}^{2}-\Omega^{2} \sim 2 \omega_{\perp}^{2}\left(1-\Omega / \omega_{\perp}\right)$. As expected, the radius of the atomic cloud becomes increasingly large as one approaches the centrifugal limit. The chemical potential $\mu=\hbar \omega_{\perp}+(1 / 2) m\left(\omega_{\perp}^{2}-\Omega^{2}\right) R_{\perp}^{2}$ then approaches the ideal gas value $\hbar \omega_{\perp}$ as $\Omega \rightarrow \omega_{\perp}$ and the condition for being deeply in the LLL regime reads $\left(1-\Omega / \omega_{\perp}\right) \ll 1 /\left(N g_{2 D}\right)$. In the experiment of Coddington et al. (2004), where values of $\Omega$ very close to the centrifugal limit were reached ( $\Omega \sim 0.99 \omega_{\perp}$ ), it was possible to explore the intermediate regime between the Thomas-Fermi and LLL limits, corresponding to $\left(1-\Omega / \omega_{\perp}\right) \sim 1 /\left(N g_{2 D}\right)$.
+
+Another interesting quantity to discuss is the size of the vortex core. In fact, while in the Thomas-Fermi limit the ratio between the size of the vortex core and
+the intervortex distance becomes increasingly small, in the LLL limit the same ratio approaches a finite value. This effect, first predicted by Baym (2003) and Baym and Pethick (2004), was explored in a more systematic way by Cozzini et al. (2006), solving the two-dimensional Gross-Pitaevskii equations along the crossover between the Thomas-Fermi and the LLL limits. These authors calculated the chemical potential and the density profile of the vortex (see Figure 23.3), as well as the shear modulus, which plays an important role in the determination of the frequency of the Tkachencko oscillations (see Section 14.7). In Figure 23.4, we compare the theoretical predictions with the experimental results by Coddington et al. (2004) as a function of the relevant dimensionless parameter $\Gamma^{-1}=2 \hbar \Omega /(\mu-\hbar \omega)$. The experimental points in the figure were obtained by imaging the density profiles either during an expansion which preserves the vertical size (open squares), or also allowing for some axial expansion (filled circles). Being similar to a two-dimensional scaling, the first procedure is expected to preserve the initial value of the fractional core area. This is defined as (Coddington et al., 2004) $A=\pi r_{v}^{2} n_{v}$, where $n_{v}=m \Omega / \pi \hbar$ is the vortex density and $r_{v}$ is the mean square root radius of the Gaussian which best fits the function $n_{\text {max }}-n(\mathbf{r})$, evaluated on a single lattice. The corresponding experimental data are in good agreement with theory. The second technique, involving an additional axial expansion, instead brings $A$ closer to the LLL-limiting value, since it lowers the value of the effective two-dimensional coupling constant. Notice that the
+
+![Figure 23.4 Fractional vortex core area $A$ as function of $\Gamma^{-1}=2 \hbar \Omega /\left(\mu-\hbar \omega_{\perp}\right)$. Solid line: numerical solution of the Gross-Pitaevskii equation. Dashed line: asymptotic limit $A=0.34$ for $\Gamma^{-1} \rightarrow \infty$. Experimental points are from Coddington et al. (2004) (see text). From Cozzini et al. (2006).](figures/23_chapter_figure_04.jpg){#fig-23-04 fig-cap-location="margin"}
+
+asymptotic result $A=0.34$ reported in the figure differs from the value $A=0.22$ obtained by Baym and Pethick (2004) using a different definition of the vortex core radius.
+
+The mean-field results discussed above hold under the assumption that the number of atoms $N_{\text {cell }}=\langle n\rangle / n_{v}$ per lattice cell is much larger than 1 . In the presence of the residual oscillator potential $V_{e f f}$ this number can easily be estimated by counting the number of (visible) vortices within the area $\pi R_{\perp}^{2}$. One finds the result $N_{\text {cell }} \sim \left(N\left(1-\Omega / \omega_{\perp}\right) / g_{2 D}\right)^{1 / 2}$, so that the mean-field LLL regime is ensured for angular velocities satisfying the condition
+
+$$
+\frac{g_{2 D}}{N} \ll\left(1-\frac{\Omega}{\omega_{\perp}}\right) \ll \frac{1}{g_{2 D} N} .
+$$
+
+Imposing $N_{\text {cell }} \sim 1$, needed to enter the quantum LLL regime, requires extremely small (and so far experimentally inaccessible) values $\left(1-\Omega / \omega_{\perp}\right) \sim g_{2 D} / N$. Even for the faster rotations realized in experiments, the minimum values reached for $N_{\text {cell }}$ are about $10^{3}$ and one is consequently deeply in the mean-field regime. When $N_{\text {cell }} \sim 1$, new challenging quantum phenomena, like the melting of the vortex lattice and the emergence of the quantum Hall effect, are predicted to take place. Many theoretical studies have been devoted to investigating the corresponding novel regimes in the case of interacting Bose gases, pointing out interesting analogies and differences with the celebrated quantum Hall effect exhibited by electronic systems in the presence of strong magnetic fields. For systematic discussions about the emergent scenarios and the main theoretical contributions we refer the reader to the review articles by Bloch et al. (2008) and by Fetter (2009).
+
+### 23.4 Two-dimensional Fermi gas: the BEC-BCS crossover
+
+As with the case of Bose gases, with Fermi gases one can also consider two opposite regimes. The first one, called axial Thomas-Fermi, or pancake regime, corresponds to a locally three-dimensional Fermi gas whose axial size is much smaller than the radial one but where one can still employ the Thomas-Fermi approximation along the $z$ direction. In this case one can use the three-dimensional equation of state in the local density approximation. The second case corresponds to the real two-dimensional problem where all the relevant energy scales are smaller than the single-particle energy gap along the axial direction, given by the harmonic oscillator energy $\hbar \omega_{z}$.
+
+Let us first consider the axial Thomas-Fermi regime in the presence of the axial harmonic potential $m \omega_{z}^{2} z^{2} / 2$ and let us assume that the gas is uniform in the $x-y$ plane. Starting from the LDA relationship $\mu_{0}=\mu(n(z))+m \omega_{z}^{2} z^{2} / 2$, one can calculate the density profile $n(z)$. In the most relevant unitary Fermi gas (see Section 16.6), where the three-dimensional equation of state is given by $\mu(n)=\xi_{B}\left(\hbar^{2} / 2 m\right)\left(3 \pi^{2} n\right)^{2 / 3}$, the density distribution takes the following form:
+
+$$
+n(z)=n(z=0)\left(1-\frac{z^{2}}{R_{z}^{2}}\right)^{3 / 2}
+$$
+
+and the integration along $z$ yields the following expression for the two-dimensional equation of state:
+
+$$
+\mu=\xi_{B}\left(\frac{\hbar^{2}}{2 m}\right)\left(3 \pi^{2} n(0)\right)^{2 / 3}=\left(2 \pi \xi_{B}^{3 / 2} \frac{\hbar^{3}}{m} n_{2}\right)^{1 / 2}
+$$
+
+where $n_{2}=\int d z n(z)$ is the two-dimensional density of the gas. Equation (23.45) can be used, for example, to calculate the sound velocity through the hydrodynamic equation $m c^{2}=n_{2} \partial \mu / \partial n_{2}$. One finds the result $m c^{2}=\mu / 2$, which is a factor $3 / 4$ smaller than the value calculated for a uniform gas at the peak density $n(0)$, the difference reflecting the axial inhomogeneity of the density profile. The new equation of state (23.45) can also be usefully employed to calculate the density profiles and the frequency of the discretized collective oscillations in the presence of an additional radial trapping potential confining the system in the $x-y$ plane.
+
+Let us now discuss the more challenging two-dimensional problem, where the axial trapping is very tight and the corresponding motion along $z$ is frozen (for a recent review of two-dimensional Fermi gases see Levinsen and Parish (2015)). In this case one should attack the problem from a fully two-dimensional point of view, where the scattering properties exhibit qualitatively different features with respect to the case of three dimensions (see Section 9.3). In the presence of attractive interactions, giving rise to resonant states, two-dimensional Fermi gases also exploit a BEC-BCS crossover. A major difference with respect to the three-dimensional case is that in two dimensions the resonance in the two-body problem always corresponds to a bound state and that consequently the two-dimensional scattering length $a_{2 D}$ is always positive. In terms of $a_{2 D}$, the energy of the two-dimensional dimer is given by (see eqn (9.40))
+
+$$
+\epsilon_{b}=-\frac{4 h^{2}}{m e^{2 \gamma_{E}} a_{2 D}^{2}}
+$$
+
+where $\gamma_{E} \sim 0.58$ is the Euler constant.
+From the many-body point of view, two opposite asymptotic regimes can be naturally identified in resonantly interacting Fermi gases by comparing the twodimensional scattering length $a_{2 D}$ with the mean interparticle distance $k_{F}^{-1}$ fixed by the two-dimensional density of the gas according to $k_{F}=\sqrt{2 \pi n}$ :
+(i) The condition $k_{F} a_{2 D} \gg 1$ corresponds to the BCS regime where interactions are weak, and dimers have a large size and are weakly bound compared to the Fermi energy.
+(ii) The condition $k_{F} a_{2 D} \ll 1$ instead corresponds to the BEC regime of tightly bound composite bosons.
+
+The region where strong many-body effects are expected to occur corresponds, in two dimensions, to the intermediate regime $k_{F} a_{2 D} \sim 1$.
+
+As already discussed in the case of the two-dimensional Bose gas (see Section 23.1), it is possible to relate the two-dimensional scattering length to the three-dimensional properties of the system, taking into account that these two-dimensional configurations are experimentally realized through a strong transverse confinement of the gas,
+satisfying the condition $\hbar \omega_{z} \gg \epsilon_{F}$, or, equivalently, $k_{F} a_{z} \ll 1$, where $a_{z}=\sqrt{\hbar / m \omega_{z}}$ is the oscillator length along the confining transverse direction. The relation between the two- and three-dimensional scattering lengths reads (Petrov and Shlyapnikov, 2001)
+
+$$
+a_{2 D}=a_{z}\left(2 \sqrt{\frac{\pi}{B}} e^{-\gamma}\right) \exp \left(-\sqrt{\frac{\pi}{2}} \frac{a_{z}}{a}\right),
+$$
+
+and has already been used to discuss two-dimensional Bose gases (see eqn (23.17)). For small and negative values of the three-dimensional scattering length $a$ the system is found in the BCS regime, corresponding to an exponentially large value of $a_{2 D}$. The BEC regime is instead recovered for negative values of $a$ satisfying the condition
+
+$$
+|a| \gg \frac{a_{z}}{\ln \left(1 /\left(k_{F} a_{z}\right)\right.}
+$$
+
+Positive small values of the three-dimensional scattering length $a$ are instead incompatible with the two-dimensional condition $\epsilon_{b} \ll \hbar \omega_{z}$, as emerges clearly from eqns (23.46)-(23.47). At unitarity though, the two-dimensional picture is not bad. In this case, eqns (23.46)-(23.47) give $\epsilon_{b}=-0.29 \hbar \omega_{z}$, to be compared with the exact result $\epsilon_{b}=-0.24 \hbar \omega_{z}$ obtained by solving exactly the two-body problem in the presence of an external harmonic potential (Petrov and Shlyapnikov, 2001). The binding energy of dimers in quasi two-dimensional configurations was measured by Sommer et al. (2012) and by Baur et al. (2012) using rf spectroscopy, confirming the theoretical predictions close to the three-dimensional unitary point ( $a=\infty$ ).
+
+A key question concerns the behaviour of the two-dimensional equation of state along the crossover. In the deep BEC limit, corresponding to $k_{F} a_{2 D} \ll 1$, the energy per particle can be calculated taking the point of view of a gas of composite bosons. One can then carry out the expansion
+
+$$
+\frac{E}{N_{d}}=\epsilon_{b}+\frac{1}{2} g_{d d} n_{d}+\ldots,
+$$
+
+where $N_{d}=N / 2$ and $n_{d}=n_{2} / 2$ are, respectively, the total number and the density of dimers, and the term proportional to $g_{d d}$ accounts for the mean-field interaction among bosonic dimers in the two-dimensional regime. In two dimensions the coupling constant is given, within logarithmic accuracy, by (see eqn (23.16)
+
+$$
+g_{d d}=\frac{4 \pi \hbar^{2}}{m_{d}} \frac{1}{\ln \left(1 / n_{d} a_{d}^{2}\right)}
+$$
+
+where $m_{d}=2 m$ is the mass of dimers. The dimer-dimer scattering length $a_{d d}$ was calculated by Petrov et al. (Petrov, 2003) in terms of the atomic scattering length $a_{2 D}$, by solving the four-body problem at low energy. They found the result $a_{d d}=0.55 a_{2 D}$, in analogy with a similar result holding in three dimensions (see eqn (16.14)).
+
+In the opposite BCS regime, corresponding to $k_{F} a_{2 D} \gg 1$, one can neglect the contribution of the pairing gap to the equation of state, similarly to what happens in
+three dimensions, and the first correction to the energy of the ideal gas $\epsilon_{F} / 2$, with $\epsilon_{F}=\hbar^{2} k_{F}^{2} / 2 m$ the two-dimensional Fermi energy, is given by the mean-field expression
+
+$$
+\frac{E}{N}=\frac{1}{2} \epsilon_{F}+\frac{1}{4} g_{2 D}^{F} n_{2}+\ldots
+$$
+
+fixed by the two-dimensional coupling constant
+
+$$
+g_{2 D}=\frac{4 \pi \hbar^{2}}{m} \frac{1}{\ln \left(1 / n_{2} a_{2 D}^{2}\right)}
+$$
+
+holding with logarithmic accuracy. It is worth noting that eqn (23.52) is formally identical to the bosonic coupling constant (23.16). In the BCS regime, however, the coupling constant takes a negative value, reflecting the attractive nature of the force.
+
+The 2D equation of state along the whole crossover was calculated by Bertaina and Giorgini (2011) by carrying out a numerical simulation based on a fixed-node diffusion quantum Monte Carlo approach. These authors considered a gas of spin- $1 / 2$ fermions interacting through a two-dimensional attractive square-well potential. Using proper trial functions they calculated the thermodynamic functions in terms of the well depth $V_{0}$. The scattering length $a_{2 D}$ was also calculated as a function of $V_{0}$. This allowed the expression of all the thermodynamic quantities as functions of $a_{2 D}$. The resulting predictions for the two-dimensional pressure, obtained through a suitable fit to the Monte Carlo calculation of the energy, are reported in Figure 23.5 (notice that in the figure $n_{2}$ refers to the density of a single spin component). It is instructive to compare these results with the predictions of the BCS mean-field approach to the crossover obtained by Miyake (1983) and by Randeria et al. (1989) in two dimensions. The BCS mean-field result for the energy is given by
+
+$$
+E / N=\frac{1}{2} \epsilon_{F}+\frac{1}{2} \epsilon_{b}
+$$
+
+and reproduces correctly the asymptotic values $\epsilon_{b} / 2$ and $E_{F G} / 2$ for the energy $E / N$ in the BEC and BCS limits, respectively. However, it misses the density-dependent interaction effects exhibited by the equation of state and in particular predicts, for the pressure of the gas, the ideal Fermi gas value $P_{2}^{I F G}=\pi n_{2}^{2} \hbar^{2} / 2 m$ along the whole crossover. The pressure of the two-dimensional Fermi gas was measured by Makhalov et al. (2014), who found reasonable agreement with the theoretical predictions of Bertaina and Giorgini (see Figure 23.5). One should, however, point out that the experimental measurements in the BEC regime were carried out choosing positive values of the three-dimensional scattering length $a$ and that consequently the comparison with the two-dimensional MC simulations is questionable in this regime (see discussion after eqn (23.48)). In the limit $a \ll a_{z}$ of small and positive three-dimensional scattering length one can, nevertheless, solve the many-body problem exactly by taking the point of view of three-dimensional point-like bosons which are known to interact with each other through the value $0.6 a$ (Petrov et al., 2004). In the deep regime $a \ll a_{z}$ one then recovers the physics of two-dimensional Bose gases developed in Section 23.1, yielding the result $P_{2}=\sqrt{8 \pi}\left(\hbar^{2} / 2 m\right)\left(0.6 a / a_{z}\right) n_{2}^{2}$ for the pressure of the gas.
+
+![Figure 23.5 Normalized local pressure vs interaction parameter for different values of $N$. Solid curve: smooth approximation of the pure two-dimensional Monte Carlo simulation (Bertaina and Giorgini, 2011). Dashed curve: model of a homogeneous two-dimensional Fermi liquid at $T=0$ (Bloom, 1975). Dotted line: mean-field model based on the BCS state (Randeria et al., 1989). The vertical dot-dash line separates data into two regions: $a_{2 D}<a_{z}$ on the left and $a_{2 D}>a_{z}$ on the right. From Makhalov et al. (2014). Reprinted with permission from Physical Review Letters, 112, 045301; © 2014, American Physical Society.](figures/23_chapter_figure_05.jpg){#fig-23-05 fig-cap-location="margin"}
+
+In the same limit, the full two-dimensional picture would instead predict the result $\sqrt{8 \pi}\left(\hbar^{2} / 2 m\right)\left(a / a_{z}\right) n_{2}^{2}$, i.e. a factor $\sim 1.5$ larger.
+
+The two-dimensional equation of state can be used to calculate the sound velocity along the crossover using the hydrodynamic expression $m c^{2}=d P_{2} / d n_{2}$. The sound velocity has recently been measured by Morgener et al. (2015), who found good agreement with the value calculated from the measured equation of state. It can also be used to calculate the density profiles and the collective oscillations in the presence of additional radial harmonic trapping, employing the local density approximation. A first useful estimate of the density profiles is provided by the two-dimensional ideal Fermi gas model, whose equation of state is $\mu\left(n_{2}\right)=\epsilon_{F}=\left(\hbar^{2} / m\right) \pi n_{2}$, and yields the LDA result
+
+$$
+n_{2}^{I F G}\left(r_{\perp}\right)=n(z=0)\left(\mu_{0}-\frac{1}{2} m \omega_{\perp}^{2} r_{\perp}^{2}\right)
+$$
+
+for the two-dimensional density, where $n(z=0)=m \mu_{0} /\left(\hbar^{2} \pi\right)$. Here $\mu_{0}=(1 / 2) m \omega_{\perp}^{2} R_{\perp}^{2}$ is the chemical potential fixed by the normalization condition and $R_{\perp}=a_{\perp}(4 N)^{\overline{1 / 4}}$ is the Thomas-Fermi radius where the density vanishes, with $a_{\perp}=\sqrt{\hbar / m \omega_{\perp}}$ the radial oscillator length. The Fermi momentum, calculated in the centre of the trap, is given
+by $k_{F}=\left(1 / a_{\perp}\right)(4 N)^{1 / 4}$. Interactions modify the density profiles with respect to the ideal Fermi gas prediction. The problem was investigated by Orel et al. (2011) who found a reasonable agreement between their experimental results and the theoretical predictions based on the equation of state calculated by Bertaina and Giorgini (2011).
+
+The collective oscillations of the harmonically trapped configurations can be investigated employing the hydrodynamic formalism. Experiments in this direction have been carried out by Vogt et al. (2012). The results show that the quadrupole oscillation exhibits the typical $\omega_{Q}=\sqrt{2} \omega_{\perp}$ behaviour, revealing that the system is in the hydrodynamic regime along the whole crossover. However, the radial breathing mode does not show any significant deviation from the $2 \omega_{\perp}$ value, raising the question of an apparent scale invariance exhibited by these two-dimensional Fermi gases. Theoretically, the problem was investigated by Taylor and Randeria (2012) who pointed out that by applying a scaling transformation to the radial variables within the hydrodynamic formalism it is possible to identify the crucial role played by the quantity
+
+$$
+\gamma_{d}=(1+2 / d) P-n(\partial P / \partial n)_{s}
+$$
+
+in characterizing the behaviour of the radial breathing frequency in the presence of isotropic harmonic trapping. Here, $P$ is the pressure of the uniform gas, $d$ is the dimensionality of space, and $s$ is the entropy per particle. The quantity $\gamma_{d}$ gives the deviation of the inverse adiabatic compressibility $n(\partial P / \partial n)_{s}$ from its value $(1+2 / d) P$, predicted in a scale-invariant system, where the pressure behaves like $P \propto n^{1+2 / d}$. Examples of scale-invariant systems are the three-dimensional unitary Fermi gas where $P$ scales like $n^{5 / 3}$ (see Section 16.6) and the two-dimensional ideal Fermi gas and two-dimensional Bose gas described by eqn (23.5) where, apart from an unimportant constant, the chemical potential is linear in the density and consequently the pressure $P$ scale like $n^{2}$. In both cases the value of $\gamma_{d}$ is exactly zero, implying that in the presence of isotropic (three-dimensional and two-dimensional, respectively) harmonic trapping the frequency is exactly given by the double of the harmonic frequency. Taylor and Randeria have shown that in the two-dimensional Fermi gas the parameter $\gamma_{d}$, calculated using the Monte Carlo results for equation of state by Bertaina and Giorgini (2011), is very small along the whole crossover. This explains why the observed value of the frequency is always very close to twice the harmonic frequency and shows that in two-dimensional Fermi gases the investigation of the breathing oscillation is not an efficient indicator of the equation of state.
+
+Let us finally point out that, as in three dimensions, one can also define the contact in two dimensions. Its definition, in the terms of momentum distribution, is analogous to the three-dimensional case (see eqn (18.12). For a two-component Fermi gas the momentum distribution for each component is given, at large $k$, by
+
+$$
+n\left(\mathbf{k}_{\uparrow}\right)=\frac{1}{(2 \pi)^{2}} \frac{A C}{k_{\uparrow}^{4}},
+$$
+
+where $A$ is the area of the surface occupied by the two-dimensional gas. However, in two dimensions the relation between the contact $C$ and the energy is different. Instead of (18.17) we have (Werner and Castin, 2012b)
+
+$$
+\frac{d E}{d \ln \left(a_{2 D}\right)}=\frac{\hbar^{2}}{2 \pi m} A C
+$$
+
+Also, the behaviour of the two-body density matrix at short distances differs from the three-dimensional result (22.3). In two dimensions, one finds $n^{(2)}(r \rightarrow 0) \rightarrow C \ln ^{2}(r) /(2 \pi)^{2}$. The contact of the two-dimensional Fermi gas was calculated by Bertaina and Giorgini (2011) along the BEC-BCS crossover using both (23.57) and the short-range behaviour of the two-body density matrix. The two methods give similar results near the most interesting regime at $k_{F} a_{2 D} \sim 1$.

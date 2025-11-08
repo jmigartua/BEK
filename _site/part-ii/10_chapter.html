@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">10</a></li>
+  <li><a href="#the-ideal-bose-gas-in-the-harmonic-trap" id="toc-the-ideal-bose-gas-in-the-harmonic-trap" class="nav-link" data-scroll-target="#the-ideal-bose-gas-in-the-harmonic-trap">The Ideal Bose Gas in the Harmonic Trap</a>
+  <ul>
+  <li><a href="#condensate-fraction-and-critical-temperature" id="toc-condensate-fraction-and-critical-temperature" class="nav-link" data-scroll-target="#condensate-fraction-and-critical-temperature">10.1 Condensate fraction and critical temperature</a></li>
+  <li><a href="#density-of-single-particle-states-and-thermodynamics" id="toc-density-of-single-particle-states-and-thermodynamics" class="nav-link" data-scroll-target="#density-of-single-particle-states-and-thermodynamics">10.2 Density of single-particle states and thermodynamics</a></li>
+  <li><a href="#density-and-momentum-distribution" id="toc-density-and-momentum-distribution" class="nav-link" data-scroll-target="#density-and-momentum-distribution">10.3 Density and momentum distribution</a></li>
+  <li><a href="#thermodynamic-limit" id="toc-thermodynamic-limit" class="nav-link" data-scroll-target="#thermodynamic-limit">10.4 Thermodynamic limit</a></li>
+  <li><a href="#release-of-the-trap-and-expansion-of-the-gas" id="toc-release-of-the-trap-and-expansion-of-the-gas" class="nav-link" data-scroll-target="#release-of-the-trap-and-expansion-of-the-gas">10.5 Release of the trap and expansion of the gas</a></li>
+  <li><a href="#bose-einstein-condensation-in-deformed-traps" id="toc-bose-einstein-condensation-in-deformed-traps" class="nav-link" data-scroll-target="#bose-einstein-condensation-in-deformed-traps">10.6 Bose-Einstein condensation in deformed traps</a></li>
+  <li><a href="#adiabatic-formation-of-bec-with-non-harmonic-traps" id="toc-adiabatic-formation-of-bec-with-non-harmonic-traps" class="nav-link" data-scroll-target="#adiabatic-formation-of-bec-with-non-harmonic-traps">10.7 Adiabatic formation of BEC with non-harmonic traps</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">10</h2>
+</section>
+<section id="the-ideal-bose-gas-in-the-harmonic-trap" class="level2">
+<h2 class="anchored" data-anchor-id="the-ideal-bose-gas-in-the-harmonic-trap">The Ideal Bose Gas in the Harmonic Trap</h2>
+<p>The experimental realization of BEC has been achieved in atomic gases where the shape of the trapping potential is, in many cases, well approximated by a harmonic shape. For this reason it is important to understand the features exhibited by BoseEinstein condensation in the presence of harmonic confinement. In this chapter we will discuss the behaviour of the ideal Bose gas, while in the following chapters we will discuss the role of the two-body interaction by applying the general theory of nonuniform gases developed in Chapter 5. The harmonic potential model is particularly interesting because it allows for an almost analytic derivation of the relevant thermodynamic quantities. It represents a very insightful application of quantum statistical mechanics.</p>
+<section id="condensate-fraction-and-critical-temperature" class="level3">
+<h3 class="anchored" data-anchor-id="condensate-fraction-and-critical-temperature">10.1 Condensate fraction and critical temperature</h3>
+<p>In Section 3.1 we have developed the general formalism of the ideal Bose gas in the framework of the grand canonical ensemble. This yields the result</p>
+<p><span class="math display">\[
+\bar{n}_{i}=\frac{1}{e^{\beta\left(\epsilon_{i}-\mu\right)}-1}
+\]</span></p>
+<p>for the average particle occupation number of the <span class="math inline">\(i\)</span> th single-particle state, where <span class="math inline">\(\mu\)</span> is the chemical potential fixed by the normalization <span class="math inline">\(\sum_{i} \bar{n}_{i}=N\)</span>. In the following we will mainly be interested in the study of a gas of bosons trapped by a potential of harmonic type</p>
+<p><span class="math display">\[
+V_{e x t}(\boldsymbol{r})=\frac{1}{2} m \omega_{x}^{2} x^{2}+\frac{1}{2} m \omega_{y}^{2} y^{2}+\frac{1}{2} m \omega_{z}^{2} z^{2},
+\]</span></p>
+<p>where <span class="math inline">\(\omega_{x}, \omega_{y}\)</span>, and <span class="math inline">\(\omega_{z}\)</span> are the oscillator frequencies in the three directions. Using the confinement potential (10.2) the eigenvalues of the single-particle Hamiltonian</p>
+<p><span class="math display">\[
+H^{s p}=\frac{p^{2}}{2 m}+V_{e x t}(\mathbf{r})
+\]</span></p>
+<p>are given by the analytic expression</p>
+<p><span class="math display">\[
+\epsilon_{n_{x} n_{y} n_{z}}=\left(n_{x}+\frac{1}{2}\right) \hbar \omega_{x}+\left(n_{y}+\frac{1}{2}\right) \hbar \omega_{y}+\left(n_{z}+\frac{1}{2}\right) \hbar \omega_{z},
+\]</span></p>
+<p>where <span class="math inline">\(n_{x}, n_{y}, n_{z}=0,1, \ldots\)</span> are the quantum numbers characterizing the solutions of the corresponding Schrödinger equation. The ground state of a system of <span class="math inline">\(N\)</span> noninteracting bosons confined by the potential (10.2) is obtained by putting all the particles in the lowest single-particle state ( <span class="math inline">\(n_{x}=n_{y}=n_{z}=0\)</span> ) with energy <span class="math inline">\(\epsilon_{0}=\hbar\left(\omega_{x}+\omega_{y}+\omega_{z}\right) / 2\)</span>. The wave function of this single-particle state is given by</p>
+<p><span class="math display">\[
+\varphi_{0}(\mathbf{r})=\left(\frac{m \omega_{h o}}{\pi \hbar}\right)^{3 / 4} \exp \left[-\frac{m}{2 \hbar}\left(\omega_{x} x^{2}+\omega_{y} y^{2}+\omega_{z} z^{2}\right)\right]
+\]</span></p>
+<p>where we have introduced the geometrical average</p>
+<p><span class="math display">\[
+\omega_{h o}=\left(\omega_{x} \omega_{y} \omega_{z}\right)^{1 / 3}
+\]</span></p>
+<p>of the oscillator frequencies. The wave function (10.5) satisfies the normalization condition <span class="math inline">\(\int d \mathbf{r}\left|\varphi_{0}\right|^{2}=1\)</span>. The density distribution of the <span class="math inline">\(N\)</span>-body system becomes <span class="math inline">\(n(\mathbf{r})=N\left|\varphi_{0}(\mathbf{r})\right|^{2}\)</span>, and grows with <span class="math inline">\(N\)</span>. The size of the condensate is instead independent of <span class="math inline">\(N\)</span> and is fixed by the harmonic oscillator length</p>
+<p><span class="math display">\[
+a_{h o}=\left(\frac{\hbar}{m \omega_{h o}}\right)^{1 / 2}
+\]</span></p>
+<p>which corresponds to the geometrical average of the widths of the Gaussian (10.5) in the three directions. At a finite temperature some of the particles occupy the lowest state, the others being distributed among the excited states at higher energies, according to the Bose distribution function (10.1). When the number of particles in the trap is large and the temperature is significantly higher than the ‘oscillator temperature’ <span class="math inline">\(\hbar \omega_{k} / k_{B}\)</span> fixed by the separation between the oscillator levels, it is useful to distinguish between the particles occupying the lowest-energy state <span class="math inline">\(\varphi_{0}\)</span> (condensate) and the particles occupying the higher-energy states <span class="math inline">\(\varphi_{i}\)</span> (thermal component). According to the general criteria illustrated in Chapter 3, Bose-Einstein condensation takes place when the value of the chemical potential <span class="math inline">\(\mu\)</span> is so close to the lowest energy <span class="math inline">\(\epsilon_{0}\)</span> that the occupation number <span class="math inline">\(N_{0} \equiv \bar{n}_{0}\)</span> of the <span class="math inline">\(i=0\)</span> state becomes large and comparable to <span class="math inline">\(N\)</span>. At the same time the number <span class="math inline">\(N_{T}\)</span> of particles of the thermal component</p>
+<p><span class="math display">\[
+N_{T}=\sum_{n_{x} n_{y} n_{z} \neq 0} \frac{1}{\exp \left[\beta\left(\epsilon_{i}-\mu\right)\right]-1}
+\]</span></p>
+<p>can be calculated by setting <span class="math inline">\(\mu=\epsilon_{0}\)</span> and replacing the sum with an integral:</p>
+<p><span class="math display">\[
+N_{T}=\int d n_{x} d n_{y} d n_{z} \frac{1}{\exp \left[\beta \hbar\left(n_{x} \omega_{x}+n_{y} \omega_{y}+n_{z} \omega_{z}\right)\right]-1}
+\]</span></p>
+<p>Result (10.9) is meaningful only if the value of the integral is smaller than the total number of particles. The condition for the occurrence of BEC is then fixed by the inequality <span class="math inline">\(N_{T} \leq N\)</span>. This condition is always guaranteed if <span class="math inline">\(T\)</span> is sufficiently small. The equality <span class="math inline">\(N_{T}=N\)</span> defines the critical temperature for Bose-Einstein condensation, which turns out to be given by the expression (de Groot et al., 1950; Bagnato et al., 1987)</p>
+<p><span class="math display">\[
+k_{B} T_{c}^{0}=\hbar \omega_{h o}\left(\frac{N}{\zeta(3)}\right)^{1 / 3}=0.94 \hbar \omega_{h o} N^{1 / 3},
+\]</span></p>
+<p>where <span class="math inline">\(\zeta(n)\)</span> is the Rieman function. The value of <span class="math inline">\(\zeta(n)\)</span> is reported in Table 10.1 for some choices of <span class="math inline">\(n\)</span> frequently employed in this volume. The Rieman function coincides with the <span class="math inline">\(z=1\)</span> value of the Bose function (3.26): <span class="math inline">\(\zeta(n)=g_{n}(1)\)</span>. Above <span class="math inline">\(T_{c}\)</span> the chemical potential can no longer be set equal to <span class="math inline">\(\epsilon_{0}\)</span> without violating the normalization condition. In this case the lowest-energy state <span class="math inline">\(i=0\)</span> is occupied in a microscopic way and its contribution to the thermodynamic properties of the system becomes negligible.</p>
+<p>The temperature dependence of the condensate fraction <span class="math inline">\(N_{0} / N\)</span> is easily calculated using result (10.9) and the normalization condition <span class="math inline">\(N_{0}+N_{T}=N\)</span>. One finds</p>
+<p><span class="math display">\[
+\frac{N_{0}}{N}=1-\left(\frac{T}{T_{c}^{0}}\right)^{3} .
+\]</span></p>
+<p>It is worth noticing that this law differs from the one characterizing BEC in a uniform gas (see eqn (3.31)), where the <span class="math inline">\(T\)</span>-dependence of the thermal component behaves like <span class="math inline">\(T^{3 / 2}\)</span> rather than <span class="math inline">\(T^{3}\)</span>.</p>
+<p>Like the uniform case, in the presence of harmonic trapping the ideal Bose gas also exhibits the saturation effect discussed in Section 3.2, the number of <span class="math inline">\(N_{T}= \zeta(3)\left(k_{B} T / \hbar \omega_{h o}\right)^{3}\)</span> of thermal atoms being independent of <span class="math inline">\(N\)</span> in the BEC phase. In Section 13.5 we will show that interactions affect this behaviour in an important way.</p>
+<p>Despite the rather simple nature of the model, results (10.10)-(10.11) are very important. In fact, they fix the most important temperature scale of the problem. Typical values of the oscillator temperature <span class="math inline">\(\hbar \omega_{h o} / k_{B}\)</span> in the available experiments with trapped gases of alkali atoms are a few nanokelvin, so that, for values of <span class="math inline">\(N\)</span> ranging from <span class="math inline">\(10^{4}\)</span> to <span class="math inline">\(10^{7}\)</span>, one predicts critical temperatures ranging from <span class="math inline">\(10^{2}\)</span> to <span class="math inline">\(10^{3} \mathrm{nK}\)</span>. The measured values of the transition temperature and of the temperature dependence of the condensate fraction were found to be very close to the predictions (10.10) and (10.11) of the ideal gas model. As an example, in Figure 10.1 we show the first experimental results for <span class="math inline">\(N_{0}(T) / N\)</span> obtained with rubidium atoms at Jila (Ensher et al., 1996). These results show explicitly the occurrence of a sudden transition at <span class="math inline">\(T \sim T_{c}\)</span>. It is interesting to compare this figure with the equivalent Figure 8.16 reporting the experimental results for the condensate fraction in superfluid <span class="math inline">\({ }^{4} \mathrm{He}\)</span>. In Helium the condensate fraction approaches the value <span class="math inline">\(\sim 0.1\)</span> at low temperatures, while the experimental results of</p>
+<p>Table 10.1 Values of the Riemann function <span class="math inline">\(\zeta(n)=g_{n}(1)\)</span> for some values of <span class="math inline">\(n\)</span>. | <span class="math inline">\(n\)</span> | <span class="math inline">\(3 / 2\)</span> | 2 | <span class="math inline">\(5 / 2\)</span> | 3 | 4 | | :— | :—: | :—: | :—: | :—: | :—: | | <span class="math inline">\(\zeta(n)\)</span> | 2.612 | 1.645 | 1.341 | 1.202 | 1.082 |</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/10_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 10.1 Condensate fraction as a function of <span class="math inline">\(T / T_{c}^{0}\)</span>. Circles represent the experimental results of Ensher et al.&nbsp;(1996), while the dashed line is eqn (10.11). The value of <span class="math inline">\(T_{c}^{0}\)</span> is given by eqn (10.10). Reprinted with permission from Physical Review Letters, 77, 4984; © 1996, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>Figure 10.1 for a dilute gas clearly indicate that the condensate fraction tends to <span class="math inline">\(\sim 1\)</span> when <span class="math inline">\(T \rightarrow 0\)</span>. The rather good agreement between the predictions of the ideal Bose gas model and experiments reflects the fact that the thermal component is very dilute and that result (10.11) is scarcely affected by the inclusion of two-body interactions.</p>
+<p>Equations (10.10) and (10.11) are the predictions of the ideal gas model in the so-called semiclassical approximation, where the temperature of the gas is assumed to be much larger than the spacing between single-particle levels</p>
+<p><span class="math display">\[
+k_{B} T \gg \hbar \omega_{k} .
+\]</span></p>
+<p>This condition was assumed in order to replace the sum over the single-particle states (10.8) with the integral (10.9). The comparison between (10.12) and the result (10.10) for the critical temperature shows that the BEC regime is compatible with the semiclassical approximation only if the natural condition <span class="math inline">\(N \gg 1\)</span> is satisfied. This permits the approach to the thermodynamic limit, as we will discuss in Section 10.4.</p>
+</section>
+<section id="density-of-single-particle-states-and-thermodynamics" class="level3">
+<h3 class="anchored" data-anchor-id="density-of-single-particle-states-and-thermodynamics">10.2 Density of single-particle states and thermodynamics</h3>
+<p>The fact that the harmonic oscillator model predicts a temperature dependence for the condensate fraction which is different from the corresponding law of uniform gases reflects the different behaviour of the density of single-particle states. The density of states is defined, in the semi-classical approximation, by the relation</p>
+<p><span class="math display">\[
+g(\epsilon)=\int \frac{d \mathbf{r} d \mathbf{p}}{(2 \pi \hbar)^{3}} \delta\left(\epsilon-\epsilon_{0}(\mathbf{r}, \mathbf{p})\right)
+\]</span></p>
+<p>where <span class="math inline">\(\epsilon_{0}(\mathbf{r}, \mathbf{p})=p^{2} / 2 m+V_{\text {ext }}(\mathbf{r})\)</span> is the classical energy corresponding to the singleparticle Hamiltonian (10.3). The concept of density of states is useful when the discretized single-particle levels can be approximated with the continuum and consequently only if excitation energies relevant for the evaluation of the thermodynamic quantities satisfy the condition <span class="math inline">\(\epsilon \gg \hbar \omega_{h o}\)</span>. This is consistent with the semiclassical assumption (10.12). In a three-dimensional uniform gas, where <span class="math inline">\(V_{\text {ext }}=0\)</span>, the density of states follows the law</p>
+<p><span class="math display">\[
+g(\epsilon)=\frac{V m^{3 / 2}}{\sqrt{2} \hbar^{3} \pi^{2}} \epsilon^{1 / 2}
+\]</span></p>
+<p>Conversely, in the harmonic oscillator model one finds the result</p>
+<p><span class="math display">\[
+g(\epsilon)=\frac{1}{2\left(\hbar \omega_{h o}\right)^{3}} \epsilon^{2}
+\]</span></p>
+<p>This explains the different temperature dependence of the number <span class="math inline">\(N_{T}\)</span> of thermal particles which, below <span class="math inline">\(T_{c}\)</span>, can be written as</p>
+<p><span class="math display">\[
+N_{T}=\int_{0}^{\infty} d \epsilon \frac{g(\epsilon)}{e^{\beta \epsilon}-1}
+\]</span></p>
+<p>The different energy dependence exhibited by <span class="math inline">\(g(\epsilon)\)</span> has its physical origin in the suppression of states in phase space due to the spatial confinement produced by the oscillator potential. In this context it is interesting to discuss what happens if one reduces the dimensionality <span class="math inline">\(d\)</span> of space. In fact, in two dimensions the uniform gas cannot exhibit the phenomenon of BEC at a finite temperature (see Section 7.4). In the uniform case the density of states behaves like <span class="math inline">\(g(\epsilon) \sim \epsilon^{d / 2-1}\)</span> and is constant for <span class="math inline">\(d=2\)</span>. As a consequence, the integral (10.16) exhibits an infrared logarithmic divergence which implies that the normalization condition <span class="math inline">\(N_{T} \leq N\)</span> cannot be satisfied at any finite temperature. The situation is different in the presence of harmonic trapping, where the energy dependence is given by</p>
+<p><span class="math display">\[
+g(\epsilon)=\frac{1}{(d-1)!} \frac{\epsilon^{d-1}}{\prod_{x=1}^{d} \omega_{k}}
+\]</span></p>
+<p>and is linear in <span class="math inline">\(\epsilon\)</span> for <span class="math inline">\(d=2\)</span>. The above consideration permits us to conclude that the harmonically trapped ideal Bose gas also exhibits the phenomenon of BEC in two dimensions, where one finds the result <span class="math inline">\(k_{B} T_{c}(d=2)=\sqrt{\pi^{2} / 6} \hbar \omega_{h o} N^{1 / 2}\)</span>. One should however keep in mind that this result is fragile with respect to the inclusion of two-body interactions. Actually, at finite temperatures the physics of Bose-Einstein condensation in two dimensions is strongly influenced by the presence of dynamic correlations, as we will discuss in Chapter 23.</p>
+<p>In terms of the density of states one can easily calculate all the relevant thermodynamic functions. For example, the value of the chemical potential of the gas trapped in the three-dimensional oscillator is fixed by the relation ( <span class="math inline">\(z=e^{\beta \mu}\)</span> )</p>
+<p><span class="math display">\[
+N=\left(\frac{k_{B} T}{\hbar \omega_{h o}}\right)^{3} g_{3}(z)
+\]</span></p>
+<p>above <span class="math inline">\(T_{c}\)</span>. Below <span class="math inline">\(T_{c}\)</span> one has instead <span class="math inline">\(z=1\)</span>. The total energy of the gas is also easily calculated. One finds:</p>
+<p><span class="math display">\[
+E(T)=\int_{0}^{\infty} d \epsilon \frac{\epsilon g(\epsilon)}{z^{-1} e^{\beta \epsilon}-1}=3 k_{B} T\left(\frac{k_{B} T}{\hbar \omega_{h o}}\right)^{3} g_{4}(z)
+\]</span></p>
+<p>with <span class="math inline">\(z\)</span> fixed by the solution of (10.18). Starting from the energy one can evaluate all the other thermodynamic quantities. In particular, it is easy to show, using the recurrence relation (3.27) obeyed by the Bose functions, that the specific heat at constant volume exhibits the discontinuity</p>
+<p><span class="math display">\[
+\Delta C_{V}=C_{V}\left(T=T_{c}^{+}\right)-C_{V}\left(T=T_{c}^{-}\right)=-9 \frac{\zeta(3)}{\zeta(2)} N k_{B}
+\]</span></p>
+<p>at the critical point. Another important quantity is the entropy. Starting from the ideal gas expression (3.16) or, equivalently, from result (10.19) for the energy, one finds that the entropy of the three-dimensional harmonically trapped gas is given by the expression</p>
+<p><span class="math display">\[
+S(T)=k_{B} N_{T}\left[4 \frac{g_{4}(z)}{g_{3}(z)}-\ln z\right]
+\]</span></p>
+<p>where <span class="math inline">\(N_{T}=N\left(T / T_{c}\right)^{3}\)</span> is the number of atoms out of the condensate ( <span class="math inline">\(N_{T}=N\)</span> above <span class="math inline">\(T_{c}\)</span> ). Below <span class="math inline">\(T_{c}\)</span> one has:</p>
+<p><span class="math display">\[
+S(T)=\frac{4}{3} \frac{E(T)}{T}=4 k_{B}\left(\frac{k_{B} T}{\hbar \omega_{h o}}\right)^{3} g_{4}(1)
+\]</span></p>
+</section>
+<section id="density-and-momentum-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="density-and-momentum-distribution">10.3 Density and momentum distribution</h3>
+<p>In a nonuniform gas it is important to discuss the behaviour of the diagonal density, which is given, for <span class="math inline">\(T \leq T_{c}\)</span>, by the sum</p>
+<p><span class="math display">\[
+n(\mathbf{r})=n_{0}(\mathbf{r})+n_{T}(\mathbf{r})
+\]</span></p>
+<p>of the condensate and of the thermal densities. The density (10.23) is normalized to the total number of particles: <span class="math inline">\(\int d \mathbf{r} n(\mathbf{r})=N\)</span>. Notice that only the total density is measured in experiments. In the ideal gas model the condensate density is given by</p>
+<p><span class="math display">\[
+n_{0}(\mathbf{r})=N_{0}\left|\varphi_{0}(\mathbf{r})\right|^{2}
+\]</span></p>
+<p>where <span class="math inline">\(\varphi_{0}\)</span> is the ground state wave function (10.5) of the oscillator, while the thermal density <span class="math inline">\(n_{T}(\mathbf{r})\)</span> can be calculated using the semiclassical expression</p>
+<p><span class="math display">\[
+n_{T}(\mathbf{r})=\int \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}} n_{\mathbf{p}}(\mathbf{r})
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+n_{\mathbf{p}}(\mathbf{r})=\frac{1}{\exp [\beta(\epsilon(\mathbf{r}, \mathbf{p})-\mu)]-1}
+\]</span></p>
+<p>is the particle distribution function. Below <span class="math inline">\(T_{c}\)</span> one has <span class="math inline">\(\mu=0\)</span> and the integration (10.25) in momentum space gives</p>
+<p><span class="math display">\[
+n_{T}(\mathbf{r})=\frac{1}{\lambda_{T}^{3}} g_{3 / 2}\left(e^{-\beta V_{e x t}}\right),
+\]</span></p>
+<p>where <span class="math inline">\(g_{3 / 2}(z)\)</span> is the Bose function (3.26) with <span class="math inline">\(p=3 / 2\)</span>, and <span class="math inline">\(\lambda_{T}=\sqrt{2 \pi \hbar^{2} / m k_{B} T}\)</span> is the thermal wavelength. In Figure 10.2 we show the condensate and the thermal density calculated at the temperature <span class="math inline">\(T=0.9 T_{c}\)</span> for a system of <span class="math inline">\(N=5000\)</span> particles. The curves correspond to the column density, namely the particle density integrated along one direction, <span class="math inline">\(n(z)=\int d x n(x, 0, z)\)</span>. This is a typical measured quantity, the <span class="math inline">\(x\)</span> being the direction of the light beam used to image the atomic cloud. The figure clearly shows that the thermal and condensate densities are well separated in space. In fact, the average square radius of the thermal cloud in the <span class="math inline">\(k\)</span> th direction scales like <span class="math inline">\(\left\langle r_{k}^{2}\right\rangle_{T}= (\zeta(4) / \zeta(3)) k_{B} T / 2 m \omega_{k}^{2}\)</span>, while the one of the condensate scales as <span class="math inline">\(\left\langle r_{k}^{2}\right\rangle_{0}=\hbar /\left(2 m \omega_{k}\right)\)</span>. The ratio between the two square widths</p>
+<p><span class="math display">\[
+\frac{\left\langle r_{k}^{2}\right\rangle_{T}}{\left\langle r_{k}^{2}\right\rangle_{0}}=\frac{\zeta(4)}{\zeta(3)} \frac{k_{B} T}{\hbar \omega_{k}}
+\]</span></p>
+<p>is a large number since we always assume <span class="math inline">\(k_{B} T \gg \hbar \omega_{k}\)</span>. The separation in space between the condensate and the thermal component is a unique feature exhibited by nonuniform</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/10_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 10.2 Column density for 5000 noninteracting bosons in a spherical trap at temperature <span class="math inline">\(T=0.9 T_{c}^{0}\)</span>. The central peak is the condensate superimposed onto a broader thermal distribution. Distance and density are in units of <span class="math inline">\(a_{h o}\)</span> and <span class="math inline">\(a_{h o}^{-2}\)</span>, respectively. The density is normalized to the number of atoms.</figcaption>
+</figure>
+</div>
+<p>Bose gases and permits us to reveal the phenomenon of BEC by simply taking images of the sample in real space. This explains why the experimental realization of cold bosons confined in harmonic traps has rapidly made a spectacular impact in the study of Bose-Einstein condensation. One should not however forget that estimate (10.28) is based on the ideal gas model and that the ratio between the two widths is significantly smaller after inclusion of the interaction (see Chapter 11).</p>
+<p>Let us now discuss the behaviour of the trapped gas in momentum space. The momentum distribution is given by the sum</p>
+<p><span class="math display">\[
+n(\mathbf{p})=n_{0}(\mathbf{p})+n_{T}(\mathbf{p})
+\]</span></p>
+<p>of the condensate and of the thermal components, and is normalized to the total number of particles: <span class="math inline">\(\int d \mathbf{p} n(\mathbf{p})=N\)</span>. The condensate contribution is easily evaluated by taking the Fourier transform of the ground state wave function (10.5). One finds:</p>
+<p><span class="math display">\[
+n_{0}(\mathbf{p})=N_{0}\left|\varphi_{0}(\mathbf{p})\right|^{2}=N_{0}\left(\frac{1}{\hbar \pi m \omega_{h o}}\right)^{3 / 2} \exp \left[-\frac{1}{\hbar m}\left(\frac{p_{x}^{2}}{\omega_{x}}+\frac{p_{y}^{2}}{\omega_{y}}+\frac{p_{z}^{2}}{\omega_{z}}\right)\right],
+\]</span></p>
+<p>while the thermal contribution takes the form</p>
+<p><span class="math display">\[
+n_{T}(\mathbf{p})=\int \frac{d \mathbf{r}}{(2 \pi \hbar)^{3}} n_{\mathbf{p}}(\mathbf{r})=\frac{1}{\left(\lambda_{T} m \omega_{h o}\right)^{3}} g_{3 / 2}\left(e^{-\beta p^{2} / 2 m}\right)
+\]</span></p>
+<p>Once more one recognizes a clean separation between the two components. In fact, the average square momentum of the condensate in the <span class="math inline">\(k\)</span> th direction is given by <span class="math inline">\(\left\langle p_{k}^{2}\right\rangle_{0}=\hbar m \omega_{k} / 2\)</span>, while that of the thermal cloud is independent of the direction and is given by <span class="math inline">\(\left\langle p_{k}^{2}\right\rangle_{T}=(\zeta(4) / \zeta(3)) m k_{B} T / 2\)</span>. The ratio</p>
+<p><span class="math display">\[
+\frac{\left\langle p_{k}^{2}\right\rangle_{T}}{\left\langle p_{k}^{2}\right\rangle_{0}}=\frac{\zeta(4)}{\zeta(3)} \frac{k_{B} T}{\hbar \omega_{k}}
+\]</span></p>
+<p>between the two square widths coincides with the corresponding ratio (10.28) in coordinate space. This result is the consequence of the harmonic shape of trapping and is modified by the inclusion of two-body interactions as we will show in the next section. The net separation between the condensate and the thermal components in momentum space is not peculiar to the trapped gas and is also exhibited by uniform systems, where the momentum distribution of the condensate reduces to a delta function (see Chapter 2). Actually, in uniform systems the investigation of the momentum distribution is the only way to detect directly the phenomenon of Bose-Einstein condensation, as discussed in Section 8.5 in the case of superfluid helium.</p>
+<p>It is finally worth discussing the above results in terms of the Heisenberg uncertainty inequality</p>
+<p><span class="math display">\[
+\Delta r_{k} \Delta p_{k} \geq \frac{1}{2} \hbar
+\]</span></p>
+<p>where <span class="math inline">\(\Delta r_{k} \equiv \sqrt{\left\langle r_{k}^{2}\right\rangle}\)</span> and <span class="math inline">\(\Delta p_{k} \equiv \sqrt{\left\langle p_{k}^{2}\right\rangle}\)</span> are the usual widths. For the condensate one finds that the inequality (10.33) reduces to an equality, as a consequence of the Gaussian form of the wave function. For the thermal cloud one instead finds the result</p>
+<p><span class="math display">\[
+\Delta r_{k} \Delta p_{k}=\frac{1}{2} \hbar \frac{\zeta(4)}{\zeta(3)} \frac{k_{B} T}{\hbar \omega_{k}},
+\]</span></p>
+<p>which, because of the semiclassical condition <span class="math inline">\(k_{B} T \gg \hbar \omega_{k}\)</span> used to derive the above results, is always much larger than <span class="math inline">\(\hbar\)</span>.</p>
+</section>
+<section id="thermodynamic-limit" class="level3">
+<h3 class="anchored" data-anchor-id="thermodynamic-limit">10.4 Thermodynamic limit</h3>
+<p>In the previous sections we have systematically made the assumption that the sum over the discretized levels can be replaced by an integral. This is equivalent to employing the semiclassical expression (10.13) for the density of states. This approximation is clearly related to the concept of the thermodynamic limit. In uniform systems the thermodynamic limit is obtained by letting the number <span class="math inline">\(N\)</span> of particles and the volume <span class="math inline">\(V\)</span> tend to infinity, the ratio <span class="math inline">\(N / V\)</span> being kept constant. In a harmonically trapped gas the density is not uniform and consequently the thermodynamic limit should be defined in a different way. In the following we will use a procedure in which we let <span class="math inline">\(N\)</span> tend to infinity and <span class="math inline">\(\omega_{h o}\)</span> to zero, the combination <span class="math inline">\(N \omega_{h o}^{3}\)</span> being kept constant. In this limit the semiclassical condition (10.12) is automatically fulfilled and the critical temperature (10.10) and the condensate fraction (10.11) take a well-defined value. This procedure implies that the central value of the density of the condensate <span class="math inline">\(N\left(m \omega_{h o} / \pi \hbar\right)^{3 / 2}\)</span> exhibits a divergent behaviour in the thermodynamic limit. In contrast, the central value of the thermal density remains constant. This asymmetric behaviour between the condensate and the thermal component in coordinate space is the consequence of the harmonic trapping and is exhibited in momentum space as well. It is interesting to compare these results with the behaviour of the condensate in the uniform gas (see Chapter 3). In this case the condensate component exhibits the well-known <span class="math inline">\(\delta\)</span>-peak structure (3.46) in momentum space, but is of course uniform in coordinate space.</p>
+</section>
+<section id="release-of-the-trap-and-expansion-of-the-gas" class="level3">
+<h3 class="anchored" data-anchor-id="release-of-the-trap-and-expansion-of-the-gas">10.5 Release of the trap and expansion of the gas</h3>
+<p>Much experimental information on Bose-Einstein condensation in trapped gases is provided by imaging the density of the atomic cloud after switching off the confining trap. These experiments are important because the direct in situ imaging is not always feasible.</p>
+<p>In the case of the ideal gas the expansion can be described analytically. In fact, employing the Heisenberg time evolution formalism, one can write the general result</p>
+<p><span class="math display">\[
+\varphi_{0}(\mathbf{r}, t)=e^{-3 i \pi / 4}\left(\frac{m}{2 \pi \hbar t}\right)^{3 / 2} \int d \mathbf{r}^{\prime} \varphi_{0}\left(\mathbf{r}^{\prime}\right) \exp \left[i \frac{m}{2 \hbar t}\left(\mathbf{r}-\mathbf{r}^{\prime}\right)^{2}\right]
+\]</span></p>
+<p>which can be easily proven to satisfy the Schrödinger equation with the initial condition <span class="math inline">\(\varphi_{0}(\mathbf{r}, 0)=\varphi_{0}(\mathbf{r})\)</span>. By using the Gaussian choice for <span class="math inline">\(\varphi_{0}\)</span> at <span class="math inline">\(t=0\)</span>, one finds that the condensate function, after releasing the harmonic trap, expands according to the law</p>
+<p><span class="math display">\[
+\varphi_{0}(\mathbf{r}, t)=\left(\frac{m \omega_{h o}}{\pi \hbar}\right)^{3 / 4} \prod_{k=x, y, z} \exp \left[-\frac{m \omega_{k}}{2 \hbar} \frac{1-i \omega_{k} t}{1+\omega_{k}^{2} t^{2}} r_{k}^{2}\right] \frac{1}{\left(1+i \omega_{k} t\right)^{1 / 2}}
+\]</span></p>
+<p>The wave function has a real and an imaginary part. The time dependence of the condensate density is given by</p>
+<p><span class="math display">\[
+n_{0}(\mathbf{r}, t)=N_{0}\left(\frac{m \omega_{h o}}{\pi \hbar}\right)^{3 / 2} \prod_{k=x, y, z} \exp \left[-\frac{m \omega_{k}}{\hbar\left(1+\omega_{k}^{2} t^{2}\right)} r_{k}^{2}\right] \frac{1}{\left(1+\omega_{k}^{2} t^{2}\right)^{1 / 2}}
+\]</span></p>
+<p>while the velocity field <span class="math inline">\(\boldsymbol{v}=-i \hbar\left(\varphi_{0}^{*} \nabla \varphi_{0}-\varphi_{0} \nabla \varphi_{0}^{*}\right) /\left(2 m\left|\varphi_{0}\right|^{2}\right)\)</span> takes the simple form</p>
+<p><span class="math display">\[
+v_{k}(\mathbf{r}, t)=\frac{\omega_{k}^{2} t}{1+\omega_{k}^{2} t^{2}} r_{k}
+\]</span></p>
+<p>and approaches the classical law <span class="math inline">\(\mathbf{v}=\mathbf{r} / t\)</span> for large times. The momentum distribution instead remains equal to its initial value (10.30) due to the absence of interactions.</p>
+<p>Let us now discuss the behaviour of the expansion of the thermal cloud. The distribution function (10.26), after the release of the trap, evolves in time according to the law</p>
+<p><span class="math display">\[
+n_{\mathbf{p}}(\mathbf{r}, t)=n_{\mathbf{p}}\left(\mathbf{r}-\frac{\mathbf{p}}{m} t\right)
+\]</span></p>
+<p>from which one can easily calculate the time dependence of the thermal density <span class="math inline">\(n_{T}(\mathbf{r}, t)=\int d \mathbf{p} n_{\mathbf{p}}(\mathbf{r}, \mathbf{p}, t)\)</span>. One finds the result</p>
+<p><span class="math display">\[
+n_{T}(\mathbf{r}, t)=\frac{1}{\lambda_{T}^{3}} g_{3 / 2}(\tilde{z}(\mathbf{r}, t)) \prod_{k=x, y, z} \frac{1}{\left(1+\omega_{k}^{2} t^{2}\right)^{1 / 2}}
+\]</span></p>
+<p>where <span class="math inline">\(\tilde{z}(\mathbf{r}, t)=\exp \left[-\beta \tilde{V}_{\text {ext }}(\mathbf{r}, t)\right]\)</span> and</p>
+<p><span class="math display">\[
+\tilde{V}_{e x t}(\mathbf{r}, t)=\frac{1}{2} m \sum_{k=x, y, z} \frac{\omega_{k}^{2}}{1+\omega_{k}^{2} t^{2}} r_{k}^{2}
+\]</span></p>
+<p>plays the role of an effective potential, characterizing, at each instant, the shape of the thermal density.</p>
+<p>For times much larger than the inverse of the oscillator frequencies ( <span class="math inline">\(\omega_{k} t \gg 1\)</span> ) the density profiles (10.37) and (10.40) are proportional to the momentum distributions (10.30) and (10.31), respectively. In fact, both the condensate and the thermal density distributions approach, in this limit, the value</p>
+<p><span class="math display">\[
+n_{0, T}(\mathbf{r}, t) \rightarrow\left(\frac{m}{t}\right)^{3} n_{0, T}(\mathbf{p})
+\]</span></p>
+<p>where, in the right-hand side, the momentum distribution should be calculated at the value <span class="math inline">\(\mathbf{p}=m \mathbf{r} / t\)</span>. It is worth pointing out that the asymptotic shape of the thermal density is isotropic, consistent with the isotropy of its momentum distribution. In contrast, the asymptotic shape of the condensate density (10.37) exhibits the characteristic deformation of the initial momentum distribution (10.30). The above results hold only in the noninteracting model and are modified by the inclusion of two-body interactions (see Section 12.7).</p>
+</section>
+<section id="bose-einstein-condensation-in-deformed-traps" class="level3">
+<h3 class="anchored" data-anchor-id="bose-einstein-condensation-in-deformed-traps">10.6 Bose-Einstein condensation in deformed traps</h3>
+<p>In the previous section we have derived our results making a general choice for the trapping frequencies. Since most of the available traps are not isotropic it is important to discuss explicitly the effects of the deformation. Interesting quantities are the widths of the density and of the momentum distributions. Let us first consider the condensate. In coordinate and momentum space we find, respectively, the results</p>
+<p><span class="math display">\[
+\frac{\left\langle r_{k}^{2}\right\rangle_{0}}{\left\langle r_{\ell}^{2}\right\rangle_{0}}=\frac{\omega_{\ell}}{\omega_{k}}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{\left\langle p_{k}^{2}\right\rangle_{0}}{\left\langle p_{\ell}^{2}\right\rangle_{0}}=\frac{\omega_{k}}{\omega_{\ell}}
+\]</span></p>
+<p>with <span class="math inline">\(k, \ell=x, y, z\)</span>. The above results show that the ratio of the square radii in coordinate space scales like the inverse of the trapping frequencies, while in momentum space the ratio scales linearly. The situation is different for the thermal component, where the ratio in coordinate space is given by</p>
+<p><span class="math display">\[
+\frac{\left\langle r_{k}^{2}\right\rangle_{T}}{\left\langle r_{\ell}^{2}\right\rangle_{T}}=\frac{\omega_{\ell}^{2}}{\omega_{k}^{2}}
+\]</span></p>
+<p>while in momentum space it is independent of the deformation:</p>
+<p><span class="math display">\[
+\frac{\left\langle p_{k}^{2}\right\rangle_{T}}{\left\langle p_{\ell}^{2}\right\rangle_{T}}=1
+\]</span></p>
+<p>Result (10.46) reflects the isotropy of the momentum distribution of the thermal cloud. The observation of anisotropy in momentum space in the presence of a deformed trap would consequently provide an important signature of Bose-Einstein condensation, as explicitly pointed out in the first experiments carried out at Jila (Anderson et al.&nbsp;1995). Once more, one should not forget that the above results ignore the presence of two-body interactions. Interactions do not significantly modify the distribution of the thermal cloud, but they have a crucial effect on the condensate. Furthermore, the momentum distribution of the condensate cannot simply be measured by looking at the expansion of the gas following the sudden switching off of the trap, since interactions modify the mechanism of the expansion of the condensate. Alternative methods to measure the momentum distribution will be discussed in Chapter 12.</p>
+</section>
+<section id="adiabatic-formation-of-bec-with-non-harmonic-traps" class="level3">
+<h3 class="anchored" data-anchor-id="adiabatic-formation-of-bec-with-non-harmonic-traps">10.7 Adiabatic formation of BEC with non-harmonic traps</h3>
+<p>As shown by eqn (10.10), the critical temperature in the harmonic oscillator model depends explicitly on the trapping frequency. One could imagine that, starting from an initial configuration above <span class="math inline">\(T_{c}\)</span>, a possible route to BEC may be achieved by increasing adiabatically the value of <span class="math inline">\(\omega_{h o}\)</span> and hence of <span class="math inline">\(T_{c}\)</span>, thereby bringing the system into the BEC phase. This possibility is ruled out by the fact that the entropy of the gas in the harmonic oscillator model is a universal function of the ratio <span class="math inline">\(k_{B} T / \hbar \omega_{h o}\)</span>. This can easily be checked by looking at expression (10.21) for the entropy of the three-dimensional harmonically trapped gas. In fact, in this case both <span class="math inline">\(z\)</span> and <span class="math inline">\(N_{T}\)</span> depend on the ratio <span class="math inline">\(k_{B} T / \hbar \omega_{h o}\)</span>. In conclusion, any adiabatic transformation which increases <span class="math inline">\(\omega_{h o}\)</span> will also increase the temperature by leaving the ratio <span class="math inline">\(T / T_{c}\)</span> unchanged.</p>
+<p>The possibility of reaching BEC via an adiabatic transformation is not, however, excluded if, instead of changing the oscillator frequency, one changes adiabatically the shape of the potential. This possibility is illustrated in Figure 10.3. Let us suppose that at the time <span class="math inline">\(t=0\)</span> the gas is confined in a harmonic potential above <span class="math inline">\(T_{c}^{0}\)</span>. According to the discussions of Section 3.1 this means that the chemical potential is smaller than the energy of the lowest single-particle state, here approximated with the bottom of the potential. If we now switch on adiabatically a narrow potential producing a bound state with energy <span class="math inline">\(-U\)</span> we may eventually fulfil the condition <span class="math inline">\(\mu=-U\)</span>. As a consequence, the gas, which was initially normal, will start exhibiting the phenomenon of Bose-Einstein condensation and the new lowest state will be occupied macroscopically.</p>
+<p>In the ideal gas model one can easily calculate the condensate fraction as a function of the well depth <span class="math inline">\(U\)</span>. We will assume that the potential is sufficiently narrow not to perturb the level distribution of the thermal cloud, which will consequently be described as a harmonically trapped gas. In the presence of BEC the fugacity</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/10_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 10.3 By adding an optical trap to a magnetic trap it is possible to produce BEC in an adiabatic way. Prior to deformation the magnetic trap contains a gas above BEC with <span class="math inline">\(\mu&lt;0\)</span>. When a potential well with depth <span class="math inline">\(-\mu\)</span> is added adiabatically a small condensate forms.</figcaption>
+</figure>
+</div>
+<p>takes the value <span class="math inline">\(z=e^{-U / k_{B} T}\)</span>, so that the number of atoms in the thermal cloud is given by</p>
+<p><span class="math display">\[
+N_{T}=\int_{0}^{\infty} d \epsilon \frac{g(\epsilon)}{z^{-1} e^{\beta \epsilon}-1}=\left(\frac{k_{B} T}{\hbar \omega_{h o}}\right)^{3} g_{3}\left(e^{-U / k_{B} T}\right)
+\]</span></p>
+<p>where we have used the harmonic expression (10.15) for the density of states. By setting (10.47) equal to <span class="math inline">\(N\)</span> one obtains the new value of the critical temperature, which will, of course, be larger than the original value (10.10). Let us suppose, for simplicity, that gas temperature is initially slightly above <span class="math inline">\(T_{c}^{0}\)</span>. This implies that the entropy is obtained by setting <span class="math inline">\(N_{T}=N\)</span> and <span class="math inline">\(z=1\)</span> in eqn (10.21):</p>
+<p><span class="math display">\[
+\frac{S}{k_{B}}=N 4 \frac{g_{4}(1)}{g_{3}(1)} .
+\]</span></p>
+<p>After adding the narrow potential the chemical potential will take the value <span class="math inline">\(\mu=-U\)</span> and hence <span class="math inline">\(z=e^{-U / k_{B} T}\)</span>. As a consequence, the entropy will be given by the expression (see eqn (10.21))</p>
+<p><span class="math display">\[
+\frac{S}{k_{B}}=N_{T}\left[4 \frac{g_{4}\left(e^{-U / k_{B} T}\right)}{g_{3}\left(e^{-U / k_{B} T}\right)}+\frac{U}{k_{B} T}\right],
+\]</span></p>
+<p>with <span class="math inline">\(N_{T}\)</span> given by eqn (10.47). By imposing that the entropies calculated before and after adding the potential are the same (adiabaticity condition), one can determine the final value of <span class="math inline">\(T\)</span> and hence of <span class="math inline">\(N_{T}\)</span>. In Figure 10.4 we show the behaviour of the</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/10_chapter_figure_04.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 10.4 Adiabatic formation of the condensate in a nonharmonic trap. Condensate fraction as a function of the depth of the optical potential. The initial temperature has been assumed to be equal to the critical temperature <span class="math inline">\(T_{c}^{0}\)</span> calculated in the magnetic trap.</figcaption>
+</figure>
+</div>
+<p>condensate fraction <span class="math inline">\(N_{0} / N\)</span> as a function of the ratio <span class="math inline">\(U / k_{B} T_{c}^{0}\)</span>, with <span class="math inline">\(T_{c}^{0}\)</span> given by (10.10). The figure clearly shows that by increasing the value of <span class="math inline">\(U\)</span> one can produce more and more degenerate configurations. The adiabatic realization of Bose-Einstein condensation has been experimentally demonstrated by Stamper-Kurn et al.&nbsp;(1998b), by applying a red-detuned laser field to a non-condensed Bose gas confined in a magnetic trap. In this experiment the role of two-body interactions is however rather important, and the ideal gas model developed above provides only a semi-quantitative description of the observed results.</p>
+<p>Another example of adiabatic formation of Bose-Einstein condensation is provided by the adiabatic transfer of entropy between two distinguishable atomic gases confined by different harmonic potentials. This experiment was realized by Catani et al.&nbsp;(2009) with a mixture of <span class="math inline">\({ }^{87} \mathrm{Rb}\)</span> and <span class="math inline">\({ }^{41} \mathrm{~K}\)</span> atoms. The adiabatic compression (increase of <span class="math inline">\(\omega_{h o}\)</span> ) of the harmonic potential confining Potassium atoms results in an increase of their critical temperature <span class="math inline">\(T_{c}=0.94 \hbar \omega_{h o} N^{1 / 3}\)</span>. The temperature of these atoms instead remains almost constant because of the presence of the Rubidium gas, which plays the role of a thermal reservoir to which Potassium atoms transfer part of their entropy. The net result is an increase of quantum degeneracy of Potassium atoms, which can eventually exhibit Bose-Einstein condensation, even if initially their temperature was above <span class="math inline">\(T_{c}\)</span> (see Figure 10.5). The figure also shows the comparison between the measured</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/10_chapter_figure_05.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 10.5 Formation of BEC in a Potassium (K) gas by adiabatic compression and entropy transfer to a Rubidium (Rb) gas. Data (circles) are compared to the theoretical prediction (solid line) based on eqn (10.50). The inset displays absorption images of the K sample before (a) and after (b) the compression. From Catani et al.&nbsp;(2009). Reprinted with permission from Physical Review Letters, 103, 140401; © 2009, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>condensate fraction of Potassium atoms and the theoretical prediction based on the conservation of the total entropy of the system</p>
+<p><span class="math display">\[
+S\left(T_{i}, \omega_{K, i}\right)+S\left(T_{i}, \omega_{R b}\right)=S\left(T_{f}, \omega_{K, f}\right)+S\left(T_{f}, \omega_{R b}\right),
+\]</span></p>
+<p>calculated before ( <span class="math inline">\(i\)</span> ) and after ( <span class="math inline">\(f\)</span> ) the compression of the Potassium harmonic trap. Equation (10.50) permits us to determine the actual final temperature <span class="math inline">\(T_{f}\)</span> of the two gases. In the theoretical analysis of Figure 10.5 the ideal gas expressions (10.21) and (10.22) for the entropy of the two atomic species above and below <span class="math inline">\(T_{C}\)</span> were employed.</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

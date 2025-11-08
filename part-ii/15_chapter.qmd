@@ -1,0 +1,739 @@
+---
+bibliography: 15_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 15
+
+## Coherence, Interference, and the Josephson Effect
+
+An important consequence of Bose-Einstein condensation is the occurrence of coherence effects associated with the phase of the order parameter. In the previous chapters (see in particular Chapter 5) we have often pointed out that the order parameter behaves like a classical field, obeying the nonlinear Gross-Pitaevskii differential equation. This suggests the existence of interesting analogies with the coherence phenomena exhibited by light. On the other hand, the important role played by interactions suggests the occurrence of analogies with the coherence phenomena typical of superfluids and superconductors.
+
+The problem of the coherence of a single trapped Bose gas is addressed in Section 15.1, where we discuss the robustness of Bose-Einstein condensation against fragmentation and we point out the effects of long-range order on the one-body density matrix. In the following sections we discuss the effects of coherence relative to two or more condensates. Also, in this case several physical phenomena can be accurately described within the mean-field scheme, where the order parameter behaves classically. In Section 15.2 we discuss the interference patterns produced by two overlapping condensates, while in Section 15.3 we consider the Josephson oscillations in the double-well potential.
+
+The mean-field picture, based on the use of the Gross-Pitaevskii equation, is in general expected to provide an accurate description of the behaviour of a Bose-Einstein condensate in the large $N$ limit. However, if the system is made of two or more separated condensates, quantum effects may become important even if $N$ is large. In particular, under special conditions, the behaviour of the phase can reveal new features which cannot be described within the classical mean-field scheme. In Section 15.4 we address the problem of the quantum description of the Josephson oscillation and of the fluctuations of the phase which can introduce deep changes in the behaviour of the system, giving rise, for example, to number-squeezed configurations. In Section 15.5 we briefly investigate the decoherence mechanisms of the phase, while in Section 15.6 we discuss the Josephson effect in the limit of the quasi-ideal gas, employing the formalism of the boson Hubbard Hamiltonian. The boson Hubbard Hamiltonian will also be used in Chapter 22 to discuss the behaviour of Bose gases in the context of periodical configurations.
+
+### 15.1 Coherence and the one-body density matrix
+
+In the previous chapters we have implicitly assumed that Bose-Einstein condensates are 'coherent' objects, well described by the order parameter predicted by GrossPitaevskii theory. This assumption is not however completely obvious, even at zero temperature, because the system may prefer to occupy different configurations which do not necessarily correspond to the macroscopic occupation of a single-particle state. The robustness of Bose-Einstein condensation against fragmentation is ensured by two-body interactions. The simplest way to see this important feature is to consider a uniform gas confined in a box of volume $V$ and to compare the energy of the two following configurations: the first (full Bose-Einstein condensation) corresponds to putting all the atoms in the $p=0$ single-particle state $\phi_{0}=1 \sqrt{V}$ :
+
+$$
+|1\rangle=\frac{1}{\sqrt{N!}}\left(a_{0}^{\dagger}\right)^{N}|v a c\rangle .
+$$
+
+The second configuration (fragmented Bose-Einstein condensation) is instead obtained by assuming that $N_{0}$ atoms occupy the single-particle state $\phi_{0}$ and $N_{1}$ atoms the first excited state $\phi_{1}=\exp \left(i \mathbf{p}_{1} \cdot \mathbf{r} / \hbar\right) / \sqrt{V}$ :
+
+$$
+|2\rangle=\frac{1}{\sqrt{N_{0}!N_{1}!}}\left(a_{0}^{\dagger}\right)^{N_{0}}\left(a_{1}^{\dagger}\right)^{N_{1}}|v a c\rangle,
+$$
+
+with $N_{1}+N_{2}=N$. If one ignores the kinetic energy term, which is negligibly small in the macroscopic limit since $p \propto 1 / V^{1 / 3}$, the energy of the many-body states $|1\rangle$ and $|2\rangle$ is given by the average value of the interaction Hamiltonian $H_{\text {int }}= (g / 2) \int d \mathbf{r} \hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}(\mathbf{r}) \hat{\Psi}(\mathbf{r})$. Using the representation $\hat{\Psi}(\mathbf{r})=\phi_{0}(\mathbf{r}) \hat{a}_{0}+\phi_{1}(\mathbf{r}) \hat{a}_{1}$ for the field operator it is then useful to calculate the energy difference $\Delta E=E_{2}-E_{1}$ between the two configurations. One finds:
+
+$$
+\Delta E=g N_{0} N_{1} \int d \mathbf{r}\left|\phi_{0}\right|^{2}\left|\phi_{1}\right|^{2}
+$$
+
+The energy difference (15.3) is macroscopically large because the two wave functions $\phi_{0}$ and $\phi_{1}$ fully overlap in space, showing that interactions play against BEC fragmentation if the coupling constant $g$ is positive. The opposite happens if $g$ is negative. This behaviour is the consequence of exchange effects which are active in the fragmented configuration (Nozières, 1995).
+
+As discussed in Chapter 2, an important consequence of Bose-Einstein condensation is the occurrence of long-range order. Actually, full BEC implies that the one-body density of the ground state can be written as
+
+$$
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\Psi^{*}(\mathbf{r}) \Psi\left(\mathbf{r}^{\prime}\right)=\sqrt{n(\mathbf{r})} \sqrt{n\left(\mathbf{r}^{\prime}\right)} .
+$$
+
+The distance $s=\left|\mathbf{r}-\mathbf{r}^{\prime}\right|$ at which the one-body density becomes negligible is called the coherence length. Equation (15.4) shows that the coherence length of a BoseEinstein condensate is of the order of the size of the sample. Checking this behaviour experimentally is a question of high relevance, which touches the conceptual basis of Bose-Einstein condensation. Notice that experiments based on the imaging of single
+condensates measure the diagonal density $n(\mathbf{r})$ and consequently do not provide any information on long-range effects. Information on the behaviour of the off-diagonal one-body density matrix is available from interferometry experiments as well as from the measurement of the momentum distribution.
+
+An important experiment in this direction is the analogue of the double-slit experiment (Bloch et al., 2000). The double slit for the trapped atoms is created using a radio wave field with two frequency components acting on a single condensate trapped by a magnetic field. This generates two slits located at different heights from which atoms escape and propagate downwards as a result of gravity. The correlation function is then revealed by measuring the interference patterns generated by two propagating matter waves. The initial phase of each wave is fixed by the value of the field operator $\hat{\Psi}$ at the position $z= \pm d / 2$ of each slit so that the visibility of the interference patterns will be proportional to the average value $\left\langle\hat{\Psi}^{\dagger}(z+d / 2) \hat{\Psi}(z-d / 2)\right\rangle$, i.e. to the one-body density matrix $n^{(1)}(z+d / 2, z-d / 2)$. One can define the visibility factor according to
+
+$$
+V=\frac{n^{(1)}(z+d / 2, z-d / 2)}{n(z)},
+$$
+
+where, in order to ensure that the diagonal density is uniform in the region between the two slits, we have assumed that the distance $d$ is much smaller than the size of the condensate in the $z$ th direction.
+
+The double-slit experiment is well suited to exploring the long-range behaviour of the system as a function of the distance $d$, which can be varied by changing the frequency components of the radio wave field, as well as of the temperature. Figure 15.1 shows that for temperatures larger than the critical temperature for BEC (white circles and squares) the visibility tends to zero within distances which turn out to be slightly higher than the thermal wavelength $\lambda_{T}=\sqrt{2 \pi \hbar^{2} / m k_{B} T}$. This distance is much smaller than the axial size of the sample, since $\lambda_{T} / R_{z} \simeq \sqrt{\hbar \omega_{z} / k_{B} T}$. When the temperature is smaller than $T_{c}$ the correlation function exhibits an important change of behaviour approaching a constant value. It eventually tends to zero at distances of the order of the size of the condensate. These results clearly point out the effects of long-range order associated with the Bose-Einstein condensed component below $T_{c}$.
+
+The off-diagonal behaviour of the one-body density of the condensate can also be explored by measuring the dynamic structure factor $S(\mathbf{q}, \omega)$ in the impulse regime (7.34) through two-photon Bragg scattering experiments. In fact, starting from eqn (7.34) and using the relationship (2.5) between $n(\mathbf{p})$ and $n^{(1)}\left(\mathbf{r}_{1}, \mathbf{r}_{2}\right)$, one can derive the useful relationship
+
+$$
+n^{(1)}(\mathbf{s})=\int d \mathbf{r} n^{(1)}\left(\mathbf{r}-\frac{\mathbf{s}}{2}, \mathbf{r}+\frac{\mathbf{s}}{2}\right)=\hbar \int d \omega S(\mathbf{q}, \omega) \exp \left[-i \frac{m s_{z}}{\hbar q}\left(\omega-\omega_{r}\right)\right]
+$$
+
+for the off-diagonal one-body density, where $\mathbf{s}$ and $\mathbf{q}$ are vectors oriented along the $z$-direction and $\omega_{r}=\hbar q^{2} / 2 m$ is the free recoil frequency. Result (15.6) is exact if one works at sufficiently large momentum transfers $\hbar q$ where the dynamic structure factor is correctly approximated by the impulse approximation. In this limit the measured
+
+![Figure 15.1 Spatial coherence of a trapped Bose gas as a function of slit separation for temperature above (black crosses and circles) and below (white circles and squares) the transition temperature. For temperatures above $T_{c}$ coherence disappears for distances much smaller than the size of the sample. (The number of atoms in the trap was reduced to prepare a thermal gas at a temperature of 290 nK .) From Bloch et al. (2000). Reprinted by permission from Nature, 403, 168; © 2000, Macmillan Publishers Ltd.](figures/15_chapter_figure_01.jpg){#fig-15-01 fig-cap-location="margin"}
+
+signal $S(q, \omega)$ can consequently be used to infer about the existence of long-range order in the sample. A peculiarity of the dynamic structure factor in dilute Bose gases is that the contributions of the condensate and of the thermal component are well separated, reflecting the different behaviour of the two components in momentum space, as already discussed in Section 10.3. In particular, the width of the condensate and of the thermal contributions to the dynamic structure factor scale, respectively, like $q / R_{z}$ and $q / \lambda_{T}$. According to (15.6), the narrower the signal $S(q, \omega)$ around the free recoil frequency $\omega$, the weaker the decay of $n^{(1)}(s)$ at large distances. For example, if one chooses the Gaussian parameterization $S(\mathbf{q}, \omega) \propto \exp \left[-\left(\omega-\omega_{r}\right)^{2} / 2 \Delta^{2}\right]$, one obtains the result
+
+$$
+n^{(1)}\left(0,0, s_{z}\right)=N \exp \left(-\frac{s_{z}^{2}}{2 \chi^{2}}\right)
+$$
+
+the quantity $\chi=\hbar q / \Delta m$ playing the role of a coherence length. The above parameterization for the one-body density matrix is exact in the classical regime $T \gg T_{c}$, where $\chi=\lambda_{T} / \sqrt{2 \pi}$ as well as for an ideal Bose gas trapped by a harmonic potential at zero temperature, where $\chi=\sqrt{2} a_{z}$. It also provides an excellent approximation for a trapped Bose-Einstein condensate in the Thomas-Fermi regime, where one finds $\chi=R_{z} \sqrt{3 / 8}$ (see eqn (12.75)). The fact that the coherence length is of the order of the size of the condensate reveals that in these systems the Heisenberg inequality $R_{z} \Delta P_{z} \geq \hbar / 2$ is close to an identity. The dynamic structure factor has been measured
+at high momentum transfer by Stenger et al. (1999), confirming that the width of $S(\mathbf{q}, \omega)$ in these trapped Bose-Einstein condensates is Heisenberg-uncertainty limited by their finite size. The Heisenberg-limited momentum spread was also recently confirmed experimentally in a uniform interacting BEC (Gotlibovych et al., 2014).
+
+### 15.2 Interference between two condensates
+
+The simplest example of interference is provided by two initially separated condensates which, after releasing the confining traps, expand and eventually overlap. This experiment was first performed at MIT (Andrews et al., 1997b), providing a spectacular evidence for the coherent behaviour of these systems. In this experiment the two condensates were obtained by cutting a cigar-shaped atomic cloud into two separated parts with a laser beam. Clean fringes were observed in the overlapping region (see Figure 15.2) after expansion. A simple description of these fringes can be obtained by assuming that each condensate expands in an independent way. The time evolution of the phase $S$ of each condensate is then easily calculated and for large times is described by the asymptotic law (see Section 12.7)
+
+$$
+S(\mathbf{r}, t) \rightarrow \frac{1}{2} \frac{m r^{2}}{\hbar t}
+$$
+
+![Figure 15.2 Interference fringes observed by imaging two Bose-Einstein condensed atomic clouds which overlap after expansion. From Andrews et al. (1997b). Reprinted by permission from Science, 275, 637; © 1997, American Association for the Advancement of Science.](figures/15_chapter_figure_02.jpg){#fig-15-02 fig-cap-location="margin"}
+
+This result is independent of the initial form of the confining potential and simply reflects the classical nature of the velocity field $\mathbf{v}=(\hbar / m) \nabla S=\mathbf{r} / t$ for large times. Let us now assume that, at $t=0$, the order parameter is described by the linear combination
+
+$$
+\Psi(\mathbf{r})=\Psi_{a}(\mathbf{r})+e^{i \Phi} \Psi_{b}(\mathbf{r}),
+$$
+
+where $\Psi_{a}$ and $\Psi_{b}$ are the initial wave functions of the two condensates (hereafter called $a$ and $b)$ which are assumed to be real and separated in space:
+
+$$
+\Psi_{a}^{*}(\mathbf{r}) \Psi_{b}(\mathbf{r}) \simeq 0
+$$
+
+everywhere. Actually, the initial overlap between the two wave functions is not exactly zero, but is exponentially small if the distance $d$ between the condensates is large enough. The value of $\Phi$ fixes the relative phase of the two condensates at the initial time $t=0$. For large times the relative phase between the two condensates approaches the value $\Phi+S(x, y, z+d / 2)-S(x, y, z-d / 2)=(m d / \hbar t) z+\Phi$, where we have assumed that the condensates are aligned along the $z$-axis. When the two condensates overlap the total density $n=|\Psi|^{2}$ exhibits modulations of the form
+
+$$
+n(\mathbf{r}, t)=n_{a}(\mathbf{r}, t)+n_{b}(\mathbf{r}, t)+2 \sqrt{n_{a}(\mathbf{r}, t) n_{b}(\mathbf{r}, t)} \cos \left(\frac{m d}{\hbar t} z+\Phi\right),
+$$
+
+characterized by straight line fringes, orthogonal to the $z$ th axis. In eqn (15.11) $n_{a, b}(\mathbf{r}, t)=\left|\Psi_{a, b}(\mathbf{r}, t)\right|^{2}$ are the densities of the two expanding clouds. The spacing between two consecutive fringes is given by the simple expression
+
+$$
+\lambda=\frac{h t}{m d},
+$$
+
+while their position is fixed by the initial value of the relative phase. Notice that the amplitude of the crossed term in eqn (15.11) becomes comparable to the other terms for large times due to the spreading of the two wave functions $\Psi_{a, b}$. Using the spacing between the centres of the two initial condensates as an estimate of the distance $d$, one gets fringe periods in reasonable agreement with the patterns observed in the MIT experiment. Typical values are $t \simeq 40 m s, d \simeq 40 \mu m$, and $\lambda \simeq 20 \mu m$. The geometry used in this experiment was not, however, the most suitable to apply the simple model described above since the initial separation between the condensates was too small to ignore interaction effects between the overlapping clouds during the expansion. For a more quantitative analysis of this experiment it is consequently necessary to carry out a full numerical solution of the time-dependent Gross-Pitaevskii equation (Röhrl et al., 1997). These calculations are in remarkable agreement with experiments (see Figure 15.3). A better geometry to emphasize the effects of interference would be obtained by working with two parallel discs rather than with two aligned cigars. In this case the two condensates can be put very close each other, with the consequent increase of $\lambda$.
+
+![Figure 15.3 Density pattern $P(z)$ for the interference of two expanding and overlapping condensates. (a) Theory by Röhrl et al. (1997) based on the solution of the time-dependent GP equation. (b) Experimental data by Andrews et al. (1997b). (c) Theory including the effect of finite experimental resolution. Reprinted with permission from Physical Review Letters, 78, 4143; © 1997, American Physical Society.](figures/15_chapter_figure_03.jpg){#fig-15-03 fig-cap-location="margin"}
+
+If the condensates contain a vortex line the interference patterns exhibit interesting topological structures since the evolutions of the phase due to the expansion add in a non trivial way to the initial phase of the vortex (Tempere and Devreese, 1998; Bolda and Walls, 1998). For example, if the condensate $b$ contains a vortex its order parameter, at $t=0$, has the form $\Psi_{b}=\left|\Psi_{b}\right| e^{i \varphi_{v}}$, where $\varphi_{v}$ is the azimuth angle (see eqn (14.29)). After expansion the two condensates overlap and the density profile will have the same structure (15.11) with the replacement
+
+$$
+\cos \left(\frac{m d}{\hbar t} z+\Phi\right) \rightarrow \cos \left(\frac{m d}{\hbar t} z+\Phi+\varphi_{v}\right) .
+$$
+
+The corresponding structure of fringes exhibits dislocation patterns (see Figure 15.4) which have been observed experimentally by Inouye et al. (2001), and Chevy et al. (2001).
+
+The above discussion on interference raises the relevant question of what the shape of the measured profile would be if the condensates, instead of being initially in the coherent configuration (15.9), were independent with an undetermined value of the relative phase. It is useful to describe the problem employing the Fock representation
+
+![Figure 15.4 Calculated interference patterns produced by two overlapping condensates in the presence of a vortical line. The dislocation of the interference fringes is clearly visible. From Bolda and Walls (1998). Reprinted with permission from Physical Review Letters, 81, 5477; © 1998, American Physical Society.](figures/15_chapter_figure_04.jpg){#fig-15-04 fig-cap-location="margin"}
+
+of the many-body wave function. In first approximation, the independent configuration is described by the choice
+
+$$
+|F\rangle=\frac{1}{\sqrt{N_{a}!N_{b}!}}\left(a^{\dagger}\right)^{N_{a}}\left(b^{\dagger}\right)^{N_{b}}|v a c\rangle,
+$$
+
+hereafter called Fock state, where $\hat{a}^{\dagger}$ and $\hat{b}^{\dagger}$ are the creation operators relative to the single-particle states $\phi_{a}=\Psi_{a} / \sqrt{N_{a}}$ and $\phi_{b}=\Psi_{b} / \sqrt{N_{b}}$, respectively, and $|v a c\rangle$ is the state vacuum of particles. The single-particle wave functions $\phi_{a}$ and $\phi_{b}$ are normalized to unity and are orthogonal at $t=0$ due to the condition (15.10). The Fock configuration was already employed in Section 15.1 to investigate the effects of two-body interactions on the possible occurrence of Bose-Einstein fragmentation. Notice, however, that in that case the two wave functions were fully overlapping.
+
+It is worth noticing that the Fock state (15.14) is an exact eigenstate of the number operators $\hat{N}_{a}=\hat{a}^{\dagger} \hat{a}$ and $\hat{N}_{b}=\hat{b}^{\dagger} \hat{b}$. It actually corresponds to a configuration with fragmented Bose-Einstein condensation. The Fock state (15.14) should be compared with the 'coherent' configuration
+
+$$
+|\Phi\rangle=\frac{1}{\sqrt{N!2^{N}}}\left(a^{\dagger}+e^{-i \Phi} b^{\dagger}\right)^{N}|v a c\rangle,
+$$
+
+which is instead obtained by putting all the $N$ atoms in the same single-particle state $\left(\phi_{a}+e^{i \Phi} \phi_{b}\right) / \sqrt{2}$. The average value of the operators $\hat{N}_{a, b}$ on the state (15.15) is equal to $N / 2$. However, in contrast to (15.14), this state is not an eigenstate of $\hat{N}_{a, b}$. Actually, by applying the binomial expansion to the operator $\left(a^{\dagger}+e^{-i \Phi} b^{\dagger}\right)^{N}$ one finds that the coherent configuration corresponds to a linear combination of Fock states with different values of $N_{a}$ and $N_{b}$
+
+$$
+|\Phi\rangle=e^{-i N \Phi / 2} \sum_{k} C(k) e^{i k \Phi}|k\rangle,
+$$
+
+where we have introduced the parameter $k=\left(N_{a}-N_{b}\right) / 2$ to label the Fock state with $N_{a}=N / 2+k$ and $N_{b}=N / 2-k$ and the coefficients
+
+$$
+C(k)=\frac{\sqrt{N!}}{\sqrt{2^{N}(N / 2+k)!(N / 2-k)!}}
+$$
+
+Using the Stirling formula for the factorial one can approximate $C(k) \propto \exp \left(-k^{2} / N\right)$, yielding the result
+
+$$
+\langle\Phi|\left(\hat{N}_{a}-\hat{N}_{b}\right)^{2}|\Phi\rangle-\left(\langle\Phi|\left(\hat{N}_{a}-\hat{N}_{b}\right)|\Phi\rangle\right)^{2}=N
+$$
+
+for the fluctuations of the relative number of particles in the two wells. Notice that coherent states (15.15) with different values of the phase are not exactly orthogonal, except in the large $N$ limit.
+
+Let us now discuss the problem of the measurement of the relative phase between condensates which overlap after expansion, and let us assume that initially the system is described by the Fock configuration (15.14) with $N_{a}=N_{b}=N / 2$. If one neglects the interaction between the two condensates, the Fock structure of the many-body wave function is preserved during the expansion until the measurement process takes place. Since the Fock state (15.14) can be written as a combination of the coherent states (15.15) according to
+
+$$
+|F\rangle=\frac{1}{2 \pi} \int_{-\pi}^{+\pi}|\Phi\rangle d \Phi
+$$
+
+the measurement of the interference fringes, which gives access to the value of $\Phi$, corresponds to a typical problem of reduction of the wave packet (Anderson, 1986). According to the general rules of quantum mechanics the measurement will provide a value of $\Phi$ ranging from $-\pi$ to $+\pi$ with equal probability and the system, after measurement, will be projected into the corresponding coherent configuration (15.15). Each measurement of the interference patterns obtained starting from the initial state (15.14) will then provide a density profile of the form (15.11). However, the relative phase $\Phi$ will be different in different measurements and the average value, obtained through several repetitions of the experiment, will give the incoherent sum
+
+$$
+\langle n(\mathbf{r}, t)\rangle_{F}=\left|\Psi_{a}(\mathbf{r}, t)\right|^{2}+\left|\Psi_{b}(\mathbf{r}, t)\right|^{2}
+$$
+
+The situation differs if instead the initial configuration corresponds to a coherent state of the form (15.15) with a given value of $\Phi$. In this case the value of the phase will always be the same in each repetition of the experiment.
+
+In order to observe interference effects in the density profile it is crucial that the two condensates $\Psi_{a}$ and $\Psi_{b}$ overlap in space, otherwise the third term in the right-hand side of eqn (15.11) would be identically zero. This does not mean, however, that the effects of coherence cannot also be observed if the condensates are separated in space. In this case the good observable to consider is not the density, but the momentum distribution, a quantity which naturally emphasizes the effects of non locality and
+long-range order. Let us consider the simplest case in which the external potential confines the two condensates in a symmetric way and the order parameters can be obtained by the simple translation: $\Psi_{a}(\mathbf{r})=\Psi_{b}(\mathbf{r}+\mathbf{d})$. This condition is not difficult to achieve if the distance between the two condensates is large enough and implies that, in momentum space, the order parameters are simply related by the equation
+
+$$
+\Psi_{a}(\mathbf{p})=e^{-i p_{z} d / \hbar} \Psi_{b}(\mathbf{p}),
+$$
+
+where $\Psi(\mathbf{p})=(2 \pi \hbar)^{-3 / 2} \int d \mathbf{r} e^{-i \mathbf{p} \cdot \mathbf{r} / \hbar} \Psi(\mathbf{r})$. Equation (15.21) explicitly shows that, despite the fact that $\Psi_{a}$ and $\Psi_{b}$ are fully separated in coordinate space, their overlap in momentum space is complete, giving rise to visible interference effects in the momentum distribution. In fact, using eqn (15.21), one immediately finds that the momentum distribution of the coherent configuration is given by
+
+$$
+n(\mathbf{p})=|\Psi(\mathbf{p})|^{2}=2\left[1+\cos \left(\frac{p_{z} d}{\hbar}+\Phi\right)\right] n_{a}(\mathbf{p}),
+$$
+
+where $n_{a}(\mathbf{p})=n_{b}(\mathbf{p})$ is the momentum distribution of each condensate. If one instead calculates the average momentum distributions using the Fock state (15.14), one finds the incoherent result
+
+$$
+\langle n(\mathbf{p})\rangle_{F}=n_{a}(\mathbf{p})+n_{b}(\mathbf{p})=2 n_{a}(\mathbf{p}) .
+$$
+
+The fringe structure exhibited by the momentum distribution (15.22) reflects the occurrence of an interesting behaviour in the one-body density matrix. By using relationship (2.5) and the Gaussian approximation (15.7) for the one-body density matrix of each condensate, one finds the result (we choose $\Phi=0$ for simplicity)
+
+$$
+n^{(1)}\left(0,0, s_{z}\right)=N\left[e^{-s_{z}^{2} / 2 \chi^{2}}+\frac{1}{2}\left(e^{-(s+d)_{z}^{2} / 2 \chi^{2}}+e^{-(s-d)_{z}^{2} / 2 \chi^{2}}\right)\right],
+$$
+
+which explicitly shows that long-range order, which for a single condensate is characterized by the coherence length $\chi \sim R_{z}$, now extends up to larger values of the order of relative distance between the two condensates (see Figure 15.5).
+
+Measuring the momentum distribution is achievable, either by setting the scattering length equal to zero (profiting from the presence of a Feshbach resonance) just before the expansion, or using two-photon Bragg spectroscopy (see Section 12.8). The quantity actually measured in the latter case is the number of scattered atoms as a function of the energy transferred by the photon to the sample. This gives access to the dynamic structure factor, which can be related to $n(\mathbf{p})$ if one works in the impulse approximation (IA) regime, where one can write
+
+$$
+S(\mathbf{q}, \omega)=\frac{m}{q} \int n\left(p_{x}, p_{y}, Y\right) d p_{y} d p_{z}
+$$
+
+Here $Y=(m / q)\left(\hbar \omega-q^{2} / 2 m\right)$ and $\hbar q$ and $\hbar \omega$ are, respectively, the momentum and energy transferred by the photon to the condensate in each scattering event. The IA
+
+![Figure 15.5 Off-diagonal one-body density matrix in arbitrary units for two separated condensates with relative phase $\Phi=0$. The width of each peak is fixed by the size of each condensate. Coherence extends up to the distance $d$ between the two condensates.](figures/15_chapter_figure_05.jpg){#fig-15-05 fig-cap-location="margin"}
+
+regime holds for high values of momentum transfer. Inserting result (15.22) for the momentum distribution into eqn (15.25) one finds the simple factorization (Pitaevskii and Stringari, 1999)
+
+$$
+S(\mathbf{q}, \omega)=2\left[1+\cos \left(\frac{d Y}{\hbar}+\Phi\right)\right] S_{a}(\mathbf{q}, \omega),
+$$
+
+characterized by frequency fringes with period $\Delta \omega=\frac{h q}{m d}$. In eqn (15.26) $S_{a}(q, \omega)= S_{b}(q, \omega)$ is the value of the dynamic structure factor of each condensate. An advantage of interference measurements in momentum space is that they are not destructive. In fact, the Bragg scattered atoms which provide the measured signal are very energetic and can be detected without releasing the confining traps.
+
+The phase difference between two condensates was measured by Saba et al. (2005). In this experiment an optical double-well trap was created by a laser beam, splitting the condensate into two parts. A difference between the chemical potentials of the two condensates was then produced with magnetic field gradients, causing the time evolution of the phase difference according to (see eqn (6.18))
+
+$$
+\Phi=\Phi_{0}+\left(\mu_{2}-\mu_{1}\right) t / \hbar .
+$$
+
+Two laser beams of opposite directions and frequency difference matched to the recoil energy $\hbar \omega=q^{2} / 2 m$, corresponding to $Y=0$ in eqn (15.26), were then applied to the condensates. For each scattered atom a photon was transferred from one beam to another and the intensity of scattering was determined in a continuous way by measuring the intensity of one of the two laser beams. In these experimental conditions
+the intensity of the signal is proportional to ( $1+\cos (\Phi)$ ) and consequently oscillates with the frequency $\left(\mu_{2}-\mu_{1}\right) / \hbar$ according to
+
+$$
+S(\mathbf{q}, \omega) \propto\left[1+\cos \left(\Phi_{0}+\frac{\left(\mu_{2}-\mu_{1}\right)}{\hbar} t\right)\right],
+$$
+
+allowing, in particular, for the measurement of the initial phase difference $\Phi_{0}$. It is worth noticing that the interference signal takes place because the wave functions of the atoms outcoupled from the two condensates overlap in space.
+
+If the two condensates are initially independent, i. e. if they stay in the Fock state (15.14), the measurement would give a definite value of the phase difference. However, in different realizations of the experiments these values are randomly distributed. Once measured, the phase difference evolves in time according to eqn (15.27).
+
+A further important demonstration of the coherent nature of Bose-Einstein condensates is the four-wave mixing experiment, where three different de Broglie waves with atomic energies $\epsilon_{1}, \epsilon_{2}$, and $\epsilon_{3}$ and momenta $\mathbf{p}_{1}, \mathbf{p}_{2}$, and $\mathbf{p}_{3}$ overlap to produce
+
+![Figure 15.6 Results of four-wave mixing of atomic de Broglie waves. Each peak represents atoms with different momenta observed after a period of free flight, which allows the different components to separate. From Deng et al. (1999). Reprinted by permission from Nature, 398, 218; © 1999, Macmillan Publishers Ltd.](figures/15_chapter_figure_06.jpg){#fig-15-06 fig-cap-location="margin"}
+
+a fourth wave with energy $\epsilon_{4}=\epsilon_{1}+\epsilon_{2}-\epsilon_{3}$ and momentum $\mathbf{p}_{4}=\mathbf{p}_{1}+\mathbf{p}_{2}-\mathbf{p}_{3}$ (Deng et al., 1999). In this experiment the waves 1, 2, and 3 have been produced by two consecutive Bragg pulses generated by intersecting laser beams during the free expansion of a condensate of sodium atoms. These pulses create atoms in states $\epsilon_{2}$, $\mathbf{p}_{2}$ and $\epsilon_{3}, \mathbf{p}_{3}$. The first state is provided by the initial state with $\mathbf{p}_{1}=0$.
+
+The process of four-wave mixing is well known in nonlinear optics, where three electromagnetic waves produce the polarization of the medium which radiates the fourth wave. While in nonlinear optics the process is due to the nonlinear properties of the medium, four-wave mixing in atomic systems exists due to the interatomic force, responsible for the nonlinear term in the GP equation. Retaining the nonlinear term, namely the contribution proportional to $e^{-i \epsilon_{4} t / \hbar}$, the equation for $\Psi_{4}$ can be written as
+
+$$
+\left(i \hbar \frac{\partial}{\partial t}+\frac{\hbar^{2}}{2 m} \nabla^{2}\right) \Psi_{4}=2 g \Psi_{1} \Psi_{2} \Psi_{3}^{*}
+$$
+
+Analogous equations can be derived for $\Psi_{1}, \Psi_{2}$, and $\Psi_{3}^{*}$. These equations describe the coherent creation of the fourth wave and the amplification of the original wave $\Psi_{3}$, while the waves $\Psi_{1}$ and $\Psi_{2}$ are consequently attenuated. The different momentum components of the condensate move with different velocities and eventually separate, as illustrated in Figure 15.6.
+
+### 15.3 Double-well potential and the Josephson effect
+
+The Josephson effect is an important quantum phenomenon first discovered in superconductors and later in superfluid helium (for a general review see, for example, Barone and Paterno, 1982). It consists of a coherent flow of particles which tunnel through a barrier in the presence of a chemical potential gradient. The possibility of observing similar effects in trapped Bose-Einstein condensates represents a challenging perspective in the study of coherence phenomena in quantum gases (see, for example, Leggett, 2001). We start our investigation by developing the formalism in the framework of mean-field theory. We will see, however, that important deviations from the mean-field picture can take place under suitable conditions of great physical interest.
+
+Let us consider a gas of atoms confined by two wells separated in the $z$-direction and let us assume that the trapping potential is symmetric with respect to the centre of the barrier: $V_{\text {ext }}(x, y, z)=V_{\text {ext }}(x, y,-z)$ (see Figure 15.7). We can naturally construct an approximate solution of the Gross-Pitaevskii equation for this potential if we assume that the overlap between the two condensates is small. The first step is to find a solution describing the wave function within each well. This can be obtained by solving the Gross-Pitaevskii equation for $N_{a}$ atoms localized in the well $a$. Analogously, one can solve the same equation for $N_{b}$ atoms localized in the well $b$. The corresponding functions $\Psi_{a, b}$ can always be chosen to be real and to satisfy the normalization condition $\int \Psi_{a, b}^{2} d \mathbf{r}=N_{a, b}$. Their shape depends explicitly on the number of atoms $N_{a, b}$ because of the presence of two-body interactions in the Hamiltonian.
+
+The ground state solution of the problem containing $N=N_{a}+N_{b}$ atoms is given by the symmetric combination
+
+$$
+\Psi(\mathbf{r}, t)=\left[\Psi_{a}\left(\mathbf{r}, \frac{N}{2}\right)+\Psi_{b}\left(\mathbf{r}, \frac{N}{2}\right)\right] e^{-i \mu t / \hbar},
+$$
+
+where $N$ is the total number of atoms and $\mu$ is the chemical potential. By writing (15.30) we have explicitly used the fact that, in the region inside the barrier, where the functions $\Psi_{a}$ and $\Psi_{b}$ overlap, the system is very dilute and the GP equation reduces to a linear Schrödinger equation. Thus (15.30), within proper accuracy, is a solution of the Gross-Pitaevskii equation everywhere. The symmetric configuration corresponds to the ground state since it minimizes the kinetic energy in the overlapping region. If the overlap becomes large then the solution cannot simply be written in the form (15.30) and the ground state solution should be found by directly solving the full GP equation. Solving the Gross-Pitaevskii equation numerically can provide a practical way to determine the wave functions $\Psi_{a}$ and $\Psi_{b}$. One first calculates the lowest symmetric ( $\Psi_{g s}$ ) and antisymmetric ( $\Psi_{e x}$ ) solutions and then takes the linear combinations $\Psi_{a, b}=\left(\Psi_{g s} \pm \Psi_{e x}\right) / \sqrt{2}$. Notice that according to this prescription the wavefunctions $\Psi_{a, b}$ are automatically orthogonal. If the distance between the wells or the height of the barrier is sufficiently large the overlap between the wavefunctions $\Psi_{a, b}$ will be exponentially small.
+
+Using a similar procedure one can derive nonstationary solutions of the timedependent Gross-Pitaevskii equation describing the exchange of atoms between the two wells. These solutions can be conveniently presented in the form
+
+$$
+\Psi(\mathbf{r}, t)=\left(\Psi_{a}\left(\mathbf{r}, N_{a}\right) e^{i S_{a}}+\Psi_{b}\left(\mathbf{r}, N_{b}\right) e^{i S_{b}}\right),
+$$
+
+where $N_{a}, N_{b}$ and $S_{a}, S_{b}$ are functions of time. The total number of particles $N= N_{a}+N_{b}$ is of course a constant of motion.
+
+![Figure 15.7 Schematic picture of a double-well potential trapping two Bose-Einstein condensates.](figures/15_chapter_figure_07.jpg){#fig-15-07 fig-cap-location="margin"}
+
+An important feature exhibited by the wave function (15.31) is the occurrence of an atomic current $I=\partial N_{a} / \partial t=-\partial N_{b} / \partial t$ between the two wells if the relative phase $\Phi=S_{b}-S_{a}$ does not vanish. The current, calculated at $z=0$, takes the simple expression (Josephson, 1962)
+
+$$
+I=-I_{J} \sin \Phi
+$$
+
+with the amplitude defined by
+
+$$
+I_{J}=\frac{\hbar}{m} \int d x d y\left[\Psi_{a} \frac{\partial \Psi_{b}}{\partial z}-\Psi_{b} \frac{\partial \Psi_{a}}{\partial z}\right]_{z=0}
+$$
+
+The Josephson amplitude $I_{J}$ is a positive quantity since, inside the barrier, the function $\Psi_{b}$ increases while $\Psi_{a}$ decreases with $z$.
+
+In order to obtain the equation for the relative phase $\Phi$ we recall that the time dependence of the phase of the order parameter is in general defined by eqn (6.18), namely
+
+$$
+\hbar \frac{\partial S}{\partial t}=-\left(\frac{m}{2} v_{s}^{2}+\mu\right)
+$$
+
+Since the superfluid velocity created by the Josephson current is always small, one can neglect the term in $v_{s}^{2}$ and the equation for $\Phi$ takes the simple form
+
+$$
+\frac{\partial \Phi}{\partial t}=-\frac{1}{\hbar}\left(\mu_{b}-\mu_{a}\right),
+$$
+
+where $\mu_{a}$ and $\mu_{b}$ are the chemical potentials relative to the condensates in the two wells.
+
+In the following the deviations of $N_{a}$ and $N_{b}$ from their equilibrium value $N / 2$ will be assumed to be small, so that, by introducing the relevant variable
+
+$$
+k=\left(N_{a}-N_{b}\right) / 2,|k| \ll N,
+$$
+
+fixed by the difference between the numbers of atoms in the two wells, and expanding the chemical potentials with respect to $k$, we can rewrite eqn (15.35) as
+
+$$
+\frac{\partial \Phi}{\partial t}=\frac{E_{C}}{\hbar} k
+$$
+
+where
+
+$$
+E_{C}=2 \frac{d \mu_{a}}{d N_{a}}
+$$
+
+is the relevant interaction parameter of the problem calculated at $N_{a}=N_{b}=N / 2$. Analogously, eqn (15.32) for the current can be rewritten as
+
+$$
+\frac{\partial k}{\partial t}=-I_{J} \sin \Phi
+$$
+
+where the current amplitude (15.33) should also be calculated setting $N_{a}=N_{b}=N / 2$. The value of $E_{C}$ vanishes by definition in the noninteracting gas since in this case the chemical potential of the two condensates does not depend on $N$. Instead in the Thomas-Fermi limit the coupling constant $E_{C}$ takes the value $E_{C}=(4 / 5) \mu_{a} / N_{a} \propto N^{-3 / 5}$, which follows from the $N^{2 / 5}$ dependence of the chemical potential (see eqn (11.8)). In the Thomas-Fermi regime the value of $E_{C}$ hence decreases with $N$. The Josephson amplitude $I_{J}$ instead increases with $N$. In the Thomas-Fermi limit the amplitude $I_{J}$ can be calculated using semiclassical approaches (Dalfovo et al., 1996; Zapata et al., 1998).
+
+Equations (15.37) and (15.39) coincide with the classical equations of the pendulum. Their solutions have different forms depending on the initial conditions. If $k$ and $\Phi$ are sufficiently small, the equations can be linearized and describe a simple harmonic oscillation with frequency
+
+$$
+\omega_{p l}=\frac{\sqrt{E_{C} E_{J}}}{\hbar},
+$$
+
+also called the plasma frequency, where we have introduced the Josephson energy $E_{J}=\hbar I_{J}$. Equation (15.40) gives the frequency of the classical oscillation of the condensate between the two wells.
+
+For initial values of $|k|$ larger than $\sqrt{2 E_{J} / E_{C}}$ the solutions of the classical equations (15.37) and (15.39) instead correspond to a full rotation of the phase while the relative number of atoms is approximately constant. If $|k|$ is much larger than $\sqrt{2 E_{J} / E_{C}}$ the phase evolves according to the law $\Phi=t E_{C} k_{0} / \hbar$ and $k$ exhibits small-amplitude oscillations
+
+$$
+k=k_{0}\left(1+\frac{E_{J}}{E_{C} k_{0}^{2}} \cos \left(E_{C} k_{0} t / \hbar\right)\right)
+$$
+
+around the average value $k_{0}$. Due to the condition $|k| \ll N$ this scenario is possible only if $\sqrt{N^{2} E_{C} / E_{J}} \gg 1$.
+
+The applicability of the above results requires that the tunnelling probability through the barrier is small enough. In fact, in order to decouple the Josephson motion from the internal oscillations of the condensate, the quantities $\Phi$ and $k$ should vary slowly in time with respect the oscillator time $1 / \omega_{h o}$. Using result (15.40) for the Josephson frequency this implies the condition
+
+$$
+\sqrt{E_{J} E_{C}} \ll \hbar \omega_{h o} .
+$$
+
+Experiments with a condensate in the two-well Josephson configuration discussed above were performed by Albiez et al. (2005). These authors observed plasma oscillations at relatively small population imbalance $k$ and self-trapping with the rotation of the phase when the imbalance is larger (see Figure 15.8). The Josephson effect in a Bose-Einstein condensate was also investigated experimentally by Levy et al. (2007).
+
+![Figure 15.8 Observation of the tunnelling dynamics of two weakly linked Bose-Einstein condensates in a symmetric double-well potential as indicated in the schematics. The time evolution of the population of the left and right potential well is directly visible in the absorption images. (a) Josephson oscillations are observed when the initial population difference is chosen to be below a critical value. (b) In the case of an initial population difference greater than the critical value the population in the potential minima is nearly stationary (selftrapping). From Albiez et al. (2005). Reprinted with permission of Physical Review Letters, 95, 010402; © 2005, American Physical Society.](figures/15_chapter_figure_08.jpg){#fig-15-08 fig-cap-location="margin"}
+
+The Josephson eqns (15.37) and (15.39) can be rewritten in the useful Hamiltonian form
+
+$$
+\frac{\partial \Phi}{\partial t}=\frac{\partial H_{J}}{\partial(\hbar k)}
+$$
+
+and
+
+$$
+\frac{\partial(\hbar k)}{\partial t}=-\frac{\partial H_{J}}{\partial \Phi}
+$$
+
+respectively, which permits us to identify $\Phi$ and $\hbar k$ as the natural canonically conjugated variables of the problem. The equations of motion are governed by the Josephson Hamiltonian (see, for example, Zapata et al. 1998):
+
+$$
+H_{J}=E_{C} \frac{k^{2}}{2}-E_{J} \cos \Phi
+$$
+
+In deriving the eqn (15.39) for the current we have evaluated the Josephson amplitude by setting $N_{a}=N_{b}$ in (15.33). This is an approximation since the wave functions $\Psi_{a, b}$ depend on the number of atoms $N_{a, b}$, and an explicit dependence on $k$ should consequently emerge from the amplitude of the Josephson current. By writing the order parameters in the form $\Psi_{a, b}=\sqrt{N_{a, b}} \phi_{a, b}$, with $\phi_{a, b}$ normalized to unity, one finds that the Josephson energy $E_{J}=\hbar I_{J}$ will exhibit an additional dependence on the relative number $k=\left(N_{a}-N_{b}\right) / 2$ according to
+
+$$
+E_{J}=\frac{\delta_{J}}{2} \sqrt{N^{2}-4 k^{2}}
+$$
+
+where we have used $\sqrt{N_{a} N_{b}}=\sqrt{N^{2}-4 k^{2}} / 2$ and we have defined
+
+$$
+\delta_{J}=\frac{\hbar^{2}}{m} \int d x d y\left[\phi_{a} \frac{\partial \phi_{b}}{\partial z}-\phi_{b} \frac{\partial \phi_{a}}{\partial z}\right]_{z=0}
+$$
+
+In the limit of an almost ideal gas ( $E_{C} \rightarrow 0$ ), eqn (15.46) exploits the whole dependence of $E_{J}$ on $N_{a, b}$. In fact, in this case the value of $\delta_{J}$ is independent of $N_{a, b}$ since the wave functions $\phi_{a, b}$ are completely determined by the external potential. In this limit the quantity $\delta_{J}$ coincides with the energy level splitting in the double well due to the tunnelling through the barrier (see eqn (15.86) below). The energy of the system, apart from a constant term, is then finally given by
+
+$$
+H_{J}=E_{C} \frac{k^{2}}{2}-\frac{\delta_{J}}{2} \sqrt{N^{2}-4 k^{2}} \cos \Phi
+$$
+
+The correction in $k^{2}$ contained in (15.48) becomes crucial if the parameter $E_{C}$ is smaller than $\delta_{J} / N$. In fact, in this limit it provides the main $k$ dependence of the Hamiltonian. The dynamic behaviour of two trapped Bose-Einstein condensates, based on the Hamiltonian (15.48), has been investigated by Smerzi et al. (1997) and Raghavan et al. (1999).
+
+In the limit of small oscillations around equilibrium ( $\Phi=0, k=0$ ) the Hamiltonian (15.48) takes the form
+
+$$
+H_{J}=-\frac{N \delta_{J}}{2}+\frac{N \delta_{J}}{4} \Phi^{2}+\left(2 \frac{\delta_{J}}{N}+E_{C}\right) \frac{k^{2}}{2}
+$$
+
+giving rise to Josephson oscillations with frequency
+
+$$
+\omega_{J}=\frac{1}{\hbar} \sqrt{\delta_{J}\left(\delta_{J}+\frac{N E_{C}}{2}\right)}
+$$
+
+If $\delta_{J} \ll N E_{C}$ (hereafter called Josephson regime) one recovers the plasma frequency (15.40). In the opposite limit (hereafter called Rabi regime) $\delta_{J} \gg N E_{C} \omega_{J}$ instead coincides with the Rabi frequency $\delta_{J} / \hbar$.
+
+The system described by the Hamiltonian (15.48) exhibits different scenarios that can be explored by writing the equations of motion (15.43) and (15.44) in the form (Smerzi et al., 1997 and Raghavan et al., 1999)
+
+$$
+\frac{\hbar}{\delta_{J}} \dot{z}(t)=-\sqrt{1-z^{2}(t)} \sin \Phi
+$$
+
+and
+
+$$
+\frac{\hbar}{\delta_{J}} \dot{\Phi}(t)=\Lambda z(t)+\frac{z(t)}{\sqrt{1-z^{2}(t)}} \cos \Phi
+$$
+
+where $z=2 k / N$ and $\Lambda=N E_{C} / 2 \delta_{J}$. If $\Lambda<1$, the system has two equilibrium solutions at $k=0$ and $\Phi=0, \pi$. The resulting phase trajectories in the $k-\Phi$ plane are closed lines around these two points, corresponding to periodic oscillations, and are separated by a separatrix. If $1<\Lambda<2$, there are instead three equilibrium solutions: one at $\Phi=0, k=0$ and two at $\Phi=\pi, k= \pm(N / 2) \sqrt{1-\left(1 / \Lambda^{2}\right)}$. Finally, if $\Lambda>2$, there is one stable solution at $\Phi=0, k=0$. The closed trajectories around this point are separated by a separatrix from the rotating phase trajectories at large $|k|$ (self-trapping solutions).
+
+The three regimes discussed above were experimentally observed by Zibold et al. (2010). These authors actually considered condensates which are not spatially separated, but occupy different internal hyperfine states. The corresponding oscillations, giving rise to the so-called internal Josephson effect, will be discussed in Section 21.3.
+
+### 15.4 Quantization of the Josephson equations
+
+The equations for the Josephson dynamics derived in the previous section correspond to the classical description of the oscillations of a Bose gas developed in Sections 5.6 and 12.2 in the framework of Gross-Pitaevskii theory. In dilute gases the quantization of the classical oscillations usually gives rise to small corrections, like the quantum
+depletion of the condensate, which do not change the behaviour of the system in a significant way.
+
+In this section we will show that the effects associated with the quantization of the Josephson equations can instead result in qualitatively new phenomena due to the fluctuations of the phase originating from the overlapping region. These fluctuations become increasingly large as the overlap between the two wave functions is reduced and eventually destroy the coherence of the ground state. This should be contrasted with the opposite behaviour taking place in the presence of a strong overlap where BEC is reinforced by the presence of repulsive forces (see Section 15.1).
+
+In order to quantize the classical equations (15.43)-(15.45) one has to replace the conjugated variables $\Phi$ and $\hbar k$ with operators satisfying the commutation relation $[\hat{\Phi}, \hbar \hat{k}]=i \hbar$. Hence one has
+
+$$
+[\hat{\Phi}, \hat{k}]=i .
+$$
+
+It is often convenient to work in the ' $\Phi$ representation', where
+
+$$
+\hat{k}=-i \frac{\partial}{\partial \Phi}
+$$
+
+so that our system can be described by the Hamiltonian
+
+$$
+\hat{H}_{J}=-\frac{E_{C}}{2} \frac{\partial^{2}}{\partial \Phi^{2}}-E_{J} \cos \Phi
+$$
+
+acting in the space of the periodical functions of $\Phi$ with period $2 \pi$. Alternatively, one can use the ' $k$ representation', where the phase can be written as
+
+$$
+\hat{\Phi}=i \frac{\partial}{\partial k}
+$$
+
+One should not forget that the quantization procedure presented above is approximate. In fact, the eigenvalues of the operator $\hat{k}$ are all the integer numbers but, by construction, these values should always satisfy the condition $|k| \leq N / 2$. This implies that the Hamiltonian (15.55) describes in a correct way only states with values of $|k|$ significantly smaller than $N$. Furthermore, the use of the Hamiltonian (15.55) is justified only if the condition $\delta_{J} \ll N E_{C}$ is satisfied (see the discussion at the end of the previous section).
+
+Because of the periodicity constraint, the uncertainty relation obeyed by the fluctuations of the observables $\hat{\Phi}$ ad $\hat{k}$ takes the form (for sake of simplicity in the following we will omit the 'hat' in these operators)
+
+$$
+\left\langle\Delta k^{2}\right\rangle\left\langle\Delta \sin ^{2}\left(\Phi-\Phi_{0}\right)\right\rangle \geq\left\langle\cos \left(\Phi-\Phi_{0}\right)\right\rangle^{2} / 4
+$$
+
+holding for any value of the phase $\Phi_{0}$, and where
+
+$$
+\left\langle\Delta A^{2}\right\rangle=\left\langle A^{2}\right\rangle-\langle A\rangle^{2}
+$$
+
+is the usual variance of the observable $A$. The inequality (15.57) has the same form as the uncertainty relation holding for the angular momentum and angle operators (Carruthers and Nieto, 1968).
+
+Only if the value of the phase is localized around $\Phi=\Phi_{0}$ will the uncertainty relation (15.57) reduce to the usual form $\left\langle\Delta k^{2}\right\rangle\left\langle\Delta \Phi^{2}\right\rangle \geq 1 / 4$. The quantity
+
+$$
+\alpha=\left\langle\cos \left(\Phi-\Phi_{0}\right)\right\rangle
+$$
+
+characterizing the right-hand side of eqn (15.57) has an important physical meaning. It provides the degree of phase coherence of the configuration and will be called the coherence factor. If the value of the phase is localized around $\Phi_{0}$, then the value of $\alpha$ is close to unity (full coherence). In this case one can expand eqn (15.59) and calculate the quadratic fluctuations of the phase as
+
+$$
+\left\langle\Delta \Phi^{2}\right\rangle=2(1-\alpha)
+$$
+
+If instead the phase is delocalized and all its values are equally probable, then the value of $\alpha$ is zero (absence of coherence). The coherence factor $\alpha$ is directly related to the visibility of fringes in the interference patterns. This is best illustrated by the behaviour of the momentum distribution of two separate condensates. In the presence of coherence, corresponding to small fluctuations of the phase, the value of $n(\mathbf{p})$ exhibits clear interference fringes, as shown by eqn (15.22). If instead the relative phase exhibits fluctuations then the 'average' behaviour of the interference patterns will exhibit a reduced visibility according to the equation
+
+$$
+\langle n(\mathbf{p})\rangle=2\left[1+V \cos \left(\frac{p_{z} d}{\hbar}+\Phi_{0}\right)\right] n_{a}(\mathbf{p})
+$$
+
+where $n_{a}(\mathbf{p})=n_{b}(\mathbf{p})$ is the momentum distribution corresponding to each separate condensate, $V$ is the visibility factor ( $V \leq 1$ ), and the average is taken over several repetitions of the experiment. Simple considerations permit us to relate the parameter $V$ to the coherence factor $\alpha$. In fact, if in a single run of the experiment one measures the momentum distribution (15.22) with a given value of $\Phi$, the average value of $n(\mathbf{p})$ can be written in the form
+
+$$
+\begin{aligned}
+\langle n(\mathbf{p})\rangle=2[1 & +\left\langle\cos \left(\Phi-\Phi_{0}\right)\right\rangle \cos \left(\frac{p_{z} d}{\hbar}+\Phi_{0}\right) \\
+& \left.-\left\langle\sin \left(\Phi-\Phi_{0}\right)\right\rangle \sin \left(\frac{p_{z} d}{\hbar}+\Phi_{0}\right)\right] n_{a}(\mathbf{p}) .
+\end{aligned}
+$$
+
+By using the condition $\left\langle\sin \left(\Phi-\Phi_{0}\right)\right\rangle=0$ as a criterion to define the phase $\Phi_{0}$, we find that the visibility $V$ coincides with the coherence factor (15.59).
+
+In the classical limit the energy (15.45) is minimized by setting $\Phi=k=0$. The use of the quantum Hamiltonian (15.55) results in the occurrence of fluctuations which can significantly modify the classical behaviour. These fluctuations depend on the combination $E_{C} / E_{J}$ of the parameters of the Josephson Hamiltonian (15.55). It is useful to
+recall that the ratio $E_{C} / E_{J}$ becomes increasingly large when the height of the barrier increases or the number of atoms decreases.
+
+Let us first consider the case of strong tunnelling:
+
+$$
+\frac{E_{C}}{E_{J}} \ll 1
+$$
+
+In this case the system undergoes small oscillations around the equilibrium value $\Phi=0$ and consequently one can expand the Hamiltonian as
+
+$$
+\hat{H}_{J}=-\frac{E_{C}}{2} \frac{\partial^{2}}{\partial \Phi^{2}}+\frac{E_{J} \Phi^{2}}{2}-E_{J}
+$$
+
+This corresponds to a traditional harmonic oscillator with frequency $\omega_{p l}=\sqrt{E_{C} E_{J}} / \hbar$. The phase fluctuations exhibited by the ground state of (15.64) obey the relation
+
+$$
+\left\langle\Delta \Phi^{2}\right\rangle=\frac{1}{2} \sqrt{\frac{E_{C}}{E_{J}}} \ll 1
+$$
+
+and are, as expected, small. One can consequently regard eqn (15.63) as the physical condition for applying the classical Gross-Pitaevskii theory to the problem of the double-well potential. The fluctuations of $k$ in the ground state of the Hamiltonian (15.64) can also be calculated and one finds
+
+$$
+\left\langle\Delta k^{2}\right\rangle=\frac{1}{4\left\langle\Delta \Phi^{2}\right\rangle}=\frac{1}{2} \sqrt{\frac{E_{J}}{E_{C}}} \gg 1
+$$
+
+In the strong-tunnelling limit the uncertainty relation (15.57) reduces the usual form $\left\langle\Delta k^{2}\right\rangle\left\langle\Delta \Phi^{2}\right\rangle \geq 1 / 4$ and actually becomes an identity in the ground state (see eqns (15.65) and (15.66)) as a consequence of the harmonic nature of the Hamiltonian. Notice, however, that in the limit of very small $E_{c}$, when $\left\langle\Delta \Phi^{2}\right\rangle$ is of the order of $1 / N$, the expression (15.55) for the Hamiltonian is no longer adequate and one should instead use the Hamiltonian (15.48). In this case even the physical interpretation of the phase operator and of the coherence factor (15.59) should be revisited (see Section 15.7).
+
+In the opposite Fock case of weak tunnelling:
+
+$$
+\frac{E_{C}}{E_{J}} \gg 1,
+$$
+
+the behaviour of the eigenvalues of the Hamiltonian and of the fluctuations is very different. The Josephson term $E_{J}$ entering the Hamiltonian (15.55) can be neglected in first approximation and the Hamiltonian takes the form $-\left(E_{C} / 2\right) \partial^{2} / \partial \Phi^{2}$, whose eigenstates are plane waves $e^{i n \Phi}$ for integer values $n$. The ground state wave function in the ' $\Phi$ representation' is then a constant, revealing that the relative phases between the two condensates is distributed in a random way. The energy of the first excited state is simply given by $E_{C} / 2$. From the many-body point of view the ground state of
+the system in the weak tunnelling limit corresponds to the Fock configuration (15.14) already discussed in Section 15.2. The first corrections due to the Josephson term $-E_{J} \cos \Phi$ can be obtained by applying perturbation theory. The ground state wave function of the Hamiltonian (15.55) is no longer constant, but is proportional to $1+2\left(E_{J} / E_{C}\right) \cos \Phi$. In the same limit one finds
+
+$$
+\alpha=2 \frac{E_{J}}{E_{C}},
+$$
+
+while the fluctuations of the relative number of particles takes the value
+
+$$
+\left\langle\Delta k^{2}\right\rangle=2\left(\frac{E_{J}}{E_{C}}\right)^{2}
+$$
+
+and vanishes with the square of the tunnelling probability $E_{J}$. Similar to the case of the strong-tunnelling regime, in the weak tunnelling regime the uncertainty relation (15.57) also reduces to an identity.
+
+In Figure 15.9 we plot the coherence factor $\alpha$ as a function of the ratio $E_{C} / E_{J}$, calculated by explicitly solving the Schrödinger equation with the Josephson Hamiltonian (15.55). The figure shows that for values of $E_{J}$ smaller than $E_{C}$ the degree of coherence is significantly quenched, illustrating the occurrence of the transition to the Fock regime.
+
+![Figure 15.9 Coherence factor (15.59), calculated in the double-well potential at $T=0$, as a function of the ratio $E_{C} / E_{J}$ (see text). From Pitaevskii and Stringari (2001).](figures/15_chapter_figure_09.jpg){#fig-15-09 fig-cap-location="margin"}
+
+The results derived in this section hold in an ideal situation of zero temperature. This implies that the system is not excited during its preparation. If, for example, the Josephson configuration is created by cutting the condensate into two parts by increasing the height of the barrier, this ramping should be produced adiabatically, over times longer than the time $1 / \omega_{J}$ fixed by the frequency of the Josephson oscillation (Leggett and Sols, 1998; Menotti et al., 2001). Thermal effects should also be taken into account. In principle, due to the smallness of the coupling constants of the Josephson Hamiltonian, the thermal fluctuations of the phase can become important, even at very low $T$. In fact, the relevant scale of temperature is provided by the energy $\hbar \omega_{J}$, which, because of the constraint (15.42), corresponds to extremely small values of $T$. So, the thermal fluctuations of the phase can easily destroy the coherence of the Josephson configuration (Pitaevskii and Stringari, 2001). To investigate the thermal effect, one should calculate the thermal average of the visibility $\alpha$, defined according to (15.59). The theory is particularly simple in the high temperature limit $k_{B} T \gg \hbar \omega_{J}$. Then only the second term in the Hamiltonian (15.55) is important and one can use the classical equation
+
+$$
+\alpha_{c l}(T)=\frac{\int_{-\pi}^{+\pi} d \Phi \cos \Phi \exp \left(\frac{E_{J} \cos \Phi}{k_{B} T}\right)}{\int_{-\pi}^{+\pi} d \Phi \exp \left(\frac{E_{J} \cos \Phi}{k_{B} T}\right)}=\frac{I_{1}\left(\frac{E_{J}}{k_{B} T}\right)}{I_{0}\left(\frac{E_{J}}{k_{B} T}\right)},
+$$
+
+where $I_{0,1}$ are the modified Bessel functions of the first kind. The thermal phase fluctuations of a condensate in the Josephson configuration were investigated by Gati et al. (2006), using double-well configurations. The measurements qualitatively confirmed the prediction (15.70) for the visibility. One should not, however, forget that the hypothesis of thermal equilibrium is by no means obvious in the Josephson configuration, since the relaxation times needed to ensure thermal equilibrium between samples separated by a high barrier can be extremely long.
+
+In conclusion, we have shown that, depending on the value of the parameters entering the Josephson Hamiltonian, the ground state of a dilute Bose gas confined by a double-well potential can exhibit very different configurations, ranging from the coherent state described by Gross-Pitaevskii theory to the Fock state where the two trapped gases have, separately, a well-defined number of atoms but a random relative phase. The latter configuration is often called 'number-squeezed'. The possibility of exploring regimes which are different from the coherent one opens interesting perspectives in the study of new quantum phases. In this context it is worth remembering that the scenarios discussed so far refer to gases interacting with repulsive forces ( $a>0$ ). In the case of negative scattering lengths different situations take place. In fact, while in the weakly interacting limit the ground state is still given by the coherent state (15.15), in the opposite limit the ground state corresponds to a 'Schrödinger cat' (Ho and Ciobanu, 2000) whose leading component, in the Fock representation, has the form
+
+$$
+|S\rangle=\frac{1}{\sqrt{2}}\left(\frac{1}{\sqrt{N!}}\left(\hat{a}^{\dagger}\right)^{N}+\frac{1}{\sqrt{N!}}\left(\hat{b}^{\dagger}\right)^{N}\right)|v a c\rangle,
+$$
+
+reflecting the intrinsic tendency of the gas to collapse into the configuration of highest density. The state (15.71) correspond to the linear combination of two macroscopic states and differs significantly from both the coherent and Fock configurations (15.15) and (15.14), respectively, previously considered. Of course 'Schrödinger cats' of this type can only be produced if the value of $N$ does not exceed the critical value fixed by the relation (11.52).
+
+### 15.5 Decoherence and phase spreading
+
+In this section we address the question of the decoherence of the relative phase of two condensates. Dephasing can have either a quantum or a thermal origin. In the following we will consider the ideal situation of a system at zero temperature consisting of two condensates confined in two separate wells. In the Fock representation the many-body wave function $\mid \Psi(t=0\rangle$ at the time $t=0$ can be written in the form
+
+$$
+|\Psi(0)\rangle=\sum_{k} C(k)|k\rangle
+$$
+
+where $k$ and $|k\rangle$ are eigenvalues and eigenstates of the operator $\hat{k}=\left(\hat{N}_{a}-\hat{N}_{b}\right) / 2$. If $|\Psi(0)\rangle$ is the ground state of the many-body Hamiltonian then the time evolution of this state is simply given by $\exp \left(-i E_{0} t / \hbar\right)$ and the fluctuations of the phase $\left\langle\Delta \Phi^{2}\right\rangle= \left\langle-\partial^{2} / \partial k^{2}\right\rangle=-\int C^{*} \partial^{2} C(k) / \partial k^{2} d k$ remain constant in time. If instead $\mid \Psi(t=0\rangle$ does not correspond to the ground state then the coherence properties will evolve in time. In general, this evolution cannot be described in a simple way. However, if we make the assumption that for $t>0$ the Josephson coupling between the two condensates can be completely ignored, then the time-dependent solution is derived in an easy form. This assumption may correspond to a situation where we suddenly ramp up a high barrier separating the two condensates, causing the sudden vanishing of the Josephson coupling $E_{J}$, or to a situation where we consider two fully separated condensates which are prepared, at some time $t=0$, in a coherent configuration. Under the above hypothesis the time evolution of each Fock component $|k\rangle$ is simply fixed by the phase factor $\exp [-i E(k) t / \hbar]$, where $E(k)=E\left(N_{a}\right)+E\left(N_{b}\right)$ is the sum of the energies of the two condensates and $N_{a, b}=N / 2 \pm k$. By assuming that only small values $k=\left(N_{a}-N_{b}\right) / 2$ are physically relevant one can easily expand
+
+$$
+E(k)=E_{0}+\frac{1}{2} E_{C} k^{2}
+$$
+
+where $E_{0}$ is the energy of the system corresponding to $k=0$ and $E_{C}=2 \partial \mu_{a} / \partial N_{a}= 2 \partial \mu_{b} / \partial N_{b}$. The time dependence of the many-body state can be now simply derived and one obtains the result
+
+$$
+|\Psi(t)\rangle=e^{-i E_{0} t / \hbar} \sum_{k} C(k) \exp \left[-i \frac{1}{2} E_{C} k^{2} t / \hbar\right]|k\rangle,
+$$
+
+showing that each Fock component evolves in time with its own phase, giving rise to a dispersion of the wave packet. Notice that this dispersion is a consequence of two-body interactions, since in the ideal gas one would have $E_{C}=0$.
+
+The time evolution of the phase fluctuations is then easily calculated and one finds the result
+
+$$
+\left\langle\Delta \Phi^{2}\right\rangle_{t}=\left\langle\Delta \Phi^{2}\right\rangle_{0}+\left\langle\Delta k^{2}\right\rangle\left(\frac{E_{C} t}{2 \hbar}\right)^{2},
+$$
+
+where $\left\langle\Delta k^{2}\right\rangle$ is the fluctuation of the relative number of atoms, a quantity which, according to (15.74), is conserved in time. Result (15.75) reveals that phase coherence is lost after a time $\tau$ fixed by the relation (Castin and Dalibard, 1997; see also Lewenstein and You, 1996; Wright et al. 1996)
+
+$$
+\frac{1}{\tau}=\frac{1}{2} \frac{E_{C}}{\hbar} \Delta k .
+$$
+
+Result (15.75) has been derived by replacing the sum over $k$ in (15.74) with an integration. For large times, however, the discretized nature of the variable $k$ is important. As a result, the coherence will be periodically restored with the revival time
+
+$$
+t_{r}=\frac{2 \pi \hbar}{E_{C}} .
+$$
+
+Indeed, for such a value of $t$ the exponential factor in (15.74) becomes equal to $\exp \left[-i \pi^{2} k^{2}\right]= \pm 1$, where the sign $+(-)$ corresponds to even (odd) values of $k$. The comparison with eqn (15.16), which gives the general form of a coherent wave function characterized by the relative phase $\Phi$, shows that after the revival time (15.77) the system will be found again in a coherent configuration with a change of $\pi$ in the relative phase.
+
+### 15.6 Boson Hubbard Hamiltonian
+
+In Sections 15.3-15.4 we described the properties of the Josephson Hamiltonian (15.55) and of its solutions in the important limits of weak and strong tunnelling. This discussion does not exhaust, however, all the relevant regimes. Actually, we have already pointed out that when the interaction coupling $E_{C}$ tends to zero even the classical description of the Josephson oscillation should include the additional $k$-dependent term in the Josephson energy (15.46). In the harmonic limit the new Hamiltonian reduces to eqn (15.48), giving rise to result (15.49) for the Josephson frequency. The quantum description in this regime requires a careful discussion, especially regarding the physical meaning of the phase operator. The problem emerges clearly in the simplest limit of the noninteracting gas ( $E_{C}=0$ ), where the quantization of the Hamiltonian (15.48) yields the value $\sqrt{\left\langle\Delta \Phi^{2}\right\rangle}=1 / \sqrt{N}$ for the fluctuations of the phase. This seems to contradict the fact that, in the absence of two-body interactions, the ground state should correspond to the coherent state (15.15) with $\Phi=0$, resulting in a perfect visibility ( $V=1$ ) of the interference fringes.
+
+The quantum description of the system in the quasi-ideal regime is best understood using the formalism of the boson Hubbard Hamiltonian (Fisher et al., 1989;
+
+Javanainen and Ivanov, 1999; Paraoanu et al., 2001). In the problem of the double well the Hamiltonian is simply derived using the representation
+
+$$
+\hat{\Psi}(\mathbf{r})=\phi_{a}(\mathbf{r}) \hat{a}+\phi_{b}(\mathbf{r}) \hat{b}
+$$
+
+for the field operator, where $\phi_{a, b}$ are the ground state single-particle wave functions generated by the external potential in the two separate traps, and by retaining the leading terms in the many-body Hamiltonian
+
+$$
+\hat{H}=\int d \mathbf{r} \hat{\Psi}^{\dagger}\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}\right) \hat{\Psi}+\frac{g}{2} \int d \mathbf{r} \hat{\Psi}^{\dagger} \hat{\Psi}^{\dagger} \hat{\Psi} \hat{\Psi}
+$$
+
+The explicit equations for the single-particle functions $\phi_{a, b}$ will be derived below (see eqns (15.84) and (15.85)). With the ansatz (15.78) we are excluding all the configurations of the condensate involving single-particle states different from $\phi_{a, b}$ and their linear combinations. This is a good approximation if the resulting frequencies are small compared to the 'internal' frequencies which characterize the oscillations of the condensates within each trap. By assuming almost full separation between the two wells (tight binding approximation), the relevant terms of the Hamiltonian take the typical boson Hubbard form
+
+$$
+\hat{H}_{B H}=\frac{E_{C}}{4}\left(\hat{a}^{\dagger} \hat{a}^{\dagger} \hat{a} \hat{a}+\hat{b}^{\dagger} \hat{b}^{\dagger} \hat{b} \hat{b}\right)-\frac{\delta_{J}}{2}\left(\hat{a}^{\dagger} \hat{b}+\hat{b}^{\dagger} \hat{a}\right),
+$$
+
+where
+
+$$
+E_{C}=2 g \int \phi_{a}^{4} d \mathbf{r}
+$$
+
+and
+
+$$
+\delta_{J}=-2 \int d \mathbf{r} \phi_{a}(\mathbf{r})\left(-\frac{\hbar^{2}}{2 m} \nabla^{2}+V_{e x t}(\mathbf{r})\right) \phi_{b}(\mathbf{r})
+$$
+
+In the considered limit of a weakly interacting gas, where the single-particle wave functions $\phi_{a, b}$ are not affected by the presence of interactions, the above definitions of $E_{C}$ and $\delta_{J}$ coincide with the values (15.38) and (15.47) introduced in Section 15.3.
+
+In order to discuss this quasi-ideal regime it is useful to calculate explicitly the unperturbed single-particle levels generated by the double-well trapping potential. These are provided by the solutions of the Schrödinger equation
+
+$$
+\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r})-\varepsilon\right) \phi(\mathbf{r})=0
+$$
+
+If one neglects the tunnelling through the barrier then this level has double degeneracy. The inclusion of tunnelling removes the degeneracy, giving rise to two different levels $\varepsilon_{0}$
+and $\varepsilon_{1}$ whose wave functions $\phi_{0}$ and $\phi_{1}$ are, respectively, symmetric and antisymmetric with respect to $z=0$ and satisfy the Schrödinger equations
+
+$$
+\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}-\varepsilon_{0}\right) \phi_{0}(\mathbf{r})=0,\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}-\varepsilon_{1}\right) \phi_{1}(\mathbf{r})=0 .
+$$
+
+The wave functions $\phi_{0}$ and $\phi_{1}$ are normalized to unity. The lowest level (ground state) is given by the symmetric solution. Starting from these solutions one can construct the wave functions $\phi_{a}$ and $\phi_{b}$ localized in the two separate wells, through the relations
+
+$$
+\phi_{0}=\sqrt{\frac{1}{2}}\left(\phi_{a}+\phi_{b}\right), \phi_{1}=\sqrt{\frac{1}{2}}\left(\phi_{a}-\phi_{b}\right),
+$$
+
+which preserve the orthogonality relations. By expressing $\phi_{a, b}$ in terms of $\phi_{0,1}$ and using eqns (15.84) we now calculate the Josephson parameter (15.82), for which we find the important relationship
+
+$$
+\delta_{J}=\varepsilon_{1}-\varepsilon_{0} .
+$$
+
+Since, in the quasi-ideal regime, quantum fluctuations provide only perturbative corrections, the boson Hubbard Hamiltonian can be diagonalized by developing the formalism of the Bogoliubov transformations (for a different approach, see Franzosi et al., 2000). The calculation is similar to the one developed in Chapter 4. The first step is to express the Hamiltonian (15.80) in terms of the particle operators $\hat{a}_{0}$ and $\hat{a}_{1}$ relative to single-particle wave functions $\phi_{0}$ and $\phi_{1}$, and related to $\hat{a}$ and $\hat{b}$ by the linear transformation
+
+$$
+\hat{a}_{0}=\frac{1}{\sqrt{2}}(\hat{a}+\hat{b}), \hat{a}_{1}=\frac{1}{\sqrt{2}}(\hat{a}-\hat{b}) .
+$$
+
+One then makes the prescription $\hat{a}_{0} \rightarrow \sqrt{N}$, which corresponds to assuming that most of the atoms are Bose-Einstein condensed in the lowest state $\phi_{0}$. By keeping terms quadratic in the operators $\hat{a}_{0}$ and $\hat{a}_{1}$ and using the relation $\hat{a}_{0}^{\dagger} \hat{a}_{0}+\hat{a}_{1}^{\dagger} \hat{a}_{1}=N$ to evaluate the various terms of the Hamiltonian with proper accuracy, one finds that the boson Hubbard Hamiltonian can be written as
+
+$$
+\hat{H}=\delta_{J} \hat{a}_{1}^{\dagger} \hat{a}_{1}+\frac{E_{C}}{8} N\left(\hat{a}_{1}^{\dagger 2}+\hat{a}_{1}^{2}+2 \hat{a}_{1}^{\dagger} \hat{a}_{1}\right),
+$$
+
+where we have omitted an unimportant constant term. Equation (15.88) is diagonalized by the Bogoliubov transformation
+
+$$
+\hat{a}_{1}=u \hat{\alpha}+v \hat{\alpha}^{\dagger}, \quad \hat{a}_{1}^{\dagger}=u \hat{\alpha}^{\dagger}+v \hat{\alpha},
+$$
+
+where the real amplitudes $u$ and $v$ are given by
+
+$$
+u, v= \pm\left(\frac{\delta_{J}+N E_{C} / 4}{2 \varepsilon_{J}} \pm \frac{1}{2}\right)^{1 / 2}
+$$
+
+and satisfy the normalization condition $u^{2}-v^{2}=1$. The energy $\varepsilon_{J}$ entering eqn (15.90) is given by
+
+$$
+\varepsilon_{J}=\sqrt{\delta_{J}\left(\delta_{J}+\frac{N E_{C}}{2}\right)}
+$$
+
+and coincides with the classical result (15.50). In terms of the new quasi-particle operators $\hat{\alpha}, \hat{\alpha}^{\dagger}$, the Hamiltonian takes the diagonalized form
+
+$$
+H=\varepsilon_{J} \hat{\alpha}^{\dagger} \hat{\alpha}+\text { constant },
+$$
+
+which can be used to investigate the quantum fluctuations in the ground state. For example, the quantum depletion of the condensate, associated with the partial occupation of the state $\phi_{1}$, is simply given by:
+
+$$
+\delta N_{0}=v^{2}=\frac{\delta_{J}+N E_{C} / 4}{2 \varepsilon_{J}}-\frac{1}{2}
+$$
+
+We can then verify that the condition of applicability of the Bogoliubov description ( $\delta N_{0} \ll N$ ) requires the condition $E_{C} \ll N \delta_{J}=2 E_{J}$. This is compatible not only with the regime $E_{C} \ll \delta_{J} / N$, where the gas becomes ideal ( $v=0$ ), but also with the opposite regime $E_{C} \gg \delta_{J} / N$, where the $k$ dependence in the Josephson parameter $E_{J}$ can be safely neglected and one jumps into the strong-tunnelling regime discussed in Section 15.4. In this case the quantum depletion takes the form $\delta N_{0} / N=\sqrt{E_{C} / E_{J}} / 8$. The above discussion proves that all the relevant regimes of the problem, corresponding to different choices for $E_{J}$ and $E_{C}$, can be described with safe accuracy.
+
+Let us now discuss the behaviour of the visibility of interference fringes in the momentum distribution. Using the momentum representation $\hat{\Psi}(\mathbf{p})=\phi_{a}(\mathbf{p}) \hat{a}+\phi_{b}(\mathbf{p}) \hat{b}$ of the field operator (15.78) one can evaluate the average value of the momentum distribution $\langle n(\mathbf{p})\rangle=\left\langle\hat{\Psi}^{\dagger}(\mathbf{p}) \hat{\Psi}(\mathbf{p})\right\rangle$. If we approximate $\phi_{a}(\mathbf{r}) \simeq \phi_{b}(\mathbf{r}+\mathbf{d})$, where $|\mathbf{d}|$ is the distance between the two wells, one has $\phi_{a}(\mathbf{p})=e^{-i p_{z} d / \hbar} \phi_{b}(\mathbf{p})$ and the momentum distribution takes the form
+
+$$
+\langle n(\mathbf{p})\rangle=\left[1+\frac{\left\langle a^{\dagger} b\right\rangle+\left\langle b^{\dagger} a\right\rangle}{N} \cos \left(\frac{p_{z} d}{\hbar}\right)+i \frac{\left\langle a^{\dagger} b\right\rangle-\left\langle b^{\dagger} a\right\rangle}{N} \sin \left(p_{x} d\right)\right] n_{a}(\mathbf{p})
+$$
+
+where $n_{a}(\mathbf{p})=N_{a}\left|\phi_{a}(\mathbf{p})\right|^{2}=n_{b}(\mathbf{p})$ is the momentum distribution of each condensate. Taking into account that at equilibrium $\left\langle a^{\dagger} b\right\rangle=\left\langle b^{\dagger} a\right\rangle$, the comparison with eqn (15.61) then yields $\Phi_{0}=0$ and the identification
+
+$$
+V=\frac{1}{N}\left(\left\langle a^{\dagger} b\right\rangle+\left\langle b^{\dagger} a\right\rangle\right)
+$$
+
+for the visibility factor. Notice that with this formalism we do not need to define the phase operator in order to calculate the visibility of interference fringes. A simple calculation gives
+
+$$
+V=1-2 \frac{\delta N_{0}}{N}=1-\frac{1}{N}\left[\frac{\delta_{J}+N E_{C} / 4}{\varepsilon_{J}}-1\right]
+$$
+
+In the Josephson regime $N E_{C} \gg \delta_{J}$ one gets $V \approx 1-\frac{1}{4} \sqrt{\frac{E_{C}}{E_{J}}}$, in agreement with (15.60) and (15.65). Also, in the opposite limit $E_{C} \rightarrow 0$ (absence of interactions) one finds that $V \rightarrow 1$.
+
+Part III

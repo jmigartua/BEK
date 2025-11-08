@@ -1,0 +1,382 @@
+---
+bibliography: 18_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 18
+
+## Tan Relations and the Contact Parameter
+
+This chapter is devoted to illustrating various thermodynamic relations, known as Tan relations, involving the so-called contact parameter. This physical quantity, which determines the behaviour of the momentum distribution of an interacting gas at large momenta (Section 18.2), plays a crucial role in characterizing various thermodynamic quantities, like the dependence of the energy on the scattering length (sweep theorem, Section 18.3), the relation between the energy and the momentum distribution (Section 18.4), the behaviour of the static structure factor at large wave vectors (Section 18.5), and the virial theorem in the presence of harmonic trapping (Section 18.6).
+
+### 18.1 Wave function of a dilute Fermi gas near a Feshbach resonance
+
+As already anticipated, Fermi gases near a Feshbach resonance exhibit unique manybody properties. In fact, the gas can be dilute in the sense that the average distance $d \sim n^{-1 / 3}$ between atoms is much larger than the range $r_{0}$ of the force fixed by the atomic size, i.e. $n^{-1 / 3} \gg r_{0}$. At the same time the interaction can be strong, in the sense that the scattering length can be of the order (or even larger) of the interatomic distances. The calculation of the macroscopic properties of the system in such conditions requires the solution of a difficult many-body problem. However, simple and important relationships can be derived (Tan, 2008a, b) which connect the microscopic behaviour of the wave function at short distances $r \ll n^{-1 / 3}$ with its macroscopic behaviour, including the dependence of the equation of state on the value of the scattering length. We will derive the Tan relations for a non-polarized system of fermions occupying two spin states. Similar relations can be derived for polarized systems and fermionic mixtures with different masses. More exhaustive discussions concerning the derivation of the Tan relations can be found in the review paper by Braaten (2012).
+
+Let us write the wave function of the system in the form
+
+$$
+\Psi=\Psi\left(\mathbf{r}_{1 \uparrow}, \mathbf{r}_{2 \uparrow} \ldots \mathbf{r}_{\mathcal{N} \uparrow} ; \mathbf{r}_{1 \downarrow}, \mathbf{r}_{2 \downarrow} \ldots \mathbf{r}_{\mathcal{N} \downarrow}\right),
+$$
+
+where $\mathcal{N}=N / 2$ is the number of fermions in one of the two spin states and $N$ is the number of atoms. The function $\Psi$ is antisymmetric with respect to permutations of
+the spatial coordinates of two fermions occupying the same spin state. It is assumed to be normalized according to the condition
+
+$$
+\int|\Psi|^{2} d \mathbf{r}_{1 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \uparrow} d \mathbf{r}_{1 \downarrow}, \ldots d \mathbf{r}_{\mathcal{N} \downarrow}=1
+$$
+
+The wave function of a stationary state satisfies the usual Schrödinger equation:
+
+$$
+\sum_{i \uparrow, k \downarrow}\left[-\frac{\hbar^{2}}{2 m} \nabla_{i \uparrow}^{2}-\frac{\hbar^{2}}{2 m} \nabla_{k \downarrow}^{2}+V\left(\left|\mathbf{r}_{i \uparrow}-\mathbf{r}_{k \downarrow}\right|\right)\right] \Psi=E \Psi
+$$
+
+where $V(r)$ is the two-body interaction potential and only interactions between atoms of different spins are taken into account. This model describes in the proper way the behaviour of the system in the presence of a Feshbach resonance (see Section 16.7).
+
+The central point of Tan's approach is the behavior of the many-body wave function of an interacting Fermi gas when the distance $r=\left|\boldsymbol{r}_{1 \uparrow}-r_{1 \downarrow}\right|$ between two particles of opposite spin (we have chosen here $i=k=1$ without any loss of generality) satisfies the condition $r \ll n^{-1 / 3}$. In this region the many body wave function (18.1) can be presented in the form
+
+$$
+\Psi \approx \phi\left(\left|\boldsymbol{r}_{1 \uparrow}-r_{1 \downarrow}\right|\right) \Phi\left(\boldsymbol{r}_{2 \uparrow} \ldots \boldsymbol{r}_{\mathcal{N} \uparrow} ; \boldsymbol{r}_{2 \downarrow} \ldots \boldsymbol{r}_{\mathcal{N} \downarrow}\right)
+$$
+
+the wave function $\phi$ satisfying the two-body Schrödinger equation with zero energy (see (9.14)):
+
+$$
+-\frac{\hbar^{2}}{m} \nabla_{r}^{2} \phi+V(r) \phi=0
+$$
+
+For $r \gg r_{0}$, where on can ignore the interaction potential, the function $\phi$ takes the simple form (see eqn (9.21)):
+
+$$
+\phi=\frac{1}{r}-\frac{1}{a}
+$$
+
+It is worth discussing more carefully the conditions of applicability of eqn (18.6). For negative values of the scattering length expression, (18.6) holds provided $r \ll n^{-1 / 3}$. In the case of positive values of the scattering length, giving rise to a Feshbach molecule, it instead requires the additional condition $r \ll a$. This can be easily understood in the deep BEC regime of the crossover where the gas can be approximated as a gas of dimers whose wave function $e^{-r / a} / r$ coincides with (18.6) only for $r \ll a$.
+
+### 18.2 Tails of the momentum distribution
+
+In this section we will investigate the asymptotic behaviour of the momentum distribution $n(\mathbf{k})$ for momenta much larger than the average momentum of atoms. For a degenerate Fermi gas this corresponds to considering values of $|\mathbf{k}|$ such that
+
+$$
+r_{0}^{-1} \gg|\mathbf{k}| \gg n^{1 / 3}
+$$
+
+where the behaviour of $n(\mathbf{k})$ is determined by the region in coordinate space where the wave function takes the form (18.4, 18.6). If the scattering length is positive and we are close to a Feshbach resonance, one should satisfy the additional condition $k \gg 1 / a$ (see discussion after eqn (18.6)). Let us rewrite the wave function in the 'mixed' representation:
+
+$$
+\begin{aligned}
+& \Psi\left(\mathbf{k}_{1 \uparrow} ; \mathbf{r}_{2 \uparrow} \ldots \mathbf{r}_{\mathcal{N} \uparrow} ; \mathbf{k}_{1 \downarrow} ; \mathbf{r}_{2 \downarrow} \ldots \mathbf{r}_{\mathcal{N} \downarrow}\right)= \\
+& \int \Psi\left(\mathbf{r}_{1 \uparrow}, \mathbf{r}_{2 \uparrow} \ldots \mathbf{r}_{\mathcal{N} \uparrow} ; \mathbf{r}_{1 \downarrow}, \mathbf{r}_{2 \downarrow} \ldots \mathbf{r}_{\mathcal{N} \downarrow}\right) \exp \left[-i\left(\mathbf{k}_{1 \uparrow} \cdot \mathbf{r}_{1 \uparrow}+\mathbf{k}_{1 \downarrow} \cdot \mathbf{r}_{1 \downarrow}\right)\right] \frac{d \mathbf{r}_{1 \uparrow} d \mathbf{r}_{1 \downarrow}}{(2 \pi)^{3}}
+\end{aligned}
+$$
+
+A simple calculation gives
+
+$$
+\begin{aligned}
+& \int \phi\left(\left|\mathbf{r}_{\uparrow}-\mathbf{r}_{\downarrow}\right|\right) \exp \left[-i\left(\mathbf{k}_{\uparrow} \cdot \mathbf{r}_{\uparrow}+\mathbf{k}_{\downarrow} \cdot \mathbf{r}_{\downarrow}\right)\right] \frac{d \mathbf{r}_{\uparrow} d \mathbf{r}_{\downarrow}}{(2 \pi)^{3}} \\
+& =\delta\left(\mathbf{k}_{\uparrow}+\mathbf{k}_{\downarrow}\right) \int \phi(r) \exp \left[-i\left(\mathbf{k}_{\uparrow} \cdot \mathbf{r}\right)\right] d \mathbf{r}=\delta\left(\mathbf{k}_{\uparrow}+\mathbf{k}_{\downarrow}\right) \frac{4 \pi}{k_{\uparrow}^{2}}
+\end{aligned}
+$$
+
+where we have omitted an inessential contribution arising from the $1 / a$ term of (18.6) and, for simplicity, we have omitted the suffix ' 1 '. The many-body wave function (18.8) then takes the form
+
+$$
+\Psi\left(\mathbf{k}_{\uparrow} ; \mathbf{r}_{2 \uparrow} \ldots \mathbf{r}_{\mathcal{N} \uparrow} ; \mathbf{k}_{\downarrow} ; \mathbf{r}_{2 \downarrow} \ldots \mathbf{r}_{\mathcal{N} \downarrow}\right)=\boldsymbol{\delta}\left(\mathbf{k}_{\uparrow}+\mathbf{k}_{\downarrow}\right) \frac{4 \pi}{k_{\uparrow}^{2}} \Phi .
+$$
+
+We are interested in the quantity $W=\left|\Psi\left(\boldsymbol{k}_{\uparrow}, \ldots \boldsymbol{r}_{\mathcal{N} \downarrow}\right)\right|^{2}$, providing the probability in the space $\left\{\mathbf{k}_{\uparrow}, \mathbf{r}_{2 \uparrow} \ldots \mathbf{r}_{\mathcal{N} \uparrow}, \mathbf{k}_{\downarrow}, \mathbf{r}_{2 \downarrow} \ldots \mathbf{r}_{\mathcal{N} \downarrow}\right\}$. This quantity involves the square of the delta function that can be written in the form $\left[\boldsymbol{\delta}\left(\mathbf{k}_{\uparrow}+\mathbf{k}_{\downarrow}\right)\right]^{2}=V /\left((2 \pi)^{3}\right) \delta\left(\mathbf{k}_{\uparrow}+\mathbf{k}_{\downarrow}\right)$, where $V$ is the volume of the gas. The momentum distribution of the spin-'up' particles, which we are looking for, can be obtained by integration over all the variables except $\mathbf{k}_{\uparrow}$. We should also include the factor $\mathcal{N}^{2}$ giving the number of pairs of opposite spin. In conclusion, the momentum distribution, satisfying the normalization condition
+
+$$
+\int n\left(\mathbf{k}_{\uparrow}\right) d \mathbf{k}_{\uparrow}=\frac{N}{2},
+$$
+
+for large values of $k_{\uparrow}$ takes the form
+
+$$
+n\left(\mathbf{k}_{\uparrow}\right)=\frac{N^{2}}{4} \int W d \mathbf{k}_{\downarrow}, d \mathbf{r}_{2 \uparrow} \ldots d \mathbf{r}_{\mathcal{N} \downarrow}=\frac{1}{(2 \pi)^{3}} \frac{V \mathcal{C}}{k_{\uparrow}^{4}}
+$$
+
+where we have defined the 'contact' (Tan, 2008a)
+
+$$
+\mathcal{C}=16 \pi^{2} \frac{N^{2}}{4} \int|\Phi|^{2} d \mathbf{r}_{2 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \uparrow} d \mathbf{r}_{2 \downarrow}, \ldots d \mathbf{r}_{\mathcal{N} \downarrow}
+$$
+
+The momentum distribution of the spin-down particles is given by the same equation. The quantity $\mathcal{C}$ is an intensive quantity and is also called the homogeneous or local
+contact. It should not be confused with the total contact $\mathcal{I}$ (see eqn (18.40)) which is the integral of the local contact and is relevant for nonuniform configurations.
+
+So far we have considered a state with a given energy. At finite temperatures one should average with respect to the Gibbs distribution. This results in the simple replacement $\left.\left.|\Phi|^{2} \rightarrow\langle | \Phi\right|^{2}\right\rangle$.
+
+The explicit calculation of the contact (18.13) requires the knowledge of the manybody wave function $\Psi$ beyond the asymptotic regime of short distances and cannot be carried out in an analytic way. However, as we will show in the following sections, other important observables can be expressed in terms of the same contact parameter. This provides important connections between different physical quantities.
+
+### 18.3 Dependence of energy on scattering length
+
+In this section we will derive an important relation between the derivative of the energy of the gas with respect to the scattering length and the contact parameter (18.13). Let us consider two wave functions of the gas, $\Psi$ and $\Psi^{\prime}$, corresponding to two different values $a$ and $a^{\prime}$ of the scattering length and, correspondingly, to two different values $E$ and $E^{\prime}$ of the energy. Let us multiply equation (18.3) by $\Psi^{\prime *}$ and the corresponding equation for $\Psi^{\prime *}$ by $\Psi$. By taking the difference between the two resulting expressions, and noticing that the terms containing the interaction potential exactly cancel out, we obtain
+
+$$
+\begin{aligned}
+- & \frac{\hbar^{2}}{2 m}\left[\sum_{i \uparrow} \boldsymbol{\nabla}_{i \uparrow} \cdot\left(\Psi^{\prime *} \boldsymbol{\nabla}_{(i \uparrow)} \Psi-\Psi \boldsymbol{\nabla}_{i \uparrow} \Psi^{\prime *}\right)+\sum_{k \downarrow} \boldsymbol{\nabla}_{k \downarrow} \cdot\left(\Psi^{\prime *} \boldsymbol{\nabla}_{k \downarrow} \Psi-\Psi \boldsymbol{\nabla}_{(k \downarrow)} \Psi^{\prime *}\right)\right] \\
+& =\left(E-E^{\prime}\right) \Psi^{\prime *} \Psi .
+\end{aligned}
+$$
+
+Let us now integrate equation (18.14) on the whole coordinate space, excluding the spheres of a small radius $\varepsilon$ around the points where the coordinates of atoms with different spins coincide, i.e. the spheres defined by $\left|\mathbf{r}_{i \uparrow}-\mathbf{r}_{k \downarrow}\right| \leq \varepsilon$ where the wave function $\phi\left(\left|\mathbf{r}_{i \uparrow}-\mathbf{r}_{k \downarrow}\right|\right)$ exhibits the short-range behaviour (18.6). This corresponds to considering $\mathcal{N}^{2}$ small spheres, each responsible for the same contribution to the integral. By introducing for each of these atomic pairs the new variables $\mathbf{r}=\mathbf{r}_{1 \uparrow}-\mathbf{r}_{1 \downarrow}$ and $\mathbf{R}=\left(\mathbf{r}_{1 \uparrow}+\mathbf{r}_{1 \downarrow}\right) / 2$, where without any loss of generality we have set $i=k=1$, the integral of eqn (18.14) can be written in the form
+
+$$
+\begin{aligned}
+- & \frac{\hbar^{2}}{4 m} N^{2} \int_{r<\epsilon} d \mathbf{r} d \mathbf{R} d \mathbf{r}_{2 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \uparrow} d \mathbf{r}_{2 \downarrow}, \ldots d \mathbf{r}_{\mathcal{N} \downarrow} \\
+& \times\left[\boldsymbol{\nabla}_{\mathbf{r}} \cdot\left(\Psi^{\prime *} \boldsymbol{\nabla}_{\mathbf{r}} \Psi-\Psi \nabla_{r} \Psi^{\prime *}\right)+\frac{1}{4} \nabla_{\mathbf{R}} \cdot\left(\Psi^{\prime *} \nabla_{\mathbf{R}} \Psi-\Psi \nabla_{R} \Psi^{\prime *}\right)\right] \\
+& =\left(E-E^{\prime}\right) \int d \mathbf{r} d \mathbf{R} d \mathbf{r}_{2 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \uparrow} d \mathbf{r}_{2 \downarrow}, \ldots d \mathbf{r}_{\mathcal{N} \downarrow} \Psi^{\prime *} \Psi
+\end{aligned}
+$$
+
+The integral over $\mathbf{R}$ of the second term in the left side of the equation can be transformed into a surface integral on the remote surface fixed by the boundary of the box.
+
+This integral does not contribute, due to the vanishing of the wave function at the boundary. The integral over $\boldsymbol{r}$ of the first term can be transformed into an additional integral on the surface of the small sphere of radius $\epsilon$ where we can use the asymptotic form (18.4) of the wave function, giving the result $\int d \mathbf{r}\left[\boldsymbol{\nabla}_{r} \cdot\left(\phi^{\prime} \boldsymbol{\nabla}_{r} \phi-\phi \boldsymbol{\nabla}_{r} \phi^{\prime}\right)\right]= \left[4 \pi\left(1 / a-1 / a^{\prime}\right)\right]$. Since the function $\Psi$ on the surface of radius $\epsilon$ does not depend on $\boldsymbol{R}$ the integration on $\mathbf{R}$ simply gives the volume $V$.
+
+Let us now consider the right-hand side. In the limit $a^{\prime} \rightarrow a$, corresponding to $E^{\prime} \rightarrow E$, we can set $\Psi^{\prime *}=\Psi^{*}$ and the integral is then equal to 1 due the normalization condition (18.2). In conclusion, for $a^{\prime} \rightarrow a$ we find the result
+
+$$
+\frac{\hbar^{2}}{m} \pi\left(\frac{1}{a^{\prime}}-\frac{1}{a}\right) V N^{2} \int|\Phi|^{2} d \mathbf{r}_{2 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \uparrow} d \mathbf{r}_{2 \downarrow}, \ldots d \boldsymbol{r}_{\mathcal{N} \downarrow}=E-E^{\prime}
+$$
+
+and, recalling the definition (18.13) for the contact, we obtain the important relationship (Tan, 2008b)
+
+$$
+\frac{d E}{d(1 / a)}=-\frac{\hbar^{2}}{4 \pi m} V \mathcal{C}
+$$
+
+This equation is called the adiabatic sweep theorem. Notice that equation (18.17) is valid for any stationary state. At finite temperatures one should take the statistical average $\langle d E /(d(1 / a))\rangle$. Starting from the canonical relation
+
+$$
+\sum_{n} e^{\left(A-E_{n}\right) / k_{B} T}=1,
+$$
+
+where $A$ is the free energy, after differentiation with respect to $1 / a$ one finds the result
+
+$$
+\left(\frac{d A}{d(1 / a)}\right)_{T}=\sum_{n} e^{\left(A-E_{n}\right) / k_{B} T} \frac{d E_{n}}{d(1 / a)}=-\frac{\hbar^{2}}{4 \pi m} V \mathcal{C}(T),
+$$
+
+where
+
+$$
+\mathcal{C}(T)=\langle\mathcal{C}\rangle=\sum_{n} e^{\left(A-E_{n}\right) / k_{B} T} \mathcal{C}\left(E_{n}\right)
+$$
+
+is the statistical average of the contact.
+From the above equations the contact $\mathcal{C}$ emerges as a thermodynamic parameter characterizing the variation of the free energy with respect to $1 / a$. This possibility is a peculiar feature of ultracold atomic gases where interactions are accounted for by a single parameter, the scattering length. The concept of the contact is not restricted to the superfluid phase but applies to the normal phase too, being solely related to the short-range behaviour of the many-body wave function of any system where interaction effects can be characterized in terms of the scattering length. The variation of the free energy can consequently be written in the general form
+
+$$
+d A=-S d T-P d V+\mu d N-\frac{\hbar^{2} V \mathcal{C}}{4 \pi m} d \frac{1}{a}
+$$
+
+An analogous equation, with the substitution $\mu d N \rightarrow-N d \mu$, holds for the grand canonical potential $\Omega=-P V$ and can be rewritten as an equation for the variation of the pressure as
+
+$$
+d P=s d T+n d \mu+\frac{\hbar^{2} \mathcal{C}}{4 \pi m} d \frac{1}{a}
+$$
+
+Equation (18.22) generalizes the Gibbs-Duhem relationship (13.48) to account for the changes of the scattering length. In accordance with dimensional considerations, the pressure can be written in the form $P(T, \mu, a)=\left(\mu / a^{3}\right) p\left(\mu / k_{B} T, \mu a^{2} m / \hbar^{2}\right)$, where $p$ is a dimensionless function of the dimensionless parameters $\mu / T$ and $\mu a^{2} m / \hbar^{2}$. Let us now make the transformation $T \rightarrow(1+\alpha) T, \mu \rightarrow(1+\alpha) \mu$ and $a \rightarrow(1+\alpha)^{-1 / 2} a$. The pressure is then transformed as $P\left[(1+\alpha) T,(1+\alpha) \mu,(1+\alpha)^{-1 / 2} a\right]=(1+\alpha)^{5 / 2} P[T, \mu, a]$. Expanding both sides of this equation to first order in $\alpha$ and using eqn (18.22), we the find the useful relation
+
+$$
+P=\frac{2}{3} \epsilon+\frac{\hbar^{2}}{12 \pi m a} \mathcal{C}
+$$
+
+where $\epsilon=E / V$ is the energy density and we have used the thermodynamic identity $\mu n=\epsilon-T s+P$.
+
+In the remaining part of this section we show some examples of calculation of the contact using the sweep theorem. As a first example let us consider the ground state of a free gas of $N / 2$ dimers occupying a volume $V$. Each dimer is composed of two interacting fermions of opposite spin near a Feshbach resonance. The energy of the system is equal to $E=-N \hbar^{2} / 2\left(m a^{2}\right)$ (see Section 16.4) and hence, according to (18.17), one finds the result $\mathcal{C}=(4 \pi n) / a$ with $n=N / V$. This result is consistent with the asymptotic $1 / k^{4}$ behaviour exhibited by the atomic momentum distribution (16.60) of the dimer (notice that, unlike in eqn (18.11), eqn (16.60) is normalized to $\int n_{\mathbf{k}} \frac{V d^{3} \mathbf{k}}{(2 \pi)^{3}}=N$ ).
+
+As a second example, let us consider a dilute Fermi gas with repulsive interaction at $T=0$, where the ground state energy is given by eqn (16.8). A simple calculation, based on the leading term at small $a$, gives $\mathcal{C}=\left(4 / 9 \pi^{2}\right) k_{F}^{6} a^{2}$, in agreement with the value of $\mathcal{C}$ extracted from the asymptotic behaviour of the momentum distribution (see eqn (16.11)) and the definition (18.12) of the contact.
+
+The determination of the contact at unitarity demands instead a numerical calculation. Let us expand the ground state energy of the gas near unitarity, taking into account the first correction in $1 / a$. One finds:
+
+$$
+\frac{E}{N}=\frac{\hbar^{2}}{2 m} k_{F}^{2}\left(\frac{3}{5} \xi_{B}-\frac{3 \pi \alpha}{2} \frac{1}{k_{F} a}\right)
+$$
+
+corresponding (see eqn (18.17) to
+
+$$
+\mathcal{C}(1 / a=0)=\alpha k_{F}^{4}
+$$
+
+The parameter $\xi_{B}$ is the Bertsch parameter ( $\xi_{B}=0.37$, see Section 16.6) which renormalizes the equation of state of the ideal Fermi gas at unitarity, while the parameter $\alpha$
+fixes the value of the contact at unitarity. Quantum Monte Carlo simulations predict the value $\alpha \sim 0.12$ (Carlson et al., 2011; Forbes et al., 2012). The above results permit us to calculate the first correction to the compressibility, when one moves from unitarity, in terms of the contact. In fact, one can write:
+
+$$
+n \frac{\partial \mu}{\partial n}=\frac{\hbar^{2}}{3 m} k_{F}^{2}\left(\xi_{B}-\pi \mathcal{C}(1 / a=0) \frac{1}{k_{F}^{4} a}\right)
+$$
+
+Equation (18.26) has been used to calculate the changes in the compressional frequencies of a harmonically trapped Fermi gas, when one moves away from unitarity (Bulgac and Bertsch, 2005; Li and Stringari, 2011).
+
+In the high-temperature regime $T \gg T_{F}$ one can calculate the contact using the virial expansion. The asymptotic high-temperature expression for the contact of an interacting Fermi gas at unitarity is (Hu, Liu, and Drummond, 2011)
+
+$$
+\mathcal{C}=16 \pi n^{2} \lambda_{T}^{2}
+$$
+
+In this case, the contact provides the large $k$ behaviour of the momentum distribution (18.12) for momenta satisfying the condition $k \gg \lambda_{T}^{-1}$ where $\lambda_{T}$ is the thermal wave length.
+
+One can also easily apply the theory of the contact to dilute monoatomic Bose gases. In this case, the number of pairs is $N(N-1) / 2 \approx N^{2} / 2$. Furthermore, one should not distinguish between the spin-up and spin-down particles. This results in an additional factor $1 / 2$ in (18.13), and eqn (18.17) takes the form $d E / d(1 / a)=-\hbar^{2} V \mathcal{C} /(8 \pi m)$. At $T=0$ the energy of the gas in the lowest-order Bogoliubov approximation is given by (4.10) and we find
+
+$$
+\mathcal{C}=16 \pi^{2} n^{2} a^{2}
+$$
+
+This value is consistent with the asymptotic behaviour of eqn (4.47) for the momentum distribution holding for $p \gg m c$ within Bogoliubov theory. Inclusion of the Lee-Huang-Yang correction in the equation of state (see eqn (4.33)) would, of course, affect the value of the contact. It is worth noticing that in order to apply Tan's theory to a Bose gas with large values of $a$, near a Feshbach resonance, one should include the contribution arising from three-body Efimov states (Werner and Castin, 2012a).
+
+### 18.4 Relation between the energy and the momentum distribution
+
+In this section we will show that the knowledge of the contact permits us to express the energy $E=E_{\text {kin }}+E_{\text {int }}$ of the system in terms of its momentum distribution. The kinetic energy is given by
+
+$$
+E_{k i n}=\frac{\hbar^{2}}{m} \int k^{2} n\left(\mathbf{k}_{\uparrow}\right) d \mathbf{k}_{\uparrow}
+$$
+
+where we have used the equality $n\left(\mathbf{k}_{\uparrow}\right)=n\left(\mathbf{k}_{\downarrow}\right)$ for the momentum distributions of the two atomic spin species (we will omit the suffix $\uparrow$ in the intermediate equations
+below). The integral (18.29) diverges, because $n(\mathbf{k}) \propto k^{-4}$. This means that the $1 / k_{\uparrow}^{4}$ asymptotic behaviour of the momentum distribution is valid only for $k \ll r_{0}^{-1}$ and that the actual value of the kinetic energy is defined by the behaviour of $n(k)$ at larger momenta, of order $k \sim r_{0}^{-1}$. However, we will see that this divergent behaviour is compensated by a divergent behaviour in the interaction energy and that the resulting value for the total energy is convergent and is actually determined by the behaviour of the momentum distribution in the region $k \ll r_{0}^{-1}$.
+
+The interaction energy is equal to
+
+$$
+E_{i n t}=\frac{N^{2}}{4} \int \Psi^{*} V\left(\left|\mathbf{r}_{1 \uparrow}-\mathbf{r}_{1 \downarrow}\right|\right) \Psi d \mathbf{r}_{1 \uparrow} d \mathbf{r}_{1 \downarrow}
+$$
+
+and since the interaction potential $V(r)$ decreases fast as $r>r_{0}$ we can safely use the asymptotic expression (18.4) for $\Psi$. We then get
+
+$$
+E_{i n t}=V \frac{N^{2}}{4} \int \phi^{*}(r) V(r) \phi(r) d \mathbf{r} \int|\Phi|^{2} d \mathbf{r}_{2 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \downarrow}
+$$
+
+where the function $\phi$ can safely be replaced with the zero-energy solution of the twobody Schrödinger eqn (18.5). By using for $V(r)$ the pseudopotential $V=g \delta(\mathbf{r})(\partial / \partial r) r$, with $g=4 \pi \hbar^{2} a / m$ (see eqn (9.22)), we find
+
+$$
+\begin{aligned}
+\int \phi^{*}(r) V(r) \phi(r) d \mathbf{r} & =-\frac{4 \pi \hbar^{2}}{m}\left[\int d \mathbf{r} \frac{1}{r} \delta(\mathbf{r})-\frac{1}{a}\right] \\
+& =-\frac{16 \pi^{2} \hbar^{2}}{m} \int \frac{1}{k^{2}} \frac{d \mathbf{k}}{(2 \pi)^{3}}+\frac{4 \pi \hbar^{2}}{m a}
+\end{aligned}
+$$
+
+where we have used the momentum representation of the delta function: $\delta(\mathbf{r})= \int e^{-i \mathbf{k} \cdot \mathbf{r}} d \mathbf{k} /(2 \pi)^{3}$. By substituting the above result in (18.31) and comparing with definition (18.13) for the contact we finally obtain the convergent result
+
+$$
+E=\frac{\hbar^{2}}{m} \int k_{\uparrow}^{2}\left[n\left(\mathbf{k}_{\uparrow}\right)-\frac{1}{(2 \pi)^{3}} \frac{V \mathcal{C}}{k_{\uparrow}^{4}}\right] d \mathbf{k}_{\uparrow}+V \mathcal{C} \frac{\hbar^{2}}{4 \pi m a}
+$$
+
+for the total energy $E_{k i n}+E_{i n t}$ (Tan, 2008a), where, for the sake of clarity, we have restored the suffix $\uparrow$. One can check this equation for a system of two atoms, using the results $E=-\hbar^{2} /\left(m a^{2}\right)$ for the energy, $\mathcal{C}=4 \pi n / a$ for the contact and eqn (16.60) for the momentum distribution $\left(n\left(\mathbf{k}_{\uparrow}\right)=V /(2 \pi)^{3} n_{\mathbf{k}_{\uparrow}}\right.$ ).
+
+### 18.5 Static structure factor
+
+Interactions near resonance are responsible for an enhancement of the density correlations between spin-up and spin-down particles. We are interested in the spin-up-down structure factor
+
+$$
+S_{\uparrow \downarrow}(\mathbf{q})=\frac{1}{N} \int d \mathbf{r}_{\uparrow} d \mathbf{r}_{\downarrow}\left[n^{(2)}\left(\mathbf{r}_{\uparrow}, \mathbf{r}_{\downarrow}\right)-n_{\uparrow} n_{\downarrow}\right] e^{i q \cdot\left(\mathbf{r}_{\uparrow}-\mathbf{r}_{\downarrow}\right)}
+$$
+
+which generalizes the usual density structure factor (7.40) and which exactly vanishes in the noninteracting Fermi gas model. The corresponding spin up-down two-body density matrix is defined by
+
+$$
+n^{(2)}\left(\mathbf{r}_{\uparrow}, \mathbf{r}_{\downarrow}\right)=\frac{N^{2}}{4} \int\left|\Psi\left(\mathbf{r}_{\uparrow}, \mathbf{r}_{2 \uparrow} \ldots ; \mathbf{r}_{\downarrow}, \mathbf{r}_{2 \downarrow} \ldots\right)\right|^{2} d \mathbf{r}_{2 \uparrow} \ldots d \mathbf{r}_{2 \downarrow} \ldots d \mathbf{r}_{\mathcal{N} \downarrow},
+$$
+
+the factor $N^{2} / 4$ accounting for the proper normalization $\int n^{(2)}\left(\mathbf{r}_{\uparrow}, \mathbf{r}_{\downarrow}\right) d \mathbf{r}_{\uparrow} \ldots d \mathbf{r}_{\downarrow}=\mathcal{N}^{2}$. In the short-range domain, where we can use the asymptotic behaviour (18.4)-(18.6), we can write (apart from a trivial constant term)
+
+$$
+n^{(2)}\left(\mathbf{r}_{\uparrow}, \mathbf{r}_{\downarrow}\right)=\frac{\mathcal{C}}{16 \pi^{2}}\left|\phi\left(\mathbf{r}_{\uparrow}-\mathbf{r}_{\downarrow}\right)\right|^{2}=\frac{\mathcal{C}}{16 \pi^{2}}\left(\frac{1}{r^{2}}-\frac{2}{a r}\right),
+$$
+
+where $r=\left|r_{\uparrow}-r_{\downarrow}\right|$. Performing the Fourier transform, we find that the structure factor exhibits, at large $q$, the following asymptotic behaviour:
+
+$$
+S_{\uparrow \downarrow}(q)=\frac{\mathcal{C}}{8 n}\left(\frac{1}{q}-\frac{4}{\pi a q^{2}}\right) .
+$$
+
+Since the structure factors $S_{\uparrow \uparrow}(q)=S_{\downarrow \downarrow}(q)$ relative to particles with the same spin do not contain the singular terms (18.37) and in the considered region of large wavevectors
+
+![Figure 18.1 Homogeneous static structure factor $\mathrm{S}(\mathrm{q})$ for different values of the interaction strength, as a function of $k / k_{F}$. Solid lines correspond to QMC results and dashed lines to the predictions of the BdG mean-field theory. The lowest line refers to the noninteracting gas. From Combescot et al. (2006a).](figures/18_chapter_figure_01.jpg){#fig-18-01 fig-cap-location="margin"}
+
+can be taken equal to $1 / 2$, one then finds that the asymptotic behaviour of the total structure form factor is given by
+
+$$
+S(q)=1+\frac{\mathcal{C}}{8 n}\left(\frac{1}{q}-\frac{4}{\pi a q^{2}}\right)
+$$
+
+Quantum Monte Carlo results for the $q$ dependence of the static structure factor are reported in Figure 18.1, showing explicitly the decrease of $S(q)$ at large $q$, as predicted by eqn (18.38).
+
+It is instructive to compare result (18.38) for the structure factor with the prediction $S(q)=1-(q \xi)^{-2}$ of Bogoliubov theory for weakly interacting Bose gases, where $\xi=1 / \sqrt{8 \pi a n}$ is the healing length (see eqn (7.98)). The applicability of Bogoliubov theory requires the condition $q a \ll 1$ and in this regime the leading term in (18.38) is provided by the $1 / q^{2}$ term, in agreement with the Bogoliubov expansion of $S(q)$ (see result (18.28) for the contact).
+
+### 18.6 The contact of a harmonically trapped gas
+
+In the presence of harmonic traps one can introduce the concept of total contact, by looking at the high- $k$ behaviour of the momentum distribution of the trapped gas which still exhibits a $1 / k^{4}$ behaviour, as in uniform systems:
+
+$$
+n\left(\mathbf{k}_{\uparrow}\right)=\frac{1}{(2 \pi)^{3}} \frac{\mathcal{I}}{k_{\uparrow}^{4}}
+$$
+
+The coefficient of proportionality is called the total contact and is related to the local contact parameter $\mathcal{C}$ introduced in Section 18.2, by the integral relation
+
+$$
+\mathcal{I}=\int d \mathbf{r} \mathcal{C}[n(\mathbf{r})]
+$$
+
+based on the local density approximation (LDA). For example, at unitarity one has $\mathcal{C}= \alpha k_{F}^{4}$ at $T=0$ with $k_{F}(\mathbf{r})=\left[3 \pi^{2} n(\mathbf{r})\right]^{1 / 3}$ (see eqn (18.25)). Here, $n(\mathbf{r})$ is the ThomasFermi density fixed by LDA relationship (17.11) with $\mu=\xi_{B}\left(\hbar^{2} / 2 m\right)\left(3 \pi^{2} n\right)^{2 / 3}$ (see Chapter 17). A simple integration gives (Li and Stringari, 2011; Hoinka et al., 2013)
+
+$$
+\mathcal{I}=\frac{256 \pi}{35} \frac{\alpha N k_{F}^{0}}{\xi_{B}^{1 / 4}}
+$$
+
+with the Fermi momentum calculated according to eqn (17.9).
+In terms of the total contact $\mathcal{I}$ one can derive various thermodynamic relations (Tan, 2008b)) which are the analogues of the ones derived in the previous section for a homogeneous gas, as well as a new formulation of the virial theorem which makes explicit use of the scaling properties of the harmonic potential.
+
+Let us first consider the sweep theorem. In the presence of harmonic trapping the total contact (18.20) is related to the derivative of the total energy with respect to the inverse scattering length.
+
+$$
+\left(\frac{\partial E}{\partial(1 / a)}\right)_{S, N}=\left(\frac{\partial A}{\partial(1 / a)}\right)_{T, N}=-\frac{\hbar^{2}}{4 \pi m} \mathcal{I},
+$$
+
+where the energy
+
+$$
+E=E_{k i n}+E_{i n t}+E_{h o}
+$$
+
+now includes the additional oscillator potential (17.13). The quantity
+
+$$
+E_{\text {rel }}=E_{\text {kin }}+E_{\text {int }}=\int d \mathbf{r} \epsilon[n(\mathbf{r})]
+$$
+
+given by the sum of the kinetic and interaction energies, is called the release energy. It plays an important role experimentally since it coincides with the energy of the expanding gas after switching off the confining trap and is measurable with time-of-flight techniques. It is a quantity conserved during the expansion and was first measured along the crossover by Bourdel et al. (2004) on a gas of ${ }^{6} \mathrm{Li}$ atoms. It is worth noting that the two contributions to $E_{\text {rel }}$ always enter together in the determination of the relevant thermodynamic relations. Actually, in the BdG approach the two contributions separately diverge (see Section 16.8) and only the sum is a well-defined quantity, fixed by the scattering length. The oscillator energy $E_{h o}$ (see eqn (17.13)) is also an experimentally accessible quantity that can be determined through the in situ measurement of the density profile.
+
+![Figure 18.2 Measured total contact $I$ as a function of $\left(k_{F}^{0} a\right)^{-1}$ using three different methods. Filled circles correspond to direct measurements of the fermion momentum distribution $n(k)$ using a fast magnetic-field sweep to project the many-body state onto a noninteracting state. The momentum distribution can then be measured in ballistic expansion. Open circles correspond to $n(k)$ obtained using atom photoemission spectroscopy measurements. Stars correspond to the contact obtained from rf spectroscopy. The values obtained with these different methods show good agreement. The contact is nearly zero for a weakly interacting Fermi gas with attractive interactions (left-hand side of plot) and then increases as the interaction strength increases to the unitarity regime where $\left(k_{F}^{0} a\right)^{-1}=0$. The line is a theory curve obtained from Werner et al. (2009). From Stewart et al. (2010). Reprinted with permission from Physical Review Letters, 104, 235301; © 2010, American Physical Society.](figures/18_chapter_figure_02.jpg){#fig-18-02 fig-cap-location="margin"}
+
+A novel thermodynamic relationship holding in the presence of harmonic trapping is given by the virial theorem. This theorem provides the relationship
+
+$$
+2 E_{r e l}-2 E_{h o}=-\frac{\hbar^{2}}{4 \pi m} \frac{\mathcal{I}}{a}
+$$
+
+between the release energy, the oscillator energy, and the contact. The virial theorem (18.45) can be derived by applying the number-conserving transformation $n(\mathbf{r}) \rightarrow(1+\alpha)^{3} n[(1+\alpha) \mathbf{r}]$ to the density of the gas at equilibrium. By imposing that the variation of the free energy $A=\int f d \mathbf{r}$ vanishes to first order in $\alpha$ and writing the free energy density as $\left.f=(\epsilon-T s)=\left(\hbar^{2}\right) / m\right) n^{5 / 3} \tilde{f}\left(T / T_{F}, n a^{3}\right)$, where $\tilde{f}$ is a dimensionless function of the parameters $T / T_{F}$ and $n a^{3}$, use of simple thermodynamic relationships yields result (18.45).
+
+At unitarity, where $a \rightarrow \infty$, the virial theorem reduces to the relationship $E_{\text {rel }}= E_{h o}$ and was checked experimentally by Thomas et al. (2005). In the Thomas-Fermi limit of a weakly interacting harmonically trapped Bose gas at $T=0$, one instead finds $a \partial E / \partial a=(2 / 5) E=(2 / 5)\left(E_{\text {ho }}+E_{\text {int }}\right)$ and hence the result $3 E_{\text {rel }}=2 E_{\text {ho }}$, already derived in Section 11.3.
+
+The contact was measured in interacting Fermi gases, along the BCS-BEC crossover, in a series of experiments at zero as well as at finite temperatures. Figure 18.2
+
+![Figure 18.3 Total contact parameter as a function of $\left(k_{F}^{0} a\right)^{-1}$. The solid line is obtained from QMC data combined with the LDA, and the dotted line is a Nozières-Schmitt-Rink (NSR) calculation by Hu et al. (2011). The grey squares are experimental data from Kuhnle et al. (2011) obtained from the measured large- $k$ behavior of the structure factor. At unitarity, the experimental result is $\mathcal{I} / N k_{F}^{0}=3.06 \pm 0.08$, compared with the QMC value: 3.336, and NSR result: 3.26 (Hu et al., 2011). At $k_{F}^{0} a=0.93$ the experiment yields $11.9 \pm 0.3$, while the QMC and NSR values are $\sim 12.35$ (Hu et al., 2011). From Hoinka et al. (2013). Reprinted with permission from Physical Review Letters, 110, 055305; © 2013, American Physical Society.](figures/18_chapter_figure_03.jpg){#fig-18-03 fig-cap-location="margin"}
+
+reports the experimental results of Stewart et al. for the total contact based on the measurement of the momentum distribution at high momenta and on the large $\omega$ behaviour of the rf cross section (Schneider et al., 2009)
+
+$$
+\Gamma(\omega)=\frac{\mathcal{I}}{4 \pi^{2} \omega^{3 / 2}} \sqrt{\hbar / m}
+$$
+
+Stewart et al. (2010) have also tested the universal relations connecting the contact with the thermodynamic behaviour of a trapped Fermi gas. In particular, they have checked the validity of the sweep theorem and of the virial theorem, through the separate measurement of the release and oscillator energies.
+
+Figure 18.3 reports the experimental results for the contact (Hoinka et al., 2013) obtained from the large- $k$ behaviour of the structure factor $S(k)$ (see previous section), based on Bragg spectroscopic measurements at $T \sim 0$. In both figures, the experimental data are compared with the theoretical predictions available along the crossover. The theoretical line in Figure 18.2 corresponds to the predictions of Werner et al. (2009), while the one in Figure 18.3 corresponds to quantum MC calculations carried out by the same authors combined with the LDA. Using eqn (18.41), which provides a useful relationship between the measured total contact and the local contact parameterized in terms of the dimensionless coefficient $\alpha$, Stewart et al. (2010) determined the value $\alpha \approx 0.11$, in fair agreement with the predictions of quantum Monte Carlo simulations.
+
+The local contact of the unitary Fermi gas was also measured at finite temperatures by Sagi et al. (2012), by selectively probing the centre of the trapped gas in rf spectroscopic experiments. At high temperatures these authors found good agreement with the predictions of Hu et al. (2011), based on the virial expansion.

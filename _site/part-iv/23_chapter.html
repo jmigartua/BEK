@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">23</a></li>
+  <li><a href="#quantum-gases-in-pancake-and-two-dimensional-regimes" id="toc-quantum-gases-in-pancake-and-two-dimensional-regimes" class="nav-link" data-scroll-target="#quantum-gases-in-pancake-and-two-dimensional-regimes">Quantum Gases in Pancake and Two-dimensional Regimes</a>
+  <ul>
+  <li><a href="#from-three-dimensional-pancakes-to-the-two-dimensional-regime" id="toc-from-three-dimensional-pancakes-to-the-two-dimensional-regime" class="nav-link" data-scroll-target="#from-three-dimensional-pancakes-to-the-two-dimensional-regime">23.1 From three-dimensional pancakes to the two-dimensional regime</a></li>
+  <li><a href="#two-dimensional-bose-gas-at-finite-temperatures" id="toc-two-dimensional-bose-gas-at-finite-temperatures" class="nav-link" data-scroll-target="#two-dimensional-bose-gas-at-finite-temperatures">23.2 Two-dimensional Bose gas at finite temperatures</a></li>
+  <li><a href="#fast-rotating-bose-gases-and-the-lowest-landau-level-regime" id="toc-fast-rotating-bose-gases-and-the-lowest-landau-level-regime" class="nav-link" data-scroll-target="#fast-rotating-bose-gases-and-the-lowest-landau-level-regime">23.3 Fast-rotating Bose gases and the lowest Landau level regime</a></li>
+  <li><a href="#two-dimensional-fermi-gas-the-bec-bcs-crossover" id="toc-two-dimensional-fermi-gas-the-bec-bcs-crossover" class="nav-link" data-scroll-target="#two-dimensional-fermi-gas-the-bec-bcs-crossover">23.4 Two-dimensional Fermi gas: the BEC-BCS crossover</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">23</h2>
+</section>
+<section id="quantum-gases-in-pancake-and-two-dimensional-regimes" class="level2">
+<h2 class="anchored" data-anchor-id="quantum-gases-in-pancake-and-two-dimensional-regimes">Quantum Gases in Pancake and Two-dimensional Regimes</h2>
+<p>In the previous chapters we have mainly considered three-dimensional configurations. For harmonically trapped gases this is well accomplished, at zero temperature, on condition that the chemical potential is much larger than the trapping oscillator frequencies: <span class="math inline">\(\mu \gg \omega_{i}\)</span> with <span class="math inline">\(i=x, y, z\)</span>. Under this condition, the equation of state of three-dimensional uniform matter can be used in the local density approximation, which properly accounts for the inhomogeneities caused by the trapping potential. By modulating the shape and the intensity of the trapping potential it is possible to realize experimentally dilute and cold gases in highly anisotropic configurations where the motion of particles is quenched in one or two directions. This can be achieved with the use of optical and magnetic techniques (see Chapter 9) which are very flexible and are well adapted to both Bose and Fermi gases. These new low-dimensional configurations can exhibit a deeply different behaviour, both concerning the equilibrium and the dynamic properties.</p>
+<p>When discussing low-dimensional systems one should keep in mind that they always live in the three-dimensional world and that their actual realization is based on suitable trapping conditions. It is then important to distinguish between configurations which look low-dimensional only from a geometrical point of view (in the sense that the ratio between the axial and radial sizes is much smaller or larger than unity, but from a local point of view they have a three-dimensional character) and true lowdimensional configurations whose quantum and thermal motion is frozen in one or two directions. In the former case we use the notation of pancake ( <span class="math inline">\(R_{z} \ll R_{\perp}\)</span> ) and cigar ( <span class="math inline">\(R_{z} \gg R_{\perp}\)</span> ) configurations, while in the latter case we used the notation of twoand one-dimensional quantum gases.</p>
+<p>The main purpose of this chapter and the next is to discuss some new physical features which take place in these novel trapping conditions. In particular, we will discuss to what extent the mean-field picture, widely employed in the case of Bose-Einstein condensates, can be pushed to investigate low-dimensional configurations where both thermal and quantum fluctuations play a crucial role. The possibility of describing two- and one-dimensional systems employing the concept of order parameter should be considered with care. In fact, it is well known that low-dimensional systems cannot exhibit long-range order. At finite temperatures the Hohenberg inequality (7.79) permits us to rule out the existence of BEC in both one and two dimensions, since the normalization condition for the particle distribution function <span class="math inline">\(n_{\mathbf{p}}\)</span> is incompatible, in the thermodynamic limit, with its <span class="math inline">\(1 / p^{2}\)</span> divergent behaviour in the presence of Bose-Einstein condensation (a similar proof permits the exclusion of pairing order in Fermi systems). Analogously, the uncertainty principle inequality (7.81)-(7.82) permits us to rule out BEC in one-dimensional systems with finite compressibility at zero temperature.</p>
+<p>In Sections 23.1 and 23.2 we investigate the behaviour of Bose gases in two dimensions, at zero as well as at finite temperatures, pointing out the conditions of applicability of mean-field theories. Section 23.3 will be devoted to discussing the behaviour of a fast-rotating two-dimensional Bose gas, while in Section 23.4 we will focus on the behaviour of two-dimensional Fermi gases.</p>
+<section id="from-three-dimensional-pancakes-to-the-two-dimensional-regime" class="level3">
+<h3 class="anchored" data-anchor-id="from-three-dimensional-pancakes-to-the-two-dimensional-regime">23.1 From three-dimensional pancakes to the two-dimensional regime</h3>
+<p>Let us consider a three-dimensional Bose gas occupying a surface <span class="math inline">\(A\)</span> and axially confined by the harmonic potential <span class="math inline">\(m \omega_{z}^{2} z^{2} / 2\)</span>, and let us apply Gross-Pitaevskii theory to calculate the order parameter along the <span class="math inline">\(z\)</span> th direction. In this planar geometry the three-dimensional order parameter is conveniently written, at equilibrium, in the form <span class="math inline">\(\Psi(z)=\sqrt{n_{2}} f\left(z^{\prime}\right) / \sqrt{a_{z}}\)</span>, where <span class="math inline">\(n_{2}=\int d z n(z)=N / A\)</span> is the two-dimensional density, <span class="math inline">\(n(z)=|\Psi(z)|^{2}\)</span> and <span class="math inline">\(z^{\prime}=z / a_{z}\)</span> is the dimensionless axial coordinate. The GP equation for the order parameter can then be recast in the dimensionless form</p>
+<p><span class="math display">\[
+\left(-\frac{1}{2} \frac{\partial^{2}}{\partial z^{\prime 2}}+\frac{1}{2} z^{\prime 2}+4 \pi a_{z} a n_{2} f^{2}\right) f=\frac{\mu}{\hbar \omega_{z}} f
+\]</span></p>
+<p>where <span class="math inline">\(a\)</span> is the three-dimensional scattering length and the function <span class="math inline">\(f\)</span> should fulfil the normalization condition <span class="math inline">\(\int\left|f\left(z^{\prime 2}\right)\right| d z^{\prime}=1\)</span>. In eqn (23.1) <span class="math inline">\(\mu / \hbar \omega_{z}\)</span> is the chemical potential in units of the axial quantum oscillator energy. Notice that the relevant dimensionless parameter governing the solutions of (23.1) is <span class="math inline">\(a_{z} a n_{2}\)</span>. In general, eqn (23.1) has to be solved numerically. It is worth considering two important limits.</p>
+<p>If <span class="math inline">\(a_{z} a n_{2} \gg 1\)</span>, one enters the axial Thomas-Fermi (pancake) regime where the system is effectively three-dimensional and many states of the harmonic oscillator Hamiltonian are excited in the axial direction. In this case the wave function can be found by neglecting the quantum pressure term in (23.1) and the density takes the typical form</p>
+<p><span class="math display">\[
+n(z)=n(z=0)\left(1-\frac{z^{2}}{R_{z}^{2}}\right)
+\]</span></p>
+<p>of an inverted parabola as a function of <span class="math inline">\(z, R_{z}\)</span> being the Thomas-Fermi radius where the density vanishes. In this regime the dependence of the chemical potential on the two-dimensional density takes form</p>
+<p><span class="math display">\[
+\mu=g n(z=0)=\left(\frac{3 \pi \hbar^{2} \omega_{z} a n_{2}}{2^{1 / 2} m^{1 / 2}}\right)^{2 / 3}
+\]</span></p>
+<p>and the Thomas-Fermi radius obeys the relation</p>
+<p><span class="math display">\[
+\mu=\frac{1}{2} m \omega_{z}^{2} R_{z}^{2} .
+\]</span></p>
+<p>In this Thomas-Fermi regime the system locally keeps a three-dimensional nature, although, from a geometrical point of view, it looks two-dimensional if <span class="math inline">\(\sqrt{A} \gg R_{z}\)</span>. Using eqn (23.3) one can easily calculate the sound velocity using the hydrodynamic relationship <span class="math inline">\(m c^{2}=n_{2} \partial \mu / \partial n_{2}\)</span>, yielding the result <span class="math inline">\(m c^{2}=(2 / 3) \mu\)</span> which is a factor <span class="math inline">\(2 / 3\)</span> smaller than the value <span class="math inline">\(m c^{2}=g n(z=0)\)</span> calculated for a uniform Bose at the peak value <span class="math inline">\(n(0)\)</span> of the density. The reduction of the sound velocity is simply due to the fact that the average density is smaller than in the centre of the trap.</p>
+<p>A second important case is when <span class="math inline">\(a_{z} a n_{2} \ll 1\)</span> (hereafter called two-dimensional mean-field regime). In this case the solution of (23.1) approaches the Gaussian ground state of the axial harmonic oscillator and the chemical potential, including the first linear correction in the scattering length, takes the form</p>
+<p><span class="math display">\[
+\mu=\frac{\hbar \omega_{z}}{2}+g_{2 D} n_{2} \equiv \frac{\hbar \omega_{z}}{2}+\mu^{\prime}
+\]</span></p>
+<p>where we have introduced the two-dimensional coupling constant</p>
+<p><span class="math display">\[
+g_{2 D}=\sqrt{8 \pi} \frac{\hbar^{2}}{m} \frac{a}{a_{z}},
+\]</span></p>
+<p>characterizing the interaction term <span class="math inline">\(\left(g_{2 D} / 2\right) \int d \mathbf{r}_{\perp} n_{2}^{2}\)</span> to be used in the two-dimensional Gross-Pitaevskii energy functional. In the following we will refer to the second term <span class="math inline">\(\mu^{\prime}=g_{2 D} n_{2}\)</span> in eqn (23.5) as the two-dimensional chemical potential which should satisfy the two-dimensional condition <span class="math inline">\(\mu^{\prime} \ll \hbar \omega_{z}\)</span>. The different density dependence exhibited by the chemical potential in the two limits (see eqns (23.3) and (23.5)) is at the origin of different values of the sound velocity and of the dispersion of the elementary excitations (see discussion below).</p>
+<p>It is important to discuss the conditions of applicability of the mean-field expression (23.5) for the two-dimensional equation of state. To this purpose it is useful to compare the healing length <span class="math inline">\(\xi=\hbar /(\sqrt{2} m c)\)</span> (see eqn (4.39)) with the interparticle distance <span class="math inline">\(d\)</span> given, in the two-dimensional planar geometry, by <span class="math inline">\(d=1 / \sqrt{n_{2}}\)</span>. Using the expression <span class="math inline">\(m c^{2}=n_{2} \partial \mu / \partial n_{2}=g_{2 D} n_{2}\)</span> for the sound velocity in the two-dimensional mean-field regime, one finds that the ratio <span class="math inline">\(\xi / d\)</span> scales like <span class="math inline">\(\sqrt{a_{z} / a}\)</span> and turns out to be density independent, unlike the three-dimensional case where the ratio <span class="math inline">\(\xi / d\)</span> behaves like <span class="math inline">\(\left(n a^{3}\right)^{-1 / 6}\)</span>. Applicability of the mean-field approach requires that the healing length is larger than the interparticle distance</p>
+<p><span class="math display">\[
+\xi \gg d
+\]</span></p>
+<p>and hence that <span class="math inline">\(a \ll a_{z}\)</span>. By applying Bogoliubov theory (see Sections 4.2 and 4.3) to the two-dimensional problem, with the expression <span class="math inline">\(g_{2 D} n_{2}\)</span> for the chemical potential, one can calculate the quantum depletion of the condensate at <span class="math inline">\(T=0\)</span>, obtaining a formula similar to eqn (4.48). The result is</p>
+<p><span class="math display">\[
+\delta N_{0} / N=\frac{m}{4 \pi \hbar^{2}} g_{2}=\frac{1}{\sqrt{2 \pi}} \frac{a}{a_{z}}
+\]</span></p>
+<p>showing that the mean-field condition <span class="math inline">\(a \ll a_{z}\)</span> is consistent with the requirement that the quantum depletion is small. If the condition <span class="math inline">\(\delta N_{0} / N \ll 1\)</span> is not satisfied, one should take into account beyond-mean-field effects in the equation of state (see, for example, Mora and Castin (2009)).</p>
+<p>Let us now consider a gas trapped in the plane by a harmonic potential of the form <span class="math inline">\(V_{\text {ext }}\left(\mathbf{r}_{\perp}\right)=(1 / 2) m \omega_{\perp}^{2} r_{\perp}^{2}\)</span>. The study of the equilibrium profiles and of the collective excitations of these two-dimensional Bose-Einstein condensed gases follows a procedure similar to the three-dimensional case. The equilibrium density profiles <span class="math inline">\(n\left(r_{\perp}\right)\)</span> are obtained by inverting the LDA equation</p>
+<p><span class="math display">\[
+\mu_{0}=\mu^{\prime}\left(n_{2}\left(r_{\perp}\right)\right)+V_{e x t}\left(r_{\perp}\right)
+\]</span></p>
+<p>where <span class="math inline">\(\mu^{\prime}\)</span> is given by eqn (23.3) in the axial Thomas-Fermi regime and by eqn (23.5) in the two-dimensional mean-field regime discussed above, while <span class="math inline">\(\mu_{0}\)</span> is fixed by the normalization condition <span class="math inline">\(\int d \mathbf{r}_{\perp} n_{2}=N\)</span>. Of course, the LDA relationship (23.9) holds for large enough samples, satisfying the condition <span class="math inline">\(\mu_{0} \gg \hbar \omega_{\perp}\)</span> or, equivalently, <span class="math inline">\(R_{\perp} \gg a_{\perp}\)</span>. In the two-dimensional mean-field regime this corresponds to assuming <span class="math inline">\(N a / a_{\perp} \gg 1\)</span>, a condition similar to the usual Thomas-Fermi condition (11.11).</p>
+<p>The dispersion of the collective oscillations with frequency <span class="math inline">\(\omega\)</span> can conveniently be derived by solving the hydrodynamic equations, which can be recast in the form</p>
+<p><span class="math display">\[
+\omega^{2} \delta n_{2}\left(r_{\perp}\right)=-\frac{1}{m} \nabla_{\perp}\left[n_{2}\left(r_{\perp}\right) \nabla_{\perp}\left(\frac{\partial \mu}{\partial n_{2}} \delta n_{2}\left(r_{\perp}\right)\right)\right]
+\]</span></p>
+<p>with the unperturbed density <span class="math inline">\(n_{2}\left(r_{\perp}\right)\)</span> defined by the solution of eqn (23.9). Both the axial Thomas-Fermi and the two-dimensional mean-field regimes are characterized by a chemical potential proportional to the power law <span class="math inline">\(\left(n_{2}\right)^{p}\)</span> of the two-dimensional density. With such a dependence, one can look for solutions of eqn (23.10) in the form</p>
+<p><span class="math display">\[
+\delta \mu^{\prime}=\frac{\partial \mu^{\prime}}{\partial n_{2}} \delta n_{2}=\left(r_{\perp}^{2 n_{r}}+\alpha r_{\perp}^{2 n_{r}-2}+\ldots\right) r_{\perp}^{|m|} e^{i m \varphi}
+\]</span></p>
+<p>for the chemical potential changes with respect to equilibrium, where <span class="math inline">\(m\)</span> is the <span class="math inline">\(z\)</span> th component of angular momentum and <span class="math inline">\(n_{r}\)</span> fixes the number of radial nodes. One then obtains the dispersion relation</p>
+<p><span class="math display">\[
+\omega^{2}=\left(2 p\left(n_{r}^{2}+n_{r}|m|\right)+2 n_{r}+|m|\right) \omega_{\perp}^{2}
+\]</span></p>
+<p>which holds both in the axial Thomas-Fermi regime (Stringari, 1998) where <span class="math inline">\(p=2 / 3\)</span>, and in the two-dimensional mean-field limit (Ho and Ma, 1999) where <span class="math inline">\(p=1\)</span>.</p>
+<p>In the former case the lowest compressional ( <span class="math inline">\(n_{r}=1, m=0\)</span> ) mode has frequency <span class="math inline">\(\omega=\sqrt{10 / 3} \omega_{\perp}\)</span>. It coincides with the lowest solution of the three-dimensional hydrodynamic dispersion law (12.15) for the <span class="math inline">\(m=0\)</span> modes in the limit <span class="math inline">\(\omega_{\perp} \ll \omega_{z}\)</span> and was first investigated experimentally by Jin et al.&nbsp;(1996) (see Figure 12.1). In the twodimensional mean-field regime ( <span class="math inline">\(p=1\)</span> ) the frequency of the same mode is instead equal to <span class="math inline">\(2 \omega_{\perp}\)</span>. It is worth mentioning that this latter result holds not only in the hydrodynamic regime described by eqn (23.10), but corresponds to an exact scaling solution of the two-dimensional time dependent Gross-Pitaevskii equation</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial}{\partial t} \Psi_{2}\left(\mathbf{r}_{\perp}\right)=\left(-\frac{\hbar^{2} \nabla_{\perp}^{2}}{2 m}+\frac{m \omega_{\perp}^{2} r_{\perp}^{2}}{2}+g_{2 D}\left|\Psi_{2}\left(\mathbf{r}_{\perp}\right)\right|^{2}\right) \Psi_{2}\left(\mathbf{r}_{\perp}\right)=0,
+\]</span></p>
+<p>where the function <span class="math inline">\(\Psi_{2}\left(\mathbf{r}_{\perp}\right)\)</span> is related to the two-dimensional density by the relation <span class="math inline">\(n_{2}=\left|\Psi_{2}\right|^{2}\)</span> and the coupling constant <span class="math inline">\(g_{2}\)</span> is given by (23.6). The scaling solution has the normalized form:</p>
+<p><span class="math display">\[
+\Psi\left(r_{\perp}, t\right)=b^{-1} e^{i\left(r_{\perp}^{2} m \dot{b} / 2 \hbar b-c\right)} \Psi_{0}\left(r_{\perp} / b\right),
+\]</span></p>
+<p>where <span class="math inline">\(\Psi_{0}\)</span> is the wave function corresponding to the equilibrium configuration with chemical potential <span class="math inline">\(\mu, b(t)\)</span> is a time-dependent scaling variable and <span class="math inline">\(c(t)=\mu \int d t / b^{2} \hbar\)</span>. The ansatz (23.14) actually exactly satisfies the time-dependent two-dimensional Gross-Pitaevskii equation (23.13) if the scaling variable <span class="math inline">\(b(t)\)</span> satisfies the equation (Kagan et al., 1996)</p>
+<p><span class="math display">\[
+\ddot{b}=\frac{\omega_{h o}^{2}}{b^{3}}-\omega_{h o}^{2} b .
+\]</span></p>
+<p>This equation coincides with eqn (19.8) derived for the unitary Fermi gas in the presence of a three-dimensional spherical harmonic trapping. The solution of the equation was discussed at the end of Section 19.1 and is characterized by an oscillation of frequency <span class="math inline">\(2 \omega_{h o}\)</span>, independent of the amplitude. The scaling nature of this solution also characterizes the radial breathing oscillation in the three-dimensional highly elongated cylindrical geometry discussed in Section 12.2, and was first exploited by Kagan et al.&nbsp;(1996), Pitaevskii (1996), and Pitaevskii and Rosch (1997).</p>
+<p>Let us finally point out that the expression (23.6) for the two-dimensional coupling constant is no longer correct at extremely low densities. In fact, the scattering of slow particles in three and two dimensions behaves quite differently (see Section 9.3). In three dimensions, the scattering amplitude tends to the constant limit <span class="math inline">\(-a\)</span> when the relative momentum <span class="math inline">\(k\)</span> of the colliding particles tends to zero. On the contrary, in two dimensions it tends to zero as <span class="math inline">\(\ln ^{-1}(1 / k) / \sqrt{k}\)</span>. As a consequence, at very low densities the coupling constant to be used in the mean-field description of a two-dimensional weakly interacting Bose gas exhibits a logarithmic dependence on the density given, within logarithmic accuracy, by the expression (Schick, 1971)</p>
+<p><span class="math display">\[
+g_{2 D}=\frac{4 \pi \hbar^{2}}{m} \frac{1}{\ln \left(1 / n_{2} a_{2 D}^{2}\right)},
+\]</span></p>
+<p>where <span class="math inline">\(a_{2 D}\)</span> is the two-dimensional scattering length defined in Section 9.3. In the presence of axial confinement of harmonic form, <span class="math inline">\(a_{2 D}\)</span> is related to the three-dimensional scattering length <span class="math inline">\(a\)</span> by the relation (Petrov and Shlyapnikov, 2001)</p>
+<p><span class="math display">\[
+a_{2 D}=a_{z}\left(2 \sqrt{\frac{\pi}{B}} e^{-\gamma_{E}}\right) \exp \left(-\sqrt{\frac{\pi}{2}} \frac{a_{z}}{a}\right)
+\]</span></p>
+<p>with <span class="math inline">\(\gamma_{E} \sim 0.58\)</span> the Euler constant and <span class="math inline">\(B \sim 0.91\)</span>, obtained by solving the low-energy two-body scattering problem. In the limit</p>
+<p><span class="math display">\[
+\left|\ln \left(n_{2} a_{z}^{2}\right)\right| \ll \frac{a_{z}}{a}
+\]</span></p>
+<p>one can neglect the density dependence in (23.16) and one recovers the usual Gross-Pitaevskii result (23.6) for the two-dimensional coupling constant. In the opposite limit the coupling constant takes the density-dependent value (Schick, 1971; Shevchenko, 1992; Petrov et al., 2000a; Lieb and Yingvanson, 2001)</p>
+<p><span class="math display">\[
+g_{2 D}=4 \pi \frac{\hbar^{2}}{m} \frac{1}{\left|\ln \left(n_{2} a_{z}^{2}\right)\right|}
+\]</span></p>
+<p>In this limit one finds that the Gross-Pitaevskii equation for the order parameter takes a universal form which no longer depends on the interaction coupling constant <span class="math inline">\(a\)</span>. From this point of view this regime is the analogue of the Tonks-Girardeau regime in one dimension (see Section 24.4), although in two dimensions we can still employ a meanfield equation to describe the order parameter. As already pointed out the equation of state, <span class="math inline">\(\mu^{\prime}=g_{2 D} n_{2}\)</span> of the weakly interacting Bose gas, with <span class="math inline">\(g_{2 D}(n)\)</span> given by (23.16), holds with logarithmic accuracy. Actually, it is possible to derive the exact expression for the equation of state (see Mora and Castin (2009) for an exhaustive discussion)</p>
+<p><span class="math display">\[
+n=\frac{m \mu^{\prime}}{4 \pi \hbar^{2}} \ln \left(\frac{4 \hbar^{2}}{m \mu^{\prime} a_{2 D}^{2} e^{2 \gamma_{E}+1}}\right)
+\]</span></p>
+<p>whose validity, beyond logarithmic accuracy, relies on the smallness of the quantity <span class="math inline">\(\mu^{\prime} m a_{2 D}^{2} / \hbar^{2}\)</span> and, more precisely, on the smallness of the parameter <span class="math inline">\(\epsilon=1 / \ln \left[4 \hbar^{2} /\left(\mu^{\prime} m a_{2 D}^{2} \exp \left(2 \gamma_{E}+1\right)\right)\right]\)</span>. This corresponds to the applicability of the mean-field Bogoliubov regime, beyond-mean-field terms in the equation of state being associated with the presence, in (23.20), of higher-order corrections in the parameter <span class="math inline">\(\epsilon\)</span>. By inserting expression (23.17) for <span class="math inline">\(a_{2 D}\)</span> into eqn (23.20) one finds the useful expression</p>
+<p><span class="math display">\[
+n_{2}=\frac{m \mu^{\prime}}{\sqrt{8 \pi} \hbar^{2}} \frac{a_{z}}{a}+\frac{m \mu^{\prime}}{4 \pi \hbar^{2}} \ln \left(\frac{B \hbar^{2}}{m \mu^{\prime} a_{z}^{2} \pi e}\right)
+\]</span></p>
+<p>for the equation of state <span class="math inline">\(n_{2}\left(\mu^{\prime}\right)\)</span> in terms of the three-dimensional scattering length <span class="math inline">\(a\)</span>. The logarithmic corrections to the two-dimensional coupling constant and to the equation of state play an important role in the case of the interacting two-dimensional Fermi gas, as discussed in Section 23.4.</p>
+</section>
+<section id="two-dimensional-bose-gas-at-finite-temperatures" class="level3">
+<h3 class="anchored" data-anchor-id="two-dimensional-bose-gas-at-finite-temperatures">23.2 Two-dimensional Bose gas at finite temperatures</h3>
+<p>In this section we discuss the behaviour of a two-dimensional Bose gas at finite temperatures. According to the Hohenberg theorem (Hohenberg, 1967), in a uniform system the thermal fluctuations of the phase will destroy the condensate and the one-body density matrix does not approach a constant value at large distances, but vanishes according to a power law. To establish the corresponding law, let us use the formalism developed in Section 6.7 to calculate the behaviour of the one-body density matrix in terms of the phase correlation function <span class="math inline">\(\chi(s)=\langle S(\mathbf{r}) S(\mathbf{r}+\mathbf{s})\rangle\)</span>, with <span class="math inline">\(s=|\mathbf{s}|\)</span>, which governs the long-range behaviour of the one-body density according to the law</p>
+<p><span class="math display">\[
+n^{(1)}(s) \propto e^{-(\chi(0)-\chi(s))}
+\]</span></p>
+<p>At finite temperatures, by applying the hydrodynamic formalism of Section 6.7 to the two-dimensional case we find</p>
+<p><span class="math display">\[
+\chi(0)-\chi(s)=\frac{k_{B} T m^{2}}{\rho_{2 s}(T)} \int \frac{1-\cos (\mathbf{p} \cdot \mathbf{s} / \hbar)}{p^{2}} \frac{d^{2} p}{(2 \pi \hbar)^{2}}
+\]</span></p>
+<p>where <span class="math inline">\(\rho_{2 s}\)</span> is the superfluid two-dimensional density which only coincides with <span class="math inline">\(m n_{2}\)</span> at very low temperatures. The integral (23.23) converges at small <span class="math inline">\(p\)</span>. The divergency at large <span class="math inline">\(p\)</span> is related to the violation of the hydrodynamic procedure which holds only for momenta smaller than <span class="math inline">\(k_{B} T / c\)</span>. The value <span class="math inline">\(k_{B} T / c\)</span> then provides the natural ultraviolet cut-off of the integral (23.23). The integral takes the main contribution from the region <span class="math inline">\(p&gt;\hbar / s\)</span> so that one finds, within logarithmic accuracy, the result</p>
+<p><span class="math display">\[
+\chi(0)-\chi(s)=\frac{k_{B} T m^{2}}{2 \pi \hbar^{2} \rho_{2 s}} \ln \frac{s}{s_{T}}
+\]</span></p>
+<p>with <span class="math inline">\(s_{T}=\hbar c / k_{B} T\)</span>. The density matrix then decays according to the power law</p>
+<p><span class="math display">\[
+n^{(1)}(s) \propto\left(\frac{s_{T}}{s}\right)^{\nu}
+\]</span></p>
+<p>with</p>
+<p><span class="math display">\[
+\nu=\frac{k_{B} T m^{2}}{2 \pi \hbar^{2} \rho_{2 s}}
+\]</span></p>
+<p>(Kane and Kadanoff, 1967). The temperature dependence of the exponent <span class="math inline">\(\nu\)</span> explicitly reflects the crucial role played by thermal fluctuations. The power law decay (23.25) of the one-body density matrix results in the divergent behaviour <span class="math inline">\(n(p) \propto 1 / p^{(2-\nu)}\)</span> of the momentum distribution at small momenta. The momentum distribution in two dimensions then exhibits a weaker divergence with respect to the <span class="math inline">\(1 / p^{2}\)</span> behaviour exhibited by three-dimensional Bose-Einstein condensed gases at finite temperatures.</p>
+<p>It is important to point out that systems with algebraic decay in the density matrix are qualitatively different from normal gases. It is natural to think that such systems are superfluid. This was already assumed in the derivation of (23.25), which is based on the hydrodynamic theory of superfluids. Actually, the long-wavelength fluctuations of the phase destroy the condensate but do not violate the fundamental property of irrotationality of the flow which is at the basis of superfluid phenomena. However, the two-dimensional nature of the system plays a crucial role in characterizing the behaviour of the transition to the normal phase.</p>
+<p>Unlike in the three dimensions, in a uniform two-dimensional ideal Bose gas there is no phase transition at finite temperatures. All the atoms are in the condensate at <span class="math inline">\(T=0\)</span>, while the gas is normal at any <span class="math inline">\(T&gt;0\)</span>. Interactions change the situation in a deep way, allowing for the phenomenon of superfluidity. Let us make a first estimate of the superfluid density using the Landau equation (6.10) for the normal part, which in two dimensions takes the form</p>
+<p><span class="math display">\[
+\rho_{2 n}=\frac{1}{2} \int\left(-\frac{d N_{\mathbf{p}}}{d \varepsilon}\right) p^{2} \frac{d^{2} p}{(2 \pi \hbar)^{2}}
+\]</span></p>
+<p>Assuming that the excitation spectrum is given by the Bogoliubov law <span class="math inline">\(\epsilon^{2}(p)=p^{2} c^{2}+ \left(p^{2} / 2 m\right)^{2}\)</span>, we find, for <span class="math inline">\(k_{B} T \gg m c^{2}\)</span>, that the integral takes its main contribution from the interval <span class="math inline">\(m c \leq p \leq \sqrt{m k_{B} T}\)</span>. In this interval the excitation energy takes the free value <span class="math inline">\(p^{2} / 2 m\)</span> and the integral, within logarithmic accuracy, yields the result</p>
+<p><span class="math display">\[
+\rho_{2 n}(T)=\frac{m^{2} k_{B} T}{2 \pi \hbar^{2}} \ln \frac{k_{B} T}{m c^{2}}
+\]</span></p>
+<p>By defining the transition temperature through the condition <span class="math inline">\(\rho_{2 n}=m n_{2}\)</span>, or, equivalently, <span class="math inline">\(\rho_{2 s}=0\)</span>, we find the following estimate for the critical temperature (Fisher and Hohenberg, 1988):</p>
+<p><span class="math display">\[
+k_{B} \tilde{T}_{c}=\frac{2 \pi \hbar^{2} n_{2}}{m} \frac{1}{\ln \left(\hbar^{2} n_{2} / m^{2} c^{2}\right)}
+\]</span></p>
+<p>As expected, this critical temperature tends to zero when <span class="math inline">\(c \rightarrow 0\)</span> (ideal gas). The above estimate, however, neglects a crucial phenomenon which takes place below <span class="math inline">\(\tilde{T}_{c}\)</span> : the spontaneous creation of vortices.</p>
+<p>In a three-dimensional superfluid quantized vortex, lines cost a macroscopic energy, proportional to their length. Because of this, the thermal creation of vortex lines is not possible and vortices can be ignored in all thermodynamic considerations. The situation is very different in two dimensions where vortices can be thermally excited. Even in two dimensions, however, vortices behave differently from ordinary elementary excitations, since their energy depends logarithmically on the area occupied by the system. As a result, vortices can be thermally created only at temperatures larger than a critical value, hereafter called <span class="math inline">\(T_{B K T}\)</span> (Berezinskii, 1971, 1972; Kosterlitz and Thouless, 1973, 1974). The creation of a vortex is thermodynamically profitable only if it is associated with a decrease of the total free energy of the system <span class="math inline">\(A_{v}=E_{v}-T S_{v}\)</span>, where <span class="math inline">\(E_{v}\)</span> is the energy of the vortex and <span class="math inline">\(S_{v}\)</span> is its entropy. The energy of a twodimensional vortex can be written, within logarithmic accuracy, as (see eqn (6.92)) <span class="math inline">\(E_{v}=\pi \rho_{2 s}\left(\hbar^{2} / m^{2}\right) \ln R_{\perp} / \xi\)</span>. The entropy <span class="math inline">\(S_{v}\)</span> is the logarithm of the number of possible states available to the vortical line. This number is proportional to the area of the system. Within logarithmic accuracy one can then write <span class="math inline">\(S_{v}=k_{B} \ln R^{2} / \xi^{2}\)</span>, so that the final result is</p>
+<p><span class="math display">\[
+F_{v}=\left(\pi \rho_{2 s} \frac{\hbar^{2}}{m^{2}}-2 k_{B} T\right) \ln \frac{R_{\perp}}{\xi} .
+\]</span></p>
+<p>Equation (23.30) shows that the spontaneous creation of vortices is only possible if <span class="math inline">\(T&gt;T_{B K T}\)</span>, where (Nelson and Kosterlitz, 1977)</p>
+<p><span class="math display">\[
+T_{B K T}=\frac{\pi}{2 k_{B}} \rho_{2 s} \frac{\hbar^{2}}{m^{2}}
+\]</span></p>
+<p>is the critical temperature associated with the Berezinskii-Kosterlitz-Thoulesss (BKT) transition. It is also possible to say that if <span class="math inline">\(T&lt;T_{B K T}\)</span> vortices with opposite direction of circulation are bound in pairs, while above <span class="math inline">\(T_{B K T}\)</span> they transit to a free state. The BKT phase transition always precedes the transition described by eqn (23.29). In fact, near <span class="math inline">\(\tilde{T}_{c}\)</span>, corresponding to <span class="math inline">\(\rho_{2 s}=0\)</span>, the condition (23.31) would be always fulfilled, with the consequence that the appearance of vortices necessarily takes place at a lower temperature. The number of vortices is exponentially small for <span class="math inline">\(T\)</span> just above <span class="math inline">\(T_{B K T}\)</span>, so that the BKT transition has a continuous nature in the sense that all the thermodynamic functions have a continuous behaviour at the critical point. Nevertheless, the fluid above <span class="math inline">\(T_{B K T}\)</span> is normal. Indeed, let us consider a slow rotation of the fluid. Since there is no free energy cost to create vortex lines, vortices will be created in such a way to ensure the classical value of the moment of inertia and consequently the superfluid density will vanish above <span class="math inline">\(T_{B K T}\)</span>. One then concludes that the superfluid density exhibits a discontinuity at the BKT transition.</p>
+<p>One should remember that the superfluid density <span class="math inline">\(\rho_{2 s}\)</span> depends on the temperature itself and that eqn (23.31) does not provide the actual value of <span class="math inline">\(T_{B K T}\)</span>, but just a relationship between <span class="math inline">\(T_{B K T}\)</span> and the value of <span class="math inline">\(\rho_{2 s}\)</span> at the transition point. When inserted into eqn (23.25) it can nevertheless be used to derive the nontrivial universal value <span class="math inline">\(\eta= 1 / 4\)</span> for the exponent of decay of the density matrix at the BKT critical temperature. Above <span class="math inline">\(T_{B K T}\)</span> the matrix instead decays according to an exponential law. The relation (23.31) was checked with good accuracy in experiments on liquid Helium films (Bishop and Reppy, 1980) (see Figure 23.1). Experimental evidence for quasi-condensation in a two-dimensional atomic hydrogen gas has been reported by Safonov et al.&nbsp;(1998).</p>
+<p>In a weakly interacting Bose gas <span class="math inline">\(\left(g_{2 D} \ll \hbar^{2} / m\right)\)</span> one expects that, within logarithmic accuracy, the BKT critical temperature has the same density dependence exhibited by eqn (23.29). Actually, the Monte Carlo calculations of Prokof’ev et al.&nbsp;(2001) have provided an explicit determination of the coefficient inside the logarithm, yielding the following expression for the critical temperature in terms of the <span class="math inline">\(g_{2 D}\)</span> coupling constant (23.6):</p>
+<p><span class="math display">\[
+k_{B} T_{B K T}=\frac{2 \pi \hbar^{2} n_{2}}{m} \frac{1}{\ln \left(C \hbar^{2} / m g_{2 D}\right)}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/23_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 23.1 Evidence of the BKT transition in two-dimensional liquid helium. Relationship between the superfluid density evaluated at the critical temperature and <span class="math inline">\(T_{c}\)</span>. the solid line is the prediction (23.31) of BKT theory. The points represent the results of different types of experiments. From Bishop and Reppy (1980). Reprinted with permission from Physical Review B, 22, 5171; © 1980, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>with <span class="math inline">\(C \sim 380\)</span>. Equation (23.32), together with the Nelson-Kosterlitz result (23.31), can be used to express the value of the superfluid density at the BKT transition as a function of the two-dimensional coupling constant <span class="math inline">\(g_{2}\)</span> :</p>
+<p><span class="math display">\[
+\frac{\rho_{2 s}\left(T_{B K T}\right)}{\rho}=\frac{4}{\ln \left(C \hbar^{2} / m g_{2 D}\right)}
+\]</span></p>
+<p>For example, choosing the value <span class="math inline">\(g_{2 D}=0.1 \hbar^{2} / m\)</span>, one finds the value at <span class="math inline">\(\rho_{2 s} / \rho=0.48\)</span> at the transition. The same Monte Carlo calculation has actually provided a full description of the thermodynamic behaviour of a diluted two-dimensional Bose gas below and above the critical region characterizing the BKT transition. These calculations emphasize the peculiar scaling features exhibited by these systems. In fact, according to dimensionality arguments, for a given value of the parameter <span class="math inline">\(g_{2 D}\)</span>, all the thermodynamic functions can be written in terms of the dimensionless parameter <span class="math inline">\(x=\mu / k_{B} T\)</span>, where <span class="math inline">\(\mu\)</span> is the two-dimensional chemical potential, equal to <span class="math inline">\(g_{2 D} n_{2}\)</span> at <span class="math inline">\(T=0\)</span>. To this purpose it is convenient to introduce the dimensionless reduced pressure <span class="math inline">\(\mathcal{P}\)</span> and phase space density <span class="math inline">\(\mathcal{D}\)</span> according to the definitions</p>
+<p><span class="math display">\[
+\mathcal{P}\left(x, g_{2 D}\right) \equiv \frac{\lambda_{T}^{2} P_{2}}{T}, \quad \mathcal{D}\left(x, g_{2 D}\right) \equiv \lambda_{T}^{2} n_{2}
+\]</span></p>
+<p>where <span class="math inline">\(\lambda_{T} \equiv \sqrt{2 \pi \hbar^{2} / m k_{B} T}\)</span> is the thermal de Broglie wavelength, <span class="math inline">\(P_{2}\)</span> is the ordinary pressure, and <span class="math inline">\(n_{2}\)</span> is the two-dimensional particle number density. The simple relation <span class="math inline">\(\partial \mathcal{P} / \partial x=\mathcal{D}\)</span> follows from the thermodynamic relation <span class="math inline">\(n_{2}=\partial P_{2} /\left.\partial \mu\right|_{T}\)</span>. All the thermodynamic functions can be calculated in terms of the functions <span class="math inline">\(\mathcal{P}\)</span> and <span class="math inline">\(\mathcal{D}\)</span>. For example, the entropy per particle is given by</p>
+<p><span class="math display">\[
+\frac{S}{k_{B}}=2 \frac{\mathcal{P}}{\mathcal{D}}-\frac{\mu}{k_{B} T}
+\]</span></p>
+<p>which follows from the definition of entropy per unit area <span class="math inline">\(s_{2}=\left(\partial P_{2} / \partial T\right)_{\mu}\)</span>. The functions <span class="math inline">\(\mathcal{P}\)</span> and <span class="math inline">\(\mathcal{D}\)</span> have been theoretically calculated for small <span class="math inline">\(g_{2 D}\)</span> by Prokof’ev and Svistunov (2002) and by Rancon and Dupuis (2012) around the superfluid transition. They have also been determined experimentally by Hung et al.&nbsp;(2011a) and by Yefsah et al.&nbsp;(2011) in a two-dimensional gas of Rubidium atoms. Actually, in the presence of harmonic trapping, the pressure <span class="math inline">\(P_{2}\)</span> of the two-dimensional gas in the centre of the trap is directly related to the total number of atoms through the simple relationship</p>
+<p><span class="math display">\[
+P_{2}=N \frac{m \omega_{\perp}^{2}}{2 \pi}
+\]</span></p>
+<p>which follows from the integration at constant temperature of the Gibbs-Duhem relation <span class="math inline">\(d P=n d \mu=-n d \mathrm{~V}_{h o}\)</span> (see eqn 13.48). By measuring the in situ density of a harmonically trapped two-dimensional Bose gas and identifying the chemical potential and the temperature from the behaviour of the density in the classical region of the tails, it is then possible to extract both the functions <span class="math inline">\(\mathcal{P}\)</span> and <span class="math inline">\(\mathcal{D}\)</span> for different values of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(T\)</span>. The experimental results agree with good precision (see Figure 23.2) with the theoretical predictions in the region where one expects the occurrence of the critical transition to the superfluid regime ( <span class="math inline">\(x \approx 0.16\)</span> for <span class="math inline">\(g_{2 D} \approx 0.1 \hbar^{2} / m\)</span>, see discussion below) and confirm the absence of discontinuities in the thermodynamic functions. An even more precise derivation of the two-dimensional equation of state was recently achieved by Desbuquois et al.&nbsp;(2014), following the procedure introduced by Ku et al.&nbsp;(2012). This method is based on the measurement of the local value of density, pressure, and compressibility and avoids the direct identification of the temperature and of the chemical potential, which introduces larger inaccuracies in the experimental analysis.</p>
+<p>The superfluid density <span class="math inline">\(n_{s}\)</span> cannot be calculated in terms of the universal functions introduced above, but can nevertheless be expressed in terms of another dimensionless function <span class="math inline">\(\mathcal{D}_{s}\left(x, g_{2 D}\right) \equiv \lambda_{T}^{2} n_{s}\)</span>, which is known close to the transition (Prokof’ev et al., 2002) as well as in the highly degenerate phonon regime (large and positive <span class="math inline">\(x\)</span> ). At the critical point one has <span class="math inline">\(\mathcal{D}_{s}=4\)</span>, as follows from the universal result (23.31) for the BKT transition temperature. Furthermore, the same authors have found that at the superfluid transition the parameter <span class="math inline">\(x=\mu / k_{B} T\)</span> takes the value <span class="math inline">\(x_{c}=\left(m g_{2 D} / \pi \hbar^{2}\right) \ln \left(\xi_{\mu} \hbar^{2} / m g_{2 D}\right)\)</span>, with <span class="math inline">\(\xi_{\mu} \approx 13.2\)</span>. For example, for <span class="math inline">\(g_{2 D}=0.1 \hbar^{2} / m\)</span>, a value relevant for the experiment reported in Figure 23.2, the critical point corresponds to <span class="math inline">\(x_{c} \approx 0.16\)</span>.</p>
+<p>In a recent experiment, Desbuquois et al.&nbsp;(2012) have investigated the superfluid behaviour of a harmonically trapped two-dimensional Bose gas by stirring a laser</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/23_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 23.2 Equations of state of a two-dimensional Bose gas for (a) the reduced pressure <span class="math inline">\(\mathcal{P}\)</span> and (b) the phase space density <span class="math inline">\(\mathcal{D}\)</span>. The Hartree-Fock mean-field prediction is plotted in full line and extended in dotted line beyond the expected superfluid transition. The dashed line indicates the low <span class="math inline">\(T\)</span> expansion. In (a) the grey area indicates the region of parameter space accessible to an ideal gas. In (b) the thick grey line indicates the prediction from Prokof’ev and Svistunov (2002). From Yefsah et al.&nbsp;(2011). Reprinted with permission from Physical Review Letters, 107, 130401; © 2011, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>beam and observing a critical velocity above which the gas exhibits dissipation. The critical velocity exhibits a typical jump when one crosses the transition to the superfluid phase, confirming the existence of a discontinuous behaviour of the superfluid density at the transition. This experiment does not provide the temperature dependence of the superfluid density, which could instead be determined through the measurement of second sound (see Section 6.6). Actually, in two dimensions the second sound velocity is expected to exhibit a discontinuity at the BKT transition as a consequence of the jump in the superfluid density. Ozawa and Stringari (2014) calculated the velocities of first and second sound as a function of temperature using the two-fluid hydrodynamic formalism of Section 6.6 and employing the predictions of Prokof’ev et al.&nbsp;(2002) for the various thermodynamic functions. The predicted value for the second sound velocity at the transition turns out to be in reasonable agreement with the critical value of the velocity measured by Desbuquois et al.&nbsp;(2012) just before the transition to the normal phase, thereby suggesting that the excitation of second sound might be a possible mechanism for the onset of dissipation in this experiment.</p>
+<p>Let us conclude this section recalling that in a two-dimensional uniform gas Bose-Einstein condensation is absent at finite temperatures as a consequence of the Hohenberg-Mermin-Wagner theorem (see Section 7.4). However, in the presence of harmonic trapping, the ideal gas model predicts the occurrence of a transition temperature <span class="math inline">\(k_{B} T_{C}=\sqrt{\pi^{2} / 6} \hbar \omega_{h o}\)</span>, below which the gas is Bose-Einstein condensed. The crucial difference with respect to the case of a uniform two-dimensional system is due to the different energy dependence exhibited by the density of single-particle states (see Section 10.2). An important question is to understand how, in a harmonically trapped two-dimensional Bose gas, the behaviour of the system and the critical temperature evolve from the noninteracting to the BKT regime discussed in this section, as one increases the value of the two-dimensional coupling constant. In these two-dimensional configurations the emergence of the phase transition cannot be inferred by looking at in-trap density distribution, but can be revealed looking at the behaviour of the coherence length and at the proliferation of free vortices above a critical temperature (Hadzibabic et al.&nbsp;2006) and at the peculiar behaviour exhibited by the momentum distribution (Cladé et al., 2009; Tung et al., 2010), a quantity directly sensitive to the effects of coherence. By tuning the value of the coupling constant in a wide range of interaction strengths, <span class="math inline">\(0.05&lt;g_{2 D} m / \hbar^{2}&lt;0.5\)</span>, Fletcher et al.&nbsp;(2015) have recently experimentally investigated the crossover between the BKT and the BEC regime in a quantitative way, showing that the interaction-driven BKT transition smoothly converges onto the BEC transition in the limit of vanishing interaction.</p>
+<p>The in situ pair correlation function of two-dimensional Bose gases at finite temperatures has also been the object of recent measurements (Hung et al., 2011b) for different values of the two-dimensional coupling constant. In particular, the static structure factor has been shown to exhibit the typical structure discussed in Section 7.6, which is crucially sensitive to the thermal excitation of the Bogoliubov modes.</p>
+</section>
+<section id="fast-rotating-bose-gases-and-the-lowest-landau-level-regime" class="level3">
+<h3 class="anchored" data-anchor-id="fast-rotating-bose-gases-and-the-lowest-landau-level-regime">23.3 Fast-rotating Bose gases and the lowest Landau level regime</h3>
+<p>In Section 14.6 we showed that, when a vortex lattice is formed, the velocity flow is responsible for a centrifugal force and the effective potential felt by atoms is given by <span class="math inline">\(V_{e f f}=V_{h o}-(m / 2) \omega_{\perp}^{2} r_{\perp}^{2}\)</span>. As a consequence, the density of the gas exhibits a bulge effect and, in the three-dimensional regime, the new Thomas-Fermi radii satisfy the relationship eqn (14.41). At the same time, the Thomas-Fermi chemical potential and the angular momentum per particle of the rotating gas take the value (Cozzini and Stringari, 2003a)</p>
+<p><span class="math display">\[
+\mu(\Omega)=\mu(0)\left(1-\frac{\Omega^{2}}{\omega_{\perp}^{2}}\right)^{2 / 5}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+l_{z}(\Omega)=m \Omega\left\langle x^{2}+y^{2}\right\rangle=\frac{4}{7} \frac{\Omega}{\omega_{\perp}^{2}-\Omega^{2}} \mu(\Omega),
+\]</span></p>
+<p>where <span class="math inline">\(\mu(0)\)</span> is the three-dimensional Thomas-Fermi value (11.8) of the chemical potential in the absence of rotation. The above equations show that, as <span class="math inline">\(\Omega \rightarrow \omega_{\perp}\)</span>, the three-dimensional Thomas-Fermi chemical potential becomes increasingly small, while the angular momentum becomes increasingly large. Eventually the validity of the three-dimensional Thomas-Fermi assumption <span class="math inline">\(\mu \gg \omega_{z}\)</span> breaks down along the axial direction and the system becomes two-dimensional.</p>
+<p>In the following we will focus on the two-dimensional regime, where novel and interesting features associated with the fast rotation of the gas emerge. In particular, as we will soon show, even at the mean-field level the interacting Bose gas exhibits various regimes worth investigating. Let us first discuss the predictions of the two-dimensional ideal Bose gas described by the single-particle Hamiltonian</p>
+<p><span class="math display">\[
+H=\frac{1}{2 m} p^{2}+\frac{1}{2} m \omega_{\perp}^{2} r_{\perp}^{2}-\Omega L_{z}=\frac{1}{2 m}(\mathbf{p}-\mathbf{A})^{2}+\frac{1}{2} m\left(\omega_{\perp}^{2}-\Omega\right)^{2} r_{\perp}^{2}
+\]</span></p>
+<p>where <span class="math inline">\(L_{z}\)</span> is the third component of angular momentum and <span class="math inline">\(\mathbf{A}=m \boldsymbol{\Omega} \times \mathbf{r}\)</span> plays the role of a vector potential generating an effective uniform magnetic field <span class="math inline">\(2 m \Omega \hat{\mathbf{z}}\)</span>. The eigenfunctions of the Hamiltonian (23.39) have the form of (not normalized) Hermite functions</p>
+<p><span class="math display">\[
+\left.\phi_{j, k}(x, y)=e^{r_{\perp}^{2} / 2 a^{2}}\left(\partial_{x}+i \partial_{y}\right)^{j}\right)\left(\partial_{x}-i \partial_{y}\right)^{k}\left(e^{-r_{\perp}^{2} / a_{\perp}^{2}}\right)
+\]</span></p>
+<p>with <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> non-negative integers. The eigenvalues of <span class="math inline">\(L_{z}\)</span> are <span class="math inline">\(\hbar(j-k)\)</span>, while the eigenenergies are</p>
+<p><span class="math display">\[
+E_{j, k}=\hbar \omega_{\perp}+\hbar\left(\omega_{\perp}-\Omega\right) j+\hbar\left(\omega_{\perp}+\Omega\right) k
+\]</span></p>
+<p>The simplest case to consider is when <span class="math inline">\(\Omega=\omega_{\perp}\)</span>, which corresponds to an exact compensation between the external confinement and the centrifugal potential. In this limit the energy levels group in series of states with a given <span class="math inline">\(k\)</span>, corresponding to the infinitely degenerate Landau levels. Let us now consider the role of interactions within the mean-field approach based on Gross-Pitaevskii theory. In the limit of exact compensation the ground sate wave function corresponds to an infinite periodic triangular vortex lattice (Cozzini et al., 2006). The length <span class="math inline">\(l_{\Omega}=\sqrt{\hbar / m \Omega}\)</span> fixes the equilibrium intervortex distance, according to the Feynman expression <span class="math inline">\(n_{v}=m \Omega /(\pi \hbar)\)</span> for the vortex density (see eqn (14.40)). Two relevant limits can be considered, depending on whether the chemical potential <span class="math inline">\(\mu-\hbar \omega\)</span> is larger or smaller than the oscillator energy <span class="math inline">\(\hbar \Omega \equiv \hbar \omega_{\perp}\)</span>.</p>
+<p>In the former case ( <span class="math inline">\(\mu-\hbar \omega_{\perp} \gg \hbar \omega_{\perp}\)</span> ) many Landau levels with different values of <span class="math inline">\(k\)</span> should be included in the determination of the condensate wave function and one can use the Thomas-Fermi approximation to calculate the chemical potential, which takes the simple form <span class="math inline">\(\mu_{T F}=g_{2 d} \bar{n}\)</span>, where <span class="math inline">\(g_{2 D}\)</span> is the two-dimensional coupling constant (23.6) and <span class="math inline">\(\bar{n}=\langle n\rangle\)</span> is the coarse-grained density. The equation of state coinciding with that of a uniform two-dimensional configuration is the consequence of the fact that in the Thomas-Fermi limit the size of the vortex, fixed in this regime by the healing length <span class="math inline">\(\xi=\hbar / \sqrt{2 m \mu}\)</span>, is much smaller than the intervortex distance <span class="math inline">\(l_{\Omega}\)</span> and hence the density is uniform everywhere except in the very narrow region of the vortex core (see Figure 23.3b).</p>
+<p>In the latter case ( <span class="math inline">\(\mu-\hbar \omega_{\perp} \ll \hbar \omega_{\perp}\)</span> ) only the lowest Landau level <span class="math inline">\(k=0\)</span> is relevant and the ground states can be obtained using perturbation theory applied to the highly degenerate <span class="math inline">\(k=0\)</span> configuration, yielding the result <span class="math inline">\(\mu=\hbar \Omega\left(1+\beta g_{2 D} \bar{n}\right)\)</span> with <span class="math inline">\(\beta=1.1596\)</span> (Kleiner et al., 1964; Aftalion et al., 2005). The linear slope fixing the</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/23_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 23.3 Density distribution of a two-dimensional condensate containing a triangular vortex lattice for different values of the dimensionless coupling constant <span class="math inline">\(g=\pi g_{2 D}\langle n\rangle / \hbar \Omega\)</span>. Darker regions correspond to lower density. (a) <span class="math inline">\(g=0\)</span>. (b) <span class="math inline">\(g=200\)</span>. From Cozzini et al.&nbsp;(2006).</figcaption>
+</figure>
+</div>
+<p>density dependence turns out to be very similar to the one holding in the ThomasFermi regime, so that deviations from linearity in intermediate regimes are expected to be small. In order to achieve the LLL regime it is convenient to work with small values of the two-dimensional coupling constant <span class="math inline">\(g_{2 D}\)</span>, corresponding to <span class="math inline">\(a \ll a_{z}\)</span>, where <span class="math inline">\(a\)</span> is the three-dimensional scattering length and <span class="math inline">\(a_{z}\)</span> is the oscillator length along the axial direction.</p>
+<p>The density dependence <span class="math inline">\(\mu(\bar{n})\)</span> of the chemical potential can be used to evaluate the coarse-grained density profile of the trapped rotating gas in terms of the residual effective oscillator potential <span class="math inline">\(V_{e f f}=(m / 2)\left(\omega_{\perp}^{2}-\Omega^{2}\right) r_{\perp}^{2}\)</span> using the LDA relationship <span class="math inline">\(\mu(\bar{n})+V_{e f f}=\mu_{0}\)</span>. In particular, in the deep LLL regime one finds the result</p>
+<p><span class="math display">\[
+R_{\perp}=a_{\perp}\left(\frac{2 \beta g_{2 D}}{\pi} \frac{N}{1-\Omega / \omega_{\perp}}\right)^{1 / 4}
+\]</span></p>
+<p>for the radius of the cloud, where we have approximated <span class="math inline">\(\omega_{\perp}^{2}-\Omega^{2} \sim 2 \omega_{\perp}^{2}\left(1-\Omega / \omega_{\perp}\right)\)</span>. As expected, the radius of the atomic cloud becomes increasingly large as one approaches the centrifugal limit. The chemical potential <span class="math inline">\(\mu=\hbar \omega_{\perp}+(1 / 2) m\left(\omega_{\perp}^{2}-\Omega^{2}\right) R_{\perp}^{2}\)</span> then approaches the ideal gas value <span class="math inline">\(\hbar \omega_{\perp}\)</span> as <span class="math inline">\(\Omega \rightarrow \omega_{\perp}\)</span> and the condition for being deeply in the LLL regime reads <span class="math inline">\(\left(1-\Omega / \omega_{\perp}\right) \ll 1 /\left(N g_{2 D}\right)\)</span>. In the experiment of Coddington et al.&nbsp;(2004), where values of <span class="math inline">\(\Omega\)</span> very close to the centrifugal limit were reached ( <span class="math inline">\(\Omega \sim 0.99 \omega_{\perp}\)</span> ), it was possible to explore the intermediate regime between the Thomas-Fermi and LLL limits, corresponding to <span class="math inline">\(\left(1-\Omega / \omega_{\perp}\right) \sim 1 /\left(N g_{2 D}\right)\)</span>.</p>
+<p>Another interesting quantity to discuss is the size of the vortex core. In fact, while in the Thomas-Fermi limit the ratio between the size of the vortex core and the intervortex distance becomes increasingly small, in the LLL limit the same ratio approaches a finite value. This effect, first predicted by Baym (2003) and Baym and Pethick (2004), was explored in a more systematic way by Cozzini et al.&nbsp;(2006), solving the two-dimensional Gross-Pitaevskii equations along the crossover between the Thomas-Fermi and the LLL limits. These authors calculated the chemical potential and the density profile of the vortex (see Figure 23.3), as well as the shear modulus, which plays an important role in the determination of the frequency of the Tkachencko oscillations (see Section 14.7). In Figure 23.4, we compare the theoretical predictions with the experimental results by Coddington et al.&nbsp;(2004) as a function of the relevant dimensionless parameter <span class="math inline">\(\Gamma^{-1}=2 \hbar \Omega /(\mu-\hbar \omega)\)</span>. The experimental points in the figure were obtained by imaging the density profiles either during an expansion which preserves the vertical size (open squares), or also allowing for some axial expansion (filled circles). Being similar to a two-dimensional scaling, the first procedure is expected to preserve the initial value of the fractional core area. This is defined as (Coddington et al., 2004) <span class="math inline">\(A=\pi r_{v}^{2} n_{v}\)</span>, where <span class="math inline">\(n_{v}=m \Omega / \pi \hbar\)</span> is the vortex density and <span class="math inline">\(r_{v}\)</span> is the mean square root radius of the Gaussian which best fits the function <span class="math inline">\(n_{\text {max }}-n(\mathbf{r})\)</span>, evaluated on a single lattice. The corresponding experimental data are in good agreement with theory. The second technique, involving an additional axial expansion, instead brings <span class="math inline">\(A\)</span> closer to the LLL-limiting value, since it lowers the value of the effective two-dimensional coupling constant. Notice that the</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/23_chapter_figure_04.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 23.4 Fractional vortex core area <span class="math inline">\(A\)</span> as function of <span class="math inline">\(\Gamma^{-1}=2 \hbar \Omega /\left(\mu-\hbar \omega_{\perp}\right)\)</span>. Solid line: numerical solution of the Gross-Pitaevskii equation. Dashed line: asymptotic limit <span class="math inline">\(A=0.34\)</span> for <span class="math inline">\(\Gamma^{-1} \rightarrow \infty\)</span>. Experimental points are from Coddington et al.&nbsp;(2004) (see text). From Cozzini et al.&nbsp;(2006).</figcaption>
+</figure>
+</div>
+<p>asymptotic result <span class="math inline">\(A=0.34\)</span> reported in the figure differs from the value <span class="math inline">\(A=0.22\)</span> obtained by Baym and Pethick (2004) using a different definition of the vortex core radius.</p>
+<p>The mean-field results discussed above hold under the assumption that the number of atoms <span class="math inline">\(N_{\text {cell }}=\langle n\rangle / n_{v}\)</span> per lattice cell is much larger than 1 . In the presence of the residual oscillator potential <span class="math inline">\(V_{e f f}\)</span> this number can easily be estimated by counting the number of (visible) vortices within the area <span class="math inline">\(\pi R_{\perp}^{2}\)</span>. One finds the result <span class="math inline">\(N_{\text {cell }} \sim \left(N\left(1-\Omega / \omega_{\perp}\right) / g_{2 D}\right)^{1 / 2}\)</span>, so that the mean-field LLL regime is ensured for angular velocities satisfying the condition</p>
+<p><span class="math display">\[
+\frac{g_{2 D}}{N} \ll\left(1-\frac{\Omega}{\omega_{\perp}}\right) \ll \frac{1}{g_{2 D} N} .
+\]</span></p>
+<p>Imposing <span class="math inline">\(N_{\text {cell }} \sim 1\)</span>, needed to enter the quantum LLL regime, requires extremely small (and so far experimentally inaccessible) values <span class="math inline">\(\left(1-\Omega / \omega_{\perp}\right) \sim g_{2 D} / N\)</span>. Even for the faster rotations realized in experiments, the minimum values reached for <span class="math inline">\(N_{\text {cell }}\)</span> are about <span class="math inline">\(10^{3}\)</span> and one is consequently deeply in the mean-field regime. When <span class="math inline">\(N_{\text {cell }} \sim 1\)</span>, new challenging quantum phenomena, like the melting of the vortex lattice and the emergence of the quantum Hall effect, are predicted to take place. Many theoretical studies have been devoted to investigating the corresponding novel regimes in the case of interacting Bose gases, pointing out interesting analogies and differences with the celebrated quantum Hall effect exhibited by electronic systems in the presence of strong magnetic fields. For systematic discussions about the emergent scenarios and the main theoretical contributions we refer the reader to the review articles by Bloch et al.&nbsp;(2008) and by Fetter (2009).</p>
+</section>
+<section id="two-dimensional-fermi-gas-the-bec-bcs-crossover" class="level3">
+<h3 class="anchored" data-anchor-id="two-dimensional-fermi-gas-the-bec-bcs-crossover">23.4 Two-dimensional Fermi gas: the BEC-BCS crossover</h3>
+<p>As with the case of Bose gases, with Fermi gases one can also consider two opposite regimes. The first one, called axial Thomas-Fermi, or pancake regime, corresponds to a locally three-dimensional Fermi gas whose axial size is much smaller than the radial one but where one can still employ the Thomas-Fermi approximation along the <span class="math inline">\(z\)</span> direction. In this case one can use the three-dimensional equation of state in the local density approximation. The second case corresponds to the real two-dimensional problem where all the relevant energy scales are smaller than the single-particle energy gap along the axial direction, given by the harmonic oscillator energy <span class="math inline">\(\hbar \omega_{z}\)</span>.</p>
+<p>Let us first consider the axial Thomas-Fermi regime in the presence of the axial harmonic potential <span class="math inline">\(m \omega_{z}^{2} z^{2} / 2\)</span> and let us assume that the gas is uniform in the <span class="math inline">\(x-y\)</span> plane. Starting from the LDA relationship <span class="math inline">\(\mu_{0}=\mu(n(z))+m \omega_{z}^{2} z^{2} / 2\)</span>, one can calculate the density profile <span class="math inline">\(n(z)\)</span>. In the most relevant unitary Fermi gas (see Section 16.6), where the three-dimensional equation of state is given by <span class="math inline">\(\mu(n)=\xi_{B}\left(\hbar^{2} / 2 m\right)\left(3 \pi^{2} n\right)^{2 / 3}\)</span>, the density distribution takes the following form:</p>
+<p><span class="math display">\[
+n(z)=n(z=0)\left(1-\frac{z^{2}}{R_{z}^{2}}\right)^{3 / 2}
+\]</span></p>
+<p>and the integration along <span class="math inline">\(z\)</span> yields the following expression for the two-dimensional equation of state:</p>
+<p><span class="math display">\[
+\mu=\xi_{B}\left(\frac{\hbar^{2}}{2 m}\right)\left(3 \pi^{2} n(0)\right)^{2 / 3}=\left(2 \pi \xi_{B}^{3 / 2} \frac{\hbar^{3}}{m} n_{2}\right)^{1 / 2}
+\]</span></p>
+<p>where <span class="math inline">\(n_{2}=\int d z n(z)\)</span> is the two-dimensional density of the gas. Equation (23.45) can be used, for example, to calculate the sound velocity through the hydrodynamic equation <span class="math inline">\(m c^{2}=n_{2} \partial \mu / \partial n_{2}\)</span>. One finds the result <span class="math inline">\(m c^{2}=\mu / 2\)</span>, which is a factor <span class="math inline">\(3 / 4\)</span> smaller than the value calculated for a uniform gas at the peak density <span class="math inline">\(n(0)\)</span>, the difference reflecting the axial inhomogeneity of the density profile. The new equation of state (23.45) can also be usefully employed to calculate the density profiles and the frequency of the discretized collective oscillations in the presence of an additional radial trapping potential confining the system in the <span class="math inline">\(x-y\)</span> plane.</p>
+<p>Let us now discuss the more challenging two-dimensional problem, where the axial trapping is very tight and the corresponding motion along <span class="math inline">\(z\)</span> is frozen (for a recent review of two-dimensional Fermi gases see Levinsen and Parish (2015)). In this case one should attack the problem from a fully two-dimensional point of view, where the scattering properties exhibit qualitatively different features with respect to the case of three dimensions (see Section 9.3). In the presence of attractive interactions, giving rise to resonant states, two-dimensional Fermi gases also exploit a BEC-BCS crossover. A major difference with respect to the three-dimensional case is that in two dimensions the resonance in the two-body problem always corresponds to a bound state and that consequently the two-dimensional scattering length <span class="math inline">\(a_{2 D}\)</span> is always positive. In terms of <span class="math inline">\(a_{2 D}\)</span>, the energy of the two-dimensional dimer is given by (see eqn (9.40))</p>
+<p><span class="math display">\[
+\epsilon_{b}=-\frac{4 h^{2}}{m e^{2 \gamma_{E}} a_{2 D}^{2}}
+\]</span></p>
+<p>where <span class="math inline">\(\gamma_{E} \sim 0.58\)</span> is the Euler constant. From the many-body point of view, two opposite asymptotic regimes can be naturally identified in resonantly interacting Fermi gases by comparing the twodimensional scattering length <span class="math inline">\(a_{2 D}\)</span> with the mean interparticle distance <span class="math inline">\(k_{F}^{-1}\)</span> fixed by the two-dimensional density of the gas according to <span class="math inline">\(k_{F}=\sqrt{2 \pi n}\)</span> : (i) The condition <span class="math inline">\(k_{F} a_{2 D} \gg 1\)</span> corresponds to the BCS regime where interactions are weak, and dimers have a large size and are weakly bound compared to the Fermi energy. (ii) The condition <span class="math inline">\(k_{F} a_{2 D} \ll 1\)</span> instead corresponds to the BEC regime of tightly bound composite bosons.</p>
+<p>The region where strong many-body effects are expected to occur corresponds, in two dimensions, to the intermediate regime <span class="math inline">\(k_{F} a_{2 D} \sim 1\)</span>.</p>
+<p>As already discussed in the case of the two-dimensional Bose gas (see Section 23.1), it is possible to relate the two-dimensional scattering length to the three-dimensional properties of the system, taking into account that these two-dimensional configurations are experimentally realized through a strong transverse confinement of the gas, satisfying the condition <span class="math inline">\(\hbar \omega_{z} \gg \epsilon_{F}\)</span>, or, equivalently, <span class="math inline">\(k_{F} a_{z} \ll 1\)</span>, where <span class="math inline">\(a_{z}=\sqrt{\hbar / m \omega_{z}}\)</span> is the oscillator length along the confining transverse direction. The relation between the two- and three-dimensional scattering lengths reads (Petrov and Shlyapnikov, 2001)</p>
+<p><span class="math display">\[
+a_{2 D}=a_{z}\left(2 \sqrt{\frac{\pi}{B}} e^{-\gamma}\right) \exp \left(-\sqrt{\frac{\pi}{2}} \frac{a_{z}}{a}\right),
+\]</span></p>
+<p>and has already been used to discuss two-dimensional Bose gases (see eqn (23.17)). For small and negative values of the three-dimensional scattering length <span class="math inline">\(a\)</span> the system is found in the BCS regime, corresponding to an exponentially large value of <span class="math inline">\(a_{2 D}\)</span>. The BEC regime is instead recovered for negative values of <span class="math inline">\(a\)</span> satisfying the condition</p>
+<p><span class="math display">\[
+|a| \gg \frac{a_{z}}{\ln \left(1 /\left(k_{F} a_{z}\right)\right.}
+\]</span></p>
+<p>Positive small values of the three-dimensional scattering length <span class="math inline">\(a\)</span> are instead incompatible with the two-dimensional condition <span class="math inline">\(\epsilon_{b} \ll \hbar \omega_{z}\)</span>, as emerges clearly from eqns (23.46)-(23.47). At unitarity though, the two-dimensional picture is not bad. In this case, eqns (23.46)-(23.47) give <span class="math inline">\(\epsilon_{b}=-0.29 \hbar \omega_{z}\)</span>, to be compared with the exact result <span class="math inline">\(\epsilon_{b}=-0.24 \hbar \omega_{z}\)</span> obtained by solving exactly the two-body problem in the presence of an external harmonic potential (Petrov and Shlyapnikov, 2001). The binding energy of dimers in quasi two-dimensional configurations was measured by Sommer et al.&nbsp;(2012) and by Baur et al.&nbsp;(2012) using rf spectroscopy, confirming the theoretical predictions close to the three-dimensional unitary point ( <span class="math inline">\(a=\infty\)</span> ).</p>
+<p>A key question concerns the behaviour of the two-dimensional equation of state along the crossover. In the deep BEC limit, corresponding to <span class="math inline">\(k_{F} a_{2 D} \ll 1\)</span>, the energy per particle can be calculated taking the point of view of a gas of composite bosons. One can then carry out the expansion</p>
+<p><span class="math display">\[
+\frac{E}{N_{d}}=\epsilon_{b}+\frac{1}{2} g_{d d} n_{d}+\ldots,
+\]</span></p>
+<p>where <span class="math inline">\(N_{d}=N / 2\)</span> and <span class="math inline">\(n_{d}=n_{2} / 2\)</span> are, respectively, the total number and the density of dimers, and the term proportional to <span class="math inline">\(g_{d d}\)</span> accounts for the mean-field interaction among bosonic dimers in the two-dimensional regime. In two dimensions the coupling constant is given, within logarithmic accuracy, by (see eqn (23.16)</p>
+<p><span class="math display">\[
+g_{d d}=\frac{4 \pi \hbar^{2}}{m_{d}} \frac{1}{\ln \left(1 / n_{d} a_{d}^{2}\right)}
+\]</span></p>
+<p>where <span class="math inline">\(m_{d}=2 m\)</span> is the mass of dimers. The dimer-dimer scattering length <span class="math inline">\(a_{d d}\)</span> was calculated by Petrov et al.&nbsp;(Petrov, 2003) in terms of the atomic scattering length <span class="math inline">\(a_{2 D}\)</span>, by solving the four-body problem at low energy. They found the result <span class="math inline">\(a_{d d}=0.55 a_{2 D}\)</span>, in analogy with a similar result holding in three dimensions (see eqn (16.14)).</p>
+<p>In the opposite BCS regime, corresponding to <span class="math inline">\(k_{F} a_{2 D} \gg 1\)</span>, one can neglect the contribution of the pairing gap to the equation of state, similarly to what happens in three dimensions, and the first correction to the energy of the ideal gas <span class="math inline">\(\epsilon_{F} / 2\)</span>, with <span class="math inline">\(\epsilon_{F}=\hbar^{2} k_{F}^{2} / 2 m\)</span> the two-dimensional Fermi energy, is given by the mean-field expression</p>
+<p><span class="math display">\[
+\frac{E}{N}=\frac{1}{2} \epsilon_{F}+\frac{1}{4} g_{2 D}^{F} n_{2}+\ldots
+\]</span></p>
+<p>fixed by the two-dimensional coupling constant</p>
+<p><span class="math display">\[
+g_{2 D}=\frac{4 \pi \hbar^{2}}{m} \frac{1}{\ln \left(1 / n_{2} a_{2 D}^{2}\right)}
+\]</span></p>
+<p>holding with logarithmic accuracy. It is worth noting that eqn (23.52) is formally identical to the bosonic coupling constant (23.16). In the BCS regime, however, the coupling constant takes a negative value, reflecting the attractive nature of the force.</p>
+<p>The 2D equation of state along the whole crossover was calculated by Bertaina and Giorgini (2011) by carrying out a numerical simulation based on a fixed-node diffusion quantum Monte Carlo approach. These authors considered a gas of spin- <span class="math inline">\(1 / 2\)</span> fermions interacting through a two-dimensional attractive square-well potential. Using proper trial functions they calculated the thermodynamic functions in terms of the well depth <span class="math inline">\(V_{0}\)</span>. The scattering length <span class="math inline">\(a_{2 D}\)</span> was also calculated as a function of <span class="math inline">\(V_{0}\)</span>. This allowed the expression of all the thermodynamic quantities as functions of <span class="math inline">\(a_{2 D}\)</span>. The resulting predictions for the two-dimensional pressure, obtained through a suitable fit to the Monte Carlo calculation of the energy, are reported in Figure 23.5 (notice that in the figure <span class="math inline">\(n_{2}\)</span> refers to the density of a single spin component). It is instructive to compare these results with the predictions of the BCS mean-field approach to the crossover obtained by Miyake (1983) and by Randeria et al.&nbsp;(1989) in two dimensions. The BCS mean-field result for the energy is given by</p>
+<p><span class="math display">\[
+E / N=\frac{1}{2} \epsilon_{F}+\frac{1}{2} \epsilon_{b}
+\]</span></p>
+<p>and reproduces correctly the asymptotic values <span class="math inline">\(\epsilon_{b} / 2\)</span> and <span class="math inline">\(E_{F G} / 2\)</span> for the energy <span class="math inline">\(E / N\)</span> in the BEC and BCS limits, respectively. However, it misses the density-dependent interaction effects exhibited by the equation of state and in particular predicts, for the pressure of the gas, the ideal Fermi gas value <span class="math inline">\(P_{2}^{I F G}=\pi n_{2}^{2} \hbar^{2} / 2 m\)</span> along the whole crossover. The pressure of the two-dimensional Fermi gas was measured by Makhalov et al.&nbsp;(2014), who found reasonable agreement with the theoretical predictions of Bertaina and Giorgini (see Figure 23.5). One should, however, point out that the experimental measurements in the BEC regime were carried out choosing positive values of the three-dimensional scattering length <span class="math inline">\(a\)</span> and that consequently the comparison with the two-dimensional MC simulations is questionable in this regime (see discussion after eqn (23.48)). In the limit <span class="math inline">\(a \ll a_{z}\)</span> of small and positive three-dimensional scattering length one can, nevertheless, solve the many-body problem exactly by taking the point of view of three-dimensional point-like bosons which are known to interact with each other through the value <span class="math inline">\(0.6 a\)</span> (Petrov et al., 2004). In the deep regime <span class="math inline">\(a \ll a_{z}\)</span> one then recovers the physics of two-dimensional Bose gases developed in Section 23.1, yielding the result <span class="math inline">\(P_{2}=\sqrt{8 \pi}\left(\hbar^{2} / 2 m\right)\left(0.6 a / a_{z}\right) n_{2}^{2}\)</span> for the pressure of the gas.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/23_chapter_figure_05.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 23.5 Normalized local pressure vs interaction parameter for different values of <span class="math inline">\(N\)</span>. Solid curve: smooth approximation of the pure two-dimensional Monte Carlo simulation (Bertaina and Giorgini, 2011). Dashed curve: model of a homogeneous two-dimensional Fermi liquid at <span class="math inline">\(T=0\)</span> (Bloom, 1975). Dotted line: mean-field model based on the BCS state (Randeria et al., 1989). The vertical dot-dash line separates data into two regions: <span class="math inline">\(a_{2 D}&lt;a_{z}\)</span> on the left and <span class="math inline">\(a_{2 D}&gt;a_{z}\)</span> on the right. From Makhalov et al.&nbsp;(2014). Reprinted with permission from Physical Review Letters, 112, 045301; © 2014, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>In the same limit, the full two-dimensional picture would instead predict the result <span class="math inline">\(\sqrt{8 \pi}\left(\hbar^{2} / 2 m\right)\left(a / a_{z}\right) n_{2}^{2}\)</span>, i.e.&nbsp;a factor <span class="math inline">\(\sim 1.5\)</span> larger.</p>
+<p>The two-dimensional equation of state can be used to calculate the sound velocity along the crossover using the hydrodynamic expression <span class="math inline">\(m c^{2}=d P_{2} / d n_{2}\)</span>. The sound velocity has recently been measured by Morgener et al.&nbsp;(2015), who found good agreement with the value calculated from the measured equation of state. It can also be used to calculate the density profiles and the collective oscillations in the presence of additional radial harmonic trapping, employing the local density approximation. A first useful estimate of the density profiles is provided by the two-dimensional ideal Fermi gas model, whose equation of state is <span class="math inline">\(\mu\left(n_{2}\right)=\epsilon_{F}=\left(\hbar^{2} / m\right) \pi n_{2}\)</span>, and yields the LDA result</p>
+<p><span class="math display">\[
+n_{2}^{I F G}\left(r_{\perp}\right)=n(z=0)\left(\mu_{0}-\frac{1}{2} m \omega_{\perp}^{2} r_{\perp}^{2}\right)
+\]</span></p>
+<p>for the two-dimensional density, where <span class="math inline">\(n(z=0)=m \mu_{0} /\left(\hbar^{2} \pi\right)\)</span>. Here <span class="math inline">\(\mu_{0}=(1 / 2) m \omega_{\perp}^{2} R_{\perp}^{2}\)</span> is the chemical potential fixed by the normalization condition and <span class="math inline">\(R_{\perp}=a_{\perp}(4 N)^{\overline{1 / 4}}\)</span> is the Thomas-Fermi radius where the density vanishes, with <span class="math inline">\(a_{\perp}=\sqrt{\hbar / m \omega_{\perp}}\)</span> the radial oscillator length. The Fermi momentum, calculated in the centre of the trap, is given by <span class="math inline">\(k_{F}=\left(1 / a_{\perp}\right)(4 N)^{1 / 4}\)</span>. Interactions modify the density profiles with respect to the ideal Fermi gas prediction. The problem was investigated by Orel et al.&nbsp;(2011) who found a reasonable agreement between their experimental results and the theoretical predictions based on the equation of state calculated by Bertaina and Giorgini (2011).</p>
+<p>The collective oscillations of the harmonically trapped configurations can be investigated employing the hydrodynamic formalism. Experiments in this direction have been carried out by Vogt et al.&nbsp;(2012). The results show that the quadrupole oscillation exhibits the typical <span class="math inline">\(\omega_{Q}=\sqrt{2} \omega_{\perp}\)</span> behaviour, revealing that the system is in the hydrodynamic regime along the whole crossover. However, the radial breathing mode does not show any significant deviation from the <span class="math inline">\(2 \omega_{\perp}\)</span> value, raising the question of an apparent scale invariance exhibited by these two-dimensional Fermi gases. Theoretically, the problem was investigated by Taylor and Randeria (2012) who pointed out that by applying a scaling transformation to the radial variables within the hydrodynamic formalism it is possible to identify the crucial role played by the quantity</p>
+<p><span class="math display">\[
+\gamma_{d}=(1+2 / d) P-n(\partial P / \partial n)_{s}
+\]</span></p>
+<p>in characterizing the behaviour of the radial breathing frequency in the presence of isotropic harmonic trapping. Here, <span class="math inline">\(P\)</span> is the pressure of the uniform gas, <span class="math inline">\(d\)</span> is the dimensionality of space, and <span class="math inline">\(s\)</span> is the entropy per particle. The quantity <span class="math inline">\(\gamma_{d}\)</span> gives the deviation of the inverse adiabatic compressibility <span class="math inline">\(n(\partial P / \partial n)_{s}\)</span> from its value <span class="math inline">\((1+2 / d) P\)</span>, predicted in a scale-invariant system, where the pressure behaves like <span class="math inline">\(P \propto n^{1+2 / d}\)</span>. Examples of scale-invariant systems are the three-dimensional unitary Fermi gas where <span class="math inline">\(P\)</span> scales like <span class="math inline">\(n^{5 / 3}\)</span> (see Section 16.6) and the two-dimensional ideal Fermi gas and two-dimensional Bose gas described by eqn (23.5) where, apart from an unimportant constant, the chemical potential is linear in the density and consequently the pressure <span class="math inline">\(P\)</span> scale like <span class="math inline">\(n^{2}\)</span>. In both cases the value of <span class="math inline">\(\gamma_{d}\)</span> is exactly zero, implying that in the presence of isotropic (three-dimensional and two-dimensional, respectively) harmonic trapping the frequency is exactly given by the double of the harmonic frequency. Taylor and Randeria have shown that in the two-dimensional Fermi gas the parameter <span class="math inline">\(\gamma_{d}\)</span>, calculated using the Monte Carlo results for equation of state by Bertaina and Giorgini (2011), is very small along the whole crossover. This explains why the observed value of the frequency is always very close to twice the harmonic frequency and shows that in two-dimensional Fermi gases the investigation of the breathing oscillation is not an efficient indicator of the equation of state.</p>
+<p>Let us finally point out that, as in three dimensions, one can also define the contact in two dimensions. Its definition, in the terms of momentum distribution, is analogous to the three-dimensional case (see eqn (18.12). For a two-component Fermi gas the momentum distribution for each component is given, at large <span class="math inline">\(k\)</span>, by</p>
+<p><span class="math display">\[
+n\left(\mathbf{k}_{\uparrow}\right)=\frac{1}{(2 \pi)^{2}} \frac{A C}{k_{\uparrow}^{4}},
+\]</span></p>
+<p>where <span class="math inline">\(A\)</span> is the area of the surface occupied by the two-dimensional gas. However, in two dimensions the relation between the contact <span class="math inline">\(C\)</span> and the energy is different. Instead of (18.17) we have (Werner and Castin, 2012b)</p>
+<p><span class="math display">\[
+\frac{d E}{d \ln \left(a_{2 D}\right)}=\frac{\hbar^{2}}{2 \pi m} A C
+\]</span></p>
+<p>Also, the behaviour of the two-body density matrix at short distances differs from the three-dimensional result (22.3). In two dimensions, one finds <span class="math inline">\(n^{(2)}(r \rightarrow 0) \rightarrow C \ln ^{2}(r) /(2 \pi)^{2}\)</span>. The contact of the two-dimensional Fermi gas was calculated by Bertaina and Giorgini (2011) along the BEC-BCS crossover using both (23.57) and the short-range behaviour of the two-body density matrix. The two methods give similar results near the most interesting regime at <span class="math inline">\(k_{F} a_{2 D} \sim 1\)</span>.</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

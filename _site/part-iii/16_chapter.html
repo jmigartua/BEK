@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">16</a></li>
+  <li><a href="#interacting-fermi-gases-and-the-bcs-bec-crossover" id="toc-interacting-fermi-gases-and-the-bcs-bec-crossover" class="nav-link" data-scroll-target="#interacting-fermi-gases-and-the-bcs-bec-crossover">Interacting Fermi Gases and the BCS-BEC Crossover</a>
+  <ul>
+  <li><a href="#the-ideal-fermi-gas" id="toc-the-ideal-fermi-gas" class="nav-link" data-scroll-target="#the-ideal-fermi-gas">16.1 The ideal Fermi gas</a></li>
+  <li><a href="#dilute-interacting-fermi-gases" id="toc-dilute-interacting-fermi-gases" class="nav-link" data-scroll-target="#dilute-interacting-fermi-gases">16.2 Dilute interacting Fermi gases</a></li>
+  <li><a href="#the-weakly-repulsive-fermi-gas" id="toc-the-weakly-repulsive-fermi-gas" class="nav-link" data-scroll-target="#the-weakly-repulsive-fermi-gas">16.3 The weakly repulsive Fermi gas</a></li>
+  <li><a href="#gas-of-composite-bosons" id="toc-gas-of-composite-bosons" class="nav-link" data-scroll-target="#gas-of-composite-bosons">16.4 Gas of composite bosons</a></li>
+  <li><a href="#the-bcs-limit-of-a-weakly-attractive-gas" id="toc-the-bcs-limit-of-a-weakly-attractive-gas" class="nav-link" data-scroll-target="#the-bcs-limit-of-a-weakly-attractive-gas">16.5 The BCS limit of a weakly attractive gas</a></li>
+  <li><a href="#gas-at-unitarity" id="toc-gas-at-unitarity" class="nav-link" data-scroll-target="#gas-at-unitarity">16.6 Gas at unitarity</a></li>
+  <li><a href="#the-bcs-bec-crossover" id="toc-the-bcs-bec-crossover" class="nav-link" data-scroll-target="#the-bcs-bec-crossover">16.7 The BCS-BEC crossover</a></li>
+  <li><a href="#the-bogoliubov-de-gennes-approach-to-the-bcs-bec-crossover" id="toc-the-bogoliubov-de-gennes-approach-to-the-bcs-bec-crossover" class="nav-link" data-scroll-target="#the-bogoliubov-de-gennes-approach-to-the-bcs-bec-crossover">16.8 The Bogoliubov-de Gennes approach to the BCS-BEC crossover</a></li>
+  <li><a href="#equation-of-state-momentum-distribution-and-condensate-fraction-of-pairs" id="toc-equation-of-state-momentum-distribution-and-condensate-fraction-of-pairs" class="nav-link" data-scroll-target="#equation-of-state-momentum-distribution-and-condensate-fraction-of-pairs">16.9 Equation of state, momentum distribution, and condensate fraction of pairs</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">16</h2>
+</section>
+<section id="interacting-fermi-gases-and-the-bcs-bec-crossover" class="level2">
+<h2 class="anchored" data-anchor-id="interacting-fermi-gases-and-the-bcs-bec-crossover">Interacting Fermi Gases and the BCS-BEC Crossover</h2>
+<p>The following Chapters (from 16 to 20) are devoted to the study of interacting Fermi gases. As anticipated in the Introduction, these systems have become the object of intense experimental and theoretical research in recent years.</p>
+<p>After a brief summary of the properties of the ideal Fermi gas (Section 16.1), the present chapter focuses on the properties of dilute interacting Fermi gases. The weakly repulsive Fermi gas is discussed in Section 16.3, while in Sections 16.4 and 16.5 we discuss, respectively, the gas of composite bosons and the BCS limit of a weakly interacting Fermi gas. The main properties of the strongly interacting (but still dilute) unitary Fermi gas, where the scattering length is much larger than the average interatomic distance, are discussed in Section 16.6. Some general features of the BCS-BEC crossover are discussed in Section 16.7, while in Section 16.8 we derive the formalism of the mean-field Bogoliubov-de Gennes approach. A discussion of the main physical quantities predicted by mean-field theory and by Quantum Monte Carlo simulations, including, in particular, the equation of state, the momentum distribution, and the condensation of pairs, is presented in Section 16.9.</p>
+<section id="the-ideal-fermi-gas" class="level3">
+<h3 class="anchored" data-anchor-id="the-ideal-fermi-gas">16.1 The ideal Fermi gas</h3>
+<p>In this section we recall some basic features of the ideal Fermi gas model. This model provides a benchmark of fundamental relevance in different domains of physics. Due to the Pauli principle, no quantum state can be occupied by more than one fermion with the same quantum numbers, and the many-body eigenstates of the Hamiltonian are described in terms of Slater determinants, ensuring the proper antisymmetry property of the wave function. This is a major difference to the case of bosons, and for this reason the ideal Fermi gas can not exhibit the phenomenon of Bose-Einstein condensation. Interactions can, however, change the many-body scenario in a significant way, giving rise to pairing phenomena, condensation of pairs, and superfluid effects, as we will extensively discuss in the following sections.</p>
+<p>We will consider fermions occupying either one or two internal spin states, hereafter called, for simplicity, spin up ( <span class="math inline">\(\sigma=\uparrow\)</span> ) and spin down ( <span class="math inline">\(\sigma=\downarrow\)</span> ). The ideal Fermi gas is characterized by the well-known law</p>
+<p><span class="math display">\[
+\bar{n}_{\sigma, i}=\frac{1}{e^{\beta\left(\epsilon_{i}-\mu_{\sigma}\right)}+1}
+\]</span></p>
+<p>for the average occupation numbers of the <span class="math inline">\(i\)</span> th single-particle state with spin <span class="math inline">\(\sigma\)</span>. This law can easily be derived in the framework of the grand canonical ensemble. Here <span class="math inline">\(\mu_{\sigma}\)</span> is the chemical potential fixed by the normalization condition</p>
+<p><span class="math display">\[
+N_{\sigma}=\sum_{i} \bar{n}_{\sigma, i}
+\]</span></p>
+<p>Since spontaneous transitions between the spin states are inhibited one can assume that <span class="math inline">\(N_{\uparrow}\)</span> and <span class="math inline">\(N_{\downarrow}\)</span> are conserved quantities and hence in general <span class="math inline">\(\mu_{\uparrow} \neq \mu_{\downarrow}\)</span>. With respect to the corresponding result (3.14), which holds for the ideal Bose gas, the sign + in the denominator in (16.1) reflects the consequence of the condition of antisymmetry imposed on the many-body wave function by the Pauli exclusion principle. At <span class="math inline">\(T=0\)</span>, where the chemical potential <span class="math inline">\(\mu_{\sigma}\)</span> of the ideal Fermi gas defines the value of the Fermi temperature <span class="math inline">\(E_{F, \sigma}\)</span>, one finds <span class="math inline">\(\bar{n}_{\sigma, i}=1\)</span> for <span class="math inline">\(\epsilon_{i}&lt;E_{F, \sigma}\)</span> and <span class="math inline">\(\bar{n}_{\sigma, i}=0\)</span> for <span class="math inline">\(\epsilon_{i}&gt;E_{F, \sigma}\)</span>.</p>
+<p>In a uniform system occupying a volume <span class="math inline">\(V\)</span>, the single-particle states are plane waves <span class="math inline">\(\varphi_{\mathbf{p}}=(1 / \sqrt{V}) e^{i \mathbf{p} \cdot \mathbf{r} / \hbar}\)</span> and <span class="math inline">\(\epsilon_{\mathbf{p}}=\mathbf{p}^{2} / 2 m\)</span> with the momentum <span class="math inline">\(\mathbf{p}\)</span> fixed by the usual periodic boundary conditions <span class="math inline">\(\mathbf{p}=2 \pi \hbar \mathbf{n} / L\)</span> where <span class="math inline">\(\mathbf{n}\)</span> is a vector whose components <span class="math inline">\(n_{x}, n_{y}, n_{z}\)</span> are 0 or <span class="math inline">\(\pm\)</span> integers. The total number of particles occupying each spin state is then given, in the thermodynamic limit, by</p>
+<p><span class="math display">\[
+N_{\sigma}=\frac{V}{(2 \pi)^{3}} \int d \mathbf{k} \bar{n}_{\sigma, \mathbf{k}}=\int d \epsilon \frac{g(\epsilon)}{e^{\beta\left(\epsilon-\mu_{\sigma}\right)}+1}
+\]</span></p>
+<p>where <span class="math inline">\(g_{\epsilon}\)</span> is the density of single-particle states of uniform matter (see eqn (10.14)), while the Fermi energy takes the simple value</p>
+<p><span class="math display">\[
+E_{F, \sigma}=k_{B} T_{F, \sigma}=\frac{\hbar^{2}}{2 m}\left(6 \pi^{2} n_{\sigma}\right)^{2 / 3}
+\]</span></p>
+<p>fixed by the density <span class="math inline">\(n_{\sigma}=N_{\sigma} / V\)</span>. One can also write <span class="math inline">\(E_{F, \sigma}=\left(\hbar^{2} / 2 m\right) p_{F, \sigma}^{2}\)</span> where <span class="math inline">\(p_{F, \sigma}=\hbar\left(6 \pi^{2} n_{\sigma}\right)^{1 / 3}\)</span> is the Fermi momentum. Equation (16.4) fixes an important energy (and temperature) scale in the problem that will also used in the case of interacting systems.</p>
+<p>At finite temperatures all the thermodynamic functions of the ideal threedimensional uniform Fermi gas can be expressed in terms of the integrals</p>
+<p><span class="math display">\[
+F_{p}(z)=\frac{1}{\Gamma(p)} \int_{0}^{\infty} d x x^{p-1} \frac{1}{z^{-1} e^{x}+1}=\sum_{\ell=1}^{\infty} \frac{(-1)^{\ell+1} z^{\ell}}{\ell^{p}}
+\]</span></p>
+<p>where <span class="math inline">\(z=\exp \left(\beta \mu_{\sigma}\right)\)</span>, which are the fermionic counterpart of the bosonic integrals <span class="math inline">\(g_{p}(z)\)</span> introduced in eqn (3.26). For example, the density and the pressure can be written as</p>
+<p><span class="math display">\[
+n_{\sigma} \lambda_{T}^{3}=F_{3 / 2}(z)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+P_{\sigma} \beta \lambda_{T}^{3}=F_{5 / 2}(z)
+\]</span></p>
+<p>respectively, where <span class="math inline">\(\lambda_{T}=\sqrt{2 \pi \hbar^{2} / m k_{B} T}\)</span> is the thermal wavelength.</p>
+</section>
+<section id="dilute-interacting-fermi-gases" class="level3">
+<h3 class="anchored" data-anchor-id="dilute-interacting-fermi-gases">16.2 Dilute interacting Fermi gases</h3>
+<p>The ideal gas model described in the previous section provides a good description of a cold spin-polarized Fermi gas ( <span class="math inline">\(N_{\uparrow}=N, N_{\downarrow}=0\)</span> ). In this case the effects of short-range interactions are in fact inhibited by the Pauli exclusion principle. When atoms occupy different spin states, interactions can instead strongly affect the solution of the manybody problem. This is particularly true at very low temperatures, where an attractive force can give rise to pairing effects responsible for a superfluid behaviour.</p>
+<p>Dilute gases are characterized by the condition <span class="math inline">\(r_{0} \ll d\)</span>, where <span class="math inline">\(r_{0}\)</span> is the typical range of the two-body force and <span class="math inline">\(d \sim n^{-1 / 3}\)</span>, with <span class="math inline">\(n\)</span> the total density, is the average interparticle distance. In these systems the s-wave scattering length, characterizing the low-energy scattering between two fermions occupying different spin states, turns out to be the crucial interaction parameter for classifying the physical properties of the many-body system at low temperatures, where the scattering lengths with higher angular momentum provide minor contributions.</p>
+<p>It is worth mentioning that in a dilute Fermi gas the conditions of stability do not impose restrictions on the value of the scattering length; in particular, the scattering length can be either positive or negative. Furthermore, its value can be smaller or larger than the interparticle average separation. This is a major difference with respect to the case of Bose gases, where the scattering length should be positive to ensure the stability of uniform configurations, and the stability conditions against losses and three-body recombinations require that the gas should be weakly interacting <span class="math inline">\(\left(n a^{3} \ll 1\right.\)</span>; see Chapter 4). The many-body solution of the interacting Fermi gas is actually also well defined for <span class="math inline">\(a&lt;0\)</span>, as a consequence of the stabilizing effect of the Fermi pressure. In the <span class="math inline">\(|a| \ll d\)</span> limit this solution corresponds to the celebrated BCS regime typical of superconductivity. In the Fermi case, thanks to the consequences of the Pauli exclusion principle, one can also reach long-lived configurations for large values of the scattering length. In other words, the gas can simultaneously be dilute ( <span class="math inline">\(r_{0} \ll d\)</span> ) and strongly interacting, in the sense that the scattering length can be larger than the interatomic distances. In this context the most interesting case is the so-called unitary Fermi gas characterized by the condition <span class="math inline">\(a \gg d\)</span> (see Section 16.6).</p>
+<p>The availability of broad Fano-Feshbach resonances in Fermi gases, allowing for a controlled tuning of the scattering length via an external magnetic field (see Chapter 9), has initiated in recent years a wonderful way to study the interaction and superfluid effects in atomic Fermi gases. In particular, it has been possible to investigate systematically the crossover from the BCS regime of small and negative scattering lengths to the regime of small and positive scattering lengths, where bound dimers of atoms with different spin are formed, giving rise to Bose-Einstein condensation of dimers. In the following we will discuss some of the most relevant features of these interesting configurations.</p>
+</section>
+<section id="the-weakly-repulsive-fermi-gas" class="level3">
+<h3 class="anchored" data-anchor-id="the-weakly-repulsive-fermi-gas">16.3 The weakly repulsive Fermi gas</h3>
+<p>There are important cases in which the many-body problem for the interacting Fermi gas can be solved in an exact way. A first example is the dilute repulsive branch. Let us consider a dilute uniform Fermi gas with equal numbers of particles in the two spin states ( <span class="math inline">\(n_{\uparrow}=n_{\downarrow}=n / 2\)</span> ) and interacting with a positive value of the scattering length satisfying the condition <span class="math inline">\(n a^{3} \ll 1\)</span> or, equivalently, <span class="math inline">\(a k_{F} \ll 1\)</span> where <span class="math inline">\(k_{F}=\left(3 \pi^{2} n\right)^{1 / 3}\)</span> is the Fermi momentum. Applying perturbation theory with the pseudo potential (9.22), starting from the ground state of the ideal Fermi gas, one finds the expansion (Huang and Yang, 1957; Lee and Yang, 1957)</p>
+<p><span class="math display">\[
+\frac{E_{\text {pert }}}{N}=\frac{3}{5} E_{F}\left[1+\frac{10}{9 \pi} k_{F} a+\frac{4(11-2 \ln 2)}{21 \pi^{2}}\left(k_{F} a\right)^{2}+\ldots\right]
+\]</span></p>
+<p>for the energy, where</p>
+<p><span class="math display">\[
+E_{F}=k_{B} T_{F}=\frac{\hbar^{2}}{2 m}\left(3 \pi^{2} n\right)^{2 / 3}
+\]</span></p>
+<p>is the Fermi energy of the unpolarized Fermi gas and <span class="math inline">\(T_{F}\)</span> the corresponding temperature. The expansion (16.8) holds for small values of the dimensionless parameter <span class="math inline">\(k_{F} a\)</span> and has universal character up to the term in <span class="math inline">\(a^{2}\)</span>. Higher-order corrections in the scattering length will instead depend on the details of the potential. In the case of purely repulsive potentials, such as the hard-sphere model, the expansion (16.8) corresponds to the ground state energy of the system (Lieb et al., 2005; Seiringer, 2006). For more realistic potentials, with an attractive tail, the above result describes the metastable branch of the repulsive atomic gas. This specification is particularly important in the presence of bound states at the two-body level, since lower-energy configurations, satisfying the same condition <span class="math inline">\(k_{F} a \ll 1\)</span>, consist of a gas of dimers (see next section). The weakly repulsive gas remains normal down to extremely low temperatures when the repulsive potential produces <span class="math inline">\(\ell&gt;0\)</span> pairing effects, bringing the system into a superfluid phase (Kohn and Luttinger, 1965).</p>
+<p>Another important property characterizing the repulsive Fermi gas is the momentum distribution <span class="math inline">\(n(p)\)</span>, related to the occupation number <span class="math inline">\(n_{k}\)</span> of the single-particle states by the relation <span class="math inline">\(n(p)=V /(2 \pi \hbar)^{3} n_{k}\)</span> with <span class="math inline">\(p=\hbar k\)</span>. The function <span class="math inline">\(n_{k}\)</span> differs from the <span class="math inline">\(\Theta\left(k-k_{F}\right)\)</span> behaviour of the ideal Fermi gas model. The problem was solved by Belyakov (1961) using perturbation theory up to second-order terms in the scattering length (see also Migdal, 1957; Galitskii, 1958). In particular, the jump at the Fermi surface is given by</p>
+<p><span class="math display">\[
+n_{k_{\bar{F}}}-n_{k_{F}^{+}}=1-\frac{4}{\pi^{2}} \ln 2\left(k_{F} a\right)^{2}
+\]</span></p>
+<p>while at large <span class="math inline">\(k\)</span> interactions are responsible for a typical <span class="math inline">\(1 / k^{4}\)</span> behaviour according to the law</p>
+<p><span class="math display">\[
+n_{k} \rightarrow\left(\frac{2 k_{F} a}{3 \pi}\right)^{2}\left(\frac{k_{F}}{k}\right)^{4}
+\]</span></p>
+<p>Of course result (16.11) holds under the condition that <span class="math inline">\(k\)</span> is smaller than the inverse of the range of the potential.</p>
+<p>The atomic repulsive gas configuration has been experimentally achieved in a Fermi gas by ramping up adiabatically the value of the scattering length (Bourdel et al., 2003;</p>
+<p>Jo et al., 2009), starting from the value <span class="math inline">\(a=0\)</span> where the many-body state corresponds to the ideal Fermi gas. If one stays sufficiently far from the resonance, losses caused by the transition to the more stable molecular configuration (see next section) are not important and the lifetime of the configuration is long enough.</p>
+<p>The magnetic properties of the repulsive Fermi gas will be discussed in Section 20.1.</p>
+</section>
+<section id="gas-of-composite-bosons" class="level3">
+<h3 class="anchored" data-anchor-id="gas-of-composite-bosons">16.4 Gas of composite bosons</h3>
+<p>In Chapter 9 we showed that, due to the availability of Feshbach resonances, it is possible to tune the value of the scattering length in a highly controlled way. For example, starting from a negative and small value of the scattering length one can increase the value of <span class="math inline">\(a\)</span>, reach the resonance, and explore the other side of the resonance where <span class="math inline">\(a\)</span> becomes positive and eventually small. One might naively expect in this case to reach the regime of the weakly repulsive gas discussed in the previous section. This is not the case because, in the presence of a Feshbach resonance, the positive value of the scattering length is associated with the emergence of a weakly bound state in the two-body problem and the consequent formation of dimers (also called Feshbach molecules) with wave function</p>
+<p><span class="math display">\[
+\phi(r)=\frac{1}{r} e^{-r / a} .
+\]</span></p>
+<p>The size of these dimers is fixed by the scattering length <span class="math inline">\(a\)</span> and their binding energy is <span class="math inline">\(\epsilon_{b}=-\hbar^{2} / m a^{2}\)</span>. They have a bosonic nature, being composed of two fermions, and if the gas is sufficiently dilute and cold they give rise to Bose-Einstein condensation. The size of the dimers cannot, however, be too small, as it should remain large compared to the size of the deeply bound energy levels of the molecules whose size is fixed by the typical range of the potential. This condition ensures, in particular, that dimers are stable against the transition to deeper molecular states due to collisions.</p>
+<p>Unlike the repulsive gas of atoms discussed in the previous section, the gas of dimers cannot be described using perturbation theory starting from the ideal Fermi gas ground state. It instead requires a non-perturbative approach. The two pictures (repulsive gas and gas of dimers) actually represent two different branches of the many-body problem, both corresponding to positive and small values of the scattering length. The gas of dimers, which is the lower and hence energetically more stable branch, can in practice be realized by crossing adiabatically the Feshbach resonance starting from negative values of <span class="math inline">\(a\)</span>, which allows for an efficient conversion of pairs of atoms into molecules, or by cooling down a gas with a fixed (positive) value of the scattering length.</p>
+<p>The behaviour of the dilute ( <span class="math inline">\(k_{F} a \ll 1\)</span> ) gas of dimers, hereafter called the BEC limit, is described by the theory of Bose-Einstein condensation discussed here in previous chapters. One can easily evaluate the critical temperature for the occurrence of BoseEinstein condensation in the ideal uniform gas (see eqn (3.28)) and express it in terms of the Fermi temperature (16.4). One finds</p>
+<p><span class="math display">\[
+T_{c}=0.218 T_{F},
+\]</span></p>
+<p>where <span class="math inline">\(T_{F}\)</span> is the Fermi temperature (16.9) and <span class="math inline">\(n=2 n_{\sigma}\)</span> is the total density.</p>
+<p>The occurrence of Bose-Einstein condensation of dimers emerging from an interacting Fermi gas has been experimentally proven (Greiner et al., 2003; Zwierlein et al., 2003; Bourdel et al., 2004; Bartenstein et al., 2004a; Partridge et al., 2005) by measuring the typical bi-modal distribution of the density profile after expansion, which is the characteristic feature of Bose-Einstein condensation in harmonically trapped configurations (see Figure 1.2).</p>
+<p>Interactions among dimers yield the Bogoliubov gas widely discussed in the previous chapters of this volume. One should recall that in the case of composite bosons emerging from a gas of interacting fermions the mass of constituents is equal to twice the mass of single atoms and that the dimer-dimer scattering length should not be confused with the atomic scattering length characterizing the interaction between fermions. The identification of the dimer-dimer scattering length, which is the key parameter needed to calculate the equilibrium as well as the dynamic behaviour of the interacting BEC gas of dimers, represents a nontrivial scattering problem. Using the zero-range approximation together with the contact boundary condition (9.18) Petrov et al.&nbsp;(2004) solved exactly the problem, obtaining the important result</p>
+<p><span class="math display">\[
+a_{d d}=0.60 a,
+\]</span></p>
+<p>which provides a nontrivial link between the dimer-dimer scattering length and the atomic scattering length. The same approach provides the result <span class="math inline">\(a_{a d}=1.18 a\)</span> for the atom-dimer scattering length (Petrov, 2003). The problem of the scattering between atoms and weakly bound dimers was actually first investigated by Skorniakov and Ter-Martirosian (1956) in connection with neutron-deuteron scattering. It is worth pointing out that, by applying the Born approximation, one would instead find the results <span class="math inline">\(a_{d d}=2 a\)</span> and <span class="math inline">\(a_{a d}=8 a / 3\)</span> (Pieri and Strinati, 2006). Starting from the knowledge of <span class="math inline">\(a_{d d}\)</span> one can calculate the beyond-mean-field corrections to the equation of state of the interacting Fermi gas in the BEC regime by replacing <span class="math inline">\(m\)</span> with <span class="math inline">\(2 m\)</span> and <span class="math inline">\(a\)</span> with <span class="math inline">\(a_{d d}\)</span> in the bosonic coupling constant entering the expansion (4.33) which then takes the form</p>
+<p><span class="math display">\[
+E=\frac{N}{2} \epsilon_{b}+N \frac{\pi \hbar^{2} a_{d d}}{2 m} n_{d}\left(1+\frac{128}{15 \sqrt{\pi}} \sqrt{n_{d} a_{d d}^{3}}+\ldots\right)
+\]</span></p>
+<p>where <span class="math inline">\(N\)</span> is the total number of atoms, <span class="math inline">\(n_{d}\)</span> is the dimer density, and, with respect to eqn (4.33), we have also added the binding energy term <span class="math inline">\(\epsilon_{b}\)</span> of a noninteracting dimer. The equation of state of the weakly interacting gas of dimers was measured by Navon et al.&nbsp;(2010) exploring the BEC side of the resonance of an ultracold interacting Fermi gas, confirming at the same time the validity of result (16.14) for the dimer-dimer interaction and of the Lee-Huang-Yang correction of eqn (16.15).</p>
+<p>The weakly bound dimers formed near a Feshbach resonance are molecules in the highest roto-vibrational bound state. Due to collisions they can fall into deeper bound states of size of the order of the interaction range <span class="math inline">\(r_{0}\)</span>. In this process a large energy of order <span class="math inline">\(\hbar^{2} / m r_{0}^{2}\)</span> is released and converted into kinetic energy of the colliding atoms, causing atomic losses. In the case of atom-dimer collisions one can estimate the probability of the three atoms approaching each other within distances <span class="math inline">\(\sim r_{0}\)</span>. This probability is suppressed by the Pauli principle, because two of the three atoms have</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/16_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 16.1 The dimer recombination coefficient <span class="math inline">\(\alpha_{d d}\)</span> as a function of the scattering length <span class="math inline">\(a\)</span>. The slope of the dashed line corresponds to the theoretical dependence <span class="math inline">\(\alpha_{d d} \propto a^{-2.5}\)</span>. From Petrov et al.&nbsp;(2005). Reprinted by permission Journal Physics B, 38, 5645; © 2005, IOP Publishing.</figcaption>
+</figure>
+</div>
+<p>the same spin. A description of the relaxation process is provided by the equation <span class="math inline">\(\dot{n}_{a}=-\alpha_{a d} n_{a} n_{d}\)</span>, where <span class="math inline">\(n_{a}\)</span> and <span class="math inline">\(n_{d}\)</span> are, respectively, the densities of atoms and of dimers, and <span class="math inline">\(\dot{n}_{a}\)</span> is the rate of atom losses. For the atom-dimer relaxation coefficient <span class="math inline">\(\alpha_{a d}\)</span> the following dependence on <span class="math inline">\(a\)</span> has been predicted (Petrov et al., 2004):</p>
+<p><span class="math display">\[
+\alpha_{a d} \propto \frac{\hbar r_{0}}{m}\left(\frac{r_{0}}{a}\right)^{s},
+\]</span></p>
+<p>with <span class="math inline">\(s=3.33\)</span>. In the case of relaxation processes caused by dimer-dimer collisions, the coefficient entering the dimer loss equation <span class="math inline">\(\dot{n}_{d}=-\alpha_{d d} n_{d}^{2}\)</span> satisfies the same law (16.16) with <span class="math inline">\(s=2.55\)</span>. It is crucial that both <span class="math inline">\(\alpha_{a d}\)</span> and <span class="math inline">\(\alpha_{d d}\)</span> decrease with increasing <span class="math inline">\(a\)</span>. This dependence ensures the stability of Fermi gases near a Feshbach resonance. It is the consequence of the fermionic nature of the atoms. In the case of bosons, instead, the relaxation time increases with increasing <span class="math inline">\(a\)</span> and the system becomes unstable approaching the resonance. According to the above results, the dimer-dimer relaxation rate should dominate over the atom-dimer rate in the limit <span class="math inline">\(r_{0} / a \rightarrow 0\)</span>. Experiments on atomic losses both in potassium (Regal et al., 2004a) and in lithium (Bourdel et al., 2004; Petrov et al., 2005) close to the Feshbach resonance give relaxation rate constants <span class="math inline">\(\alpha_{d d} \propto a^{-s}\)</span> with values of the exponent <span class="math inline">\(s\)</span> in reasonable agreement with theory (see Figure 16.1).</p>
+</section>
+<section id="the-bcs-limit-of-a-weakly-attractive-gas" class="level3">
+<h3 class="anchored" data-anchor-id="the-bcs-limit-of-a-weakly-attractive-gas">16.5 The BCS limit of a weakly attractive gas</h3>
+<p>When the scattering length is small and negative the interacting Fermi gas exhibits very different features as to those of positive scattering lengths discussed in the two previous sections. At low enough temperatures the Fermi gas is, in fact, unstable against the formation of bound states-the Cooper pairs-which have an exponentially small binding energy (Cooper, 1956). The resulting many-body configuration corresponds to the most famous BCS picture first introduced to describe the phenomenon of superconductivity (Bardeen, Cooper, and Schrieffer, 1957). The many-body solution proceeds through a proper diagonalization of the Hamiltonian, which is obtained by applying the Bogoliubov transformations to the Fermi field operators (Bogoliubov, 1958a,b) as we will discuss in Section 16.8. This approach is non-perturbative and predicts a second-order phase transition. It is worth mentioning that the Cooper pairs differ from the dimers discussed in the previous section in a significant way: while the dimers correspond to the bound state of the two-body problem and exist only for positive and small values of <span class="math inline">\(k_{F} a\)</span>, Cooper pairs are instead embedded in the many-body configuration. Their existence is predicted for negative values of <span class="math inline">\(a\)</span> and their size is much larger than the average interparticle distance. We refer to the resulting many-body configuration for negative values of <span class="math inline">\(a\)</span>, satisfying the condition <span class="math inline">\(k_{F}|a| \ll 1\)</span>, as the BCS limit. The transition from the BCS regime of Cooper pairs to the BEC regime of condensed dimers through the Feshbach resonance represents a challenging many-body problem that will be discussed in Sections 16.7 and 16.8.</p>
+<p>In the BCS regime an exact result is available for the critical temperature, resulting in the expression (Gorkov and Melik-Barkhudarov, 1961)</p>
+<p><span class="math display">\[
+T_{c}=\left(\frac{2}{e}\right)^{7 / 3} \frac{\gamma}{\pi} T_{F} e^{-\pi / 2 k_{F}|a|} \approx 0.28 T_{F} e^{-\pi / 2 k_{F}|a|}
+\]</span></p>
+<p>where <span class="math inline">\(\gamma=e^{C} \simeq 1.781, C\)</span> being the Euler constant. The exponential, non-analytical dependence of <span class="math inline">\(T_{c}\)</span> on the interaction strength <span class="math inline">\(k_{F}|a|\)</span> is typical of the BCS regime. With respect to the original treatment by Bardeen, Cooper, and Schrieffer (1957), the preexponential term in eqn (16.17) is a factor <span class="math inline">\(\sim 2\)</span> smaller as it accounts for the renormalization of the scattering length due to screening effects in the medium (Pethick and Smith, 2008).</p>
+<p>In the BCS regime one can also calculate the spectrum of single-particle excitations close to the Fermi surface, <span class="math inline">\(\left|k-k_{F}\right| \ll k_{F}\)</span> :</p>
+<p><span class="math display">\[
+\epsilon_{k}=\sqrt{\Delta_{g a p}^{2}+\left[\hbar v_{F}\left(k-k_{F}\right)\right]^{2}}
+\]</span></p>
+<p>where <span class="math inline">\(v_{F}=\hbar k_{F} / m\)</span> is the Fermi velocity, and it is minimum at <span class="math inline">\(k=k_{F}\)</span>. The gap at <span class="math inline">\(T=0\)</span> is related to the critical temperature <span class="math inline">\(T_{c}\)</span> through the expression</p>
+<p><span class="math display">\[
+\Delta_{g a p}=\frac{\pi}{\gamma} k_{B} T_{c} \approx 1.76 k_{B} T_{c}
+\]</span></p>
+<p>Furthermore, the ground-state energy per particle takes the form</p>
+<p><span class="math display">\[
+\frac{E}{N}=\frac{E_{\text {pert }}}{N}-\frac{3 \Delta_{\mathrm{g} a p}^{2}}{8 E_{F}}
+\]</span></p>
+<p>where <span class="math inline">\(E_{\text {pert }}\)</span> is the perturbation expansion (16.8) with <span class="math inline">\(a&lt;0\)</span>, and the term proportional to <span class="math inline">\(\Delta_{\text {gap }}^{2}\)</span> corresponds to the exponentially small energy gain of the superfluid compared to the normal state. The gap also provides the estimate <span class="math inline">\(\hbar v_{F} / \Delta_{g a p}\)</span> for the size of the Cooper pairs, which turns out to be increasingly large as one approaches the <span class="math inline">\(k_{F}|a| \rightarrow 0\)</span> limit.</p>
+<p>Since the transition temperature <span class="math inline">\(T_{c}\)</span> becomes exponentially small as one decreases the value of <span class="math inline">\(k_{F}|a|\)</span>, the observability of superfluid phenomena in the BCS regime is a difficult task in dilute gases. Furthermore, in the experimentally relevant case of harmonically trapped configurations the predicted value for the critical temperature easily becomes smaller than the oscillator temperature <span class="math inline">\(\hbar \omega_{h o} / k_{B}\)</span>, and the superfluid phenomena cannot simply be described in terms of many-body theories based on uniform configurations, but should include finite size and shell effects, as happens in nuclear physics (see, for example, Bohr and Mottelson, 1969; Ring and Schuck 1980). First approaches of BCS theory to ultracold atomic Fermi gases were provided by Stoof et al.&nbsp;(1996) and Houbiers et al.&nbsp;(1997).</p>
+</section>
+<section id="gas-at-unitarity" class="level3">
+<h3 class="anchored" data-anchor-id="gas-at-unitarity">16.6 Gas at unitarity</h3>
+<p>A more difficult problem, compared to the BCS and BEC regimes discussed in the previous sections, concerns the behaviour of the many-body system when <span class="math inline">\(k_{F}|a|\)</span> is of the order or even larger than 1, i.e.&nbsp;when the scattering length is of the order or larger than the interparticle distance, which, in turn, is much larger than the range of the interatomic potential. This corresponds to the unusual situation of a gas which is dilute and strongly interacting at the same time. In this condition, it is not easy to predict whether the system is stable or will collapse. Moreover, if the gas remains stable, does it exhibit superfluidity as in the BCS and BEC regimes? Since at present an exact solution of the many-body problem for <span class="math inline">\(k_{F}|a|&gt;1\)</span> is not available, one has to resort to approximate schemes or numerical simulations. These approaches, together with the experimental results, give a clear indication that the gas is indeed stable and that it is superfluid below a critical temperature. The limit <span class="math inline">\(k_{F}|a| \rightarrow \infty\)</span> is called the unitary regime, already introduced in Section 9.2 in the discussion of two-body collisions. This regime is characterized by the universal behaviour of the scattering amplitude <span class="math inline">\(f_{0}(k)=i / k\)</span>, which bears important consequences at the many-body level. As the scattering length drops out of the problem, the only relevant length scales remain the inverse of the Fermi wave vector and the thermal wavelength. All thermodynamic quantities should therefore be universal functions of the Fermi energy (16.9) fixed by the density, and of the ratio <span class="math inline">\(T / T_{F}\)</span>.</p>
+<p>An important example of this universal behaviour is provided by the <span class="math inline">\(T=0\)</span> value of the chemical potential. Due to the dimensional considerations discussed above the chemical potential should be proportional to the Fermi energy</p>
+<p><span class="math display">\[
+\mu=\xi_{B} E_{F},
+\]</span></p>
+<p>the coefficient of proportionality <span class="math inline">\(\xi_{B}\)</span>, being a dimensionless number, called the Bertsch parameter (Bertsch, 1999; see also Heiselberg, 2001). This relation fixes the density dependence of the equation of state, with nontrivial consequences on the density profiles and on the collective frequencies of harmonically trapped superfluids, as we will discuss in Chapters 18 and 19. The value of <span class="math inline">\(\xi_{B}\)</span> has been calculated using quantum</p>
+<p>Monte Carlo techniques (Carlson et al., 2003; Astrakharchik et al., 2004a). The most recent estimate by Carlson et al.&nbsp;(2011) provides the value 0.37, in excellent agreement with the experimental determination by Ku et al.&nbsp;(2012). The fact that the value of <span class="math inline">\(\xi_{B}\)</span> is smaller than 1 reflects the attractive nature of interactions at unitarity. By integrating eqn (16.21) one finds that the coefficient <span class="math inline">\(\xi_{B}\)</span> also relates the ground state energy per particle <span class="math inline">\(E / N\)</span> and the pressure <span class="math inline">\(P\)</span> to the corresponding ideal gas values: <span class="math inline">\(E / N=\xi_{B} 3 E_{F} / 5\)</span> and <span class="math inline">\(P=\xi_{B} 2 n E_{F} / 5\)</span>, respectively. According to the usual thermodynamic relation <span class="math inline">\(m c^{2}=n \partial \mu / \partial n\)</span>, the speed of sound is given by the expression</p>
+<p><span class="math display">\[
+c=\xi_{B}^{1 / 2} \frac{v_{F}}{\sqrt{3}}
+\]</span></p>
+<p>where <span class="math inline">\(v_{F} / \sqrt{3}\)</span> is the speed of sound for an ideal Fermi gas. The superfluid gap at <span class="math inline">\(T=0\)</span> should also scale with the Fermi energy and numerical calculations yield the value <span class="math inline">\(\Delta_{\text {gap }}=(0.50 \pm 0.03) E_{F}\)</span> (Carlson et al., 2003; Carlson and Reddy, 2005).</p>
+<p>At finite temperatures the most relevant problem, both theoretically and experimentally, is the determination of the transition temperature <span class="math inline">\(T_{c}\)</span> which, again for dimensionality arguments, is expected to be proportional to the Fermi temperature:</p>
+<p><span class="math display">\[
+T_{c}=\alpha T_{F}
+\]</span></p>
+<p>where <span class="math inline">\(\alpha\)</span> is a dimensionless universal parameter. The most recent reliable theoretical calculations, based on quantum Monte Carlo (Burovski et al., 2006a,b; Goulko and Wingate, 2010) and diagrammatic (Haussmann et al., 2007) techniques, are in good agreement with the experimental value <span class="math inline">\(\alpha=0.167\)</span> determined by Ku et al.&nbsp;(2012).</p>
+<p>Since at unitarity the gas is strongly correlated, one expects a significantly large critical region near <span class="math inline">\(T_{c}\)</span>. Furthermore, the phase transition should belong to the same universality class, corresponding to a complex order parameter, as the one in bosonic fluids and should exhibit similar features including the characteristic <span class="math inline">\(\lambda\)</span> singularity of the specific heat.</p>
+<p>At finite temperatures an additional length scale is the thermal wavelength (3.24) and the energy scales are now the temperature and the Fermi temperature (16.4) or, alternatively, the chemical potential <span class="math inline">\(\mu\)</span>. It follows that at unitarity all the thermodynamic functions can be expressed (Ho, 2004) in terms of a universal function <span class="math inline">\(f_{p}(x)\)</span> depending on the dimensionless parameter <span class="math inline">\(x \equiv \beta \mu\)</span> where <span class="math inline">\(\beta=1 / k_{B} T\)</span>. This function can be defined in terms of the pressure of the gas, according to the relationship</p>
+<p><span class="math display">\[
+P \beta \lambda_{T}^{3}=f_{p}(x),
+\]</span></p>
+<p>where <span class="math inline">\(\lambda_{T}=\sqrt{2 \pi \hbar^{2} / m k_{B} T}\)</span> is the thermal wavelength. Using the thermodynamic relation <span class="math inline">\(n=(\partial P / \partial \mu)_{T}\)</span>, the density of the gas can then be written as</p>
+<p><span class="math display">\[
+n \lambda_{T}^{3}=f_{p}^{\prime}(x) \equiv f_{n}(x)
+\]</span></p>
+<p>From eqn (16.25) one also derives the useful relationship</p>
+<p><span class="math display">\[
+\frac{T}{T_{F}}=\frac{4 \pi}{\left[3 \pi^{2} f_{n}(x)\right]^{2 / 3}}
+\]</span></p>
+<p>for the ratio between the temperature and the Fermi temperature in terms of the ratio <span class="math inline">\(x\)</span> between the chemical potential and the temperature of the gas.</p>
+<p>In terms of <span class="math inline">\(f_{n}\)</span> and <span class="math inline">\(f_{p}\)</span> we can calculate all the thermodynamic functions of the unitary Fermi gas. For example, using the thermodynamic relation <span class="math inline">\(S / N=-(\partial \mu / \partial T)_{P}\)</span>, we find the result</p>
+<p><span class="math display">\[
+\frac{S}{N k_{B}}=\frac{s}{n k_{B}}=\frac{5}{2} \frac{f_{p}}{f_{n}}-x,
+\]</span></p>
+<p>for the entropy, while the specific heats at constant volume and pressure become</p>
+<p><span class="math display">\[
+\frac{C_{V}}{N k_{B}}=\frac{15}{4} \frac{f_{p}}{f_{n}}-\frac{9}{4} \frac{f_{n}}{f_{n}^{\prime}},
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{C_{P}}{N k_{B}}=\left(\frac{15}{4} \frac{f_{p}}{f_{n}}-\frac{9}{4} \frac{f_{n}}{f_{n}^{\prime}}\right) \frac{5}{3} \frac{f_{n}^{\prime} f_{p}}{f_{n}^{2}} .
+\]</span></p>
+<p>In similar way one can derive the results</p>
+<p><span class="math display">\[
+\kappa_{T}=\frac{1}{n}\left(\frac{\partial n}{\partial P}\right)_{T, N}=\frac{\beta \lambda_{T}^{3} f_{n}^{\prime}}{f_{n}^{2}}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\kappa_{s}=\frac{1}{n}\left(\frac{\partial n}{\partial P}\right)_{S, N}=\frac{3}{5} \frac{\beta \lambda_{T}^{3}}{f_{p}}
+\]</span></p>
+<p>for the isothermal and adiabatic compressibilities, whose ratio coincides with the ratio between <span class="math inline">\(C_{P}\)</span> and <span class="math inline">\(C_{V}\)</span>. It is worth noting that the above equations for the thermodynamic functions of the unitary Fermi gas are formally identical to the ones of the ideal Fermi gas, the dimensionless functions <span class="math inline">\(f_{p}\)</span> and <span class="math inline">\(f_{n}\)</span> replacing, apart from a factor 2 caused by spin degeneracy, the <span class="math inline">\(F_{5 / 2}\)</span> and <span class="math inline">\(F_{3 / 2}\)</span> Fermi integrals of Section 16.1. The above equations are consistent with the general rules of thermodynamics, according to which the specific heat at constant volume cannot diverge at the critical point. According to eqn (16.28) an upper bound to <span class="math inline">\(C_{V}\)</span> is obtained by setting <span class="math inline">\(f_{n}^{\prime}=\infty\)</span>, corresponding to a divergent value of the specific heat at constant pressure. This provides the rigorous inequality <span class="math inline">\(C_{V} / N k_{B} \leq(15 / 4) f_{p} / f_{n}=(15 / 4) P /\left(n k_{B} T\right)\)</span>.</p>
+<p>Equation (16.27) shows that the entropy only depends on the dimensionless parameter <span class="math inline">\(x\)</span>, or, according to eqn (16.26), on the ratio <span class="math inline">\(T / T_{F}\)</span>. From eqns (16.24) and (16.25) one then finds that during an adiabatic transformation the quantity <span class="math inline">\(P / n^{5 / 3}\)</span> remains constant, which is the same condition characterizing a noninteracting monoatomic gas.</p>
+<p>The scaling function <span class="math inline">\(f_{p}(x)\)</span> (and hence its derivative <span class="math inline">\(f_{n}(x)\)</span> ) can be determined through microscopic many-body calculations, or extracted directly from experiments carried out in trapped configurations, from which it is possible to build the equation of state of uniform matter, following the procedure discussed in Section 13.6. In Figure 16.2 we show the most relevant result for the equation of state <span class="math inline">\(\beta \mu\)</span> as a</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/16_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 16.2 Equation of state <span class="math inline">\(\mu / k_{B} T\)</span> versus <span class="math inline">\(T / T_{F}\)</span>. The dash-dotted line corresponds to the phonon contribution to thermodynamics. The filled circles correspond to the experiment data by Ku et al.&nbsp;(2012) in the higher <span class="math inline">\(T\)</span> regime, while the solid line corresponds to the virial expansion in classical limit. The arrows indicate the critical point <span class="math inline">\(T_{c} / T_{F}=0.167(13)\)</span>. The inset is an amplification in the lower <span class="math inline">\(T\)</span> regime. From Hou et al.&nbsp;(2013b).</figcaption>
+</figure>
+</div>
+<p>function of <span class="math inline">\(T / T_{F}\)</span>. The theoretical behaviour of the scaling functions is determined by exact thermodynamic relations for <span class="math inline">\(x \rightarrow+\infty\)</span> (low temperature, phonon regime) and for <span class="math inline">\(x \rightarrow-\infty\)</span> (high temperature). In the former case one finds</p>
+<p><span class="math display">\[
+f_{p}(x \rightarrow+\infty)=\frac{2}{5} \frac{(4 \pi)^{3 / 2}}{3 \pi^{2}}\left[\xi_{B}\left(\frac{x}{\xi_{B}}\right)^{5 / 2}+\frac{\pi^{4}}{96}\left(\frac{3}{x}\right)^{3 / 2}+\ldots\right],
+\]</span></p>
+<p>where <span class="math inline">\(\xi_{B}\)</span> is the Bertsch parameter. The first term in the expansion determines the <span class="math inline">\(T=0\)</span> value of the thermodynamic functions, while the second one accounts for the first contribution due to the thermal excitation of phonons. In the latter case one instead finds</p>
+<p><span class="math display">\[
+f_{p}(x \rightarrow-\infty)=2\left(e^{x}+b_{2} e^{2 x}+b_{3} e^{3 x}+\ldots\right),
+\]</span></p>
+<p>where the first term is the classical result, the factor 2 arising from spin degeneracy, while the coefficients <span class="math inline">\(b_{2}\)</span> and <span class="math inline">\(b_{3}\)</span> are related to the second and third virial coefficients (see following discussion).</p>
+<p>The behaviour in the most relevant region around <span class="math inline">\(T_{C}\)</span>, corresponding to <span class="math inline">\(x \sim 1\)</span>, is much more uncertain from the theoretical point of view. In the intermediate region we</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/16_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 16.3 Entropy and specific heats per particle in uniform matter, evaluated using eqns (16.27)-(16.29) and the experimental data by Ku et al.&nbsp;(2012). In the lower panel, the square-guided line corresponds to <span class="math inline">\(C_{p} / N k_{B}\)</span>; the circle-guided line to <span class="math inline">\(C_{v} / N k_{B}\)</span>; the inset is for the specific heats in a large temperature interval. The vertical line indicates the critical temperature. From Hou et al.&nbsp;(2013b).</figcaption>
+</figure>
+</div>
+<p>report the values determined directly from experiments (Ku et al., 2012), with proper matching procedures at low and high temperatures (Hou et al.&nbsp;2013b). In Figure 16.3 we show the relevant thermodynamic functions <span class="math inline">\(S / N k_{B}, C_{V} / N k_{B}\)</span>, and <span class="math inline">\(C_{P} / N k_{B}\)</span> as functions of <span class="math inline">\(T / T_{F}\)</span>. One can see that the characteristic <span class="math inline">\(\lambda\)</span>-like behaviour is clearly exhibited by the specific heats, allowing for the experimental determination of the critical value <span class="math inline">\(x_{c}=2.48\)</span> corresponding to the result <span class="math inline">\(T_{C}=0.167 T_{F}\)</span> (Ku et al., 2012) for the critical temperature fixing the transition between the superfluid and the normal phase. Previous experimental measurements of the equation of state of the unitary Fermi gas were reported by Horikoshi et al.&nbsp;(2010) and Nascimbene et al.&nbsp;(2010b).</p>
+<p>As already mentioned (see eqn (16.33)) the scaling equations also hold at high temperatures, <span class="math inline">\(T \gg T_{F}\)</span>. This is, however, only ensured if the thermal wavelength is still large compared to the effective range of the interaction, <span class="math inline">\(\hbar / \sqrt{m k_{B} T} \gg r_{0}\)</span>. In this regime of temperatures the unitary gas can be described, to first approximation, by an ideal Maxwell-Boltzmann gas. First corrections to the equation of state are usually expressed in terms the second virial coefficient <span class="math inline">\(B(T)\)</span> defined from the expansion of the pressure <span class="math inline">\(P \simeq n k_{B} T[1+n B(T)]\)</span>. Using the method of partial waves (Beth and Uhlenbeck, 1937; Landau and Lifshitz, 1980) and accounting for the unitary contribution of the <span class="math inline">\(s\)</span>-wave phase shift <span class="math inline">\(\delta_{0}=\mp \pi / 2\)</span> when <span class="math inline">\(a \rightarrow \pm \infty\)</span>, one obtains the result</p>
+<p><span class="math display">\[
+B(T)=-\lambda_{T}^{3} \frac{b_{2}}{2}=-\frac{3}{4}\left(\frac{\pi \hbar^{2}}{m k_{B} T}\right)^{3 / 2}
+\]</span></p>
+<p>corresponding to <span class="math inline">\(b_{2}=3 / \sqrt{32}\)</span>. It is worth noting that the negative sign of the second virial coefficient corresponds to attraction. Equation (16.34) takes into account both the effects of Fermi statistics and interaction. The pure statistical contribution would be given by the same expression in brackets, but with the coefficient <span class="math inline">\(+1 / 4\)</span> of opposite sign. Results for the third virial coefficient of the unitary Fermi gas have also recently been calculated by Liu et al.&nbsp;(2009) who found the value <span class="math inline">\(b_{3}=-0.29\)</span>. The theoretical predictions for the second and third virial coefficients have been experimentally confirmed with good accuracy (Nascimbene et al., 2010b; Ku et al., 2012).</p>
+<p>Let us finally point out that, except at very low temperatures, the superfluid density <span class="math inline">\(n_{s}\)</span> cannot be expressed in terms of the thermodynamic functions and cannot</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/16_chapter_figure_04.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 16.4 Superfluid fraction for uniform resonantly interacting Fermi gas versus <span class="math inline">\(T / T_{c}\)</span>. The points represent the experimental data of Sidorenkov et al.&nbsp;(2013), the shaded region being the corresponding uncertainty range. The two horizontal error bars indicate the systematic uncertainties resulting from the limited knowledge of the critical temperature <span class="math inline">\(T_{c}\)</span>. The fraction for helium II (solid line) as measured in Dash and Taylor (1957) and the textbook expression <span class="math inline">\(1-\left(T / T_{c}\right)^{3 / 2}\)</span> for the Bose-Einstein condensed fraction of the ideal Bose gas (dashed line) are shown for comparison.</figcaption>
+</figure>
+</div>
+<p>consequently be parameterized in terms of the scaling functions introduced above. At unitarity, according to dimensional arguments it can be written as</p>
+<p><span class="math display">\[
+n_{s}(T, x)=\frac{1}{\lambda_{T}^{3}} f_{s}(x),
+\]</span></p>
+<p>where <span class="math inline">\(f_{s}\)</span> is another scaling function of the dimensionless variable <span class="math inline">\(x\)</span>. In addition to the low-temperature phonon regime (see eqn (6.11)), the behaviour of <span class="math inline">\(n_{s}\)</span> is known near the critical point, where it is expected to vanish according to the law (Josephson, 1966)</p>
+<p><span class="math display">\[
+n_{s} \propto\left(1-T / T_{C}\right)^{2 / 3} .
+\]</span></p>
+<p>First experimental results for the superfluid density in the unitary Fermi gases have recently become available (Sidorenkov et al., 2013) from the measurement of the speed of second sound (see Section 19.5). The extracted experimental values are shown in Figure 16.4 and compared with the experimental values measured in superfluid <span class="math inline">\({ }^{4} \mathrm{He}\)</span>. When expressed in terms of <span class="math inline">\(T / T_{C}\)</span> the two curves look similar.</p>
+</section>
+<section id="the-bcs-bec-crossover" class="level3">
+<h3 class="anchored" data-anchor-id="the-bcs-bec-crossover">16.7 The BCS-BEC crossover</h3>
+<p>In the previous sections we described general features of interacting Fermi gases in relevant asymptotic limits where the many-body description can be formulated and solved in an exact way. These include the case of a dilute gas of dimers, corresponding to positive (and small) values of the scattering length, and the BCS regime of Cooper pairs, corresponding to negative (and small) values of the scattering length. The description of the transition between these two different regimes has attracted the attention of a large community of scientists in recent years. The general scenario emerging from these studies, initially started in the context of superconductivity, is summarized in Figure 16.5, where above <span class="math inline">\(T_{c}\)</span>, on the BCS side, one identifies a normal Fermi liquid where Cooper pairs are dissociated. On the BEC side pairs are instead still tightly bound above <span class="math inline">\(T_{c}\)</span>, although they are not Bose-Einstein condensed. The two regions above <span class="math inline">\(T_{c}\)</span> are separated by the pair-formation crossover scale <span class="math inline">\(T^{*}\)</span> (for recent experimental and theoretical investigations of the pseudo-gap behaviour, see Gaebler et al.&nbsp;(2010) and the review book edited by Zwerger (2012)). The value of the critical temperature as a function of <span class="math inline">\(1 / k_{F} a\)</span> in the figure corresponds to the prediction of BCS mean-field theory (Sá de Melo et al., 1993). The asymptotic limits of the critical temperature in the BEC and BCS regimes are well understood (see eqns (16.13) and (16.17)), while the most reliable theoretical estimate at unitarity, shown as a diamond in the figure and now also confirmed experimentally, is <span class="math inline">\(T_{c}=0.167 T_{F}\)</span> (see previous section). The possibility of exploring the resonance region, where the scattering length can take values much larger than the average interparticle distance (the so-called unitary limit, see previous section), is particularly challenging because of the emergence of strong interaction effects and unique universal features. Tremendous progress in the understanding of the transition has recently been achieved from both experimental and theoretical points of view. There is now general consensus that the transition between the BCS regime of small and negative values of <span class="math inline">\(a\)</span> and the BEC</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/16_chapter_figure_05.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 16.5 Transition temperature in units of the Fermi energy <span class="math inline">\(E_{F}\)</span> as a function of the interaction strength along the BCS-BEC crossover, calculated using BCS mean-field theory. From Randeria (2010). The pair-formation crossover temperature <span class="math inline">\(T^{*}\)</span> is also shown (see text). The diamond corresponds to the theoretical prediction for <span class="math inline">\(T_{C}\)</span> by Burovski et al.&nbsp;(2006a) based on a quantum Monte Carlo simulation at unitarity.</figcaption>
+</figure>
+</div>
+<p>regime of small and positive values of <span class="math inline">\(a\)</span> is characterized by a continuous crossover (the so-called BCS-BEC crossover) through the unitary point, without any discontinuity in the thermodynamic functions. At first sight this is a surprise because the BCS regime of superconductivity, characterized by the emergence of Cooper pairs, and the gas of dimers exhibit very different features. All these regimes actually share, in three dimensions and at low temperatures, a common crucial feature which is at the origin of their superfluid behaviour: the existence of off-diagonal long-range order (ODLRO), according to the asymptotic behaviour (Gorkov, 1958)</p>
+<p><span class="math display">\[
+\lim _{r \rightarrow \infty}\left\langle\hat{\Psi}_{\uparrow}^{\dagger}\left(\mathbf{r}_{2}+\mathbf{r}\right) \hat{\Psi}_{\downarrow}^{\dagger}\left(\mathbf{r}_{1}+\mathbf{r}\right) \hat{\Psi}_{\downarrow}\left(\mathbf{r}_{1}\right) \hat{\Psi}_{\uparrow}\left(\mathbf{r}_{2}\right)\right\rangle=\left|F\left(\mathbf{r}_{1}, \mathbf{r}_{2}\right)\right|^{2}
+\]</span></p>
+<p>exhibited by the two-body density matrix. For this reason the repulsive gas of fermions discussed in Section 16.3 is not playing any role in the discussion of the present section, since it belongs to a different branch in the phase diagram, corresponding to the normal (non-superfluid) phase of the interacting Fermi gas. By assuming spontaneous breaking of gauge symmetry one can introduce the pairing field</p>
+<p><span class="math display">\[
+F(\mathbf{R}, \mathbf{s})=\left\langle\hat{\Psi}_{\downarrow}(\mathbf{R}+\mathbf{s} / 2) \hat{\Psi}_{\uparrow}(\mathbf{R}-\mathbf{s} / 2)\right\rangle .
+\]</span></p>
+<p>The vectors <span class="math inline">\(\mathbf{R}=\left(\mathbf{r}_{1}+\mathbf{r}_{2}\right) / 2\)</span> and <span class="math inline">\(\mathbf{s}=\mathbf{r}_{1}-\mathbf{r}_{2}\)</span> denote, respectively, the centre of mass and the relative coordinate of the pair of particles. In a Fermi superfluid ODLRO involves the expectation value of the product of two field operators instead of a single field operator as in the case of Bose-Einstein condensation (see Chapter 2). The pairing field in eqn (16.38) refers to spin-singlet pairing and the spatial function <span class="math inline">\(F\)</span> must satisfy the even-parity symmetry requirement <span class="math inline">\(F(\mathbf{R},-\mathbf{s})=F(\mathbf{R}, \mathbf{s})\)</span>, imposed by the anticommutation rule of the field operators.</p>
+<p>The use of the Bethe-Peierls boundary conditions (9.18) for the many-body wave function <span class="math inline">\(\Psi\)</span> implies that the pairing field (16.38) is proportional to <span class="math inline">\((1 / s-1 / a)\)</span> for small values of the relative coordinate <span class="math inline">\(s\)</span>. One can then write the following short-range expansion:</p>
+<p><span class="math display">\[
+F(\mathbf{R}, \mathbf{s})=\frac{m}{4 \pi \hbar^{2}} \Delta(\mathbf{R})\left(\frac{1}{s}-\frac{1}{a}\right)+o(s)
+\]</span></p>
+<p>which defines the quantity <span class="math inline">\(\Delta(\mathbf{R})\)</span>, hereafter called the order parameter. For uniform systems the dependence on the centre-of-mass coordinate <span class="math inline">\(\mathbf{R}\)</span> in eqns (16.38) and (16.39) drops out and the order parameter <span class="math inline">\(\Delta\)</span> becomes constant. Moreover, in the case of <span class="math inline">\(s\)</span>-wave pairing, the function (16.38) becomes spherically symmetric: <span class="math inline">\(F=F(s)\)</span>. The pairing field <span class="math inline">\(F(s)\)</span> can be interpreted as the wave function of the macroscopically occupied two-particle state. The condensate fraction of pairs is then defined according to</p>
+<p><span class="math display">\[
+n_{c o n d}=\frac{1}{n / 2} \int d \mathbf{s}|F(s)|^{2}
+\]</span></p>
+<p>where <span class="math inline">\(\int d \mathbf{s}|F(s)|^{2}\)</span> is the density of condensed pairs. The quantity <span class="math inline">\(n_{\text {cond }}\)</span> is exponentially small for large, weakly bound Cooper pairs. It instead approaches the value <span class="math inline">\(n_{\text {cond }} \simeq 1\)</span> for small, tightly bound dimers that are almost fully Bose-Einstein condensed at <span class="math inline">\(T=0\)</span>.</p>
+<p>The order parameter characterizes in a fundamental way the superfluid phase and its vanishing fixes the transition to the normal phase at the critical temperature <span class="math inline">\(T_{C}\)</span>. It is a complex quantity, characterized by a modulus and a phase</p>
+<p><span class="math display">\[
+\Delta=|\Delta| e^{i S}
+\]</span></p>
+<p>The phase, in particular, fixes the superfluid velocity according to the fundamental identification <span class="math inline">\(\mathbf{v}_{s}=(\hbar / 2 m) \nabla S\)</span>, where, with respect to the analogous case holding in atomic BECs (see eqn (6.16)), one should notice the factor 2 which reflects the fact that that the relevant constituents responsible for the superfluid motion are pairs rather than single atoms. This is true along the whole BCS-BEC crossover.</p>
+<p>Another important feature of a superfluid Fermi gas is given by its excitation spectrum. In contrast to Bose systems, Fermi superfluids exhibit two branches in the excitation spectrum: a fermionic and a bosonic branch. Fermionic excitations possess half-integer spin, like particle and hole excitations in a normal Fermi fluid, and can also be called single-particle excitations. They can only be created in pairs, as a consequence of the fact that the total angular momentum can only be changed by an integer value. However, a fermionic excitation in the superfluid is a combination of a particle and a hole, as a consequence of the Bogoliubov transformations and the spontaneous breaking of gauge invariance. As a result, and unlike the normal phase where only colliding particle and hole excitations can annihilate during a collision with the consequent emission of phonons, the annihilation process in a superfluid can concern the collision of any pair of excitations. In this sense these excitations are the analogue of neutral Majorana particles of quantum field theory (see, for example, Beenakker, 2014).</p>
+<p>A peculiar feature of Fermi superfluids is the occurrence of a gap <span class="math inline">\(\Delta_{\text {gap }}\)</span> in the singleparticle excitation spectrum. At <span class="math inline">\(T=0\)</span> this gap is related to the minimum energy required to add or remove one particle starting from an unpolarized system according to the relationship <span class="math inline">\(E(N / 2 \pm 1, N / 2)=E(N / 2, N / 2) \pm \mu+\Delta_{\text {gap }}\)</span>. Here, <span class="math inline">\(E\left(N_{\uparrow}, N_{\downarrow}\right)\)</span> is the ground state energy of the system with <span class="math inline">\(N_{\uparrow(\downarrow)}\)</span> particles of <span class="math inline">\(\uparrow(\downarrow)\)</span> spin, and <span class="math inline">\(\mu\)</span> is the chemical potential defined by <span class="math inline">\(\mu=[E(N / 2+1, N / 2+1)-E(N / 2, N / 2)] / 2=\partial E / \partial N\)</span>. By combining these two relations, one obtains the following expression for the gap:</p>
+<p><span class="math display">\[
+\Delta_{\text {gap }}=\frac{1}{2}[2 E(N / 2+1, N / 2)-E(N / 2+1, N / 2+1)-E(N / 2, N / 2)]
+\]</span></p>
+<p>The gap corresponds to one half of the energy required to break a pair. The single-particle excitation spectrum, <span class="math inline">\(\epsilon_{k}\)</span>, is instead defined according to the relation <span class="math inline">\(E_{k}(N / 2 \pm 1, N / 2)=E(N / 2, N / 2) \pm \mu+\epsilon_{k}\)</span>, where <span class="math inline">\(E_{k}(N / 2 \pm 1, N / 2)\)</span> denotes the energy of the system with one more (less) particle with momentum <span class="math inline">\(\hbar k\)</span>. Since <span class="math inline">\(\Delta_{\text {gap }}\)</span> corresponds to the lowest of such energies <span class="math inline">\(E_{k}\)</span>, it coincides with the minimum of the excitation spectrum. Near the minimum the spectrum can be represented as</p>
+<p><span class="math display">\[
+\epsilon_{k}=\Delta_{g a p}+\frac{\hbar^{2}\left(k-k_{0}\right)^{2}}{2 m^{*}}
+\]</span></p>
+<p>In Section 16.5 we provided the explicit form for <span class="math inline">\(\epsilon_{k}\)</span> near the Fermi surface, holding in the BCS limit of negative and small values of the scattering length (see eqn (16.18)). In general, the order parameter <span class="math inline">\(\Delta\)</span> and the gap <span class="math inline">\(\Delta_{g a p}\)</span> are independent quantities. A direct relationship holds in the weakly attractive BCS regime (see Section 16.5), where one finds <span class="math inline">\(\Delta_{g a p}=\Delta\)</span>. In this regime one also finds <span class="math inline">\(k_{0}=k_{F}\)</span> and <span class="math inline">\(m^{*}=\Delta / v_{F}^{2}\)</span>. On the BEC side the gap instead coincides with one half of the dimer binding energy: <span class="math inline">\(\Delta_{\text {gap }} \rightarrow \hbar^{2} / 2 m a^{2}\)</span>. This quantity, for small values of <span class="math inline">\(a\)</span>, is much larger than the critical temperature. Thus, unlike the order parameter it is not always true that the gap vanishes above the critical temperature. On the BEC side bound molecules also exist above the critical temperature, but they are not Bose-Einstein condensed. In this case one finds <span class="math inline">\(k_{0}=0\)</span> and <span class="math inline">\(m^{*}=m\)</span>. At unitarity one instead expects <span class="math inline">\(k_{0} \sim k_{F}\)</span> and <span class="math inline">\(m^{*} \sim m\)</span>. The role of the gap in characterizing the superfluid behaviour will be discussed in Section 19.3.</p>
+<p>Let us now discuss the behaviour of the bosonic branch of excitations. According to Landau, all neutral superfluids exhibit gapless density excitations. These modes are collective excitations and should not be confused with the gapped single-particle excitations of fermionic type discussed above. At small wave vectors they take the form of phonons, propagating at <span class="math inline">\(T=0\)</span> with the velocity</p>
+<p><span class="math display">\[
+m c^{2}=n \frac{\partial \mu}{\partial n} .
+\]</span></p>
+<p>These are the Goldstone sound modes associated with the breaking of gauge symmetry. The phonons are the only gapless excitations in the system and provide the main contribution to the temperature dependence of all thermodynamic functions at low temperatures ( <span class="math inline">\(k_{B} T \ll \Delta_{\text {gap }}\)</span> ). For example, the specific heat <span class="math inline">\(C\)</span> and the entropy <span class="math inline">\(S\)</span> of the uniform gas follow the phonon law <span class="math inline">\(C=3 S \propto T^{3}\)</span>. The existence of phonons in neutral Fermi superfluids was noted by Bogoliubov, Tolmachev, and Shirkov (1958b) and by Anderson (1958). They are often referred to as the Bogoliubov-Anderson modes. The description of these density oscillations and of their discretized form, in the presence of harmonic trapping, will be presented in Section 19.1.</p>
+<p>We finally notice that single-particle excitations, being created in pairs, give rise to a continuum contribution to the dynamic form factor. However, the presence of the gap results in the existence of a threshold frequency <span class="math inline">\(2 \Delta_{\text {gap }} / \hbar\)</span> for their creation and in a singularity in the form factor, giving rise to weakly damped collective oscillations with frequency <span class="math inline">\(2 \Delta_{g a p} / \hbar\)</span>, also known as Higgs modes (Volkov et al., 1973; Gurarie, 2009; Scott et al., 2012).</p>
+</section>
+<section id="the-bogoliubov-de-gennes-approach-to-the-bcs-bec-crossover" class="level3">
+<h3 class="anchored" data-anchor-id="the-bogoliubov-de-gennes-approach-to-the-bcs-bec-crossover">16.8 The Bogoliubov-de Gennes approach to the BCS-BEC crossover</h3>
+<p>A many-body description of the superfluid phase of an interacting Fermi system should account for the correlation effects responsible for the long-range order (16.37) in the two-body correlation functions. There is not at present an exact analytic solution of the many-body problem along the whole BCS-BEC crossover. A useful approximation is provided by the mean-field picture based on the Bogoliubov-de Gennes (BdG) equations. These equations can be derived using the formalism of the pseudo-potential developed in Section 9.2 and accounting only for pairing correlations at the mean-field level. We will consider here the <span class="math inline">\(T=0\)</span> limit and the unpolarized case <span class="math inline">\(N_{\uparrow}=N_{\downarrow}=N / 2\)</span>. In the absence of external confinement we can write the expression</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat{H}_{\mathrm{BCS}}= &amp; \sum_{\sigma} \int d \mathbf{r} \hat{\Psi}_{\sigma}^{\dagger}(\mathbf{r})\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}-\mu\right) \hat{\Psi}_{\sigma}(\mathbf{r}) \\
+&amp; -\int d \mathbf{r}\left\{\Delta(\mathbf{r})\left[\hat{\Psi}_{\uparrow}^{\dagger}(\mathbf{r}) \hat{\Psi}_{\downarrow}^{\dagger}(\mathbf{r})-\frac{1}{2}\left\langle\hat{\Psi}_{\uparrow}^{\dagger}(\mathbf{r}) \hat{\Psi}_{\downarrow}^{\dagger}(\mathbf{r})\right\rangle\right]+\text { h.c. }\right\}
+\end{aligned}
+\]</span></p>
+<p>for the mean field Hamiltonian. The direct (Hartree) interaction term, proportional to the averages <span class="math inline">\(\left\langle\hat{\Psi}_{\uparrow}^{\dagger}(\mathbf{r}) \hat{\Psi}_{\uparrow}(\mathbf{r})\right\rangle\)</span> and <span class="math inline">\(\left\langle\hat{\Psi}_{\downarrow}^{\dagger}(\mathbf{r}) \hat{\Psi}_{\downarrow}(\mathbf{r})\right\rangle\)</span>, is neglected in eqn (16.45) in order to avoid the presence of divergent terms in the theory when applied to the unitary limit <span class="math inline">\(1 / a \rightarrow 0\)</span>. The order parameter <span class="math inline">\(\Delta\)</span> is defined here as the spatial integral of the short-range potential <span class="math inline">\(V(\mathbf{s})\)</span> weighted by the pairing field (16.38)</p>
+<p><span class="math display">\[
+\Delta(\mathbf{r})=-\int d \mathbf{s} V(\mathbf{s})\left\langle\hat{\Psi}_{\downarrow}(\mathbf{r}+\mathbf{s} / 2) \hat{\Psi}_{\uparrow}(\mathbf{r}-\mathbf{s} / 2)\right\rangle=-g(s F)_{s=0}^{\prime}
+\]</span></p>
+<p>where <span class="math inline">\(g=4 \pi \hbar^{2} a / m\)</span>. The last equality, which is obtained using the pseudo-potential (9.22), is consistent with the definition of the order parameter given in eqn (16.39). The <span class="math inline">\(c\)</span>-number term <span class="math inline">\(\int d \mathbf{r}\left(\Delta(\mathbf{r})\left\langle\hat{\Psi}_{\uparrow}^{\dagger}(\mathbf{r}) \hat{\Psi}_{\downarrow}^{\dagger}(\mathbf{r})\right\rangle / 2+\right.\)</span> h.c. <span class="math inline">\()\)</span> has been included in the Hamiltonian (16.45) to avoid double counting in the ground state energy, a typical feature of the mean-field approach.</p>
+<p>The Hamiltonian (16.45) is diagonalized by the Bogoliubov transformation <span class="math inline">\(\hat{\Psi}_{\uparrow}(\mathbf{r})= \sum_{i}\left(u_{i}(\mathbf{r}) \hat{\alpha}_{i}+v_{i}^{*}(\mathbf{r}) \hat{\beta}_{i}^{\dagger}\right), \hat{\Psi}_{\downarrow}(\mathbf{r})=\sum_{i}\left(u_{i}(\mathbf{r}) \hat{\beta}_{i}-v_{i}^{*}(\mathbf{r}) \hat{\alpha}_{i}^{\dagger}\right)\)</span>, which transforms particles into quasi-particles denoted by the operators <span class="math inline">\(\hat{\alpha}_{i}\)</span> and <span class="math inline">\(\hat{\beta}_{i}\)</span>. Since quasi-particles should also satisfy the fermionic anti-commutation relations, <span class="math inline">\(\left\{\hat{\alpha}_{i}, \hat{\alpha}_{i^{\prime}}^{\dagger}\right\}=\left\{\hat{\beta}_{i}, \hat{\beta}_{i^{\prime}}^{\dagger}\right\}=\delta_{i, i^{\prime}}\)</span>, the functions <span class="math inline">\(u_{i}\)</span> and <span class="math inline">\(v_{i}\)</span> obey the orthogonality relation <span class="math inline">\(\int d \mathbf{r}\left[u_{i}^{*}(\mathbf{r}) u_{j}(\mathbf{r})+v_{i}^{*}(\mathbf{r}) v_{j}(\mathbf{r})\right]=\delta_{i j}\)</span>. As a consequence of the Bogoliubov transformations the Hamiltonian (16.45) can be written in the form</p>
+<p><span class="math display">\[
+\hat{H}_{\mathrm{BCS}}=\left(E_{0}-\mu N\right)+\sum_{i} \epsilon_{i}\left(\hat{\alpha}_{i}^{\dagger} \hat{\alpha}_{i}+\hat{\beta}_{i}^{\dagger} \hat{\beta}_{i}\right),
+\]</span></p>
+<p>which describes a system of independent quasi-particles. The corresponding expressions for the amplitudes <span class="math inline">\(u_{i}\)</span> and <span class="math inline">\(v_{i}\)</span> are obtained by solving the matrix equation</p>
+<p><span class="math display">\[
+\left(\begin{array}{cc}
+H_{0} &amp; \Delta(\mathbf{r}) \\
+\Delta^{*}(\mathbf{r}) &amp; -H_{0}
+\end{array}\right)\binom{u_{i}(\mathbf{r})}{v_{i}(\mathbf{r})}=\epsilon_{i}\binom{u_{i}(\mathbf{r})}{v_{i}(\mathbf{r})}
+\]</span></p>
+<p>where <span class="math inline">\(H_{0}=-\left(\hbar^{2} / 2 m\right) \nabla^{2}-\mu\)</span> is the single-particle Hamiltonian. The order parameter <span class="math inline">\(\Delta(\mathbf{r})\)</span> is in general a complex, position-dependent function. Equation (16.48) is known as the Bogoliubov-de Gennes equation (de Gennes, 1989). It can be used to describe both uniform and nonuniform configurations like, for example, quantized vortices (see Sensarma et al., 2006) or solitons (Antezza et al., 2007).</p>
+<p>In the uniform case the solutions take the simple form of plane waves <span class="math inline">\(u_{i}(\mathbf{r}) \rightarrow e^{i \mathbf{k} \cdot \mathbf{r}} u_{k} / \sqrt{V}\)</span> and <span class="math inline">\(v_{i} \rightarrow e^{i \mathbf{k} \cdot \mathbf{r}} v_{k} / \sqrt{V}\)</span>, with</p>
+<p><span class="math display">\[
+u_{k}^{2}=1-v_{k}^{2}=\frac{1}{2}\left(1+\frac{\eta_{k}}{\epsilon_{k}}\right), \quad u_{k} v_{k}=\frac{\Delta}{2 \epsilon_{k}}
+\]</span></p>
+<p>where <span class="math inline">\(\eta_{k}=\hbar^{2} k^{2} / 2 m-\mu\)</span> is the energy of a free particle calculated with respect to the chemical potential. The spectrum of quasi-particles, which are the elementary excitations of the system, has the well-known form</p>
+<p><span class="math display">\[
+\epsilon_{k}=\sqrt{\Delta^{2}+\left(\frac{\hbar^{2} k^{2}}{2 m}-\mu\right)^{2}}
+\]</span></p>
+<p>and close to the Fermi surface coincides with the result (16.18) holding in the weak coupling BCS limit with <span class="math inline">\(\Delta_{\text {gap }}=\Delta\)</span>. In the BCS regime, the minimum of <span class="math inline">\(\epsilon_{k}\)</span> corresponds to the Fermi wave vector <span class="math inline">\(k_{F}\)</span>. The minimum is shifted towards smaller values of <span class="math inline">\(k\)</span> as one approaches the unitary limit and corresponds to <span class="math inline">\(k=0\)</span> when the chemical potential changes sign on the BEC side of the resonance. Furthermore, one should notice that while the BCS theory correctly predicts the occurrence of a gap in the single-particle excitations, it is instead unable to describe the low-lying density oscillations of the gas (Bogoliubov-Anderson phonons). These can be accounted for by a time-dependent version of the theory (see, for example, Urban and Schuck, 2006).</p>
+<p>The vacuum of quasi-particles, defined by <span class="math inline">\(\hat{\alpha}_{\mathbf{k}}|0\rangle=\hat{\beta}_{\mathbf{k}}|0\rangle=0\)</span>, corresponds to the ground state of the system, whose energy is given by</p>
+<p><span class="math display">\[
+E=\sum_{\mathbf{k}}\left(2 \frac{\hbar^{2} k^{2}}{2 m} v_{k}^{2}-\frac{\Delta^{2}}{2 \epsilon_{k}}\right) .
+\]</span></p>
+<p>The above energy consists of the sum of two terms: the first is the kinetic energy of the two spin components, while the second corresponds to the interaction energy. One should notice that both terms, if calculated separately, exhibit an ultraviolet divergence which disappears in the sum, yielding a finite total energy.</p>
+<p>The order parameter <span class="math inline">\(\Delta\)</span> entering the above equations should satisfy a self-consistent condition determined by the short-range behaviour (16.39) of the pairing field (16.38). This function takes the form</p>
+<p><span class="math display">\[
+F(s)=\int \frac{d \mathbf{k}}{(2 \pi)^{3}} u_{k} v_{k} e^{i \mathbf{k} \cdot \mathbf{s}}=\Delta \int \frac{d \mathbf{k}}{(2 \pi)^{3}} \frac{e^{i \mathbf{k} \cdot \mathbf{s}}}{2 \epsilon_{k}} .
+\]</span></p>
+<p>By writing <span class="math inline">\((4 \pi s)^{-1}=\int d \mathbf{k} e^{i \mathbf{k} \cdot \mathbf{s}} /\left[(2 \pi)^{3} k^{2}\right]\)</span> and comparing eqn (16.39) with eqn (16.52), one obtains the important equation</p>
+<p><span class="math display">\[
+\frac{m}{4 \pi \hbar^{2} a}=\int \frac{d \mathbf{k}}{(2 \pi)^{3}}\left(\frac{m}{\hbar^{2} k^{2}}-\frac{1}{2 \epsilon_{k}}\right),
+\]</span></p>
+<p>the integral of the difference in the brackets being convergent. Equation (16.53), through the expression (16.50) for the spectrum of the elementary excitations, provides a relationship between the order parameter <span class="math inline">\(\Delta\)</span> and the chemical potential <span class="math inline">\(\mu\)</span> entering the single-particle energy. A second relation is given by the normalization condition</p>
+<p><span class="math display">\[
+n=\frac{2}{V} \sum_{\mathbf{k}} v_{k}^{2}=\int \frac{d \mathbf{k}}{(2 \pi)^{3}}\left(1-\frac{\eta_{k}}{\epsilon_{k}}\right),
+\]</span></p>
+<p>which takes the form of an equation for the density. One can prove that the density dependence of the chemical potential arising from the solution of eqns (16.53) and (16.54) is consistent with the thermodynamic relation <span class="math inline">\(\mu=\partial E_{0} / \partial N\)</span>, with <span class="math inline">\(E_{0}\)</span> given by eqn (16.51).</p>
+<p>It is worth mentioning that result (16.53) can equivalently be derived starting from the contact potential <span class="math inline">\(\tilde{g} \delta(\mathbf{r})\)</span>, rather than from the regularized form (9.22), using the renormalized value</p>
+<p><span class="math display">\[
+\frac{1}{\tilde{g}}=\frac{m}{4 \pi \hbar^{2} a}-\int \frac{d \mathbf{k}}{(2 \pi)^{3}} \frac{m}{\hbar^{2} k^{2}}
+\]</span></p>
+<p>of the coupling constant, corresponding to the low-energy limit of the two-body Tmatrix (Randeria, 1995). In this case one must introduce a cut-off in the calculation of the order parameter <span class="math inline">\(\Delta=-\tilde{g}\left\langle\hat{\Psi}_{\downarrow} \hat{\Psi}_{\uparrow}\right\rangle=-\tilde{g} \int d \mathbf{k} \Delta /\left[2 \epsilon_{k}(2 \pi)^{3}\right]\)</span>, as well as in the integral in eqn (16.55), in order to avoid the emergence of ultraviolet divergences.</p>
+<p>In the case of weakly attractive gases <span class="math inline">\(\left(k_{F}|a| \ll 1\right.\)</span> with <span class="math inline">\(\left.a&lt;0\right)\)</span> the chemical potential approaches the Fermi energy <span class="math inline">\(\mu \simeq E_{F}\)</span> and eqn (16.53) reduces to the equation for the gap of standard BCS theory. In the general case, the value of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\Delta\)</span> should be calculated by solving the coupled equations (16.53) and (16.54). By expressing the energy in units of the Fermi energy <span class="math inline">\(E_{F}\)</span> these equations only depend on the dimensionless parameter <span class="math inline">\(1 / k_{F} a\)</span> which characterizes the interaction strength along the BCS-BEC crossover. In the following we will be referring to eqns (16.48), (16.53) and (16.54) as the Bogoliubov-de Gennes (BdG) mean-field equations.</p>
+<p>Analytical results for the energy per particle are obtained in the limiting cases <span class="math inline">\(1 / k_{F} a \rightarrow \pm \infty\)</span> corresponding, respectively, to the BEC and BCS regimes. In the BCS limit the mean-field equations give the result</p>
+<p><span class="math display">\[
+\frac{E}{N}=\frac{3}{5} E_{F}\left(1-\frac{40}{e^{4}} e^{-\pi / k_{F}|a|}+\ldots\right)
+\]</span></p>
+<p>while in the BEC limit one finds</p>
+<p><span class="math display">\[
+\frac{E_{0}}{N}=-\frac{\hbar^{2}}{2 m a^{2}}+\pi \frac{\hbar^{2}}{2 m} n_{d} 2 a+\ldots
+\]</span></p>
+<p>While the leading term in the energy per particle is correctly reproduced in both limits (yielding, respectively, the noninteracting energy <span class="math inline">\(3 E_{F} / 5\)</span> and half of the dimer binding energy <span class="math inline">\(\epsilon_{b} / 2=-\hbar^{2} / 2 m a^{2}\)</span> ), the higher-order terms are wrongly predicted by this approach. In fact, in the BCS limit the theory misses the interaction-dependent terms in the expansion (16.8). This is due to the absence of the Hartree term in the Hamiltonian (16.45). In the BEC limit the theory correctly reproduces a repulsive gas of dimers. However, the comparison with eqn (16.15) shows that the term arising from the interaction between dimers corresponds, in the expansion (16.57), to a moleculemolecule scattering length equal to <span class="math inline">\(a_{d d}=2 a\)</span> rather than to the correct value <span class="math inline">\(a_{d d}= 0.60 a\)</span> (see Section 21.4). Furthermore, the Lee-Huang-Yang correction in the equation of state of composite bosons (see eqn (16.15)) is not accounted for by the expansion, the first correction to eqn (16.57) being of order <span class="math inline">\(a^{4}\)</span> (see, for example, Giorgini et al., 2008).</p>
+<p>It is worth noticing that the energy per particle, as well as the chemical potential, change sign from the BCS to the BEC regime. This implies that there exists a value of <span class="math inline">\(k_{F} a\)</span> where <span class="math inline">\(\mu=0\)</span>. This fact bears important consequences on the gap <span class="math inline">\(\Delta_{g a p}\)</span> characterizing the spectrum (16.50) of single-particle excitations. If <span class="math inline">\(\mu&gt;0, \Delta_{\text {gap }}\)</span> coincides with the order parameter <span class="math inline">\(\Delta\)</span>. This is the case, in particular, in the BCS regime, where one finds the result</p>
+<p><span class="math display">\[
+\Delta_{g a p}=\Delta=\frac{8}{e^{2}} E_{F} \exp \left[-\frac{\pi}{2 k_{F}|a|}\right] .
+\]</span></p>
+<p>Notice that result (16.58) does not include the Gorkov-Melik-Barkhudarov correction (see eqns (16.17) and (16.19)). At unitarity one finds (Randeria, 1995) <span class="math inline">\(\Delta_{g a p}=\Delta \simeq 0.69 E_{F}\)</span>, a value significantly larger than the best available estimate <span class="math inline">\(\Delta \sim 0.50 E_{F}\)</span> provided by quantum Monte Carlo simulations (Carlson et al.&nbsp;2003; Carlson and Reddy, 2005). When <span class="math inline">\(\mu&lt;0\)</span> the gap predicted by the BdG mean field theory is instead given by <span class="math inline">\(\Delta_{g a p}=\sqrt{\Delta^{2}+\mu^{2}}\)</span> and in the deep BEC limit it approaches the value <span class="math inline">\(\Delta_{\text {gap }}=\mu\)</span>. In this limit, in fact, <span class="math inline">\(\Delta=(16 / 3 \pi)^{1 / 2} E_{F} / \sqrt{k_{F} a} \ll|\mu|\)</span>.</p>
+<p>The average single-particle occupation number of either spin species <span class="math inline">\(n_{\mathbf{k}}= \left\langle\hat{a}_{\mathbf{k} \uparrow}^{\dagger} \hat{a}_{\mathbf{k} \uparrow}\right\rangle=\left\langle\hat{a}_{\mathbf{k} \downarrow}^{\dagger} \hat{a}_{\mathbf{k} \downarrow}\right\rangle\)</span> is another direct output of the BdG mean-field theory. For a given value of <span class="math inline">\(k_{F} a\)</span> along the crossover it is readily obtained in terms of the corresponding values of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\Delta\)</span> through the expression</p>
+<p><span class="math display">\[
+n_{\mathbf{k}}=v_{k}^{2}=\frac{1}{2}\left(1-\frac{\eta_{k}}{\sqrt{\eta_{k}^{2}+\Delta^{2}}}\right)
+\]</span></p>
+<p>In the BCS regime, <span class="math inline">\(n_{\mathbf{k}}\)</span> coincides approximately with the step function <span class="math inline">\(\Theta\left(1-k / k_{F}\right)\)</span> characteristic of the noninteracting gas, the order parameter <span class="math inline">\(\Delta\)</span> providing only a small broadening around the Fermi wave vector. By increasing the interaction strength the broadening of the Fermi surface becomes more and more significant. At unitarity, <span class="math inline">\(1 / k_{F} a=0\)</span>, the effect is of the order of <span class="math inline">\(k_{F}\)</span>, consistent with the size of <span class="math inline">\(\Delta\)</span> being proportional to the Fermi energy (see Section 16.6). In the BEC regime <span class="math inline">\(n_{\mathbf{k}}\)</span> instead takes the limiting form</p>
+<p><span class="math display">\[
+n_{\mathbf{k}}=\frac{4\left(k_{F} a\right)^{3}}{3 \pi\left(1+k^{2} a^{2}\right)^{2}}
+\]</span></p>
+<p>which is proportional to the square of the Fourier transform of the molecular wave function (9.24).</p>
+<p>For large wave vectors the momentum distribution (16.59) decays as <span class="math inline">\(n_{\mathbf{k}} \simeq 1 / k^{4}\)</span>. This behaviour has important consequences for the kinetic energy of the system <span class="math inline">\(E_{\text {kin }}=2 \sum_{\mathbf{k}} n_{\mathbf{k}} \hbar^{2} k^{2} / 2 m\)</span> which diverges in two and three dimensions. This unphysical behaviour arises from the use of the zero-range pseudopotential (9.22) which describes correctly only the region of wave vectors much smaller than the inverse effective range of interactions. It reflects the fact that, similarly to the case of interacting Bose gases (see Section 4.3), the kinetic energy is a microscopic quantity that cannot in general be expressed in terms of the scattering length and cannot be calculated employing mean-field theories. In Chapter 18 we will discuss this behaviour on a more general basis, providing a link between this asymptotic behaviour and the existence of relevant thermodynamic relations that were recently derived in a series of papers by Tan (2008a,b).</p>
+<p>Let us finally mention that a generalization of the BdG equation, based on a density functional approach and accounting for an improved description of the equation of state and of the superfluid gap, has been proposed by Bulgac et al.&nbsp;(2012) and employed for systematic time-dependent studies.</p>
+<p>Let us now briefly discuss the many-body structure of the ground state wave function. The BCS ground state, defined as the vacuum state for the quasi-particles <span class="math inline">\(\hat{\alpha}_{\mathbf{k}}\)</span> and <span class="math inline">\(\hat{\beta}_{\mathbf{k}}\)</span>, can be written explicitly in terms of the amplitudes <span class="math inline">\(u_{k}, v_{k}\)</span> giving the result</p>
+<p><span class="math display">\[
+|\mathrm{BCS}\rangle=\prod_{\mathbf{k}}\left(u_{k}+v_{k} \hat{a}_{\mathbf{k} \uparrow}^{\dagger} \hat{a}_{-\mathbf{k} \downarrow}^{\dagger}\right)|0\rangle,
+\]</span></p>
+<p>where <span class="math inline">\(|0\rangle\)</span> is the particle vacuum. It is important to stress that the BdG mean-field eqns (16.53) and (16.54) can equivalently be derived from a variational calculation applied to the state (16.61) where the grand canonical energy is minimized with respect to <span class="math inline">\(u_{k}, v_{k}\)</span>, subject to the normalization constraint <span class="math inline">\(u_{k}^{2}+v_{k}^{2}=1\)</span>. The BCS state (16.61) does not correspond to a definite number of particles. In fact, it can be decomposed into a series of states having an even number of particles <span class="math inline">\(\mid\)</span> BCS <span class="math inline">\(\rangle \propto|0\rangle+\hat{P}^{\dagger}|0\rangle+\left(\hat{P}^{\dagger}\right)^{2}|0\rangle+\ldots\)</span>, where <span class="math inline">\(\hat{P}^{\dagger}=\sum_{\mathbf{k}} v_{k} / u_{k} \hat{a}_{\mathbf{k} \uparrow}^{\dagger} \hat{a}_{-\mathbf{k} \downarrow}^{\dagger}\)</span> is the pair creation operator. By projecting the state (16.61) onto the Hilbert space corresponding to <span class="math inline">\(N\)</span> particles one can single out the component <span class="math inline">\(|\mathrm{BCS}\rangle_{N} \propto\left(\hat{P}^{\dagger}\right)^{N / 2}|0\rangle\)</span> of the series. In coordinate space this <span class="math inline">\(N\)</span>-particle state can be expressed in terms of an antisymmetrized product of pair orbitals (Leggett, 1980):</p>
+<p><span class="math display">\[
+\Psi_{\mathrm{BCS}}\left(\mathbf{r}_{1}, \ldots, \mathbf{r}_{N}\right)=\hat{\mathcal{A}}\left[\phi\left(r_{11^{\prime}}\right) \phi\left(r_{22^{\prime}}\right) \ldots \phi\left(r_{N_{\uparrow} N_{\downarrow}}\right)\right]
+\]</span></p>
+<p>Here <span class="math inline">\(\hat{\mathcal{A}}\)</span> is the antisymmetrizer operator and the function <span class="math inline">\(\phi(r)=(2 \pi)^{-3} \int d \mathbf{k}\left(v_{k} / u_{k}\right) e^{i \mathbf{k} \cdot \mathbf{r}}\)</span> depends on the relative coordinate <span class="math inline">\(r_{i i^{\prime}}=\left|\mathbf{r}_{i}-\mathbf{r}_{i^{\prime}}\right|\)</span> of the pair of particles, <span class="math inline">\(i\left(i^{\prime}\right)\)</span> being labels for the spin-up (down) particles. It is worth noticing that in the deep BEC regime, corresponding to <span class="math inline">\(|\mu| \simeq \hbar^{2} / 2 m a^{2} \gg \Delta\)</span>, the pair orbital becomes proportional to the molecular wave function (9.24), and the many-body wave function (16.62) describes a system where all atoms are paired into bound molecules. Wave functions of the form (16.62) are used in order to implement more microscopic approaches to the many-body problem (see, for example, Astrakharchik et al., 2004a; Chang et al., 2004).</p>
+</section>
+<section id="equation-of-state-momentum-distribution-and-condensate-fraction-of-pairs" class="level3">
+<h3 class="anchored" data-anchor-id="equation-of-state-momentum-distribution-and-condensate-fraction-of-pairs">16.9 Equation of state, momentum distribution, and condensate fraction of pairs</h3>
+<p>In the preceding sections we discussed several features of the equation of state of an interacting Fermi gas along the BCS-BEC crossover. The mean-field picture, based on the BdG equations, provides a comprehensive general description. Its main merit is to provide a continuous picture of the equation of state as a function of a single parameter-the scattering length-and to emphasize the key role played by the relevant order parameter of the problem, given by the off-diagonal long-range order characterizing the two-body density matrix in the superfluid phase. The mean-field theory is, however, inadequate in the description of important details of the problem, and it is consequently interesting to compare in a more systematic way its predictions with more microscopic approaches that have become available in recent years through quantum Monte Carlo simulations. In this section we restrict our discussion to the <span class="math inline">\(T=0\)</span> case where more systematic calculations have become available along the crossover.</p>
+<p>Figure 16.6 shows the energy per particle along the BCS-BEC crossover as a function of the relevant dimensionless parameter <span class="math inline">\(1 / k_{F} a\)</span>. In order to emphasize many-body effects on the BEC side of the resonance, the contribution <span class="math inline">\(\epsilon_{b} / 2\)</span> of the dimer binding energy has been subtracted from <span class="math inline">\(E / N\)</span>. The figure shows the predictions of the fixed-node diffusion Quantum Monte Carlo (FN-DMC) simulation of Astrakharchik et al.&nbsp;(2004a). In both the BCS and the BEC regimes the calculated energies agree, respectively, with the perturbation expansion (16.8) and (16.15). In particular, the inset in Figure 16.6 shows an enlarged view of the results in the BEC regime, indicating good agreement with the <span class="math inline">\(a_{d d}=0.60 a\)</span> result for the dimer-dimer scattering length as well as evidence</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/16_chapter_figure_06.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 16.6 Energy per particle along the BCS-BEC crossover with the binding-energy term subtracted from <span class="math inline">\(E / N\)</span>. Symbols: quantum Monte Carlo results from Astrakharchik et al.&nbsp;(2004a). The dot-dash line corresponds to the expansion (16.8) and the dashed line to the expansion (16.15) holding, respectively, in the BCS and in the BEC regime. The longdashed line refers to the result of the BdG mean-field theory. Inset: enlarged view of the BEC regime <span class="math inline">\(-1 / k_{F} a \leq-1\)</span>. Here the solid line corresponds to the mean-field term in the expansion (16.15); the dashed line includes the Lee-Huang-Yang correction. From Giorgini et al.&nbsp;(2008).</figcaption>
+</figure>
+</div>
+<p>for beyond-mean-field effects. This region of the equation of state has been explored experimentally by Nascimbene et al., confirming the predictions of the theory, as already discussed in Section 16.4. The mean-field results, based on the predictions of the BdG equations (see previous section) reproduce the correct qualitative behaviour, but are affected by important quantitative inadequacies. In particular, both the BEC and BCS regimes are not correctly described by the mean-field approach, resulting in visible discrepancies in the comparison shown in the figure. At unitarity the value of the energy is quenched with respect to the ideal Fermi gas model by the Bertsch parameter <span class="math inline">\(\xi_{B}\)</span>. The BdG theory predicts the value 0.59 for <span class="math inline">\(\xi_{B}\)</span>, while the FN-DMC result shown in the figure gives <span class="math inline">\(\xi_{B}=0.42\)</span>. A smaller value ( <span class="math inline">\(\xi_{B}=0.37\)</span> ) is predicted by the more advanced quantum Monte Carlo approach of Carlson et al.&nbsp;(2011) which overcomes the fermion sign problem exhibited by previous simulations.</p>
+<p>The quantum FN-DMC and mean-field results for single-particle occupation number <span class="math inline">\(n_{\mathbf{k}}\)</span> (proportional to the momentum distribution) and for the condensate fraction of pairs <span class="math inline">\(n_{\text {cond }}\)</span> are reported in Figures 16.7 and 16.8, respectively (Astrakharchik et al., 2005a). In both cases, the mean-field predictions are in reasonable agreement with the findings of the FN-DMC calculations. Significant discrepancies are found in the behaviour of <span class="math inline">\(n_{\mathbf{k}}\)</span> at unitarity (see Figure 16.7), where the broadening of the distribution is overestimated by the mean-field theory, consistent with the larger value predicted for the pairing gap (Carlson et al., 2003). The momentum distribution in harmonic traps is discussed in Section 17.3. An important remark concerns the condensate fraction <span class="math inline">\(n_{\text {cond }}\)</span> defined in eqn (16.40) which, in the BEC regime, is characterized</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/16_chapter_figure_07.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 16.7 Quantum Monte Carlo results of the single-particle occupation number <span class="math inline">\(n_{\mathbf{k}}\)</span> for different values of <span class="math inline">\(1 / k_{F} a\)</span> (solid lines). The dashed lines correspond to the mean-field results from eqn (16.59). Inset: <span class="math inline">\(n_{\mathbf{k}}\)</span> for <span class="math inline">\(1 / k_{F} a=4\)</span>. The dotted line corresponds to the momentum distribution of the molecular state eqn (16.60). From Giorgini et al.&nbsp;(2008).</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/16_chapter_figure_08.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 16.8 Condensate fraction of pairs <span class="math inline">\(n_{\text {cond }}\)</span> (eqn (16.40)) as a function of the interaction strength: FN-DMC results (circles), Bogoliubov quantum depletion of a Bose gas with <span class="math inline">\(a_{d d}= 0.60 a\)</span> (dashed line), BCS theory including the Gorkov-Melik-Barkhudarov correction (dotdashed line), and mean-field theory using eqn (16.52) (solid line). From Giorgini et al.&nbsp;(2008).</figcaption>
+</figure>
+</div>
+<p>by the Bogoliubov quantum depletion <span class="math inline">\(1-n_{\text {cond }}=8 \sqrt{n_{d} a_{d d}^{3}} / 3 \sqrt{\pi}\)</span> of a gas of interacting composite bosons with density <span class="math inline">\(n_{d}=n / 2\)</span> and scattering length <span class="math inline">\(a_{d d}=0.60 a\)</span>. This behaviour is indeed demonstrated by the FN-DMC results of Figure 16.8, but is not recovered within the mean-field approximation. On the opposite BCS side of the resonance the FN-DMC results agree reasonably well with the condensate fraction (16.40) calculated using the BCS prediction (Bardeen et al., 1957)</p>
+<p><span class="math display">\[
+F_{B C S}(s)=\frac{\Delta k_{F}^{3}}{\epsilon_{F}} \frac{\sin \left(k_{F} s\right)}{4 \pi^{2} k_{F} s} K_{0}(s \xi)
+\]</span></p>
+<p>for the pairing function (16.38), after inclusion of the Gorkov-Melik-Barkhudarov correction in the expression of the gap (Astrakharchik et al., 2004b). Here <span class="math inline">\(K_{0}\)</span> is the modified Bessel function and <span class="math inline">\(\xi=\hbar^{2} k_{F} / m \Delta\)</span> id the BCS coherence length. This result is expected to reproduce the correct behaviour of <span class="math inline">\(n_{\text {cond }}\)</span> in the deep BCS regime and is significantly lower than the mean-field prediction (see Figure 16.8).</p>
+<p>Condensation of pairs has been observed on both sides of the Feshbach resonance by detecting the emergence of a bimodal distribution in the released cloud after the conversion of pairs of atoms into tightly bound molecules using a fast magnetic-field ramp (Regal, Greiner, and Jin, 2004b; Zwierlein et al., 2004; Zwierlein et al., 2005a). The magnetic-field sweep is slow enough to ensure full transfer of atomic pairs into dimers, but fast enough to act as a sudden projection of the many-body wave function onto the state of the gas far on the BEC side of the resonance. The resulting condensate fraction is an out-of-equilibrium property, whose theoretical interpretation is not straightforward (Perali, Pieri, and Strinati, 2005; Altman and Vishwanath, 2005), but it strongly supports the existence of ODLRO in the gas at equilibrium also on the BCS side of the Feshbach resonance (negative <span class="math inline">\(a\)</span> ) where no stable molecules exist in vacuum.</p>
+<p>It is worth observing that the condensate fraction should not be confused with the superfluid density. As already pointed out in the first part of volume, this identification is a good approximation only for a weakly interacting Bose gas. At zero temperature the superfluid density actually coincides with the total density (see also Figure 16.4), while the condensate fraction can significantly deviate from 1 in interacting configurations. This is the case of superfluid Helium where the condensate fraction is less than 10 per cent. In the Fermi gas at unitarity the quantum Monte Carlo calculations reported in Figure 16.8 predict that the condensate fraction of pairs is about 50 per cent. Even smaller fractions are predicted on the BCS side of the resonance where the system asymptotically approaches the ideal Fermi gas and the condensate fraction is exponentially small.</p>
+<p>Let us finally mention that Monte Carlo calculations also provide important predictions for other quantities of high physical interest, such as the pair correlation functions in both the density and spin channels. The discussion of these quantities lies outside the scope of this volume (for a general discussion see, for example, Giorgini et al., 2008).</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

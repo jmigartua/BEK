@@ -1,0 +1,402 @@
+---
+bibliography: 04_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+# Weakly Interacting Bose Gas 
+
+The ideal Bose gas considered in the previous chapter is a very peculiar system. It is sufficient to remember that, in the presence of Bose-Einstein condensation, it has infinite compressibility. Therefore it is not surprising that interactions between particles affect the properties of the gas in a dramatic way, even for very dilute samples. On the other hand, the problem of the almost ideal Bose gas is not trivial since the ground state energy is zero in the absence of interactions and traditional perturbation techniques cannot be applied. This problem was solved by Bogoliubov (1947). The Bogoliubov theory is based on a new perturbation technique and provides the basis of modern approaches to Bose-Einstein condensation in dilute gases. Its description is the main purpose of this chapter.
+
+### 4.1 Lowest-order approximation: ground state energy and equation of state
+
+Let us discuss some general features of rarefied gases. In these systems the following condition holds (diluteness condition):
+
+$$
+r_{0} \ll d,
+$$
+
+where $r_{0}$ is the range of the interatomic forces and $d=n^{-1 / 3}$ is the average distance between particles, fixed by the density $n=N / V$ of the gas. This condition allows one to consider only configurations involving pairs of interacting particles, while configurations with three or more particles interacting simultaneously can be safely neglected. A second important consequence is that the distance between two particles is always large enough to justify the use of the asymptotic expression for the wave function of their relative motion, which is fixed by the scattering amplitude. This implies that all the properties of the system can be expressed in terms of this quantity and that the relevant values of momenta should always satisfy the inequality $p r_{0} / \hbar \ll 1$. At such momenta the scattering amplitude becomes independent of energy as well as of the scattering angle and can be safely replaced with its low energy value which, according to standard scattering theory, is determined by the $s$-wave scattering length $a$ (see Section 9.2). In conclusion, one expects that a single parameter, the $s$ wave scattering length $a$, characterizes all the effects of the interaction on the physical properties of the gas.
+
+In general, the scattering length can be either small or large compared to the average distance between particles. The gas can be considered weakly interacting if the condition
+
+$$
+|a| \ll d
+$$
+
+is satisfied. This is equivalent to requiring the smallness of the so-called gas parameter $n|a|^{3}$. A different situation can take place in a dilute gas interacting close to a Feshbach resonance, where the inequality (4.1) is still valid, but the condition (4.2) is not in general satisfied (see Section 9.2). An important example of a gas interacting with a large value of the scattering length, satisfying the opposite condition $|a| \gg d$, is provided by the unitary Fermi gas (see Section 16.6).
+
+Let us write the Hamiltonian of the system in terms of the field operators $\hat{\Psi}$ :
+
+$$
+\hat{H}=\int\left(\frac{\hbar^{2}}{2 m} \nabla \hat{\Psi}^{\dagger}(\mathbf{r}) \nabla \hat{\Psi}(\mathbf{r})\right) d \mathbf{r}+\frac{1}{2} \int \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}^{\dagger}(\mathbf{r}) V\left(\mathbf{r}^{\prime}-\mathbf{r}\right) \hat{\Psi}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}(\mathbf{r}) d \mathbf{r}^{\prime} d \mathbf{r}
+$$
+
+where $V(\mathbf{r})$ is the two-body potential and, for the moment, we have not included external fields. For a uniform gas occupying a volume $V$ the field operators can be conveniently written in the form:
+
+$$
+\hat{\Psi}(\mathbf{r})=\sum_{\mathbf{p}} \hat{a}_{\mathbf{p}_{i}} \frac{1}{\sqrt{V}} e^{i \mathbf{p} \cdot \mathbf{r} / \hbar}
+$$
+
+where $\hat{a}_{\mathbf{p}}$ is the operator annihilating a particle in the single-particle state with momentum $\mathbf{p}$ and the values of $\mathbf{p}$ satisfy the usual cyclic boundary conditions. Substitution of (4.4) into (4.3) gives the equivalent expression
+
+$$
+\hat{H}=\sum \frac{p^{2}}{2 m} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}+\frac{1}{2 V} \sum V_{\mathbf{q}} \hat{a}_{\mathbf{p}_{1}+\mathbf{q}}^{\dagger} \hat{a}_{\mathbf{p}_{2}-\mathbf{q}}^{\dagger} \hat{a}_{\mathbf{p}_{1}} \hat{a}_{\mathbf{p}_{2}}
+$$
+
+for the Hamiltonian with $V_{\mathbf{q}}=\int V(\mathbf{r}) \exp [-i \mathbf{q} \cdot \mathbf{r} / \hbar] d \mathbf{r}$. In real systems the interatomic potential always contains a short-range term, which makes it difficult to obtain the solution of the Schrödinger equation at the microscopic level. In particular, the scattering of slow particles cannot be worked out using perturbation theory. On the other hand, in virtue of the above discussion on the diluteness criterion, we conclude that the actual form of the two-body potential is not important in order to describe the macroscopic properties of the gas, provided the potential gives the correct value of the $s$-wave scattering length. In order to work out the many-body formalism in the simplest way, it is therefore convenient to replace the microscopic potential $V$ with an effective, soft potential $V_{e f f}$ (see Figure 4.1), to which perturbation theory can be safely applied. Since the physical properties must depend uniquely on the value of the scattering length, this procedure will provide the correct answer to the many-body problem as far as the macroscopic properties of the system are concerned.
+
+![Figure 4.1 Schematic representation of the interatomic potential $V$ (solid line) and the effective potential $V_{e f f} . V$ and $V_{e f f}$ yield the same $s$-wave scattering $a$. In order to apply Bogoliubov theory the range of both potentials should be much smaller than the average distance $n^{-1 / 3}$.](figures/04_chapter_figure_01.jpg){#fig-04-01 fig-cap-location="margin"}
+
+Since only small momenta are involved in the solution of the many-body problem, we are allowed to consider only the $q=0$ value of the Fourier transform of $V_{e f f}$ :
+
+$$
+V_{0}=\int V_{e f f}(r) d \mathbf{r}
+$$
+
+and to write the Hamiltonian in the form:
+
+$$
+\hat{H}=\sum \frac{p^{2}}{2 m} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}+\frac{1}{2 V} V_{0} \sum \hat{a}_{\mathbf{p}_{1}}^{\dagger} \hat{a}_{\mathbf{p}_{2}}^{\dagger} \hat{a}_{\mathbf{p}_{1}} \hat{a}_{\mathbf{p}_{2}} .
+$$
+
+The crucial point of the theory now is to use the Bogoliubov prescription, i.e. to replace the operator $\hat{a}_{0}$ with a $c$-number:
+
+$$
+\hat{a}_{0} \equiv \sqrt{N_{0}}
+$$
+
+in the Hamiltonian (4.7). This substitution cannot be made for a realistic potential since it would result in a poor approximation at short distances of the order of $r_{0}$ where the potential is strong and quantum correlations are important. The replacement is instead accurate in the case of a soft potential whose perturbation is small at all distances. In an ideal gas at $T=0$ all the atoms are in the condensate and $N_{0}=N$. In a dilute gas the occupations numbers for states with $\mathbf{p} \neq 0$ are finite but small. This means that, in the first approximation, we can neglect in the Hamiltonian (4.7) all the terms containing the operators $\hat{a}_{\mathbf{p}}$ and $\hat{a}_{\mathbf{p}}^{\dagger}$ with $\mathbf{p} \neq 0$. Since in the same approximation one has $N_{0} \sim N$, one can replace $\hat{a}_{0}$ with $\sqrt{N}$ and the ground state energy takes the form
+
+$$
+E_{0}=\frac{N^{2} V_{0}}{2 V} .
+$$
+
+To the same order of approximation one can easily express the parameter $V_{0}$ of (4.9) in terms of the scattering length $a$, using the result $V_{0}=4 \pi \hbar^{2} a / m$ of the Born approximation. The ground state energy (4.9) can then be rewritten as
+
+$$
+E_{0}=\frac{1}{2} N g n,
+$$
+
+where $n=N / V$ is the density of the gas and we have introduced the relevant interaction coupling constant
+
+$$
+g=\frac{4 \pi \hbar^{2} a}{m}
+$$
+
+fixed by the $s$-wave scattering length $a$.
+According to the considerations presented in the first part of this chapter, results (4.10) and (4.11), which relate the ground state energy to the $s$-wave scattering length, are valid for arbitrary interactions including the extreme case of hard-sphere potentials. On the contrary, the relation $V_{0}=4 \pi \hbar^{2} a / m$ between the scattering length and the parameter $V_{0}$ holds only if the first-order Born approximation is applicable.
+
+Equation (4.10) shows that, contrary to the ideal case, the pressure of a weakly interacting Bose gas does not vanish at zero temperature:
+
+$$
+P=-\frac{\partial E_{0}}{\partial V}=\frac{g n^{2}}{2}
+$$
+
+Accordingly, the compressibility is also finite:
+
+$$
+\frac{\partial n}{\partial P}=\frac{1}{g n}
+$$
+
+and tends to infinity when $g \rightarrow 0$. Using the hydrodynamic relation
+
+$$
+\frac{1}{m c^{2}}=\frac{\partial n}{\partial P}
+$$
+
+for the compressibility, one obtains the important expression
+
+$$
+c=\sqrt{\frac{g n}{m}}
+$$
+
+for the sound velocity. In the next section we will prove that this result for $c$ coincides with the value obtained by starting from the dispersion relation of the elementary excitations in the long wavelength limit.
+
+The condition of thermodynamic stability implies that the quantity $\partial n / \partial P$ must be positive, i.e. $a>0$. We then arrive at the important conclusion that a dilute uniform Bose-Einstein condensed gas can exist only if the value of the $s$-wave scattering length is positive. In Section 11.6 we will show that, in the presence of external fields, BoseEinstein condensed gases can also exist, in a metastable configuration, if the scattering length is negative and sufficiently small.
+
+It is finally important to remark that, unlike the ideal gas, the chemical potential of the interacting gas is not equal to zero, but is given by
+
+$$
+\mu=\frac{\partial E_{0}}{\partial N}=g n,
+$$
+
+and is always positive at zero temperature. Using result (4.15) for the sound velocity one can also write the chemical potential of a dilute Bose gas as
+
+$$
+\mu=m c^{2}
+$$
+
+Result (4.17) holds only for a dilute Bose gas. In general the relation between the chemical potential and the $T=0$ sound velocity is given by the formula $m c^{2}=n \partial \mu / \partial n$.
+
+### 4.2 Higher-order approximation: excitation spectrum and quantum fluctuations
+
+Result (4.10) for the ground state energy has been obtained by taking into account in eqn (4.7) only the particle operators $\hat{a}_{\mathbf{p}}$ and $\hat{a}_{\mathbf{p}}^{\dagger}$ with $\mathbf{p}=0$. Terms containing only one particle operator with $\mathbf{p} \neq 0$ do not enter the Hamiltonian (4.7) because of momentum conservation. By retaining all the quadratic terms in the particle operators with $\mathbf{p} \neq 0$, one obtains the following decomposition of the Hamiltonian:
+
+$$
+\hat{H}=\frac{V_{0}}{2 V} \hat{a}_{0}^{\dagger} \hat{a}_{0}^{\dagger} \hat{a}_{0} \hat{a}_{0}+\sum \frac{p^{2}}{2 m} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}+\frac{V_{0}}{2 V} \sum_{\mathbf{p} \neq 0}\left(4 \hat{a}_{0}^{\dagger} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{0} \hat{a}_{\mathbf{p}}+\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{-\mathbf{p}}^{\dagger} \hat{a}_{0} \hat{a}_{0}+\hat{a}_{0}^{\dagger} \hat{a}_{0}^{\dagger} \hat{a}_{\mathbf{p}} \hat{a}_{-\mathbf{p}}\right)
+$$
+
+As we have done previously, we can replace $\hat{a}_{0}^{\dagger}$ and $\hat{a}_{0}$ with $\sqrt{N}$ in the third term of eqn (4.18). However, in the first term one has to work with higher accuracy by using the normalization relation $\hat{a}_{0}^{\dagger} \hat{a}_{0}+\sum_{\mathbf{p} \neq 0} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}=N$ or, neglecting higher-order terms,
+
+$$
+\hat{a}_{0}^{\dagger} \hat{a}_{0}^{\dagger} \hat{a}_{0} \hat{a}_{0}=N^{2}-2 N \sum_{\mathbf{p} \neq 0} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}
+$$
+
+An analogous situation takes place when one looks for the relation between $V_{0}$ and the scattering length $a$, beyond the lowest-order Born approximation. In this case one has to calculate $a$ up to quadratic terms in $V_{0}$. Using higher-order perturbation theory one finds the result (see, for example, Landau and Lifshitz, 1987b):
+
+$$
+a=\frac{m}{4 \pi \hbar^{2}}\left(V_{0}-\frac{V_{0}^{2}}{V} \sum_{\mathbf{p} \neq 0} \frac{m}{p^{2}}\right)
+$$
+
+or, with equivalent accuracy,
+
+$$
+V_{0}=g\left(1+\frac{g}{V} \sum_{\mathbf{p} \neq 0} \frac{m}{p^{2}}\right)
+$$
+
+where $g$ is related to the scattering length by eqn (4.11). Equation (4.21) renormalizes the relationship between the effective potential and the physical coupling constant $g$. The divergency occurring for large $\mathbf{p}$ in the sum of eqn (4.21) is the consequence of the replacement of the matrix element $V_{\mathbf{q}}$ with the constant value $V_{0}$. This term is crucial to ensure a convergent result for the ground state energy calculated to the higher order of approximation (see eqn (4.30) below).
+
+Substitution of eqns (4.19) and (4.21) into (4.18) yields the following expression for the Hamiltonian:
+
+$$
+\hat{H}=g \frac{N^{2}}{2 V}+\sum \frac{p^{2}}{2 m} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}+\frac{1}{2} g n \sum_{\mathbf{p} \neq 0}\left(2 \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}+\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{-\mathbf{p}}^{\dagger}+\hat{a}_{\mathbf{p}} \hat{a}_{-\mathbf{p}}+\frac{m g n}{p^{2}}\right),
+$$
+
+which turns out to be uniquely fixed by the interaction coupling constant $g$. The Hamiltonian (4.22) is quadratic in the operators $\hat{a}_{\mathbf{p}}, \hat{a}_{\mathbf{p}}^{\dagger}$ and can be diagonalized by the linear transformation
+
+$$
+\hat{a}_{\mathbf{p}}=u_{\mathbf{p}} \hat{b}_{\mathbf{p}}+v_{-\mathbf{p}}^{*} \hat{b}_{-\mathbf{p}}^{\dagger}, \hat{a}_{\mathbf{p}}^{\dagger}=u_{\mathbf{p}}^{*} \hat{b}_{\mathbf{p}}^{\dagger}+v_{-\mathbf{p}} \hat{b}_{-\mathbf{p}}
+$$
+
+known as the Bogoliubov transformation. This transformation introduces a new set of operators, $\hat{b}_{\mathbf{p}}$ and $\hat{b}_{\mathbf{p}}^{\dagger}$, to which we impose the same Bose commutation relations $\hat{b}_{\mathbf{p}} \hat{b}_{\mathbf{p}^{\prime}}^{\dagger}-\hat{b}_{\mathbf{p}^{\prime}}^{\dagger} \hat{b}_{\mathbf{p}}=\delta_{\mathbf{p p}^{\prime}}$ obeyed by the original particle operators $\hat{a}_{\mathbf{p}}$ and $\hat{a}_{\mathbf{p}}^{\dagger}$. It is easy to check that the commutation relations are satisfied if
+
+$$
+\left|u_{\mathbf{p}}\right|^{2}-\left|v_{-\mathbf{p}}\right|^{2}=1
+$$
+
+i.e. if one can write
+
+$$
+u_{\mathbf{p}}=\cosh \alpha_{\mathbf{p}}, \quad v_{-\mathbf{p}}=\sinh \alpha_{\mathbf{p}}
+$$
+
+The parameter $\alpha_{\mathbf{p}}$ will be chosen in order to make the coefficient of the non-diagonal terms $b_{\mathbf{p}}^{\dagger} b_{-\mathbf{p}}^{\dagger}$ and $b_{\mathbf{p}} b_{-\mathbf{p}}$ in the Hamiltonian (4.22) vanish. This condition takes the form
+
+$$
+\frac{g n}{2}\left(\left|u_{\mathbf{p}}\right|^{2}+\left|v_{-\mathbf{p}}\right|^{2}\right)+\left(\frac{p^{2}}{2 m}+g n\right) u_{\mathbf{p}} v_{-\mathbf{p}}=0
+$$
+
+Using the properties $\cosh 2 \alpha=\cosh ^{2} \alpha+\sinh ^{2} \alpha$ and $\sinh 2 \alpha=2 \cosh \alpha \sinh \alpha$, one immediately finds that eqn (4.26) is solved by the choice
+
+$$
+\operatorname{coth} 2 \alpha_{\mathbf{p}}=-\frac{p^{2} / 2 m+g n}{g n}
+$$
+
+and that the explicit form of the coefficients $u_{p}$ and $v_{p}$ becomes
+
+$$
+u_{\mathbf{p}}, v_{-\mathbf{p}}= \pm\left(\frac{p^{2} / 2 m+g n}{2 \epsilon(p)} \pm \frac{1}{2}\right)^{1 / 2}
+$$
+
+with $\epsilon(p)$ defined by eqn (4.31) below. By virtue of the Bogoliubov transformation (4.23) and of result (4.28) for $u_{\mathbf{p}}$ and $v_{-\mathbf{p}}$, the Hamiltonian (4.22) can finally be reduced to the diagonal form
+
+$$
+\hat{H}=E_{0}+\sum \epsilon(p) \hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}},
+$$
+
+where
+
+$$
+E_{0}=g \frac{N^{2}}{2 V}+\frac{1}{2} \sum_{\mathbf{p} \neq 0}\left[\epsilon(p)-g n-\frac{p^{2}}{2 m}+\frac{m(g n)^{2}}{p^{2}}\right]
+$$
+
+is the ground state energy calculated to the higher order of approximation and
+
+$$
+\epsilon(p)=\left[\frac{g n}{m} p^{2}+\left(\frac{p^{2}}{2 m}\right)^{2}\right]^{1 / 2}
+$$
+
+is the famous Bogoliubov dispersion law for the elementary excitations of the system (Bogoliubov, 1947). Results (4.29)-(4.31) have a deep physical meaning. They show that the original system of interacting particles can be described in terms of a Hamiltonian of independent quasi-particles having energy $\epsilon(\mathbf{p})$ and whose annihilation and creation operators are given, respectively, by $\hat{b}_{p}$ and $\hat{b}_{\mathbf{p}}^{\dagger}$. The ground state of the interacting system then corresponds to the vacuum of quasi-particles:
+
+$$
+\hat{b}_{\mathbf{p}}|v a c\rangle=0
+$$
+
+for any $\mathbf{p} \neq 0$. The ground state energy (4.30) can easily be calculated by replacing the sum with an integral in momentum space. The result is (Lee and Yang, 1957; Lee et al., 1957)
+
+$$
+E_{0}=g \frac{N^{2}}{2 V}\left[1+\frac{128}{15 \sqrt{\pi}}\left(n a^{3}\right)^{1 / 2}\right]
+$$
+
+while the chemical potential $\mu=\partial E_{0} / \partial N$ is given by
+
+$$
+\mu=g n\left[1+\frac{32}{3 \sqrt{\pi}}\left(n a^{3}\right)^{1 / 2}\right] .
+$$
+
+It is not difficult to see that in the integration yielding the above results only values $p \sim \sqrt{m g n}=m c$ are important. For such momenta the parameter $p a / \hbar \sim\left(n a^{3}\right)^{1 / 2}$ is very small compared to unity, which is consistent with our initial assumptions. This justifies a posteriori the replacement of $V_{\mathbf{q}}$ with $V_{0}$ made in the calculation of the renormalized scattering length (4.20). It is also worth pointing out that the perturbation parameter of the expansion (4.33) is given by $\left(n a^{3}\right)^{1 / 2}$. One can show that the next term in the expansion is proportional to $\left(n a^{3}\right) \ln \left(n a^{3}\right)$. The coefficient in front of the logarithm can also be calculated with proper accuracy. The one inside the logarithm depends instead on the details of the interaction (Wu, 1959).
+
+## 36 Weakly Interacting Bose Gas
+
+The Lee-Huang-Yang (LHY) expansion (4.33)-(4.34) can also be formulated in the form
+
+$$
+P(\mu, a)=\frac{\hbar^{2}}{m a^{5}} h(\nu),
+$$
+
+with $\nu=\mu a^{3} / g=\mu m a^{2} /\left(4 \pi \hbar^{2}\right)$ and
+
+$$
+h(\nu)=2 \pi \nu^{2}\left(1-\frac{128}{15 \sqrt{\pi}} \sqrt{\nu}\right),
+$$
+
+exploiting the dependence of the pressure of the Bose gas on the scattering length and on the chemical potential. In this form the equation of state is well suited for a direct comparison with the experimental data available in trapped atomic gases. The first term in eqn (4.36) corresponds to the mean field result predicted by Bogoliubov theory, while the second one is the LHY correction. The procedure to obtain experimentally the equation of state of uniform matter starting from the density profiles of trapped atomic gases will be discussed in Section 13.6). In Figure 4.2 we report the experimental results obtained by Navon et al. (2011), obtained at the lowest available temperatures, which compare fairly well with theory, pointing out in a quantitative way the role played by beyond-mean-field effects in the equation of state of a dilute Bose-Einstein condensed gas.
+
+![Figure 4.2 Experimental equation of state (EoS) of the homogeneous Bose gas expressed as the normalized pressure $h$ as a function of the gas parameter $\nu$ (see text). The solid line corresponds to the LHY prediction, and the dashed line to the mean-field $\operatorname{EoS} h(\nu)= 2 \pi \nu^{2}$. The prediction of the Quantum Monte Carlo EoS, obtained at $T / T_{c}=0.25$, is almost indistinguishable from the LHY EoS. From Navon et al. (2011). Reprinted with permission from Physical Review Letters, 107, 135301; © 2011, American Physical Society.](figures/04_chapter_figure_02.jpg){#fig-04-02 fig-cap-location="margin"}
+
+We have often referred to (4.10) or (4.33) as the ground state energy of the interacting many-body system. This statement is not, however, completely correct. It is, in fact, well known that the ground state of most physical systems interacting with interatomic potentials does not correspond to a gas, but rather to a solid. For such systems the gas phase in the quantum degenerate regime actually represents only a metastable configuration where thermalization is ensured by two-body collisions. The Bogoliubov theory discussed above provides a description of this metastable phase. The theory ignores three-body collisions which, in actual systems, will eventually drive the system into the solid configuration. Experiments carried out on several atomic species have not only proven that the quantum gas phase can be realized, but that it survives for times large enough to allow for systematic measurements of many relevant physical quantities. With this caveat in mind we will refer in the following to (4.32) and (4.33) as the ground state and ground state energy of the system respectively.
+
+### 4.3 Particles and elementary excitations
+
+In the preceding section we have shown that the excited states of an interacting Bose gas can be described in terms of a gas of noninteracting quasi-particles (see eqn (4.29)).
+
+For small momenta $p \ll m c$ the dispersion law (4.31) of quasi-particles takes the phonon-like form
+
+$$
+\epsilon(p)=c p
+$$
+
+where $c=\sqrt{g n / m}$ is the sound velocity which coincides with the result (4.15) derived starting from the equation of state (4.12). The Bogoliubov theory then predicts that the long-wavelength excitations of an interacting Bose gas are sound waves. These excitations can be also regarded as the Goldstone modes associated with breaking of gauge symmetry caused by Bose-Einstein condensation. It is also worth noticing that in the phonon regime the coefficients (4.28), characterizing the Bogoliubov transformation (4.23), exhibit a divergent infrared behaviour: $u_{\mathbf{p}} \rightarrow-v_{-\mathbf{p}} \rightarrow(m c / 2 p)^{1 / 2}$. This reflects the fact that in the phonon regime the Bogoliubov transformation introduces a drastic modification in the nature of elementary excitations with respect to the ideal gas.
+
+In the opposite limit $p \gg m c$ the dispersion law approaches the free particle law:
+
+$$
+\epsilon(p) \approx \frac{p^{2}}{2 m}+g n
+$$
+
+Correspondingly, one has $\left|v_{-\mathbf{p}}\right| \ll u_{\mathbf{p}} \sim 1$ and $a_{\mathbf{p}} \sim b_{\mathbf{p}}$.
+The transition between the phonon and particle regimes takes place when $p^{2} / 2 m \sim g n=m c^{2}$, i.e. for $p \sim m c$ (see Figure 4.3). By setting $p^{2} / 2 m=g n$ with $p=\hbar / \xi$ one can define the characteristic interaction length
+
+$$
+\xi=\sqrt{\frac{\hbar^{2}}{2 m g n}}=\frac{1}{\sqrt{2}} \frac{\hbar}{m c}
+$$
+
+38 Weakly Interacting Bose Gas
+
+![Figure 4.3 Bogoliubov dispersion of elementary excitations (see eqn (4.31) with $g n=m c^{2}$ ). The transition between the phonon ( $c p$ ) and the free particle ( $p^{2} / 2 m$ ) regimes takes place at $p \sim \hbar / \xi$. Energy is given in units of $m c^{2}$.](figures/04_chapter_figure_03.jpg){#fig-04-03 fig-cap-location="margin"}
+
+also called the healing length. The physical meaning of this quantity will be discussed in Chapter 5.
+
+The thermodynamic behaviour of a gas of independent excitations (quasi-particles) can easily be obtained, starting from the results derived in Section 3.1 for the ideal gas, by simply setting the chemical potential equal to zero and using the expression (4.31) for the energy of the elementary excitations. This assumption is correct at low temperatures where the elementary excitations do not interact with each other and one can safely use the Bogoliubov dispersion law (4.31).
+
+The average occupation number $N_{\mathbf{p}}$ of quasi-particles carrying momentum $\mathbf{p}$ is given by (see eqn (3.14))
+
+$$
+N_{\mathbf{p}} \equiv\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle=\frac{1}{\exp [\beta \epsilon(p)]-1}
+$$
+
+This should not be confused with the average particle occupation number $\left\langle\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}\right\rangle$ (see eqn (4.43) below). In this connection it is worth noticing that the chemical potential of the gas of quasi-particles is zero by definition, since their number is not fixed but is determined by the condition of thermodynamic equilibrium, in analogy with the Planck's law of black body radiation.
+
+By setting $\mu=0$ in the eqns (3.15)-(3.16) we can also evaluate the free energy $A=E-T S$ associated with the gas of quasi-particles. One finds
+
+$$
+A(T, V)=E_{0}+k_{B} T V \int \ln \left[1-e^{-\beta \epsilon(p)}\right] \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}},
+$$
+
+where we have added the energy $E_{0}$ of the system evaluated at zero temperature (ground state energy). Notice that the thermal contribution to $A$ is affected by two-body interactions through the dependence of $\epsilon(p)$ on the interaction coupling constant $g$ (see eqn (4.31)). The low $T$ expansion of eqn (4.41) yields the result
+
+$$
+A=E_{0}-V \frac{\pi^{2}\left(k_{B} T\right)^{4}}{90 \hbar^{3} c^{3}}
+$$
+
+holding for $k_{B} T \ll m c^{2}$. Equation (4.42) reproduces the characteristic $T^{3}$ law for the specific heat in the phonon regime. This differs from the prediction of the ideal gas where the specific heat behaves like $T^{3 / 2}$.
+
+As already mentioned it is important to distinguish between the quasi-particle occupation number $\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle$ given by (4.40) and the particle occupation number $\left\langle\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}\right\rangle$ already introduced in Section 2.2 and directly related to the particle momentum distribution. This can easily be calculated by using the Bogoliubov transformation (4.23) in order to express the operator $\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}$ in terms of the operators $\hat{b}$ and $\hat{b}^{\dagger}$. Since the averages $\left\langle\hat{b}_{\mathbf{p}} \hat{b}_{-\mathbf{p}}\right\rangle$ and $\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{-\mathbf{p}}^{\dagger}\right\rangle$ identically vanish, one easily obtains the useful relationship
+
+$$
+n_{\mathbf{p}}=\left\langle\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}\right\rangle=\left|v_{-\mathbf{p}}\right|^{2}+\left|u_{\mathbf{p}}\right|^{2}\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle+\left|v_{-\mathbf{p}}\right|^{2}\left\langle\hat{b}_{-\mathbf{p}}^{\dagger} \hat{b}_{-\mathbf{p}}\right\rangle,
+$$
+
+holding for $p \neq 0$. The number of atoms in the condensate can be calculated through the relation
+
+$$
+N_{0}=N-\sum_{\mathbf{p} \neq 0} n_{\mathbf{p}}=N-\frac{V}{(2 \pi \hbar)^{3}} \int d \mathbf{p}\left[\left|v_{\mathbf{p}}\right|^{2}+\frac{\left|u_{\mathbf{p}}\right|^{2}+\left|v_{-\mathbf{p}}\right|^{2}}{\exp [\beta \epsilon(p)]-1}\right]
+$$
+
+where we have used result (4.40) for $\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle$. The interactions in the gas cause the presence of particles with non-zero momentum even at absolute zero where $\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle=0$. This is the consequence of quantum fluctuations, accounted for by the first term in the right-hand side of eqn (4.43). Using result (4.28) for $v_{-\mathbf{p}}$, one finds that the particle occupation number is given, at $T=0$, by
+
+$$
+n_{\mathbf{p}}=\frac{p^{2} / 2 m+m c^{2}}{2 \epsilon(p)}-\frac{1}{2}
+$$
+
+Equation (4.45) exhibits a singular behaviour at small momenta:
+
+$$
+\left(n_{\mathbf{p}}\right)_{p \rightarrow 0}=\frac{m c}{2 p}
+$$
+
+In Section 7.4 we will show that this infrared divergence is not a peculiarity of dilute Bose gases, but is a general property exhibited by Bose-Einstein condensed systems at zero temperature. At high momenta one instead finds the asymptotic behaviour
+
+$$
+\left(n_{\mathbf{p}}\right)_{p \rightarrow \infty}=\frac{m^{2} c^{2}}{p^{4}}
+$$
+
+holding for $p \gg m c$. A simple result is also found for the so-called anomalous particle distribution $\tilde{n}_{\mathbf{p}}=\left\langle\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{-\mathbf{p}}^{\dagger}\right\rangle$ for which one finds the result $\tilde{n}_{\mathbf{p}}=m c^{2} / 2 \epsilon(p)$.
+
+Integration of (4.44) at $T=0$ yields the result
+
+$$
+n_{0} \equiv \frac{N_{0}}{V}=n\left[1-\frac{8}{3 \sqrt{\pi}}\left(n a^{3}\right)^{1 / 2}\right]
+$$
+
+for the condensate density, revealing that the quantum depletion of the condensate is fixed by the same parameter $\sqrt{n a^{3}}$ characterizing the first corrections to the ground state energy (see eqn (4.33)). Differently from the LHY expansion (4.33) for the energy, the first correction to the condensate fraction does not require the renormalization of the scattering length. This is due to the fact that, to lowest order, the value of $n_{0}$ does not depend on $a$ being equal to the total density $n$. It is also worth mentioning that the integral $\int d \mathbf{p}\left|v_{-\mathbf{p}}\right|^{2}$ is exhausted by momenta up to $p \sim m c$, which is consistent with the applicability of Bogoliubov theory. The convergence of result (4.48) at large momenta is ensured by the fact that the particle momentum distribution (4.45) behaves as $1 / p^{4}$ for large momenta (see eqn (4.47)). The convergence is, however, very slow, and one needs to integrate up to $p \sim 10 m c$ in order to saturate 90 per cent of the integral. Because of the $1 / p^{4}$ behaviour of $n_{\mathbf{p}}$, the kinetic energy
+
+$$
+\langle K E\rangle=\sum_{\mathbf{p}} \frac{p^{2}}{2 m} n_{\mathbf{p}}
+$$
+
+exhibits an ultraviolet divergence, showing that this quantity cannot be calculated starting from the Bogoliubov prediction for the particle momentum distribution and is sensitive to the inclusion of dynamic correlations at a more microscopic scale. The actual value of the kinetic energy at $T=0$ can be expressed in terms of the dependence of the scattering length $a$ on the atomic mass. Indeed, from the exact identity $\langle K E\rangle= m^{-1} \partial E_{0} / \partial m^{-1}$, where $E_{0}=\langle 0| H|0\rangle$ is the ground state energy, and using result (4.10) for $E_{0}$, one finds the nontrivial identity (Cherny and Shanenko, 2000)
+
+$$
+\langle K E\rangle=2 \pi \frac{\hbar^{2}}{m} N n \frac{\partial\left(a m^{-1}\right)}{\partial m^{-1}}
+$$
+
+In the case of a gas interacting with a hard-sphere potential, where $a$ is independent of $m$, eqn (4.50) directly shows that the kinetic energy coincides with the total energy $E_{0}$. It is also worth noticing that, differently from the calculation of the kinetic energy, no ultraviolet divergence is encountered in the sum (4.30) for the total (kinetic plus interaction) energy which is safely evaluated within the Bogoliubov approach (see eqn (4.33)).
+
+Starting from the $T=0$ result (4.45) one can calculate the one-body density matrix (see Chapter 2). Using eqn (2.8) and the relationship (2.17) between the momentum distribution $n(\mathbf{p})$ and the particle occupation number $n_{\mathbf{p}}$, one obtains the result
+
+$$
+n^{(1)}(s)=n_{0}+\frac{1}{(2 \pi \hbar)^{3}} \int d \mathbf{p}\left|v_{-\mathbf{p}}\right|^{2} e^{i \mathbf{p} \cdot \mathbf{s} / \hbar}=n_{0}+\frac{1}{\xi^{3}} D(s / \xi)
+$$
+
+where $\xi$ is the healing length (4.39), and we have defined the dimensionless function
+
+$$
+D(\tilde{s})=\frac{1}{2} \frac{1}{(2 \pi)^{3}} \int d \mathbf{k}\left(\frac{1+k^{2}}{\sqrt{k^{4}+2 k^{2}}}-1\right) e^{i \tilde{\mathbf{s}} \cdot \mathbf{k}}
+$$
+
+having set $\mathbf{k}=\mathbf{p} \xi / \hbar$ with $\tilde{\mathbf{s}}=\mathbf{s} / \xi$. For large $\tilde{s}$ the function $D(\tilde{s})$ behaves like $\left(\sqrt{32} \pi^{2} \tilde{s}^{2}\right)^{-1}$, while for $\tilde{s} \rightarrow 0$ it approaches the constant value $\left(3 \sqrt{8} \pi^{2}\right)^{-1}$. Equation (4.51) shows that $\xi$ is the relevant length characterizing the behaviour of the one-body density matrix of a dilute gas at zero temperature.
+
+Equation (4.43) also accounts, through the terms $\left\langle\hat{b}^{\dagger} \hat{b}\right\rangle$, for the contribution of the thermal excitations to $n_{\mathrm{p}}$. In the low-energy regime where $\epsilon \ll k_{B} T$, the occupation number of the excitations follows the law $\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle \simeq k T / \epsilon(p)$, as clearly emerges from (4.40). On the other hand, from eqn (4.28), one finds, in the phonon regime, $\left|u_{\mathbf{p}}\right|^{2}+\left|v_{-\mathbf{p}}\right|^{2} \rightarrow m c^{2} / \epsilon(p)$ so that at finite temperatures the particle distribution function exhibits the divergent behaviour
+
+$$
+n_{\mathbf{p}} \rightarrow \frac{m k T m c^{2}}{\epsilon^{2}(p)}=\frac{m k T}{p^{2}}
+$$
+
+which is stronger than the one occurring at zero temperature (see eqn (4.46)). The infrared divergence (4.53) is equal, apart from a factor 2 , to the one exhibited by the ideal Bose gas at finite temperatures (see eqn (3.48)).
+
+By integrating the term containing the Bose factor in eqn (4.44), one can calculate the temperature dependence of the condensate which, for temperatures satisfying the inequality $k T \ll m c^{2}$, takes the form
+
+$$
+\frac{n_{0}(T)-n_{0}(T=0)}{n_{0}(T=0)}=-\frac{m\left(k_{B} T\right)^{2}}{12 n c \hbar^{3}} .
+$$
+
+Let us finally comment on the range of applicability of the theory presented above. The fundamental assumption is that the majority of atoms are in the condensate, i.e. $N_{0} \approx N$. This means, in particular, that the correction (4.54) must be small. This result is obvious at low enough temperatures. However the depletion of the condensate is also small at temperatures of the order of the chemical potential where one obtains $\delta n_{0} / n_{0} \sim\left(n a^{3}\right)^{1 / 2} \ll 1$. At higher temperatures the elementary excitations which mainly contribute to the depletion satisfy the condition $\epsilon(p) \gg m c^{2}$ and hence correspond to free particles. As a consequence, in this regime the temperature dependence of $n_{0}(T)$ approaches the form given by the ideal gas. On the other hand, in a dilute gas the condition $m c^{2} \ll k_{B} T_{c}$, where $T_{c}$ is the critical temperature (2.28), must be always satisfied, being exactly equivalent to the diluteness condition (4.2). One then concludes that, provided the condition
+
+$$
+T \ll T_{c}^{0}
+$$
+
+is satisfied, both the 'phonon' $k_{B} T \ll m c^{2}$ regime and the 'particle' regime $k_{B} T \gg m c^{2}$ are compatible with the use of the Bogoliubov approach. An example of application of the Bogoliubov approach concerns the mechanism of hybridization between first and second sound in a dilute Bose gas, which takes place at temperatures of order $k_{B} T \sim m c^{2}$ (see Section 6.6).

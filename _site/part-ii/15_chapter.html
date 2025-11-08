@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">15</a></li>
+  <li><a href="#coherence-interference-and-the-josephson-effect" id="toc-coherence-interference-and-the-josephson-effect" class="nav-link" data-scroll-target="#coherence-interference-and-the-josephson-effect">Coherence, Interference, and the Josephson Effect</a>
+  <ul>
+  <li><a href="#coherence-and-the-one-body-density-matrix" id="toc-coherence-and-the-one-body-density-matrix" class="nav-link" data-scroll-target="#coherence-and-the-one-body-density-matrix">15.1 Coherence and the one-body density matrix</a></li>
+  <li><a href="#interference-between-two-condensates" id="toc-interference-between-two-condensates" class="nav-link" data-scroll-target="#interference-between-two-condensates">15.2 Interference between two condensates</a></li>
+  <li><a href="#double-well-potential-and-the-josephson-effect" id="toc-double-well-potential-and-the-josephson-effect" class="nav-link" data-scroll-target="#double-well-potential-and-the-josephson-effect">15.3 Double-well potential and the Josephson effect</a></li>
+  <li><a href="#quantization-of-the-josephson-equations" id="toc-quantization-of-the-josephson-equations" class="nav-link" data-scroll-target="#quantization-of-the-josephson-equations">15.4 Quantization of the Josephson equations</a></li>
+  <li><a href="#decoherence-and-phase-spreading" id="toc-decoherence-and-phase-spreading" class="nav-link" data-scroll-target="#decoherence-and-phase-spreading">15.5 Decoherence and phase spreading</a></li>
+  <li><a href="#boson-hubbard-hamiltonian" id="toc-boson-hubbard-hamiltonian" class="nav-link" data-scroll-target="#boson-hubbard-hamiltonian">15.6 Boson Hubbard Hamiltonian</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">15</h2>
+</section>
+<section id="coherence-interference-and-the-josephson-effect" class="level2">
+<h2 class="anchored" data-anchor-id="coherence-interference-and-the-josephson-effect">Coherence, Interference, and the Josephson Effect</h2>
+<p>An important consequence of Bose-Einstein condensation is the occurrence of coherence effects associated with the phase of the order parameter. In the previous chapters (see in particular Chapter 5) we have often pointed out that the order parameter behaves like a classical field, obeying the nonlinear Gross-Pitaevskii differential equation. This suggests the existence of interesting analogies with the coherence phenomena exhibited by light. On the other hand, the important role played by interactions suggests the occurrence of analogies with the coherence phenomena typical of superfluids and superconductors.</p>
+<p>The problem of the coherence of a single trapped Bose gas is addressed in Section 15.1, where we discuss the robustness of Bose-Einstein condensation against fragmentation and we point out the effects of long-range order on the one-body density matrix. In the following sections we discuss the effects of coherence relative to two or more condensates. Also, in this case several physical phenomena can be accurately described within the mean-field scheme, where the order parameter behaves classically. In Section 15.2 we discuss the interference patterns produced by two overlapping condensates, while in Section 15.3 we consider the Josephson oscillations in the double-well potential.</p>
+<p>The mean-field picture, based on the use of the Gross-Pitaevskii equation, is in general expected to provide an accurate description of the behaviour of a Bose-Einstein condensate in the large <span class="math inline">\(N\)</span> limit. However, if the system is made of two or more separated condensates, quantum effects may become important even if <span class="math inline">\(N\)</span> is large. In particular, under special conditions, the behaviour of the phase can reveal new features which cannot be described within the classical mean-field scheme. In Section 15.4 we address the problem of the quantum description of the Josephson oscillation and of the fluctuations of the phase which can introduce deep changes in the behaviour of the system, giving rise, for example, to number-squeezed configurations. In Section 15.5 we briefly investigate the decoherence mechanisms of the phase, while in Section 15.6 we discuss the Josephson effect in the limit of the quasi-ideal gas, employing the formalism of the boson Hubbard Hamiltonian. The boson Hubbard Hamiltonian will also be used in Chapter 22 to discuss the behaviour of Bose gases in the context of periodical configurations.</p>
+<section id="coherence-and-the-one-body-density-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="coherence-and-the-one-body-density-matrix">15.1 Coherence and the one-body density matrix</h3>
+<p>In the previous chapters we have implicitly assumed that Bose-Einstein condensates are ‘coherent’ objects, well described by the order parameter predicted by GrossPitaevskii theory. This assumption is not however completely obvious, even at zero temperature, because the system may prefer to occupy different configurations which do not necessarily correspond to the macroscopic occupation of a single-particle state. The robustness of Bose-Einstein condensation against fragmentation is ensured by two-body interactions. The simplest way to see this important feature is to consider a uniform gas confined in a box of volume <span class="math inline">\(V\)</span> and to compare the energy of the two following configurations: the first (full Bose-Einstein condensation) corresponds to putting all the atoms in the <span class="math inline">\(p=0\)</span> single-particle state <span class="math inline">\(\phi_{0}=1 \sqrt{V}\)</span> :</p>
+<p><span class="math display">\[
+|1\rangle=\frac{1}{\sqrt{N!}}\left(a_{0}^{\dagger}\right)^{N}|v a c\rangle .
+\]</span></p>
+<p>The second configuration (fragmented Bose-Einstein condensation) is instead obtained by assuming that <span class="math inline">\(N_{0}\)</span> atoms occupy the single-particle state <span class="math inline">\(\phi_{0}\)</span> and <span class="math inline">\(N_{1}\)</span> atoms the first excited state <span class="math inline">\(\phi_{1}=\exp \left(i \mathbf{p}_{1} \cdot \mathbf{r} / \hbar\right) / \sqrt{V}\)</span> :</p>
+<p><span class="math display">\[
+|2\rangle=\frac{1}{\sqrt{N_{0}!N_{1}!}}\left(a_{0}^{\dagger}\right)^{N_{0}}\left(a_{1}^{\dagger}\right)^{N_{1}}|v a c\rangle,
+\]</span></p>
+<p>with <span class="math inline">\(N_{1}+N_{2}=N\)</span>. If one ignores the kinetic energy term, which is negligibly small in the macroscopic limit since <span class="math inline">\(p \propto 1 / V^{1 / 3}\)</span>, the energy of the many-body states <span class="math inline">\(|1\rangle\)</span> and <span class="math inline">\(|2\rangle\)</span> is given by the average value of the interaction Hamiltonian <span class="math inline">\(H_{\text {int }}= (g / 2) \int d \mathbf{r} \hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}(\mathbf{r}) \hat{\Psi}(\mathbf{r})\)</span>. Using the representation <span class="math inline">\(\hat{\Psi}(\mathbf{r})=\phi_{0}(\mathbf{r}) \hat{a}_{0}+\phi_{1}(\mathbf{r}) \hat{a}_{1}\)</span> for the field operator it is then useful to calculate the energy difference <span class="math inline">\(\Delta E=E_{2}-E_{1}\)</span> between the two configurations. One finds:</p>
+<p><span class="math display">\[
+\Delta E=g N_{0} N_{1} \int d \mathbf{r}\left|\phi_{0}\right|^{2}\left|\phi_{1}\right|^{2}
+\]</span></p>
+<p>The energy difference (15.3) is macroscopically large because the two wave functions <span class="math inline">\(\phi_{0}\)</span> and <span class="math inline">\(\phi_{1}\)</span> fully overlap in space, showing that interactions play against BEC fragmentation if the coupling constant <span class="math inline">\(g\)</span> is positive. The opposite happens if <span class="math inline">\(g\)</span> is negative. This behaviour is the consequence of exchange effects which are active in the fragmented configuration (Nozières, 1995).</p>
+<p>As discussed in Chapter 2, an important consequence of Bose-Einstein condensation is the occurrence of long-range order. Actually, full BEC implies that the one-body density of the ground state can be written as</p>
+<p><span class="math display">\[
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\Psi^{*}(\mathbf{r}) \Psi\left(\mathbf{r}^{\prime}\right)=\sqrt{n(\mathbf{r})} \sqrt{n\left(\mathbf{r}^{\prime}\right)} .
+\]</span></p>
+<p>The distance <span class="math inline">\(s=\left|\mathbf{r}-\mathbf{r}^{\prime}\right|\)</span> at which the one-body density becomes negligible is called the coherence length. Equation (15.4) shows that the coherence length of a BoseEinstein condensate is of the order of the size of the sample. Checking this behaviour experimentally is a question of high relevance, which touches the conceptual basis of Bose-Einstein condensation. Notice that experiments based on the imaging of single condensates measure the diagonal density <span class="math inline">\(n(\mathbf{r})\)</span> and consequently do not provide any information on long-range effects. Information on the behaviour of the off-diagonal one-body density matrix is available from interferometry experiments as well as from the measurement of the momentum distribution.</p>
+<p>An important experiment in this direction is the analogue of the double-slit experiment (Bloch et al., 2000). The double slit for the trapped atoms is created using a radio wave field with two frequency components acting on a single condensate trapped by a magnetic field. This generates two slits located at different heights from which atoms escape and propagate downwards as a result of gravity. The correlation function is then revealed by measuring the interference patterns generated by two propagating matter waves. The initial phase of each wave is fixed by the value of the field operator <span class="math inline">\(\hat{\Psi}\)</span> at the position <span class="math inline">\(z= \pm d / 2\)</span> of each slit so that the visibility of the interference patterns will be proportional to the average value <span class="math inline">\(\left\langle\hat{\Psi}^{\dagger}(z+d / 2) \hat{\Psi}(z-d / 2)\right\rangle\)</span>, i.e.&nbsp;to the one-body density matrix <span class="math inline">\(n^{(1)}(z+d / 2, z-d / 2)\)</span>. One can define the visibility factor according to</p>
+<p><span class="math display">\[
+V=\frac{n^{(1)}(z+d / 2, z-d / 2)}{n(z)},
+\]</span></p>
+<p>where, in order to ensure that the diagonal density is uniform in the region between the two slits, we have assumed that the distance <span class="math inline">\(d\)</span> is much smaller than the size of the condensate in the <span class="math inline">\(z\)</span> th direction.</p>
+<p>The double-slit experiment is well suited to exploring the long-range behaviour of the system as a function of the distance <span class="math inline">\(d\)</span>, which can be varied by changing the frequency components of the radio wave field, as well as of the temperature. Figure 15.1 shows that for temperatures larger than the critical temperature for BEC (white circles and squares) the visibility tends to zero within distances which turn out to be slightly higher than the thermal wavelength <span class="math inline">\(\lambda_{T}=\sqrt{2 \pi \hbar^{2} / m k_{B} T}\)</span>. This distance is much smaller than the axial size of the sample, since <span class="math inline">\(\lambda_{T} / R_{z} \simeq \sqrt{\hbar \omega_{z} / k_{B} T}\)</span>. When the temperature is smaller than <span class="math inline">\(T_{c}\)</span> the correlation function exhibits an important change of behaviour approaching a constant value. It eventually tends to zero at distances of the order of the size of the condensate. These results clearly point out the effects of long-range order associated with the Bose-Einstein condensed component below <span class="math inline">\(T_{c}\)</span>.</p>
+<p>The off-diagonal behaviour of the one-body density of the condensate can also be explored by measuring the dynamic structure factor <span class="math inline">\(S(\mathbf{q}, \omega)\)</span> in the impulse regime (7.34) through two-photon Bragg scattering experiments. In fact, starting from eqn (7.34) and using the relationship (2.5) between <span class="math inline">\(n(\mathbf{p})\)</span> and <span class="math inline">\(n^{(1)}\left(\mathbf{r}_{1}, \mathbf{r}_{2}\right)\)</span>, one can derive the useful relationship</p>
+<p><span class="math display">\[
+n^{(1)}(\mathbf{s})=\int d \mathbf{r} n^{(1)}\left(\mathbf{r}-\frac{\mathbf{s}}{2}, \mathbf{r}+\frac{\mathbf{s}}{2}\right)=\hbar \int d \omega S(\mathbf{q}, \omega) \exp \left[-i \frac{m s_{z}}{\hbar q}\left(\omega-\omega_{r}\right)\right]
+\]</span></p>
+<p>for the off-diagonal one-body density, where <span class="math inline">\(\mathbf{s}\)</span> and <span class="math inline">\(\mathbf{q}\)</span> are vectors oriented along the <span class="math inline">\(z\)</span>-direction and <span class="math inline">\(\omega_{r}=\hbar q^{2} / 2 m\)</span> is the free recoil frequency. Result (15.6) is exact if one works at sufficiently large momentum transfers <span class="math inline">\(\hbar q\)</span> where the dynamic structure factor is correctly approximated by the impulse approximation. In this limit the measured</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/15_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 15.1 Spatial coherence of a trapped Bose gas as a function of slit separation for temperature above (black crosses and circles) and below (white circles and squares) the transition temperature. For temperatures above <span class="math inline">\(T_{c}\)</span> coherence disappears for distances much smaller than the size of the sample. (The number of atoms in the trap was reduced to prepare a thermal gas at a temperature of 290 nK .) From Bloch et al.&nbsp;(2000). Reprinted by permission from Nature, 403, 168; © 2000, Macmillan Publishers Ltd.</figcaption>
+</figure>
+</div>
+<p>signal <span class="math inline">\(S(q, \omega)\)</span> can consequently be used to infer about the existence of long-range order in the sample. A peculiarity of the dynamic structure factor in dilute Bose gases is that the contributions of the condensate and of the thermal component are well separated, reflecting the different behaviour of the two components in momentum space, as already discussed in Section 10.3. In particular, the width of the condensate and of the thermal contributions to the dynamic structure factor scale, respectively, like <span class="math inline">\(q / R_{z}\)</span> and <span class="math inline">\(q / \lambda_{T}\)</span>. According to (15.6), the narrower the signal <span class="math inline">\(S(q, \omega)\)</span> around the free recoil frequency <span class="math inline">\(\omega\)</span>, the weaker the decay of <span class="math inline">\(n^{(1)}(s)\)</span> at large distances. For example, if one chooses the Gaussian parameterization <span class="math inline">\(S(\mathbf{q}, \omega) \propto \exp \left[-\left(\omega-\omega_{r}\right)^{2} / 2 \Delta^{2}\right]\)</span>, one obtains the result</p>
+<p><span class="math display">\[
+n^{(1)}\left(0,0, s_{z}\right)=N \exp \left(-\frac{s_{z}^{2}}{2 \chi^{2}}\right)
+\]</span></p>
+<p>the quantity <span class="math inline">\(\chi=\hbar q / \Delta m\)</span> playing the role of a coherence length. The above parameterization for the one-body density matrix is exact in the classical regime <span class="math inline">\(T \gg T_{c}\)</span>, where <span class="math inline">\(\chi=\lambda_{T} / \sqrt{2 \pi}\)</span> as well as for an ideal Bose gas trapped by a harmonic potential at zero temperature, where <span class="math inline">\(\chi=\sqrt{2} a_{z}\)</span>. It also provides an excellent approximation for a trapped Bose-Einstein condensate in the Thomas-Fermi regime, where one finds <span class="math inline">\(\chi=R_{z} \sqrt{3 / 8}\)</span> (see eqn (12.75)). The fact that the coherence length is of the order of the size of the condensate reveals that in these systems the Heisenberg inequality <span class="math inline">\(R_{z} \Delta P_{z} \geq \hbar / 2\)</span> is close to an identity. The dynamic structure factor has been measured at high momentum transfer by Stenger et al.&nbsp;(1999), confirming that the width of <span class="math inline">\(S(\mathbf{q}, \omega)\)</span> in these trapped Bose-Einstein condensates is Heisenberg-uncertainty limited by their finite size. The Heisenberg-limited momentum spread was also recently confirmed experimentally in a uniform interacting BEC (Gotlibovych et al., 2014).</p>
+</section>
+<section id="interference-between-two-condensates" class="level3">
+<h3 class="anchored" data-anchor-id="interference-between-two-condensates">15.2 Interference between two condensates</h3>
+<p>The simplest example of interference is provided by two initially separated condensates which, after releasing the confining traps, expand and eventually overlap. This experiment was first performed at MIT (Andrews et al., 1997b), providing a spectacular evidence for the coherent behaviour of these systems. In this experiment the two condensates were obtained by cutting a cigar-shaped atomic cloud into two separated parts with a laser beam. Clean fringes were observed in the overlapping region (see Figure 15.2) after expansion. A simple description of these fringes can be obtained by assuming that each condensate expands in an independent way. The time evolution of the phase <span class="math inline">\(S\)</span> of each condensate is then easily calculated and for large times is described by the asymptotic law (see Section 12.7)</p>
+<p><span class="math display">\[
+S(\mathbf{r}, t) \rightarrow \frac{1}{2} \frac{m r^{2}}{\hbar t}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/15_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 15.2 Interference fringes observed by imaging two Bose-Einstein condensed atomic clouds which overlap after expansion. From Andrews et al.&nbsp;(1997b). Reprinted by permission from Science, 275, 637; © 1997, American Association for the Advancement of Science.</figcaption>
+</figure>
+</div>
+<p>This result is independent of the initial form of the confining potential and simply reflects the classical nature of the velocity field <span class="math inline">\(\mathbf{v}=(\hbar / m) \nabla S=\mathbf{r} / t\)</span> for large times. Let us now assume that, at <span class="math inline">\(t=0\)</span>, the order parameter is described by the linear combination</p>
+<p><span class="math display">\[
+\Psi(\mathbf{r})=\Psi_{a}(\mathbf{r})+e^{i \Phi} \Psi_{b}(\mathbf{r}),
+\]</span></p>
+<p>where <span class="math inline">\(\Psi_{a}\)</span> and <span class="math inline">\(\Psi_{b}\)</span> are the initial wave functions of the two condensates (hereafter called <span class="math inline">\(a\)</span> and <span class="math inline">\(b)\)</span> which are assumed to be real and separated in space:</p>
+<p><span class="math display">\[
+\Psi_{a}^{*}(\mathbf{r}) \Psi_{b}(\mathbf{r}) \simeq 0
+\]</span></p>
+<p>everywhere. Actually, the initial overlap between the two wave functions is not exactly zero, but is exponentially small if the distance <span class="math inline">\(d\)</span> between the condensates is large enough. The value of <span class="math inline">\(\Phi\)</span> fixes the relative phase of the two condensates at the initial time <span class="math inline">\(t=0\)</span>. For large times the relative phase between the two condensates approaches the value <span class="math inline">\(\Phi+S(x, y, z+d / 2)-S(x, y, z-d / 2)=(m d / \hbar t) z+\Phi\)</span>, where we have assumed that the condensates are aligned along the <span class="math inline">\(z\)</span>-axis. When the two condensates overlap the total density <span class="math inline">\(n=|\Psi|^{2}\)</span> exhibits modulations of the form</p>
+<p><span class="math display">\[
+n(\mathbf{r}, t)=n_{a}(\mathbf{r}, t)+n_{b}(\mathbf{r}, t)+2 \sqrt{n_{a}(\mathbf{r}, t) n_{b}(\mathbf{r}, t)} \cos \left(\frac{m d}{\hbar t} z+\Phi\right),
+\]</span></p>
+<p>characterized by straight line fringes, orthogonal to the <span class="math inline">\(z\)</span> th axis. In eqn (15.11) <span class="math inline">\(n_{a, b}(\mathbf{r}, t)=\left|\Psi_{a, b}(\mathbf{r}, t)\right|^{2}\)</span> are the densities of the two expanding clouds. The spacing between two consecutive fringes is given by the simple expression</p>
+<p><span class="math display">\[
+\lambda=\frac{h t}{m d},
+\]</span></p>
+<p>while their position is fixed by the initial value of the relative phase. Notice that the amplitude of the crossed term in eqn (15.11) becomes comparable to the other terms for large times due to the spreading of the two wave functions <span class="math inline">\(\Psi_{a, b}\)</span>. Using the spacing between the centres of the two initial condensates as an estimate of the distance <span class="math inline">\(d\)</span>, one gets fringe periods in reasonable agreement with the patterns observed in the MIT experiment. Typical values are <span class="math inline">\(t \simeq 40 m s, d \simeq 40 \mu m\)</span>, and <span class="math inline">\(\lambda \simeq 20 \mu m\)</span>. The geometry used in this experiment was not, however, the most suitable to apply the simple model described above since the initial separation between the condensates was too small to ignore interaction effects between the overlapping clouds during the expansion. For a more quantitative analysis of this experiment it is consequently necessary to carry out a full numerical solution of the time-dependent Gross-Pitaevskii equation (Röhrl et al., 1997). These calculations are in remarkable agreement with experiments (see Figure 15.3). A better geometry to emphasize the effects of interference would be obtained by working with two parallel discs rather than with two aligned cigars. In this case the two condensates can be put very close each other, with the consequent increase of <span class="math inline">\(\lambda\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/15_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 15.3 Density pattern <span class="math inline">\(P(z)\)</span> for the interference of two expanding and overlapping condensates. (a) Theory by Röhrl et al.&nbsp;(1997) based on the solution of the time-dependent GP equation. (b) Experimental data by Andrews et al.&nbsp;(1997b). (c) Theory including the effect of finite experimental resolution. Reprinted with permission from Physical Review Letters, 78, 4143; © 1997, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>If the condensates contain a vortex line the interference patterns exhibit interesting topological structures since the evolutions of the phase due to the expansion add in a non trivial way to the initial phase of the vortex (Tempere and Devreese, 1998; Bolda and Walls, 1998). For example, if the condensate <span class="math inline">\(b\)</span> contains a vortex its order parameter, at <span class="math inline">\(t=0\)</span>, has the form <span class="math inline">\(\Psi_{b}=\left|\Psi_{b}\right| e^{i \varphi_{v}}\)</span>, where <span class="math inline">\(\varphi_{v}\)</span> is the azimuth angle (see eqn (14.29)). After expansion the two condensates overlap and the density profile will have the same structure (15.11) with the replacement</p>
+<p><span class="math display">\[
+\cos \left(\frac{m d}{\hbar t} z+\Phi\right) \rightarrow \cos \left(\frac{m d}{\hbar t} z+\Phi+\varphi_{v}\right) .
+\]</span></p>
+<p>The corresponding structure of fringes exhibits dislocation patterns (see Figure 15.4) which have been observed experimentally by Inouye et al.&nbsp;(2001), and Chevy et al.&nbsp;(2001).</p>
+<p>The above discussion on interference raises the relevant question of what the shape of the measured profile would be if the condensates, instead of being initially in the coherent configuration (15.9), were independent with an undetermined value of the relative phase. It is useful to describe the problem employing the Fock representation</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/15_chapter_figure_04.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 15.4 Calculated interference patterns produced by two overlapping condensates in the presence of a vortical line. The dislocation of the interference fringes is clearly visible. From Bolda and Walls (1998). Reprinted with permission from Physical Review Letters, 81, 5477; © 1998, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>of the many-body wave function. In first approximation, the independent configuration is described by the choice</p>
+<p><span class="math display">\[
+|F\rangle=\frac{1}{\sqrt{N_{a}!N_{b}!}}\left(a^{\dagger}\right)^{N_{a}}\left(b^{\dagger}\right)^{N_{b}}|v a c\rangle,
+\]</span></p>
+<p>hereafter called Fock state, where <span class="math inline">\(\hat{a}^{\dagger}\)</span> and <span class="math inline">\(\hat{b}^{\dagger}\)</span> are the creation operators relative to the single-particle states <span class="math inline">\(\phi_{a}=\Psi_{a} / \sqrt{N_{a}}\)</span> and <span class="math inline">\(\phi_{b}=\Psi_{b} / \sqrt{N_{b}}\)</span>, respectively, and <span class="math inline">\(|v a c\rangle\)</span> is the state vacuum of particles. The single-particle wave functions <span class="math inline">\(\phi_{a}\)</span> and <span class="math inline">\(\phi_{b}\)</span> are normalized to unity and are orthogonal at <span class="math inline">\(t=0\)</span> due to the condition (15.10). The Fock configuration was already employed in Section 15.1 to investigate the effects of two-body interactions on the possible occurrence of Bose-Einstein fragmentation. Notice, however, that in that case the two wave functions were fully overlapping.</p>
+<p>It is worth noticing that the Fock state (15.14) is an exact eigenstate of the number operators <span class="math inline">\(\hat{N}_{a}=\hat{a}^{\dagger} \hat{a}\)</span> and <span class="math inline">\(\hat{N}_{b}=\hat{b}^{\dagger} \hat{b}\)</span>. It actually corresponds to a configuration with fragmented Bose-Einstein condensation. The Fock state (15.14) should be compared with the ‘coherent’ configuration</p>
+<p><span class="math display">\[
+|\Phi\rangle=\frac{1}{\sqrt{N!2^{N}}}\left(a^{\dagger}+e^{-i \Phi} b^{\dagger}\right)^{N}|v a c\rangle,
+\]</span></p>
+<p>which is instead obtained by putting all the <span class="math inline">\(N\)</span> atoms in the same single-particle state <span class="math inline">\(\left(\phi_{a}+e^{i \Phi} \phi_{b}\right) / \sqrt{2}\)</span>. The average value of the operators <span class="math inline">\(\hat{N}_{a, b}\)</span> on the state (15.15) is equal to <span class="math inline">\(N / 2\)</span>. However, in contrast to (15.14), this state is not an eigenstate of <span class="math inline">\(\hat{N}_{a, b}\)</span>. Actually, by applying the binomial expansion to the operator <span class="math inline">\(\left(a^{\dagger}+e^{-i \Phi} b^{\dagger}\right)^{N}\)</span> one finds that the coherent configuration corresponds to a linear combination of Fock states with different values of <span class="math inline">\(N_{a}\)</span> and <span class="math inline">\(N_{b}\)</span></p>
+<p><span class="math display">\[
+|\Phi\rangle=e^{-i N \Phi / 2} \sum_{k} C(k) e^{i k \Phi}|k\rangle,
+\]</span></p>
+<p>where we have introduced the parameter <span class="math inline">\(k=\left(N_{a}-N_{b}\right) / 2\)</span> to label the Fock state with <span class="math inline">\(N_{a}=N / 2+k\)</span> and <span class="math inline">\(N_{b}=N / 2-k\)</span> and the coefficients</p>
+<p><span class="math display">\[
+C(k)=\frac{\sqrt{N!}}{\sqrt{2^{N}(N / 2+k)!(N / 2-k)!}}
+\]</span></p>
+<p>Using the Stirling formula for the factorial one can approximate <span class="math inline">\(C(k) \propto \exp \left(-k^{2} / N\right)\)</span>, yielding the result</p>
+<p><span class="math display">\[
+\langle\Phi|\left(\hat{N}_{a}-\hat{N}_{b}\right)^{2}|\Phi\rangle-\left(\langle\Phi|\left(\hat{N}_{a}-\hat{N}_{b}\right)|\Phi\rangle\right)^{2}=N
+\]</span></p>
+<p>for the fluctuations of the relative number of particles in the two wells. Notice that coherent states (15.15) with different values of the phase are not exactly orthogonal, except in the large <span class="math inline">\(N\)</span> limit.</p>
+<p>Let us now discuss the problem of the measurement of the relative phase between condensates which overlap after expansion, and let us assume that initially the system is described by the Fock configuration (15.14) with <span class="math inline">\(N_{a}=N_{b}=N / 2\)</span>. If one neglects the interaction between the two condensates, the Fock structure of the many-body wave function is preserved during the expansion until the measurement process takes place. Since the Fock state (15.14) can be written as a combination of the coherent states (15.15) according to</p>
+<p><span class="math display">\[
+|F\rangle=\frac{1}{2 \pi} \int_{-\pi}^{+\pi}|\Phi\rangle d \Phi
+\]</span></p>
+<p>the measurement of the interference fringes, which gives access to the value of <span class="math inline">\(\Phi\)</span>, corresponds to a typical problem of reduction of the wave packet (Anderson, 1986). According to the general rules of quantum mechanics the measurement will provide a value of <span class="math inline">\(\Phi\)</span> ranging from <span class="math inline">\(-\pi\)</span> to <span class="math inline">\(+\pi\)</span> with equal probability and the system, after measurement, will be projected into the corresponding coherent configuration (15.15). Each measurement of the interference patterns obtained starting from the initial state (15.14) will then provide a density profile of the form (15.11). However, the relative phase <span class="math inline">\(\Phi\)</span> will be different in different measurements and the average value, obtained through several repetitions of the experiment, will give the incoherent sum</p>
+<p><span class="math display">\[
+\langle n(\mathbf{r}, t)\rangle_{F}=\left|\Psi_{a}(\mathbf{r}, t)\right|^{2}+\left|\Psi_{b}(\mathbf{r}, t)\right|^{2}
+\]</span></p>
+<p>The situation differs if instead the initial configuration corresponds to a coherent state of the form (15.15) with a given value of <span class="math inline">\(\Phi\)</span>. In this case the value of the phase will always be the same in each repetition of the experiment.</p>
+<p>In order to observe interference effects in the density profile it is crucial that the two condensates <span class="math inline">\(\Psi_{a}\)</span> and <span class="math inline">\(\Psi_{b}\)</span> overlap in space, otherwise the third term in the right-hand side of eqn (15.11) would be identically zero. This does not mean, however, that the effects of coherence cannot also be observed if the condensates are separated in space. In this case the good observable to consider is not the density, but the momentum distribution, a quantity which naturally emphasizes the effects of non locality and long-range order. Let us consider the simplest case in which the external potential confines the two condensates in a symmetric way and the order parameters can be obtained by the simple translation: <span class="math inline">\(\Psi_{a}(\mathbf{r})=\Psi_{b}(\mathbf{r}+\mathbf{d})\)</span>. This condition is not difficult to achieve if the distance between the two condensates is large enough and implies that, in momentum space, the order parameters are simply related by the equation</p>
+<p><span class="math display">\[
+\Psi_{a}(\mathbf{p})=e^{-i p_{z} d / \hbar} \Psi_{b}(\mathbf{p}),
+\]</span></p>
+<p>where <span class="math inline">\(\Psi(\mathbf{p})=(2 \pi \hbar)^{-3 / 2} \int d \mathbf{r} e^{-i \mathbf{p} \cdot \mathbf{r} / \hbar} \Psi(\mathbf{r})\)</span>. Equation (15.21) explicitly shows that, despite the fact that <span class="math inline">\(\Psi_{a}\)</span> and <span class="math inline">\(\Psi_{b}\)</span> are fully separated in coordinate space, their overlap in momentum space is complete, giving rise to visible interference effects in the momentum distribution. In fact, using eqn (15.21), one immediately finds that the momentum distribution of the coherent configuration is given by</p>
+<p><span class="math display">\[
+n(\mathbf{p})=|\Psi(\mathbf{p})|^{2}=2\left[1+\cos \left(\frac{p_{z} d}{\hbar}+\Phi\right)\right] n_{a}(\mathbf{p}),
+\]</span></p>
+<p>where <span class="math inline">\(n_{a}(\mathbf{p})=n_{b}(\mathbf{p})\)</span> is the momentum distribution of each condensate. If one instead calculates the average momentum distributions using the Fock state (15.14), one finds the incoherent result</p>
+<p><span class="math display">\[
+\langle n(\mathbf{p})\rangle_{F}=n_{a}(\mathbf{p})+n_{b}(\mathbf{p})=2 n_{a}(\mathbf{p}) .
+\]</span></p>
+<p>The fringe structure exhibited by the momentum distribution (15.22) reflects the occurrence of an interesting behaviour in the one-body density matrix. By using relationship (2.5) and the Gaussian approximation (15.7) for the one-body density matrix of each condensate, one finds the result (we choose <span class="math inline">\(\Phi=0\)</span> for simplicity)</p>
+<p><span class="math display">\[
+n^{(1)}\left(0,0, s_{z}\right)=N\left[e^{-s_{z}^{2} / 2 \chi^{2}}+\frac{1}{2}\left(e^{-(s+d)_{z}^{2} / 2 \chi^{2}}+e^{-(s-d)_{z}^{2} / 2 \chi^{2}}\right)\right],
+\]</span></p>
+<p>which explicitly shows that long-range order, which for a single condensate is characterized by the coherence length <span class="math inline">\(\chi \sim R_{z}\)</span>, now extends up to larger values of the order of relative distance between the two condensates (see Figure 15.5).</p>
+<p>Measuring the momentum distribution is achievable, either by setting the scattering length equal to zero (profiting from the presence of a Feshbach resonance) just before the expansion, or using two-photon Bragg spectroscopy (see Section 12.8). The quantity actually measured in the latter case is the number of scattered atoms as a function of the energy transferred by the photon to the sample. This gives access to the dynamic structure factor, which can be related to <span class="math inline">\(n(\mathbf{p})\)</span> if one works in the impulse approximation (IA) regime, where one can write</p>
+<p><span class="math display">\[
+S(\mathbf{q}, \omega)=\frac{m}{q} \int n\left(p_{x}, p_{y}, Y\right) d p_{y} d p_{z}
+\]</span></p>
+<p>Here <span class="math inline">\(Y=(m / q)\left(\hbar \omega-q^{2} / 2 m\right)\)</span> and <span class="math inline">\(\hbar q\)</span> and <span class="math inline">\(\hbar \omega\)</span> are, respectively, the momentum and energy transferred by the photon to the condensate in each scattering event. The IA</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/15_chapter_figure_05.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 15.5 Off-diagonal one-body density matrix in arbitrary units for two separated condensates with relative phase <span class="math inline">\(\Phi=0\)</span>. The width of each peak is fixed by the size of each condensate. Coherence extends up to the distance <span class="math inline">\(d\)</span> between the two condensates.</figcaption>
+</figure>
+</div>
+<p>regime holds for high values of momentum transfer. Inserting result (15.22) for the momentum distribution into eqn (15.25) one finds the simple factorization (Pitaevskii and Stringari, 1999)</p>
+<p><span class="math display">\[
+S(\mathbf{q}, \omega)=2\left[1+\cos \left(\frac{d Y}{\hbar}+\Phi\right)\right] S_{a}(\mathbf{q}, \omega),
+\]</span></p>
+<p>characterized by frequency fringes with period <span class="math inline">\(\Delta \omega=\frac{h q}{m d}\)</span>. In eqn (15.26) <span class="math inline">\(S_{a}(q, \omega)= S_{b}(q, \omega)\)</span> is the value of the dynamic structure factor of each condensate. An advantage of interference measurements in momentum space is that they are not destructive. In fact, the Bragg scattered atoms which provide the measured signal are very energetic and can be detected without releasing the confining traps.</p>
+<p>The phase difference between two condensates was measured by Saba et al.&nbsp;(2005). In this experiment an optical double-well trap was created by a laser beam, splitting the condensate into two parts. A difference between the chemical potentials of the two condensates was then produced with magnetic field gradients, causing the time evolution of the phase difference according to (see eqn (6.18))</p>
+<p><span class="math display">\[
+\Phi=\Phi_{0}+\left(\mu_{2}-\mu_{1}\right) t / \hbar .
+\]</span></p>
+<p>Two laser beams of opposite directions and frequency difference matched to the recoil energy <span class="math inline">\(\hbar \omega=q^{2} / 2 m\)</span>, corresponding to <span class="math inline">\(Y=0\)</span> in eqn (15.26), were then applied to the condensates. For each scattered atom a photon was transferred from one beam to another and the intensity of scattering was determined in a continuous way by measuring the intensity of one of the two laser beams. In these experimental conditions the intensity of the signal is proportional to ( <span class="math inline">\(1+\cos (\Phi)\)</span> ) and consequently oscillates with the frequency <span class="math inline">\(\left(\mu_{2}-\mu_{1}\right) / \hbar\)</span> according to</p>
+<p><span class="math display">\[
+S(\mathbf{q}, \omega) \propto\left[1+\cos \left(\Phi_{0}+\frac{\left(\mu_{2}-\mu_{1}\right)}{\hbar} t\right)\right],
+\]</span></p>
+<p>allowing, in particular, for the measurement of the initial phase difference <span class="math inline">\(\Phi_{0}\)</span>. It is worth noticing that the interference signal takes place because the wave functions of the atoms outcoupled from the two condensates overlap in space.</p>
+<p>If the two condensates are initially independent, i. e. if they stay in the Fock state (15.14), the measurement would give a definite value of the phase difference. However, in different realizations of the experiments these values are randomly distributed. Once measured, the phase difference evolves in time according to eqn (15.27).</p>
+<p>A further important demonstration of the coherent nature of Bose-Einstein condensates is the four-wave mixing experiment, where three different de Broglie waves with atomic energies <span class="math inline">\(\epsilon_{1}, \epsilon_{2}\)</span>, and <span class="math inline">\(\epsilon_{3}\)</span> and momenta <span class="math inline">\(\mathbf{p}_{1}, \mathbf{p}_{2}\)</span>, and <span class="math inline">\(\mathbf{p}_{3}\)</span> overlap to produce</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/15_chapter_figure_06.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 15.6 Results of four-wave mixing of atomic de Broglie waves. Each peak represents atoms with different momenta observed after a period of free flight, which allows the different components to separate. From Deng et al.&nbsp;(1999). Reprinted by permission from Nature, 398, 218; © 1999, Macmillan Publishers Ltd.</figcaption>
+</figure>
+</div>
+<p>a fourth wave with energy <span class="math inline">\(\epsilon_{4}=\epsilon_{1}+\epsilon_{2}-\epsilon_{3}\)</span> and momentum <span class="math inline">\(\mathbf{p}_{4}=\mathbf{p}_{1}+\mathbf{p}_{2}-\mathbf{p}_{3}\)</span> (Deng et al., 1999). In this experiment the waves 1, 2, and 3 have been produced by two consecutive Bragg pulses generated by intersecting laser beams during the free expansion of a condensate of sodium atoms. These pulses create atoms in states <span class="math inline">\(\epsilon_{2}\)</span>, <span class="math inline">\(\mathbf{p}_{2}\)</span> and <span class="math inline">\(\epsilon_{3}, \mathbf{p}_{3}\)</span>. The first state is provided by the initial state with <span class="math inline">\(\mathbf{p}_{1}=0\)</span>.</p>
+<p>The process of four-wave mixing is well known in nonlinear optics, where three electromagnetic waves produce the polarization of the medium which radiates the fourth wave. While in nonlinear optics the process is due to the nonlinear properties of the medium, four-wave mixing in atomic systems exists due to the interatomic force, responsible for the nonlinear term in the GP equation. Retaining the nonlinear term, namely the contribution proportional to <span class="math inline">\(e^{-i \epsilon_{4} t / \hbar}\)</span>, the equation for <span class="math inline">\(\Psi_{4}\)</span> can be written as</p>
+<p><span class="math display">\[
+\left(i \hbar \frac{\partial}{\partial t}+\frac{\hbar^{2}}{2 m} \nabla^{2}\right) \Psi_{4}=2 g \Psi_{1} \Psi_{2} \Psi_{3}^{*}
+\]</span></p>
+<p>Analogous equations can be derived for <span class="math inline">\(\Psi_{1}, \Psi_{2}\)</span>, and <span class="math inline">\(\Psi_{3}^{*}\)</span>. These equations describe the coherent creation of the fourth wave and the amplification of the original wave <span class="math inline">\(\Psi_{3}\)</span>, while the waves <span class="math inline">\(\Psi_{1}\)</span> and <span class="math inline">\(\Psi_{2}\)</span> are consequently attenuated. The different momentum components of the condensate move with different velocities and eventually separate, as illustrated in Figure 15.6.</p>
+</section>
+<section id="double-well-potential-and-the-josephson-effect" class="level3">
+<h3 class="anchored" data-anchor-id="double-well-potential-and-the-josephson-effect">15.3 Double-well potential and the Josephson effect</h3>
+<p>The Josephson effect is an important quantum phenomenon first discovered in superconductors and later in superfluid helium (for a general review see, for example, Barone and Paterno, 1982). It consists of a coherent flow of particles which tunnel through a barrier in the presence of a chemical potential gradient. The possibility of observing similar effects in trapped Bose-Einstein condensates represents a challenging perspective in the study of coherence phenomena in quantum gases (see, for example, Leggett, 2001). We start our investigation by developing the formalism in the framework of mean-field theory. We will see, however, that important deviations from the mean-field picture can take place under suitable conditions of great physical interest.</p>
+<p>Let us consider a gas of atoms confined by two wells separated in the <span class="math inline">\(z\)</span>-direction and let us assume that the trapping potential is symmetric with respect to the centre of the barrier: <span class="math inline">\(V_{\text {ext }}(x, y, z)=V_{\text {ext }}(x, y,-z)\)</span> (see Figure 15.7). We can naturally construct an approximate solution of the Gross-Pitaevskii equation for this potential if we assume that the overlap between the two condensates is small. The first step is to find a solution describing the wave function within each well. This can be obtained by solving the Gross-Pitaevskii equation for <span class="math inline">\(N_{a}\)</span> atoms localized in the well <span class="math inline">\(a\)</span>. Analogously, one can solve the same equation for <span class="math inline">\(N_{b}\)</span> atoms localized in the well <span class="math inline">\(b\)</span>. The corresponding functions <span class="math inline">\(\Psi_{a, b}\)</span> can always be chosen to be real and to satisfy the normalization condition <span class="math inline">\(\int \Psi_{a, b}^{2} d \mathbf{r}=N_{a, b}\)</span>. Their shape depends explicitly on the number of atoms <span class="math inline">\(N_{a, b}\)</span> because of the presence of two-body interactions in the Hamiltonian.</p>
+<p>The ground state solution of the problem containing <span class="math inline">\(N=N_{a}+N_{b}\)</span> atoms is given by the symmetric combination</p>
+<p><span class="math display">\[
+\Psi(\mathbf{r}, t)=\left[\Psi_{a}\left(\mathbf{r}, \frac{N}{2}\right)+\Psi_{b}\left(\mathbf{r}, \frac{N}{2}\right)\right] e^{-i \mu t / \hbar},
+\]</span></p>
+<p>where <span class="math inline">\(N\)</span> is the total number of atoms and <span class="math inline">\(\mu\)</span> is the chemical potential. By writing (15.30) we have explicitly used the fact that, in the region inside the barrier, where the functions <span class="math inline">\(\Psi_{a}\)</span> and <span class="math inline">\(\Psi_{b}\)</span> overlap, the system is very dilute and the GP equation reduces to a linear Schrödinger equation. Thus (15.30), within proper accuracy, is a solution of the Gross-Pitaevskii equation everywhere. The symmetric configuration corresponds to the ground state since it minimizes the kinetic energy in the overlapping region. If the overlap becomes large then the solution cannot simply be written in the form (15.30) and the ground state solution should be found by directly solving the full GP equation. Solving the Gross-Pitaevskii equation numerically can provide a practical way to determine the wave functions <span class="math inline">\(\Psi_{a}\)</span> and <span class="math inline">\(\Psi_{b}\)</span>. One first calculates the lowest symmetric ( <span class="math inline">\(\Psi_{g s}\)</span> ) and antisymmetric ( <span class="math inline">\(\Psi_{e x}\)</span> ) solutions and then takes the linear combinations <span class="math inline">\(\Psi_{a, b}=\left(\Psi_{g s} \pm \Psi_{e x}\right) / \sqrt{2}\)</span>. Notice that according to this prescription the wavefunctions <span class="math inline">\(\Psi_{a, b}\)</span> are automatically orthogonal. If the distance between the wells or the height of the barrier is sufficiently large the overlap between the wavefunctions <span class="math inline">\(\Psi_{a, b}\)</span> will be exponentially small.</p>
+<p>Using a similar procedure one can derive nonstationary solutions of the timedependent Gross-Pitaevskii equation describing the exchange of atoms between the two wells. These solutions can be conveniently presented in the form</p>
+<p><span class="math display">\[
+\Psi(\mathbf{r}, t)=\left(\Psi_{a}\left(\mathbf{r}, N_{a}\right) e^{i S_{a}}+\Psi_{b}\left(\mathbf{r}, N_{b}\right) e^{i S_{b}}\right),
+\]</span></p>
+<p>where <span class="math inline">\(N_{a}, N_{b}\)</span> and <span class="math inline">\(S_{a}, S_{b}\)</span> are functions of time. The total number of particles <span class="math inline">\(N= N_{a}+N_{b}\)</span> is of course a constant of motion.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/15_chapter_figure_07.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 15.7 Schematic picture of a double-well potential trapping two Bose-Einstein condensates.</figcaption>
+</figure>
+</div>
+<p>An important feature exhibited by the wave function (15.31) is the occurrence of an atomic current <span class="math inline">\(I=\partial N_{a} / \partial t=-\partial N_{b} / \partial t\)</span> between the two wells if the relative phase <span class="math inline">\(\Phi=S_{b}-S_{a}\)</span> does not vanish. The current, calculated at <span class="math inline">\(z=0\)</span>, takes the simple expression (Josephson, 1962)</p>
+<p><span class="math display">\[
+I=-I_{J} \sin \Phi
+\]</span></p>
+<p>with the amplitude defined by</p>
+<p><span class="math display">\[
+I_{J}=\frac{\hbar}{m} \int d x d y\left[\Psi_{a} \frac{\partial \Psi_{b}}{\partial z}-\Psi_{b} \frac{\partial \Psi_{a}}{\partial z}\right]_{z=0}
+\]</span></p>
+<p>The Josephson amplitude <span class="math inline">\(I_{J}\)</span> is a positive quantity since, inside the barrier, the function <span class="math inline">\(\Psi_{b}\)</span> increases while <span class="math inline">\(\Psi_{a}\)</span> decreases with <span class="math inline">\(z\)</span>.</p>
+<p>In order to obtain the equation for the relative phase <span class="math inline">\(\Phi\)</span> we recall that the time dependence of the phase of the order parameter is in general defined by eqn (6.18), namely</p>
+<p><span class="math display">\[
+\hbar \frac{\partial S}{\partial t}=-\left(\frac{m}{2} v_{s}^{2}+\mu\right)
+\]</span></p>
+<p>Since the superfluid velocity created by the Josephson current is always small, one can neglect the term in <span class="math inline">\(v_{s}^{2}\)</span> and the equation for <span class="math inline">\(\Phi\)</span> takes the simple form</p>
+<p><span class="math display">\[
+\frac{\partial \Phi}{\partial t}=-\frac{1}{\hbar}\left(\mu_{b}-\mu_{a}\right),
+\]</span></p>
+<p>where <span class="math inline">\(\mu_{a}\)</span> and <span class="math inline">\(\mu_{b}\)</span> are the chemical potentials relative to the condensates in the two wells.</p>
+<p>In the following the deviations of <span class="math inline">\(N_{a}\)</span> and <span class="math inline">\(N_{b}\)</span> from their equilibrium value <span class="math inline">\(N / 2\)</span> will be assumed to be small, so that, by introducing the relevant variable</p>
+<p><span class="math display">\[
+k=\left(N_{a}-N_{b}\right) / 2,|k| \ll N,
+\]</span></p>
+<p>fixed by the difference between the numbers of atoms in the two wells, and expanding the chemical potentials with respect to <span class="math inline">\(k\)</span>, we can rewrite eqn (15.35) as</p>
+<p><span class="math display">\[
+\frac{\partial \Phi}{\partial t}=\frac{E_{C}}{\hbar} k
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+E_{C}=2 \frac{d \mu_{a}}{d N_{a}}
+\]</span></p>
+<p>is the relevant interaction parameter of the problem calculated at <span class="math inline">\(N_{a}=N_{b}=N / 2\)</span>. Analogously, eqn (15.32) for the current can be rewritten as</p>
+<p><span class="math display">\[
+\frac{\partial k}{\partial t}=-I_{J} \sin \Phi
+\]</span></p>
+<p>where the current amplitude (15.33) should also be calculated setting <span class="math inline">\(N_{a}=N_{b}=N / 2\)</span>. The value of <span class="math inline">\(E_{C}\)</span> vanishes by definition in the noninteracting gas since in this case the chemical potential of the two condensates does not depend on <span class="math inline">\(N\)</span>. Instead in the Thomas-Fermi limit the coupling constant <span class="math inline">\(E_{C}\)</span> takes the value <span class="math inline">\(E_{C}=(4 / 5) \mu_{a} / N_{a} \propto N^{-3 / 5}\)</span>, which follows from the <span class="math inline">\(N^{2 / 5}\)</span> dependence of the chemical potential (see eqn (11.8)). In the Thomas-Fermi regime the value of <span class="math inline">\(E_{C}\)</span> hence decreases with <span class="math inline">\(N\)</span>. The Josephson amplitude <span class="math inline">\(I_{J}\)</span> instead increases with <span class="math inline">\(N\)</span>. In the Thomas-Fermi limit the amplitude <span class="math inline">\(I_{J}\)</span> can be calculated using semiclassical approaches (Dalfovo et al., 1996; Zapata et al., 1998).</p>
+<p>Equations (15.37) and (15.39) coincide with the classical equations of the pendulum. Their solutions have different forms depending on the initial conditions. If <span class="math inline">\(k\)</span> and <span class="math inline">\(\Phi\)</span> are sufficiently small, the equations can be linearized and describe a simple harmonic oscillation with frequency</p>
+<p><span class="math display">\[
+\omega_{p l}=\frac{\sqrt{E_{C} E_{J}}}{\hbar},
+\]</span></p>
+<p>also called the plasma frequency, where we have introduced the Josephson energy <span class="math inline">\(E_{J}=\hbar I_{J}\)</span>. Equation (15.40) gives the frequency of the classical oscillation of the condensate between the two wells.</p>
+<p>For initial values of <span class="math inline">\(|k|\)</span> larger than <span class="math inline">\(\sqrt{2 E_{J} / E_{C}}\)</span> the solutions of the classical equations (15.37) and (15.39) instead correspond to a full rotation of the phase while the relative number of atoms is approximately constant. If <span class="math inline">\(|k|\)</span> is much larger than <span class="math inline">\(\sqrt{2 E_{J} / E_{C}}\)</span> the phase evolves according to the law <span class="math inline">\(\Phi=t E_{C} k_{0} / \hbar\)</span> and <span class="math inline">\(k\)</span> exhibits small-amplitude oscillations</p>
+<p><span class="math display">\[
+k=k_{0}\left(1+\frac{E_{J}}{E_{C} k_{0}^{2}} \cos \left(E_{C} k_{0} t / \hbar\right)\right)
+\]</span></p>
+<p>around the average value <span class="math inline">\(k_{0}\)</span>. Due to the condition <span class="math inline">\(|k| \ll N\)</span> this scenario is possible only if <span class="math inline">\(\sqrt{N^{2} E_{C} / E_{J}} \gg 1\)</span>.</p>
+<p>The applicability of the above results requires that the tunnelling probability through the barrier is small enough. In fact, in order to decouple the Josephson motion from the internal oscillations of the condensate, the quantities <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(k\)</span> should vary slowly in time with respect the oscillator time <span class="math inline">\(1 / \omega_{h o}\)</span>. Using result (15.40) for the Josephson frequency this implies the condition</p>
+<p><span class="math display">\[
+\sqrt{E_{J} E_{C}} \ll \hbar \omega_{h o} .
+\]</span></p>
+<p>Experiments with a condensate in the two-well Josephson configuration discussed above were performed by Albiez et al.&nbsp;(2005). These authors observed plasma oscillations at relatively small population imbalance <span class="math inline">\(k\)</span> and self-trapping with the rotation of the phase when the imbalance is larger (see Figure 15.8). The Josephson effect in a Bose-Einstein condensate was also investigated experimentally by Levy et al.&nbsp;(2007).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/15_chapter_figure_08.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 15.8 Observation of the tunnelling dynamics of two weakly linked Bose-Einstein condensates in a symmetric double-well potential as indicated in the schematics. The time evolution of the population of the left and right potential well is directly visible in the absorption images. (a) Josephson oscillations are observed when the initial population difference is chosen to be below a critical value. (b) In the case of an initial population difference greater than the critical value the population in the potential minima is nearly stationary (selftrapping). From Albiez et al.&nbsp;(2005). Reprinted with permission of Physical Review Letters, 95, 010402; © 2005, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>The Josephson eqns (15.37) and (15.39) can be rewritten in the useful Hamiltonian form</p>
+<p><span class="math display">\[
+\frac{\partial \Phi}{\partial t}=\frac{\partial H_{J}}{\partial(\hbar k)}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{\partial(\hbar k)}{\partial t}=-\frac{\partial H_{J}}{\partial \Phi}
+\]</span></p>
+<p>respectively, which permits us to identify <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(\hbar k\)</span> as the natural canonically conjugated variables of the problem. The equations of motion are governed by the Josephson Hamiltonian (see, for example, Zapata et al.&nbsp;1998):</p>
+<p><span class="math display">\[
+H_{J}=E_{C} \frac{k^{2}}{2}-E_{J} \cos \Phi
+\]</span></p>
+<p>In deriving the eqn (15.39) for the current we have evaluated the Josephson amplitude by setting <span class="math inline">\(N_{a}=N_{b}\)</span> in (15.33). This is an approximation since the wave functions <span class="math inline">\(\Psi_{a, b}\)</span> depend on the number of atoms <span class="math inline">\(N_{a, b}\)</span>, and an explicit dependence on <span class="math inline">\(k\)</span> should consequently emerge from the amplitude of the Josephson current. By writing the order parameters in the form <span class="math inline">\(\Psi_{a, b}=\sqrt{N_{a, b}} \phi_{a, b}\)</span>, with <span class="math inline">\(\phi_{a, b}\)</span> normalized to unity, one finds that the Josephson energy <span class="math inline">\(E_{J}=\hbar I_{J}\)</span> will exhibit an additional dependence on the relative number <span class="math inline">\(k=\left(N_{a}-N_{b}\right) / 2\)</span> according to</p>
+<p><span class="math display">\[
+E_{J}=\frac{\delta_{J}}{2} \sqrt{N^{2}-4 k^{2}}
+\]</span></p>
+<p>where we have used <span class="math inline">\(\sqrt{N_{a} N_{b}}=\sqrt{N^{2}-4 k^{2}} / 2\)</span> and we have defined</p>
+<p><span class="math display">\[
+\delta_{J}=\frac{\hbar^{2}}{m} \int d x d y\left[\phi_{a} \frac{\partial \phi_{b}}{\partial z}-\phi_{b} \frac{\partial \phi_{a}}{\partial z}\right]_{z=0}
+\]</span></p>
+<p>In the limit of an almost ideal gas ( <span class="math inline">\(E_{C} \rightarrow 0\)</span> ), eqn (15.46) exploits the whole dependence of <span class="math inline">\(E_{J}\)</span> on <span class="math inline">\(N_{a, b}\)</span>. In fact, in this case the value of <span class="math inline">\(\delta_{J}\)</span> is independent of <span class="math inline">\(N_{a, b}\)</span> since the wave functions <span class="math inline">\(\phi_{a, b}\)</span> are completely determined by the external potential. In this limit the quantity <span class="math inline">\(\delta_{J}\)</span> coincides with the energy level splitting in the double well due to the tunnelling through the barrier (see eqn (15.86) below). The energy of the system, apart from a constant term, is then finally given by</p>
+<p><span class="math display">\[
+H_{J}=E_{C} \frac{k^{2}}{2}-\frac{\delta_{J}}{2} \sqrt{N^{2}-4 k^{2}} \cos \Phi
+\]</span></p>
+<p>The correction in <span class="math inline">\(k^{2}\)</span> contained in (15.48) becomes crucial if the parameter <span class="math inline">\(E_{C}\)</span> is smaller than <span class="math inline">\(\delta_{J} / N\)</span>. In fact, in this limit it provides the main <span class="math inline">\(k\)</span> dependence of the Hamiltonian. The dynamic behaviour of two trapped Bose-Einstein condensates, based on the Hamiltonian (15.48), has been investigated by Smerzi et al.&nbsp;(1997) and Raghavan et al.&nbsp;(1999).</p>
+<p>In the limit of small oscillations around equilibrium ( <span class="math inline">\(\Phi=0, k=0\)</span> ) the Hamiltonian (15.48) takes the form</p>
+<p><span class="math display">\[
+H_{J}=-\frac{N \delta_{J}}{2}+\frac{N \delta_{J}}{4} \Phi^{2}+\left(2 \frac{\delta_{J}}{N}+E_{C}\right) \frac{k^{2}}{2}
+\]</span></p>
+<p>giving rise to Josephson oscillations with frequency</p>
+<p><span class="math display">\[
+\omega_{J}=\frac{1}{\hbar} \sqrt{\delta_{J}\left(\delta_{J}+\frac{N E_{C}}{2}\right)}
+\]</span></p>
+<p>If <span class="math inline">\(\delta_{J} \ll N E_{C}\)</span> (hereafter called Josephson regime) one recovers the plasma frequency (15.40). In the opposite limit (hereafter called Rabi regime) <span class="math inline">\(\delta_{J} \gg N E_{C} \omega_{J}\)</span> instead coincides with the Rabi frequency <span class="math inline">\(\delta_{J} / \hbar\)</span>.</p>
+<p>The system described by the Hamiltonian (15.48) exhibits different scenarios that can be explored by writing the equations of motion (15.43) and (15.44) in the form (Smerzi et al., 1997 and Raghavan et al., 1999)</p>
+<p><span class="math display">\[
+\frac{\hbar}{\delta_{J}} \dot{z}(t)=-\sqrt{1-z^{2}(t)} \sin \Phi
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{\hbar}{\delta_{J}} \dot{\Phi}(t)=\Lambda z(t)+\frac{z(t)}{\sqrt{1-z^{2}(t)}} \cos \Phi
+\]</span></p>
+<p>where <span class="math inline">\(z=2 k / N\)</span> and <span class="math inline">\(\Lambda=N E_{C} / 2 \delta_{J}\)</span>. If <span class="math inline">\(\Lambda&lt;1\)</span>, the system has two equilibrium solutions at <span class="math inline">\(k=0\)</span> and <span class="math inline">\(\Phi=0, \pi\)</span>. The resulting phase trajectories in the <span class="math inline">\(k-\Phi\)</span> plane are closed lines around these two points, corresponding to periodic oscillations, and are separated by a separatrix. If <span class="math inline">\(1&lt;\Lambda&lt;2\)</span>, there are instead three equilibrium solutions: one at <span class="math inline">\(\Phi=0, k=0\)</span> and two at <span class="math inline">\(\Phi=\pi, k= \pm(N / 2) \sqrt{1-\left(1 / \Lambda^{2}\right)}\)</span>. Finally, if <span class="math inline">\(\Lambda&gt;2\)</span>, there is one stable solution at <span class="math inline">\(\Phi=0, k=0\)</span>. The closed trajectories around this point are separated by a separatrix from the rotating phase trajectories at large <span class="math inline">\(|k|\)</span> (self-trapping solutions).</p>
+<p>The three regimes discussed above were experimentally observed by Zibold et al.&nbsp;(2010). These authors actually considered condensates which are not spatially separated, but occupy different internal hyperfine states. The corresponding oscillations, giving rise to the so-called internal Josephson effect, will be discussed in Section 21.3.</p>
+</section>
+<section id="quantization-of-the-josephson-equations" class="level3">
+<h3 class="anchored" data-anchor-id="quantization-of-the-josephson-equations">15.4 Quantization of the Josephson equations</h3>
+<p>The equations for the Josephson dynamics derived in the previous section correspond to the classical description of the oscillations of a Bose gas developed in Sections 5.6 and 12.2 in the framework of Gross-Pitaevskii theory. In dilute gases the quantization of the classical oscillations usually gives rise to small corrections, like the quantum depletion of the condensate, which do not change the behaviour of the system in a significant way.</p>
+<p>In this section we will show that the effects associated with the quantization of the Josephson equations can instead result in qualitatively new phenomena due to the fluctuations of the phase originating from the overlapping region. These fluctuations become increasingly large as the overlap between the two wave functions is reduced and eventually destroy the coherence of the ground state. This should be contrasted with the opposite behaviour taking place in the presence of a strong overlap where BEC is reinforced by the presence of repulsive forces (see Section 15.1).</p>
+<p>In order to quantize the classical equations (15.43)-(15.45) one has to replace the conjugated variables <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(\hbar k\)</span> with operators satisfying the commutation relation <span class="math inline">\([\hat{\Phi}, \hbar \hat{k}]=i \hbar\)</span>. Hence one has</p>
+<p><span class="math display">\[
+[\hat{\Phi}, \hat{k}]=i .
+\]</span></p>
+<p>It is often convenient to work in the ’ <span class="math inline">\(\Phi\)</span> representation’, where</p>
+<p><span class="math display">\[
+\hat{k}=-i \frac{\partial}{\partial \Phi}
+\]</span></p>
+<p>so that our system can be described by the Hamiltonian</p>
+<p><span class="math display">\[
+\hat{H}_{J}=-\frac{E_{C}}{2} \frac{\partial^{2}}{\partial \Phi^{2}}-E_{J} \cos \Phi
+\]</span></p>
+<p>acting in the space of the periodical functions of <span class="math inline">\(\Phi\)</span> with period <span class="math inline">\(2 \pi\)</span>. Alternatively, one can use the ’ <span class="math inline">\(k\)</span> representation’, where the phase can be written as</p>
+<p><span class="math display">\[
+\hat{\Phi}=i \frac{\partial}{\partial k}
+\]</span></p>
+<p>One should not forget that the quantization procedure presented above is approximate. In fact, the eigenvalues of the operator <span class="math inline">\(\hat{k}\)</span> are all the integer numbers but, by construction, these values should always satisfy the condition <span class="math inline">\(|k| \leq N / 2\)</span>. This implies that the Hamiltonian (15.55) describes in a correct way only states with values of <span class="math inline">\(|k|\)</span> significantly smaller than <span class="math inline">\(N\)</span>. Furthermore, the use of the Hamiltonian (15.55) is justified only if the condition <span class="math inline">\(\delta_{J} \ll N E_{C}\)</span> is satisfied (see the discussion at the end of the previous section).</p>
+<p>Because of the periodicity constraint, the uncertainty relation obeyed by the fluctuations of the observables <span class="math inline">\(\hat{\Phi}\)</span> ad <span class="math inline">\(\hat{k}\)</span> takes the form (for sake of simplicity in the following we will omit the ‘hat’ in these operators)</p>
+<p><span class="math display">\[
+\left\langle\Delta k^{2}\right\rangle\left\langle\Delta \sin ^{2}\left(\Phi-\Phi_{0}\right)\right\rangle \geq\left\langle\cos \left(\Phi-\Phi_{0}\right)\right\rangle^{2} / 4
+\]</span></p>
+<p>holding for any value of the phase <span class="math inline">\(\Phi_{0}\)</span>, and where</p>
+<p><span class="math display">\[
+\left\langle\Delta A^{2}\right\rangle=\left\langle A^{2}\right\rangle-\langle A\rangle^{2}
+\]</span></p>
+<p>is the usual variance of the observable <span class="math inline">\(A\)</span>. The inequality (15.57) has the same form as the uncertainty relation holding for the angular momentum and angle operators (Carruthers and Nieto, 1968).</p>
+<p>Only if the value of the phase is localized around <span class="math inline">\(\Phi=\Phi_{0}\)</span> will the uncertainty relation (15.57) reduce to the usual form <span class="math inline">\(\left\langle\Delta k^{2}\right\rangle\left\langle\Delta \Phi^{2}\right\rangle \geq 1 / 4\)</span>. The quantity</p>
+<p><span class="math display">\[
+\alpha=\left\langle\cos \left(\Phi-\Phi_{0}\right)\right\rangle
+\]</span></p>
+<p>characterizing the right-hand side of eqn (15.57) has an important physical meaning. It provides the degree of phase coherence of the configuration and will be called the coherence factor. If the value of the phase is localized around <span class="math inline">\(\Phi_{0}\)</span>, then the value of <span class="math inline">\(\alpha\)</span> is close to unity (full coherence). In this case one can expand eqn (15.59) and calculate the quadratic fluctuations of the phase as</p>
+<p><span class="math display">\[
+\left\langle\Delta \Phi^{2}\right\rangle=2(1-\alpha)
+\]</span></p>
+<p>If instead the phase is delocalized and all its values are equally probable, then the value of <span class="math inline">\(\alpha\)</span> is zero (absence of coherence). The coherence factor <span class="math inline">\(\alpha\)</span> is directly related to the visibility of fringes in the interference patterns. This is best illustrated by the behaviour of the momentum distribution of two separate condensates. In the presence of coherence, corresponding to small fluctuations of the phase, the value of <span class="math inline">\(n(\mathbf{p})\)</span> exhibits clear interference fringes, as shown by eqn (15.22). If instead the relative phase exhibits fluctuations then the ‘average’ behaviour of the interference patterns will exhibit a reduced visibility according to the equation</p>
+<p><span class="math display">\[
+\langle n(\mathbf{p})\rangle=2\left[1+V \cos \left(\frac{p_{z} d}{\hbar}+\Phi_{0}\right)\right] n_{a}(\mathbf{p})
+\]</span></p>
+<p>where <span class="math inline">\(n_{a}(\mathbf{p})=n_{b}(\mathbf{p})\)</span> is the momentum distribution corresponding to each separate condensate, <span class="math inline">\(V\)</span> is the visibility factor ( <span class="math inline">\(V \leq 1\)</span> ), and the average is taken over several repetitions of the experiment. Simple considerations permit us to relate the parameter <span class="math inline">\(V\)</span> to the coherence factor <span class="math inline">\(\alpha\)</span>. In fact, if in a single run of the experiment one measures the momentum distribution (15.22) with a given value of <span class="math inline">\(\Phi\)</span>, the average value of <span class="math inline">\(n(\mathbf{p})\)</span> can be written in the form</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle n(\mathbf{p})\rangle=2[1 &amp; +\left\langle\cos \left(\Phi-\Phi_{0}\right)\right\rangle \cos \left(\frac{p_{z} d}{\hbar}+\Phi_{0}\right) \\
+&amp; \left.-\left\langle\sin \left(\Phi-\Phi_{0}\right)\right\rangle \sin \left(\frac{p_{z} d}{\hbar}+\Phi_{0}\right)\right] n_{a}(\mathbf{p}) .
+\end{aligned}
+\]</span></p>
+<p>By using the condition <span class="math inline">\(\left\langle\sin \left(\Phi-\Phi_{0}\right)\right\rangle=0\)</span> as a criterion to define the phase <span class="math inline">\(\Phi_{0}\)</span>, we find that the visibility <span class="math inline">\(V\)</span> coincides with the coherence factor (15.59).</p>
+<p>In the classical limit the energy (15.45) is minimized by setting <span class="math inline">\(\Phi=k=0\)</span>. The use of the quantum Hamiltonian (15.55) results in the occurrence of fluctuations which can significantly modify the classical behaviour. These fluctuations depend on the combination <span class="math inline">\(E_{C} / E_{J}\)</span> of the parameters of the Josephson Hamiltonian (15.55). It is useful to recall that the ratio <span class="math inline">\(E_{C} / E_{J}\)</span> becomes increasingly large when the height of the barrier increases or the number of atoms decreases.</p>
+<p>Let us first consider the case of strong tunnelling:</p>
+<p><span class="math display">\[
+\frac{E_{C}}{E_{J}} \ll 1
+\]</span></p>
+<p>In this case the system undergoes small oscillations around the equilibrium value <span class="math inline">\(\Phi=0\)</span> and consequently one can expand the Hamiltonian as</p>
+<p><span class="math display">\[
+\hat{H}_{J}=-\frac{E_{C}}{2} \frac{\partial^{2}}{\partial \Phi^{2}}+\frac{E_{J} \Phi^{2}}{2}-E_{J}
+\]</span></p>
+<p>This corresponds to a traditional harmonic oscillator with frequency <span class="math inline">\(\omega_{p l}=\sqrt{E_{C} E_{J}} / \hbar\)</span>. The phase fluctuations exhibited by the ground state of (15.64) obey the relation</p>
+<p><span class="math display">\[
+\left\langle\Delta \Phi^{2}\right\rangle=\frac{1}{2} \sqrt{\frac{E_{C}}{E_{J}}} \ll 1
+\]</span></p>
+<p>and are, as expected, small. One can consequently regard eqn (15.63) as the physical condition for applying the classical Gross-Pitaevskii theory to the problem of the double-well potential. The fluctuations of <span class="math inline">\(k\)</span> in the ground state of the Hamiltonian (15.64) can also be calculated and one finds</p>
+<p><span class="math display">\[
+\left\langle\Delta k^{2}\right\rangle=\frac{1}{4\left\langle\Delta \Phi^{2}\right\rangle}=\frac{1}{2} \sqrt{\frac{E_{J}}{E_{C}}} \gg 1
+\]</span></p>
+<p>In the strong-tunnelling limit the uncertainty relation (15.57) reduces the usual form <span class="math inline">\(\left\langle\Delta k^{2}\right\rangle\left\langle\Delta \Phi^{2}\right\rangle \geq 1 / 4\)</span> and actually becomes an identity in the ground state (see eqns (15.65) and (15.66)) as a consequence of the harmonic nature of the Hamiltonian. Notice, however, that in the limit of very small <span class="math inline">\(E_{c}\)</span>, when <span class="math inline">\(\left\langle\Delta \Phi^{2}\right\rangle\)</span> is of the order of <span class="math inline">\(1 / N\)</span>, the expression (15.55) for the Hamiltonian is no longer adequate and one should instead use the Hamiltonian (15.48). In this case even the physical interpretation of the phase operator and of the coherence factor (15.59) should be revisited (see Section 15.7).</p>
+<p>In the opposite Fock case of weak tunnelling:</p>
+<p><span class="math display">\[
+\frac{E_{C}}{E_{J}} \gg 1,
+\]</span></p>
+<p>the behaviour of the eigenvalues of the Hamiltonian and of the fluctuations is very different. The Josephson term <span class="math inline">\(E_{J}\)</span> entering the Hamiltonian (15.55) can be neglected in first approximation and the Hamiltonian takes the form <span class="math inline">\(-\left(E_{C} / 2\right) \partial^{2} / \partial \Phi^{2}\)</span>, whose eigenstates are plane waves <span class="math inline">\(e^{i n \Phi}\)</span> for integer values <span class="math inline">\(n\)</span>. The ground state wave function in the ’ <span class="math inline">\(\Phi\)</span> representation’ is then a constant, revealing that the relative phases between the two condensates is distributed in a random way. The energy of the first excited state is simply given by <span class="math inline">\(E_{C} / 2\)</span>. From the many-body point of view the ground state of the system in the weak tunnelling limit corresponds to the Fock configuration (15.14) already discussed in Section 15.2. The first corrections due to the Josephson term <span class="math inline">\(-E_{J} \cos \Phi\)</span> can be obtained by applying perturbation theory. The ground state wave function of the Hamiltonian (15.55) is no longer constant, but is proportional to <span class="math inline">\(1+2\left(E_{J} / E_{C}\right) \cos \Phi\)</span>. In the same limit one finds</p>
+<p><span class="math display">\[
+\alpha=2 \frac{E_{J}}{E_{C}},
+\]</span></p>
+<p>while the fluctuations of the relative number of particles takes the value</p>
+<p><span class="math display">\[
+\left\langle\Delta k^{2}\right\rangle=2\left(\frac{E_{J}}{E_{C}}\right)^{2}
+\]</span></p>
+<p>and vanishes with the square of the tunnelling probability <span class="math inline">\(E_{J}\)</span>. Similar to the case of the strong-tunnelling regime, in the weak tunnelling regime the uncertainty relation (15.57) also reduces to an identity.</p>
+<p>In Figure 15.9 we plot the coherence factor <span class="math inline">\(\alpha\)</span> as a function of the ratio <span class="math inline">\(E_{C} / E_{J}\)</span>, calculated by explicitly solving the Schrödinger equation with the Josephson Hamiltonian (15.55). The figure shows that for values of <span class="math inline">\(E_{J}\)</span> smaller than <span class="math inline">\(E_{C}\)</span> the degree of coherence is significantly quenched, illustrating the occurrence of the transition to the Fock regime.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/15_chapter_figure_09.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 15.9 Coherence factor (15.59), calculated in the double-well potential at <span class="math inline">\(T=0\)</span>, as a function of the ratio <span class="math inline">\(E_{C} / E_{J}\)</span> (see text). From Pitaevskii and Stringari (2001).</figcaption>
+</figure>
+</div>
+<p>The results derived in this section hold in an ideal situation of zero temperature. This implies that the system is not excited during its preparation. If, for example, the Josephson configuration is created by cutting the condensate into two parts by increasing the height of the barrier, this ramping should be produced adiabatically, over times longer than the time <span class="math inline">\(1 / \omega_{J}\)</span> fixed by the frequency of the Josephson oscillation (Leggett and Sols, 1998; Menotti et al., 2001). Thermal effects should also be taken into account. In principle, due to the smallness of the coupling constants of the Josephson Hamiltonian, the thermal fluctuations of the phase can become important, even at very low <span class="math inline">\(T\)</span>. In fact, the relevant scale of temperature is provided by the energy <span class="math inline">\(\hbar \omega_{J}\)</span>, which, because of the constraint (15.42), corresponds to extremely small values of <span class="math inline">\(T\)</span>. So, the thermal fluctuations of the phase can easily destroy the coherence of the Josephson configuration (Pitaevskii and Stringari, 2001). To investigate the thermal effect, one should calculate the thermal average of the visibility <span class="math inline">\(\alpha\)</span>, defined according to (15.59). The theory is particularly simple in the high temperature limit <span class="math inline">\(k_{B} T \gg \hbar \omega_{J}\)</span>. Then only the second term in the Hamiltonian (15.55) is important and one can use the classical equation</p>
+<p><span class="math display">\[
+\alpha_{c l}(T)=\frac{\int_{-\pi}^{+\pi} d \Phi \cos \Phi \exp \left(\frac{E_{J} \cos \Phi}{k_{B} T}\right)}{\int_{-\pi}^{+\pi} d \Phi \exp \left(\frac{E_{J} \cos \Phi}{k_{B} T}\right)}=\frac{I_{1}\left(\frac{E_{J}}{k_{B} T}\right)}{I_{0}\left(\frac{E_{J}}{k_{B} T}\right)},
+\]</span></p>
+<p>where <span class="math inline">\(I_{0,1}\)</span> are the modified Bessel functions of the first kind. The thermal phase fluctuations of a condensate in the Josephson configuration were investigated by Gati et al.&nbsp;(2006), using double-well configurations. The measurements qualitatively confirmed the prediction (15.70) for the visibility. One should not, however, forget that the hypothesis of thermal equilibrium is by no means obvious in the Josephson configuration, since the relaxation times needed to ensure thermal equilibrium between samples separated by a high barrier can be extremely long.</p>
+<p>In conclusion, we have shown that, depending on the value of the parameters entering the Josephson Hamiltonian, the ground state of a dilute Bose gas confined by a double-well potential can exhibit very different configurations, ranging from the coherent state described by Gross-Pitaevskii theory to the Fock state where the two trapped gases have, separately, a well-defined number of atoms but a random relative phase. The latter configuration is often called ‘number-squeezed’. The possibility of exploring regimes which are different from the coherent one opens interesting perspectives in the study of new quantum phases. In this context it is worth remembering that the scenarios discussed so far refer to gases interacting with repulsive forces ( <span class="math inline">\(a&gt;0\)</span> ). In the case of negative scattering lengths different situations take place. In fact, while in the weakly interacting limit the ground state is still given by the coherent state (15.15), in the opposite limit the ground state corresponds to a ‘Schrödinger cat’ (Ho and Ciobanu, 2000) whose leading component, in the Fock representation, has the form</p>
+<p><span class="math display">\[
+|S\rangle=\frac{1}{\sqrt{2}}\left(\frac{1}{\sqrt{N!}}\left(\hat{a}^{\dagger}\right)^{N}+\frac{1}{\sqrt{N!}}\left(\hat{b}^{\dagger}\right)^{N}\right)|v a c\rangle,
+\]</span></p>
+<p>reflecting the intrinsic tendency of the gas to collapse into the configuration of highest density. The state (15.71) correspond to the linear combination of two macroscopic states and differs significantly from both the coherent and Fock configurations (15.15) and (15.14), respectively, previously considered. Of course ‘Schrödinger cats’ of this type can only be produced if the value of <span class="math inline">\(N\)</span> does not exceed the critical value fixed by the relation (11.52).</p>
+</section>
+<section id="decoherence-and-phase-spreading" class="level3">
+<h3 class="anchored" data-anchor-id="decoherence-and-phase-spreading">15.5 Decoherence and phase spreading</h3>
+<p>In this section we address the question of the decoherence of the relative phase of two condensates. Dephasing can have either a quantum or a thermal origin. In the following we will consider the ideal situation of a system at zero temperature consisting of two condensates confined in two separate wells. In the Fock representation the many-body wave function <span class="math inline">\(\mid \Psi(t=0\rangle\)</span> at the time <span class="math inline">\(t=0\)</span> can be written in the form</p>
+<p><span class="math display">\[
+|\Psi(0)\rangle=\sum_{k} C(k)|k\rangle
+\]</span></p>
+<p>where <span class="math inline">\(k\)</span> and <span class="math inline">\(|k\rangle\)</span> are eigenvalues and eigenstates of the operator <span class="math inline">\(\hat{k}=\left(\hat{N}_{a}-\hat{N}_{b}\right) / 2\)</span>. If <span class="math inline">\(|\Psi(0)\rangle\)</span> is the ground state of the many-body Hamiltonian then the time evolution of this state is simply given by <span class="math inline">\(\exp \left(-i E_{0} t / \hbar\right)\)</span> and the fluctuations of the phase <span class="math inline">\(\left\langle\Delta \Phi^{2}\right\rangle= \left\langle-\partial^{2} / \partial k^{2}\right\rangle=-\int C^{*} \partial^{2} C(k) / \partial k^{2} d k\)</span> remain constant in time. If instead <span class="math inline">\(\mid \Psi(t=0\rangle\)</span> does not correspond to the ground state then the coherence properties will evolve in time. In general, this evolution cannot be described in a simple way. However, if we make the assumption that for <span class="math inline">\(t&gt;0\)</span> the Josephson coupling between the two condensates can be completely ignored, then the time-dependent solution is derived in an easy form. This assumption may correspond to a situation where we suddenly ramp up a high barrier separating the two condensates, causing the sudden vanishing of the Josephson coupling <span class="math inline">\(E_{J}\)</span>, or to a situation where we consider two fully separated condensates which are prepared, at some time <span class="math inline">\(t=0\)</span>, in a coherent configuration. Under the above hypothesis the time evolution of each Fock component <span class="math inline">\(|k\rangle\)</span> is simply fixed by the phase factor <span class="math inline">\(\exp [-i E(k) t / \hbar]\)</span>, where <span class="math inline">\(E(k)=E\left(N_{a}\right)+E\left(N_{b}\right)\)</span> is the sum of the energies of the two condensates and <span class="math inline">\(N_{a, b}=N / 2 \pm k\)</span>. By assuming that only small values <span class="math inline">\(k=\left(N_{a}-N_{b}\right) / 2\)</span> are physically relevant one can easily expand</p>
+<p><span class="math display">\[
+E(k)=E_{0}+\frac{1}{2} E_{C} k^{2}
+\]</span></p>
+<p>where <span class="math inline">\(E_{0}\)</span> is the energy of the system corresponding to <span class="math inline">\(k=0\)</span> and <span class="math inline">\(E_{C}=2 \partial \mu_{a} / \partial N_{a}= 2 \partial \mu_{b} / \partial N_{b}\)</span>. The time dependence of the many-body state can be now simply derived and one obtains the result</p>
+<p><span class="math display">\[
+|\Psi(t)\rangle=e^{-i E_{0} t / \hbar} \sum_{k} C(k) \exp \left[-i \frac{1}{2} E_{C} k^{2} t / \hbar\right]|k\rangle,
+\]</span></p>
+<p>showing that each Fock component evolves in time with its own phase, giving rise to a dispersion of the wave packet. Notice that this dispersion is a consequence of two-body interactions, since in the ideal gas one would have <span class="math inline">\(E_{C}=0\)</span>.</p>
+<p>The time evolution of the phase fluctuations is then easily calculated and one finds the result</p>
+<p><span class="math display">\[
+\left\langle\Delta \Phi^{2}\right\rangle_{t}=\left\langle\Delta \Phi^{2}\right\rangle_{0}+\left\langle\Delta k^{2}\right\rangle\left(\frac{E_{C} t}{2 \hbar}\right)^{2},
+\]</span></p>
+<p>where <span class="math inline">\(\left\langle\Delta k^{2}\right\rangle\)</span> is the fluctuation of the relative number of atoms, a quantity which, according to (15.74), is conserved in time. Result (15.75) reveals that phase coherence is lost after a time <span class="math inline">\(\tau\)</span> fixed by the relation (Castin and Dalibard, 1997; see also Lewenstein and You, 1996; Wright et al.&nbsp;1996)</p>
+<p><span class="math display">\[
+\frac{1}{\tau}=\frac{1}{2} \frac{E_{C}}{\hbar} \Delta k .
+\]</span></p>
+<p>Result (15.75) has been derived by replacing the sum over <span class="math inline">\(k\)</span> in (15.74) with an integration. For large times, however, the discretized nature of the variable <span class="math inline">\(k\)</span> is important. As a result, the coherence will be periodically restored with the revival time</p>
+<p><span class="math display">\[
+t_{r}=\frac{2 \pi \hbar}{E_{C}} .
+\]</span></p>
+<p>Indeed, for such a value of <span class="math inline">\(t\)</span> the exponential factor in (15.74) becomes equal to <span class="math inline">\(\exp \left[-i \pi^{2} k^{2}\right]= \pm 1\)</span>, where the sign <span class="math inline">\(+(-)\)</span> corresponds to even (odd) values of <span class="math inline">\(k\)</span>. The comparison with eqn (15.16), which gives the general form of a coherent wave function characterized by the relative phase <span class="math inline">\(\Phi\)</span>, shows that after the revival time (15.77) the system will be found again in a coherent configuration with a change of <span class="math inline">\(\pi\)</span> in the relative phase.</p>
+</section>
+<section id="boson-hubbard-hamiltonian" class="level3">
+<h3 class="anchored" data-anchor-id="boson-hubbard-hamiltonian">15.6 Boson Hubbard Hamiltonian</h3>
+<p>In Sections 15.3-15.4 we described the properties of the Josephson Hamiltonian (15.55) and of its solutions in the important limits of weak and strong tunnelling. This discussion does not exhaust, however, all the relevant regimes. Actually, we have already pointed out that when the interaction coupling <span class="math inline">\(E_{C}\)</span> tends to zero even the classical description of the Josephson oscillation should include the additional <span class="math inline">\(k\)</span>-dependent term in the Josephson energy (15.46). In the harmonic limit the new Hamiltonian reduces to eqn (15.48), giving rise to result (15.49) for the Josephson frequency. The quantum description in this regime requires a careful discussion, especially regarding the physical meaning of the phase operator. The problem emerges clearly in the simplest limit of the noninteracting gas ( <span class="math inline">\(E_{C}=0\)</span> ), where the quantization of the Hamiltonian (15.48) yields the value <span class="math inline">\(\sqrt{\left\langle\Delta \Phi^{2}\right\rangle}=1 / \sqrt{N}\)</span> for the fluctuations of the phase. This seems to contradict the fact that, in the absence of two-body interactions, the ground state should correspond to the coherent state (15.15) with <span class="math inline">\(\Phi=0\)</span>, resulting in a perfect visibility ( <span class="math inline">\(V=1\)</span> ) of the interference fringes.</p>
+<p>The quantum description of the system in the quasi-ideal regime is best understood using the formalism of the boson Hubbard Hamiltonian (Fisher et al., 1989;</p>
+<p>Javanainen and Ivanov, 1999; Paraoanu et al., 2001). In the problem of the double well the Hamiltonian is simply derived using the representation</p>
+<p><span class="math display">\[
+\hat{\Psi}(\mathbf{r})=\phi_{a}(\mathbf{r}) \hat{a}+\phi_{b}(\mathbf{r}) \hat{b}
+\]</span></p>
+<p>for the field operator, where <span class="math inline">\(\phi_{a, b}\)</span> are the ground state single-particle wave functions generated by the external potential in the two separate traps, and by retaining the leading terms in the many-body Hamiltonian</p>
+<p><span class="math display">\[
+\hat{H}=\int d \mathbf{r} \hat{\Psi}^{\dagger}\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}\right) \hat{\Psi}+\frac{g}{2} \int d \mathbf{r} \hat{\Psi}^{\dagger} \hat{\Psi}^{\dagger} \hat{\Psi} \hat{\Psi}
+\]</span></p>
+<p>The explicit equations for the single-particle functions <span class="math inline">\(\phi_{a, b}\)</span> will be derived below (see eqns (15.84) and (15.85)). With the ansatz (15.78) we are excluding all the configurations of the condensate involving single-particle states different from <span class="math inline">\(\phi_{a, b}\)</span> and their linear combinations. This is a good approximation if the resulting frequencies are small compared to the ‘internal’ frequencies which characterize the oscillations of the condensates within each trap. By assuming almost full separation between the two wells (tight binding approximation), the relevant terms of the Hamiltonian take the typical boson Hubbard form</p>
+<p><span class="math display">\[
+\hat{H}_{B H}=\frac{E_{C}}{4}\left(\hat{a}^{\dagger} \hat{a}^{\dagger} \hat{a} \hat{a}+\hat{b}^{\dagger} \hat{b}^{\dagger} \hat{b} \hat{b}\right)-\frac{\delta_{J}}{2}\left(\hat{a}^{\dagger} \hat{b}+\hat{b}^{\dagger} \hat{a}\right),
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+E_{C}=2 g \int \phi_{a}^{4} d \mathbf{r}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\delta_{J}=-2 \int d \mathbf{r} \phi_{a}(\mathbf{r})\left(-\frac{\hbar^{2}}{2 m} \nabla^{2}+V_{e x t}(\mathbf{r})\right) \phi_{b}(\mathbf{r})
+\]</span></p>
+<p>In the considered limit of a weakly interacting gas, where the single-particle wave functions <span class="math inline">\(\phi_{a, b}\)</span> are not affected by the presence of interactions, the above definitions of <span class="math inline">\(E_{C}\)</span> and <span class="math inline">\(\delta_{J}\)</span> coincide with the values (15.38) and (15.47) introduced in Section 15.3.</p>
+<p>In order to discuss this quasi-ideal regime it is useful to calculate explicitly the unperturbed single-particle levels generated by the double-well trapping potential. These are provided by the solutions of the Schrödinger equation</p>
+<p><span class="math display">\[
+\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r})-\varepsilon\right) \phi(\mathbf{r})=0
+\]</span></p>
+<p>If one neglects the tunnelling through the barrier then this level has double degeneracy. The inclusion of tunnelling removes the degeneracy, giving rise to two different levels <span class="math inline">\(\varepsilon_{0}\)</span> and <span class="math inline">\(\varepsilon_{1}\)</span> whose wave functions <span class="math inline">\(\phi_{0}\)</span> and <span class="math inline">\(\phi_{1}\)</span> are, respectively, symmetric and antisymmetric with respect to <span class="math inline">\(z=0\)</span> and satisfy the Schrödinger equations</p>
+<p><span class="math display">\[
+\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}-\varepsilon_{0}\right) \phi_{0}(\mathbf{r})=0,\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}-\varepsilon_{1}\right) \phi_{1}(\mathbf{r})=0 .
+\]</span></p>
+<p>The wave functions <span class="math inline">\(\phi_{0}\)</span> and <span class="math inline">\(\phi_{1}\)</span> are normalized to unity. The lowest level (ground state) is given by the symmetric solution. Starting from these solutions one can construct the wave functions <span class="math inline">\(\phi_{a}\)</span> and <span class="math inline">\(\phi_{b}\)</span> localized in the two separate wells, through the relations</p>
+<p><span class="math display">\[
+\phi_{0}=\sqrt{\frac{1}{2}}\left(\phi_{a}+\phi_{b}\right), \phi_{1}=\sqrt{\frac{1}{2}}\left(\phi_{a}-\phi_{b}\right),
+\]</span></p>
+<p>which preserve the orthogonality relations. By expressing <span class="math inline">\(\phi_{a, b}\)</span> in terms of <span class="math inline">\(\phi_{0,1}\)</span> and using eqns (15.84) we now calculate the Josephson parameter (15.82), for which we find the important relationship</p>
+<p><span class="math display">\[
+\delta_{J}=\varepsilon_{1}-\varepsilon_{0} .
+\]</span></p>
+<p>Since, in the quasi-ideal regime, quantum fluctuations provide only perturbative corrections, the boson Hubbard Hamiltonian can be diagonalized by developing the formalism of the Bogoliubov transformations (for a different approach, see Franzosi et al., 2000). The calculation is similar to the one developed in Chapter 4. The first step is to express the Hamiltonian (15.80) in terms of the particle operators <span class="math inline">\(\hat{a}_{0}\)</span> and <span class="math inline">\(\hat{a}_{1}\)</span> relative to single-particle wave functions <span class="math inline">\(\phi_{0}\)</span> and <span class="math inline">\(\phi_{1}\)</span>, and related to <span class="math inline">\(\hat{a}\)</span> and <span class="math inline">\(\hat{b}\)</span> by the linear transformation</p>
+<p><span class="math display">\[
+\hat{a}_{0}=\frac{1}{\sqrt{2}}(\hat{a}+\hat{b}), \hat{a}_{1}=\frac{1}{\sqrt{2}}(\hat{a}-\hat{b}) .
+\]</span></p>
+<p>One then makes the prescription <span class="math inline">\(\hat{a}_{0} \rightarrow \sqrt{N}\)</span>, which corresponds to assuming that most of the atoms are Bose-Einstein condensed in the lowest state <span class="math inline">\(\phi_{0}\)</span>. By keeping terms quadratic in the operators <span class="math inline">\(\hat{a}_{0}\)</span> and <span class="math inline">\(\hat{a}_{1}\)</span> and using the relation <span class="math inline">\(\hat{a}_{0}^{\dagger} \hat{a}_{0}+\hat{a}_{1}^{\dagger} \hat{a}_{1}=N\)</span> to evaluate the various terms of the Hamiltonian with proper accuracy, one finds that the boson Hubbard Hamiltonian can be written as</p>
+<p><span class="math display">\[
+\hat{H}=\delta_{J} \hat{a}_{1}^{\dagger} \hat{a}_{1}+\frac{E_{C}}{8} N\left(\hat{a}_{1}^{\dagger 2}+\hat{a}_{1}^{2}+2 \hat{a}_{1}^{\dagger} \hat{a}_{1}\right),
+\]</span></p>
+<p>where we have omitted an unimportant constant term. Equation (15.88) is diagonalized by the Bogoliubov transformation</p>
+<p><span class="math display">\[
+\hat{a}_{1}=u \hat{\alpha}+v \hat{\alpha}^{\dagger}, \quad \hat{a}_{1}^{\dagger}=u \hat{\alpha}^{\dagger}+v \hat{\alpha},
+\]</span></p>
+<p>where the real amplitudes <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> are given by</p>
+<p><span class="math display">\[
+u, v= \pm\left(\frac{\delta_{J}+N E_{C} / 4}{2 \varepsilon_{J}} \pm \frac{1}{2}\right)^{1 / 2}
+\]</span></p>
+<p>and satisfy the normalization condition <span class="math inline">\(u^{2}-v^{2}=1\)</span>. The energy <span class="math inline">\(\varepsilon_{J}\)</span> entering eqn (15.90) is given by</p>
+<p><span class="math display">\[
+\varepsilon_{J}=\sqrt{\delta_{J}\left(\delta_{J}+\frac{N E_{C}}{2}\right)}
+\]</span></p>
+<p>and coincides with the classical result (15.50). In terms of the new quasi-particle operators <span class="math inline">\(\hat{\alpha}, \hat{\alpha}^{\dagger}\)</span>, the Hamiltonian takes the diagonalized form</p>
+<p><span class="math display">\[
+H=\varepsilon_{J} \hat{\alpha}^{\dagger} \hat{\alpha}+\text { constant },
+\]</span></p>
+<p>which can be used to investigate the quantum fluctuations in the ground state. For example, the quantum depletion of the condensate, associated with the partial occupation of the state <span class="math inline">\(\phi_{1}\)</span>, is simply given by:</p>
+<p><span class="math display">\[
+\delta N_{0}=v^{2}=\frac{\delta_{J}+N E_{C} / 4}{2 \varepsilon_{J}}-\frac{1}{2}
+\]</span></p>
+<p>We can then verify that the condition of applicability of the Bogoliubov description ( <span class="math inline">\(\delta N_{0} \ll N\)</span> ) requires the condition <span class="math inline">\(E_{C} \ll N \delta_{J}=2 E_{J}\)</span>. This is compatible not only with the regime <span class="math inline">\(E_{C} \ll \delta_{J} / N\)</span>, where the gas becomes ideal ( <span class="math inline">\(v=0\)</span> ), but also with the opposite regime <span class="math inline">\(E_{C} \gg \delta_{J} / N\)</span>, where the <span class="math inline">\(k\)</span> dependence in the Josephson parameter <span class="math inline">\(E_{J}\)</span> can be safely neglected and one jumps into the strong-tunnelling regime discussed in Section 15.4. In this case the quantum depletion takes the form <span class="math inline">\(\delta N_{0} / N=\sqrt{E_{C} / E_{J}} / 8\)</span>. The above discussion proves that all the relevant regimes of the problem, corresponding to different choices for <span class="math inline">\(E_{J}\)</span> and <span class="math inline">\(E_{C}\)</span>, can be described with safe accuracy.</p>
+<p>Let us now discuss the behaviour of the visibility of interference fringes in the momentum distribution. Using the momentum representation <span class="math inline">\(\hat{\Psi}(\mathbf{p})=\phi_{a}(\mathbf{p}) \hat{a}+\phi_{b}(\mathbf{p}) \hat{b}\)</span> of the field operator (15.78) one can evaluate the average value of the momentum distribution <span class="math inline">\(\langle n(\mathbf{p})\rangle=\left\langle\hat{\Psi}^{\dagger}(\mathbf{p}) \hat{\Psi}(\mathbf{p})\right\rangle\)</span>. If we approximate <span class="math inline">\(\phi_{a}(\mathbf{r}) \simeq \phi_{b}(\mathbf{r}+\mathbf{d})\)</span>, where <span class="math inline">\(|\mathbf{d}|\)</span> is the distance between the two wells, one has <span class="math inline">\(\phi_{a}(\mathbf{p})=e^{-i p_{z} d / \hbar} \phi_{b}(\mathbf{p})\)</span> and the momentum distribution takes the form</p>
+<p><span class="math display">\[
+\langle n(\mathbf{p})\rangle=\left[1+\frac{\left\langle a^{\dagger} b\right\rangle+\left\langle b^{\dagger} a\right\rangle}{N} \cos \left(\frac{p_{z} d}{\hbar}\right)+i \frac{\left\langle a^{\dagger} b\right\rangle-\left\langle b^{\dagger} a\right\rangle}{N} \sin \left(p_{x} d\right)\right] n_{a}(\mathbf{p})
+\]</span></p>
+<p>where <span class="math inline">\(n_{a}(\mathbf{p})=N_{a}\left|\phi_{a}(\mathbf{p})\right|^{2}=n_{b}(\mathbf{p})\)</span> is the momentum distribution of each condensate. Taking into account that at equilibrium <span class="math inline">\(\left\langle a^{\dagger} b\right\rangle=\left\langle b^{\dagger} a\right\rangle\)</span>, the comparison with eqn (15.61) then yields <span class="math inline">\(\Phi_{0}=0\)</span> and the identification</p>
+<p><span class="math display">\[
+V=\frac{1}{N}\left(\left\langle a^{\dagger} b\right\rangle+\left\langle b^{\dagger} a\right\rangle\right)
+\]</span></p>
+<p>for the visibility factor. Notice that with this formalism we do not need to define the phase operator in order to calculate the visibility of interference fringes. A simple calculation gives</p>
+<p><span class="math display">\[
+V=1-2 \frac{\delta N_{0}}{N}=1-\frac{1}{N}\left[\frac{\delta_{J}+N E_{C} / 4}{\varepsilon_{J}}-1\right]
+\]</span></p>
+<p>In the Josephson regime <span class="math inline">\(N E_{C} \gg \delta_{J}\)</span> one gets <span class="math inline">\(V \approx 1-\frac{1}{4} \sqrt{\frac{E_{C}}{E_{J}}}\)</span>, in agreement with (15.60) and (15.65). Also, in the opposite limit <span class="math inline">\(E_{C} \rightarrow 0\)</span> (absence of interactions) one finds that <span class="math inline">\(V \rightarrow 1\)</span>.</p>
+<p>Part III</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

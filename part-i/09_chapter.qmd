@@ -1,0 +1,516 @@
+---
+bibliography: 09_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 9
+
+## Atomic Gases: Collisions and Trapping
+
+After general considerations about the metastability of ultracold atomic gases, in this chapter we provide a summary of some relevant interatomic collisional properties at low energy and a brief description of the most important trapping schemes, based on the interaction of atoms with magnetic and electromagnetic fields. Low-energy collisions allow for a fundamental understanding of the role of interactions in dilute gases and are determined by the s-wave scattering length. This is the basic interaction parameter that permits us to describe an important variety of many-body properties of dilute Bose-Einstein condensed gases as well as of superfluid Fermi gases. This interaction parameter also allows us to describe the formation of bound pairs of atoms in the presence of a Feshbach resonance. A special discussion is devoted to the study of collisional effects in two dimensions (Section 9.3). The last part of the chapter illustrates typical schemes for magnetic (Section 9.4) and optical (Section 9.5) trapping, which are currently employed to confine neutral atoms.
+
+### 9.1 Metastability and the role of collisions
+
+All interacting atomic systems, with the exception of helium, undergo a phase transition to the solid phase at low enough temperatures. This behaviour is illustrated in Figure 9.1, where we show a typical pressure-temperature phase diagram. In the figure we also draw the $P(T)$ line characterizing the BEC phase transition of the ideal Bose gas (see eqn 3.41). Above this line a dilute gas would be Bose-Einstein condensed. However, this configuration is unstable since thermodynamic equilibrium, under these conditions of pressure and temperature, corresponds to the crystal phase. ${ }^{1}$ Notice that this scenario cannot be avoided since the gas in equilibrium with the solid is always classical and hence the $P(T)$ line separating the solid from the gas stays below the BEC line. At low temperatures the decay mechanism of the BEC gas phase is mainly dominated by three-body recombination events, which are responsible for the formation of molecules, eventually bringing the system into the thermodynamically stable solid phase. At first sight this discussion rules out the possibility of reaching Bose-Einstein
+
+[^1]condensation. The BEC phase can however be ensured in conditions of metastability if some important criteria are satisfied:
+
+- The density of the gas should be so low that three-body collisions are rare. Actually, typical densities reached in the gaseous BEC regime correspond to $10^{13}-10^{15}$ atoms $/ \mathrm{cm}^{3}$. For higher densities recombination effects become important. Such small values of the density imply that, in order to point out the effects of quantum statistics, one should work at extremely low temperatures, of the order of microkelvins.
+- The gas should be kept far from any material wall, where the interaction with other atoms would favour the formation of molecules.
+
+The above conditions can be achieved by confining a very dilute, cold and spinpolarized gas in a magnetic trap. This has actually been the natural route followed in the experiments aimed at realizing Bose-Einstein condensation in atomic gases, though it is now also possible to confine and realize BEC gases in optical traps. It is not the intention of this book to discuss the various intermediate steps which have permitted the experimental realization of BEC in atomic gases. These include sophisticated cooling, trapping, and imaging techniques (for a recent review see, for example, Inguscio and Fallani, 2013). In this chapter we will mention only a few features of the trapping schemes employed for cold gases in the BEC regime which are relevant for the general discussion of the book.
+
+The fact that inelastic processes (and in particular three-body recombination) are suppressed by the diluteness of the gas and that the full equilibrium configuration is characterized by the solid phase does not exclude the possibility for the gas to
+
+![Figure 9.1 Typical $P-T$ phase diagram. The BEC line lies in the region where the system, at equilibrium, is solid. The Bose-Einstein condensed phase of the gas can consequently exist only in conditions of metastability.](figures/09_chapter_figure_01.jpg){#fig-09-01 fig-cap-location="margin"}
+
+be in kinetic equilibrium with respect to two-body collisions. These collisions ensure thermalization, provided the corresponding relaxation times are significantly shorter than the lifetime of the sample (typically a few seconds in the presently available configurations). Two-body collisions then play a crucial role in the realization of BoseEinstein condensation in trapped atomic gases. Actually, the mechanism of evaporative cooling, which represents the last cooling step bringing the system into the BEC phase, would be impossible if the system were not able to thermalize sufficiently fast. In evaporative cooling, high-energy atoms are allowed to escape from the sample via radio-frequency transitions so that the average energy of the remaining atoms is reduced. Two-body collisions redistribute the energy among the atoms such that the velocity distribution reassumes the statistical equilibrium form, but at a lower temperature. This allows the atomic sample to be cooled by many orders of magnitude. Two-body collisional processes are not just important for ensuring kinetic equilibrium. They are also at the origin of sizeable interaction effects, which characterize in a unique way the behaviour of the gas in the Bose-Einstein condensed phase. Actually, interactions affect many measurable quantities of high physical relevance like the equilibrium density profiles, the ground state energy and the collective frequencies. In a dilute and cold gas, collisions are properly accounted for by the $s$-wave scattering length, which represents the key interaction parameter for such systems.
+
+As already pointed out, three-body recombinations instead play a crucial role in the destabilization of the system and in particular in the loss rate of atoms. Kagan et al. (1985) pointed out that three-body recombinations should be a factor $3!=6$ less than in a thermal cloud at the same density, as a consequence of the quantum statistical correlations characterizing the wave function of the condensate. This effect has been confirmed by the experiment of Burt et al. (1997).
+
+### 9.2 Low-energy collisions and scattering length
+
+In this section we will recall some basic features of the theory of elastic scattering of slow particles (see, for example, Landau and Lifshitz, 1987b). Neglecting small relativistic spin-spin and spin-orbital interactions, the problem of calculating the scattering amplitude of two colliding atoms reduces to the solution of the Schrödinger equation
+
+$$
+\left(-\frac{\hbar^{2}}{2 m^{*}} \Delta+V(r)-E\right) \psi(\mathbf{r})=0
+$$
+
+for the relative motion with positive energy ( $E>0$ ). Here $\mathbf{r}=\mathbf{r}_{1}-\mathbf{r}_{2}$ and $m^{*}= m_{1} m_{2} /\left(m_{1}+m_{2}\right)$ is the reduced mass of the two atoms. One needs to find a solution of this equation in the asymptotic region $r \gg r_{0}$, where $r_{0}$ is the range of the potential $V$. In this region the solution can be written as
+
+$$
+\psi(\mathbf{r})=e^{i k z}+f(\theta) \frac{e^{i k r}}{r}
+$$
+
+where
+
+$$
+k=\sqrt{\frac{2 m^{*} E}{\hbar^{2}}}
+$$
+
+and $\theta$ is the angle between the direction of $\mathbf{r}$ and the $z$-axis. The function $f(\theta)$ is called the scattering amplitude. In general it depends on the scattering energy $E$ and determines the scattering cross-section according to
+
+$$
+d \sigma=|f(\theta)|^{2} d \Omega=|f(\theta)|^{2} 2 \pi \sin \theta d \theta,
+$$
+
+with $0<\theta<\pi$. As we will soon show, as $E \rightarrow 0$ the scattering amplitude tends to a constant value, independent of $E$ and $\theta$ :
+
+$$
+f(\theta)_{E \rightarrow 0}=-a .
+$$
+
+The quantity $a$ is called the $s$-wave scattering length and plays a crucial role in the scattering processes at low energies. Its value is determined by the interatomic potential entering the Schrödinger eqn (9.1). Result (9.4) is valid for the scattering of nonidentical particles, for example atoms of different isotopes or atoms occupying different states. For identical atoms the orbital part of the wave function must be symmetric or anti-symmetric, depending on whether the total spin of the two particles is even or odd. Accordingly, the cross-section takes the form
+
+$$
+d \sigma=|f(\theta) \pm f(\pi-\theta)|^{2} d \Omega,
+$$
+
+with $0 \leq \theta \leq \pi / 2$. For fully polarized bosons the total spin is even, so one has to consider the positive sign in this equation. In contrast, for fully polarized fermions one has to consider the negative sign. This implies that as $E \rightarrow 0$ the scattering crosssection of polarized fermions tends to zero, while the total cross-section for polarized bosons will approach the value
+
+$$
+\sigma=8 \pi a^{2} .
+$$
+
+In order to calculate the scattering amplitude one must expand the wave function with respect to the values $l$ of the angular momentum. This expansion takes the form
+
+$$
+\psi(\mathbf{r})=\sum_{l=0}^{\infty} P_{l}(\cos \theta) \frac{\chi_{k l}(r)}{k r},
+$$
+
+where $P_{l}$ are the Legendre polynomials and the radial functions $\chi_{k l}(r)$ satisfy the equation
+
+$$
+\frac{d^{2} \chi_{k l}}{d r^{2}}-\frac{l(l+1)}{r^{2}} \chi_{k l}+\frac{2 m^{*}}{\hbar^{2}}[E-V(r)] \chi_{k l}=0 .
+$$
+
+For large distances $r \gg r_{0}$ one can neglect the interaction as well as the centrifugal term in (9.9). Then the solution of the equation takes the general form
+
+$$
+\chi_{k l}(r)=A_{l} \sin \left(k r-\frac{\pi l}{2}+\delta_{l}\right),
+$$
+
+where $\delta_{l}(k)$ are the so-called phase shifts and $k$ is given by eqn (9.3). Using the expansion of the exponent $e^{i k z}=e^{i k r \cos \theta}$ in terms of the Legendre polynomials, namely
+
+$$
+e^{i k z}=\frac{1}{2 i k r} \sum_{l=0}^{\infty}(2 l+1) P_{l}(\cos \theta)\left[e^{i k r}-e^{-i(k r-\pi l)}\right],
+$$
+
+and choosing $A_{l}=(2 l+1) i^{l} e^{i \delta_{l}}$ in order to cancel the factor $e^{-i k r}$ in the difference $\psi-e^{i k z}$ (see eqn (9.2)), one easily obtains the result
+
+$$
+f(\theta)=\frac{1}{2 i k} \sum_{l=0}^{\infty}(2 l+1) P_{l}(\cos \theta)\left(e^{2 i \delta_{l}}-1\right)
+$$
+
+For identical particles only even or odd values of $l$ contribute to the cross-section (9.6), depending on the symmetry of the two-body wave function.
+
+To calculate explicitly the phase shifts $\delta_{l}$ one must solve the Schrödinger eqn (9.9). The situation is simple for the low-energy solutions satisfying the condition
+
+$$
+k r_{0} \ll 1 .
+$$
+
+Then, for distances $r \ll 1 / k$ one can set $E=0$ in eqn (9.9). As we will see, this reduced equation is sufficient to calculate the phase shifts and hence the scattering amplitude (9.12). Let us discuss the most important case of $l=0$, where the reduced equation takes the form
+
+$$
+\frac{d^{2} \chi_{k 0}}{d r^{2}}-\frac{2 m^{*}}{\hbar^{2}} V(r) \chi_{k 0}=0
+$$
+
+A schematic behaviour of the solutions of eqn (9.14) is shown in Figure 9.2(a,b) for positive and negative values, respectively, of the scattering length. The solution of (9.14) should be matched with the asymptotic form (9.10) in the region
+
+$$
+r_{0} \ll r \ll \frac{1}{k} .
+$$
+
+In fact, in this interval both eqns (9.10) and (9.14) are applicable. In the region $r \gg r_{0}$ one can neglect the interaction term in (9.14) and the solution takes the linear form
+
+$$
+\chi_{k 0}=c_{0}(1-\kappa r)
+$$
+
+the value of $\kappa$ depending explicitly on the choice of the potential $V(r)$. On the other hand, if $k r \ll 1$ eqn (9.10) can also be expanded, yielding the same form (9.16) with $c_{0}=e^{i \delta_{0}} \sin \delta_{0}$ and
+
+$$
+\kappa=-k \cot \delta_{0}
+$$
+
+This permits us to determine the relevant phase shift $\delta_{0}$ starting from the $k$ independent eqn (9.14). Notice that the matching condition (9.16) satisfied by the
+function (9.10) can also be formulated in the form of the boundary condition (Bethe and Peierls, 1935)
+
+$$
+\kappa=-\left[\frac{1}{\chi_{k 0}} \frac{d \chi_{k 0}}{d r}\right]_{r=0} .
+$$
+
+As $k \rightarrow 0$, eqn (9.17) yields the linear law
+
+$$
+\delta_{0}=-\frac{k}{\kappa}
+$$
+
+for the phase shift $\delta_{0}$. A similar investigation shows that the phase shifts at higher values of $l$ behave like $\delta_{l} \propto k^{2 l+1}$, and hence contribute to the low- $k$ behaviour of
+
+![Figure 9.2 Schematic behaviour of the solutions of eqn (9.14) for the scattering problem. The curves in (a) and (b) correspond to positive and negative values, respectively, of the scattering length.](figures/09_chapter_figure_02.jpg){#fig-09-02 fig-cap-location="margin"}
+
+the scattering amplitude (9.12) with higher-order terms. In conclusion, as $k \rightarrow 0$ only the $l=0$ term survives and one can identify the scattering length (9.5) through the relation
+
+$$
+a=-\frac{\delta_{0}}{k}=\frac{1}{\kappa}
+$$
+
+Thus the wave function in the region (9.15) has the form
+
+$$
+\psi_{k 0}=c_{0}\left(\frac{1}{r}-\frac{1}{a}\right)
+$$
+
+The above considerations can be presented in a different form, which is useful for many applications. Rather than imposing the boundary condition (9.18), one can replace the real two-body potential $V(r)$ with the 'pseudopotential'
+
+$$
+\hat{V}_{p s}(r)=\frac{2 \pi \hbar^{2} a}{m^{*}} \delta(\mathbf{r}) \frac{d}{d r} r
+$$
+
+It is, in fact, easy to check that the wave function (9.21) is a solution of the equation
+
+$$
+\left(-\frac{\hbar^{2}}{2 m^{*}} \Delta+\hat{V}_{p s}(r)\right) \psi_{k 0}(\mathbf{r})=0
+$$
+
+Indeed, $\hat{V}_{p s}(r) \psi_{k 0}=-c_{0} 2 \pi \hbar^{2} \delta(\mathbf{r}) / m^{*}$ and $\Delta(1 / r)=-4 \pi \delta(\mathbf{r})$. Thus the use of the pseudopotential is exactly equivalent to imposing the boundary condition (9.18).
+
+In Chapters 4 and 5 we have shown that the value of the scattering length plays a crucial role in the physics of Bose-Einstein condensed gases, being the crucial interaction parameter of the theory. For this reason its knowledge, based on direct experimental measurements, is very important. The value of $a$ is available using several experimental techniques. These include measurements based on bound state molecular and photoassociation spectroscopy as well as more macroscopic determinations of the elastic cross-section $8 \pi a^{2}$, based on the study of relaxation phenomena (for reviews see Dalibard, 1999 and Heinzen, 1999). The value of the scattering length, at low external fields, can range from very small values, as happens in spin-polarized hydrogen where $a$ is of the order of the Bohr radius, to relatively large values in ${ }^{87} \mathrm{Rb}$ and ${ }^{23} \mathrm{Na}$ where $a$ is of the order of a few nanometres. In some cases the scattering length is negative, as happens in the case of ${ }^{7} \mathrm{Li}$ or ${ }^{85} \mathrm{Rb}$. Furthermore, as we will discuss later, in some cases the value of $a$ can be tuned, profiting from the presence of a Feshbach resonance. This gives new possibilities for manipulating the interaction between atoms. For an exhaustive discussion about the values of the scattering lengths in alkalis, including the distinction between triplet and singlet configurations, we refer to Heinzen (1999) or to Pethick and Smith (2008). A complete updated review, reporting the measured scattering properties for most of the investigated atomic species and mixtures, can be found in Chin et al. (2010).
+
+An interesting case to discuss is when the two colliding atoms have a bound state at an energy just below the threshold of dissociation. In this case the radial wave
+function of the bound state has the asymptotic form (for simplicity we assume here $l=0$ and set $m_{1}=m_{2}=m$ )
+
+$$
+\psi=A \frac{e^{-r \sqrt{m|\varepsilon|} / \hbar}}{r}
+$$
+
+for $r \gg r_{0}$, where $\varepsilon<0$ is the energy of the bound state. If the condition
+
+$$
+\frac{\sqrt{m|\varepsilon|}}{\hbar} r_{0} \ll 1
+$$
+
+is satisfied, the wave function (9.24) solves the Schröodinger eqn (9.9) in a wide interval of values of $r \gg r_{0}$, where the potential $V$ can be safely ignored. By repeating the same considerations made above, we find that eqn (9.24) can be expanded in the form (9.21), yielding the identification $a=\hbar / \sqrt{m|\varepsilon|}$. One can then express the binding energy in terms of the scattering length as
+
+$$
+\varepsilon=-\frac{\hbar^{2}}{m a^{2}} .
+$$
+
+In general, if the value $a$ is large, including the case of the weakly bound state discussed above, the energy dependence of the scattering amplitude is important even at small $k$. From the expression $f=\left(e^{2 i \delta_{0}}-1\right) /(2 i k)$ for the s-wave scattering amplitude and result (9.17) for $\cot \delta_{0}$, we obtain the relationship
+
+$$
+f=-\frac{1}{\kappa+i k},
+$$
+
+yielding, for $\kappa=0$, the divergent behaviour $\sigma=8 \pi / k^{2}$ for the cross-section (unitary limit). Actually, eqn (9.27) provides only the first two terms of the expansion of $f^{-1}$ in powers of ( $i k$ ). In general, the next term, of order of $k^{2} \sim E$, may also be important, and in this case it is convenient to present the scattering amplitude in the form
+
+$$
+f=-\frac{1}{m^{1 / 2} \beta\left(E-\varepsilon_{0}\right) / \hbar+i k}
+$$
+
+where $\beta$ and $\epsilon_{0}$ are parameters whose physical meaning will become clear. If the energy $\epsilon_{0}$ is positive and $\beta$ is large enough so that $\beta^{2} \varepsilon_{0} \gg 1$, the amplitude has a strong resonant character at $E=\varepsilon_{0}$. Near the resonance ( $E \simeq \epsilon_{0}$ ) the scattering amplitude can be written as
+
+$$
+f \approx-\frac{\Gamma / 2}{\left(m \varepsilon_{0} / \hbar^{2}\right)^{1 / 2}\left(E-\varepsilon_{0}+i \Gamma / 2\right)},
+$$
+
+where the quantity $\Gamma=2 \varepsilon_{0}^{1 / 2} / \beta \ll \epsilon_{0}$ is the width of the resonance. In this case the relationship between the energy $\epsilon_{0}$ of the resonance and the scattering length $a$, defined
+by (9.5), is not given by (9.26) but by the expression $a=\left(\Gamma / 2 \epsilon_{0}\right)\left(m \epsilon_{0} / \hbar^{2}\right)^{-1 / 2} \ll \left(m \epsilon_{0} / \hbar^{2}\right)^{-1 / 2}$. In the opposite case $\beta^{2}\left|\varepsilon_{0}\right| \ll 1$, one can neglect $E$ in (9.28) and we recover eqn (9.27) with $\kappa=-m^{1 / 2} \beta \varepsilon_{0} / \hbar$, including the case (9.26) corresponding to $\epsilon_{0}<0$.
+
+It is important to point out that the boundary constant $\kappa$ can be very sensitive to the actual value of the interatomic potential, as well as to the presence of external fields. A particularly important situation is given by the occurrence of the so-called Fano-Feshbach resonance. While Feshbach's work originated in the context of nuclear physics (Feshbach, 1958, 1962), Fano approached the problem from the background of atomic physics (Fano, 1961), reformulating and extending his earlier work (Fano, 1935). Nowadays, the term 'Feshbach resonance' is most widely used in the literature for the resonance phenomenon itself. A typical mechanism, giving rise to a Feshbach resonance in atomic physics, is illustrated in Figure 9.3. The lower line describes the potential felt by the scattering atoms in the absence of any coupling with the closed channel (upper line). In our case the closed channel may describe the interaction between atoms in
+
+![Figure 9.3 Mechanism giving rise to a Feshbach resonance. The lower line describes the scattering potential between two atoms in a given spin state. The upper curve represents the interaction potential in a different spin state. By tuning the relative position between the two curves with an external magnetic field one can realize resonance configurations (see text). In (a) and (b) the bound state is, respectively, just below and just above the threshold.](figures/09_chapter_figure_03.jpg){#fig-09-03 fig-cap-location="margin"}
+
+spin states different from those considered in the scattering channel. If the magnetic moments of the atoms considered in the two channels are different, the relative position between the two curves can be tuned continuously by changing the external magnetic field. One can consequently go from a situation where a bound state is just below (Figure 9.3a) to a situation where the same bound state is just above (Figure 9.3b) the threshold. The transition between the two regimes takes place at some value of the magnetic field, hereafter indicated by $B_{0}$. In the presence of a small coupling between the two channels, induced for example by exchange interactions, one consequently expects that the parameter $\kappa$, providing the behaviour of the scattering amplitude at low energy, will be positive if the state is bound (Figure 9.3a) and negative in the opposite case. By expanding $\kappa=0$ around $B=B_{0}$ and using eqn (9.20) one obtains the result $a \sim 1 /\left(B-B_{0}\right)$ for the scattering length near the resonance. Instead, if the bound state is significantly far from the resonance the scattering length will take a constant value $\tilde{a}$, so that the scattering length as a function of the magnetic field can be usefully parameterized in the form
+
+$$
+a=\tilde{a}\left(1-\frac{\Delta}{B-B_{0}}\right),
+$$
+
+where $\Delta$ fixes the width of the resonance. Figure 9.4 shows the observation of a Feshbach resonance as reported by Inouye et al. (1998) for an optically trapped BEC of Na atoms. This early example highlights the two most striking features of a Feshbach resonance: the tunability of the scattering length and the fast loss of atoms in the resonance region. The latter can be attributed to strongly enhanced three-body recombination and molecule formation near a Feshbach resonance.
+
+So far we have mainly considered two identical particles involved in the scattering process, but the mechanism describing Feshbach resonances also works for atoms in different internal states or even in cases of two atoms of different species. In recent years a long series of Feshbach resonances in single species, multi-component, and multi-species have been experimentally observed. Chin et al., (2010) report on such measurements providing a complete scenario including single species and mixtures. In particular, the availability of Feshbach resonances in fermionic atoms occupying different hyperfine states has paved the way to the realization of strongly interacting Fermi gases and to the investigation of the BCS-BEC crossover (see Chapter 16).
+
+Not all atoms or mixtures naturally possess convenient Feshbach resonances that can be used to tune the scattering length. Position and width of the resonance can in some cases represent an experimental limitation. Another mechanism that allows us to modify and finely tune interactions between atoms can be introduced by playing with the dimensionality of the system. A strong confinement along one or two spatial directions can lead, for low enough temperatures, to the population of only the ground state of the harmonic oscillator along such directions and to a shift in the position of the Feshbach resonance by tuning the oscillator frequency of the confining potential. This mechanism was first theoretically predicted (Olshanii, 1998) and observed in quasi-one-dimensional geometry in fermionic (Moritz et al., 2005) and bosonic (Haller et al., 2010) systems.
+
+![Figure 9.4 Observation of a magnetically tuned Feshbach resonance in an optically trapped BEC of Na atoms. The upper panel shows a strong loss of atoms near the resonance, which is due to enhanced three-body recombination. The lower panel shows the dispersive shape of the scattering length $a$, normalized to the background value $\tilde{a}$ near the resonance. The magnetic field is given in G , where $1 G=10^{-4} T$. From Inouye et al. (1998). Reprinted by permission from Nature, 392, 151; © 1998, Macmillan Publishers Ltd.](figures/09_chapter_figure_04.jpg){#fig-09-04 fig-cap-location="margin"}
+
+In the case of mixtures of different atomic species, species-selective optical manipulation (LeBlanc et al., 2007) (see Section 9.4) has led to the realization of systems with components in different dimensionalities whose interaction is described by mixed-dimensional resonances (Massignan et al., 2006; Nishida et al., 2008; Lamporesi et al., 2010).
+
+### 9.3 Low-energy collisions in two dimensions
+
+Modern experimental techniques permit the creation of external fields which freeze the atomic motion along the $z$-direction. In this case the scattering of slow atoms has a two-dimensional nature and behaves very differently with respect to the threedimensional case. We will present here a brief discussion of the corresponding theory, which holds under the condition
+
+$$
+k r_{0} \ll 1,
+$$
+
+where $k=\sqrt{k_{x}^{2}+k_{y}^{2}}$ is the two-dimensional wave vector of the relative motion and $r_{0}$ is the range of the two-body potential. The scattering problem requires the solution of eqn (9.1), where $\Delta$ is the two-dimensional Laplacian operator and $\mathbf{r} \equiv \rho$ is the radius vector in the $x-y$ plane. The asymptotic behaviour of the wave function, for $\rho \gg 1 / k$, can be written as
+
+$$
+\psi(\rho)=e^{i k x}+f_{2 D} \frac{e^{i k \rho}}{\sqrt{-i \rho}}
+$$
+
+The function $f_{2 D}(k, \varphi)$ has the meaning of a two-dimensional scattering amplitude, $\varphi$ being the angle between $\mathbf{k}$ and the $x$-axis. Notice that in three dimensions the analogous asymptotic equation (9.2) is valid at the weaker condition $r \gg r_{0}$. The factor $\sqrt{-i}$ in the denominator is introduced to simplify the formalism. In analogy with the three-dimensional eqn (9.8), one can present the wave function as
+
+$$
+\psi=\sum_{m=-\infty}^{\infty} Q_{l}(\rho) e^{i l \varphi},
+$$
+
+and the low-energy scattering is dominated by the $l=0$ term. As a result the scattering amplitude $f_{2 D}$ does not depend on the angle but, in contrast to the three-dimensional case, depends on energy, as we will discuss.
+
+To find the limiting equation for $f_{2 D}$ satisfying the condition (9.31), let us consider the wave function on distances $\rho \gg r_{0}$. Taking into account the isotropy of the lowenergy scattering solution, it is sufficient to replace in (9.32) the function $e^{i k \rho} / \sqrt{-i \rho}$ with the exact $l=0$ solution of the two-dimensional equation of the free motion
+
+$$
+\frac{1}{r} \frac{d}{d r} r \frac{d \Phi}{d r}+k^{2} \Phi=0
+$$
+
+satisfying the asymptotic behaviour $e^{i k \rho} / \sqrt{-i \rho}$ for large $\rho$. The wave function satisfying this condition is
+
+$$
+\psi(\rho)=e^{i k x}+f_{2 D} \sqrt{\frac{\pi k}{2}} i H_{0}^{(1)}(k \rho),
+$$
+
+where $H_{0}^{(1)}(x)$ is the Hankel function and $f_{2 D}$ is independent of $\varphi$. Using the small- $x$ expansion
+
+$$
+H_{0}^{(1)}(x)_{x \rightarrow 0}=-i \frac{2}{\pi} \ln \frac{2 i}{e^{\gamma} x}
+$$
+
+where $\gamma$ is the Euler constant, we can present the wave function in the interval $r_{0} \ll \rho \ll 1 / k$ as $\psi \approx c_{1}-c_{2} \ln (k r)$, where
+
+$$
+c_{1}=1+f_{2 D} \sqrt{\frac{2 k}{\pi}} \ln \frac{2 i}{e^{\gamma}}, c_{2}=f_{2 D} \sqrt{\frac{2 k}{\pi}}
+$$
+
+The ratio $c_{1} / c_{2}$ is fixed by solution of the two-dimensional Schrödinger equation with $E=0$, in analogy to the three-dimensional case (see eqn (9.14)). Let us set $c_{1} / c_{2}= \ln \left(k a_{2 D}\right)$, where $a_{2 D}$ is a positive constant of dimensionality of length, which is called the two-dimensional scattering length. It is defined in such a way that, for a scattering on a two-dimensional barrier of infinite height, the length $a_{2 D}$ is equal to the radius of the barrier. Then the two-dimensional scattering amplitude takes the form
+
+$$
+f_{2 D}(k)=-\sqrt{\frac{\pi}{2 k}} \frac{1}{\ln \left[2 /\left(e^{\gamma} k a_{2 D}\right)\right]+i \pi / 2}
+$$
+
+and the corresponding total two-dimensional cross-section reads
+
+$$
+\sigma_{2 D}=2 \pi\left|f_{2 D}\right|^{2}=\frac{\pi^{2}}{k} \frac{1}{\ln ^{2}\left[2 /\left(e^{\gamma} k a_{2 D}\right)\right]+\pi^{2} / 4}
+$$
+
+For $k a_{2 D}=2 e^{-\gamma}$ the cross-section takes its maximum value $4 / k$. This is called the two-dimensional unitarity limit. However, due to the logarithmic dependence of the denominator, the resonance is very smooth as a function of the energy.
+
+It is well known that, if the two-body potential gives rise to a bound state with energy $\epsilon<0$, the scattering amplitude as a function $k$ has a pole at the imaginary value $k=i \sqrt{2 m^{*}|\epsilon|}$, where $m^{*}=m_{1} m_{2} /\left(m_{1}+m_{2}\right)$ is the reduced mass of the two interacting particles. From (9.38) it follows that this divergent behaviour corresponds to the following expression for the binding energy:
+
+$$
+\epsilon=-\frac{2 \hbar^{2}}{m^{*}\left(e^{\gamma} a_{2 D}\right)^{2}},
+$$
+
+the size of the corresponding bound state being $e^{\gamma} a_{2 D} / 2$.
+The logarithmic dependence of the two-dimensional scattering amplitude is responsible for a novel behaviour of the interaction coupling constant to be used in the many-body description of dilute two dimensional quantum gases. This problem will be discussed in Chapter 23.
+
+### 9.4 Zeeman effect and magnetic trapping
+
+Magnetic trapping for neutral atoms is based on the use of inhomogeneous magnetic fields. To understand this mechanism of trapping, it is crucial to briefly summarize the spin properties which determine the interaction of atomic systems with an external magnetic field. Let us focus, for simplicity, on the case of alkali atoms (spin $\mathrm{S}=1 / 2$ ). The electronic structure of the alkalis is very simple since all the electrons, exception made for the external valence electron, occupy closed shells. As the orbital angular momentum $L$ is zero in the ground state, the total electronic angular momentum $J$ is equal to $1 / 2$. The value of the nuclear spin $I$, instead, depends on the isotopic species. Since in the alkalis the number of protons is odd, the quantum statistical nature of the system is determined by the number of neutrons. If this number is even, then the nuclear spin is odd and the atom is a boson. On the other hand, if the number of neutrons is odd then the nuclear spin is even and the atom is a fermion. The same classification holds for the hydrogen atom and its isotopes. The coupling between the electron and nuclear spins yields two possibilities for the total angular momentum
+
+$$
+\mathbf{F}=\mathbf{I}+\mathbf{J}
+$$
+
+of the atom: one has either $F=I-1 / 2$ or $F=I+1 / 2$. In Table 9.1 we report the quantum numbers $F$ in the ground state of the alkali atoms.
+
+In the absence of an external magnetic field the coupling between the electron and nuclear spins (hyperfine coupling) can remove the degeneracy of the two configurations. This interaction is usually represented in the form $H_{h f}=A \mathbf{I} \cdot \mathbf{J}$, where $A$ is the relevant coupling constant. One can easily express $H_{h f}$ in terms of the quantum numbers $I, J$, and $F$ using the standard relation
+
+$$
+\mathbf{I} \cdot \mathbf{J}=\frac{1}{2}(F(F+1)-I(I+1)-J(J+1)) .
+$$
+
+The energy splitting produced by the Hamiltonian $H_{h f}$ between the two hyperfine states $F=I \pm 1 / 2$ is then easily calculated and is given by the formula $\Delta E= A(I+1 / 2)$. Typical values range between 1 and 10 GHz .
+
+In the presence of an external magnetic field we have to add the magnetic interaction with the external field to the hyperfine interaction. This yields the total Hamiltonian
+
+$$
+H=A \mathbf{I} \cdot \mathbf{J}+2 \mu_{B} J_{z} B,
+$$
+
+Table 9.1 Quantum numbers in the ground state of alkali atoms.
+| atom | ${ }^{6} \mathrm{Li}$ | ${ }^{7} \mathrm{Li}$ | ${ }^{23} \mathrm{Na}$ | ${ }^{39} \mathrm{~K}$ | ${ }^{40} \mathrm{~K}$ | ${ }^{41} \mathrm{~K}$ | ${ }^{85} \mathrm{Rb}$ | ${ }^{87} \mathrm{Rb}$ | ${ }^{133} \mathrm{Cs}$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $I$ | 1 | $\frac{3}{2}$ | $\frac{3}{2}$ | $\frac{3}{2}$ | 4 | $\frac{3}{2}$ | $\frac{5}{2}$ | $\frac{3}{2}$ | $\frac{7}{2}$ |
+| $F$ | $\frac{1}{2} ; \frac{3}{2}$ | $1 ; 2$ | $1 ; 2$ | $1 ; 2$ | $\frac{7}{2} ; \frac{9}{2}$ | $1 ; 2$ | $2 ; 3$ | $1 ; 2$ | $3 ; 4$ |
+
+
+where $\mu_{B}=|e| \hbar / 2 m_{e}$ is the Bohr magneton and $z$ indicates the direction of the magnetic field. In eqn (9.43) we have neglected the small contribution due to the interaction between the nuclear magnetic moment and the magnetic field. Since the unperturbed states are eigenstates of $\mathbf{J}^{2}, \mathbf{I}^{2}, \mathbf{F}^{2}$ and $F_{z}$, for small magnetic fields we obtain the following result for the interaction energy between the atom and the external field:
+
+$$
+E_{B}=\left\langle F, m_{F}\right| 2 \mu_{B} J_{z} B\left|F, m_{F}\right\rangle=g_{F} \mu_{B} m_{F} B
+$$
+
+where $m_{F}$ is the eigenvalue of $F_{z}$ and
+
+$$
+g_{F}=\frac{F(F+1)+J(J+1)-I(I+1)}{2 F(F+1)} g_{J}
+$$
+
+is the hyperfine Landé factor, with $g_{J}$ being the fine-structure Landé factor $\left(g_{J} \simeq 2\right.$ when $\mathrm{L}=0$ and $\mathrm{S}=\mathrm{J}=1 / 2$ ) (Foot, 2005).
+
+For arbitrary magnetic fields the eigenstates and eigenvalues of (9.43) should be determined by diagonalization. The eigenstates will be labelled with the quantum numbers $F$ and $m_{F}$. By expressing $\mathbf{I} \cdot \mathbf{J}$ in terms of the usual raising and lowering operators according to $\mathbf{I} \cdot \mathbf{J}=I_{z} J_{z}+\left(I_{+} J_{-}+I_{-} J_{+}\right) / 2$, one can easily construct the matrix elements of (9.43) on the basis $\left|m_{I}, m_{J}\right\rangle$, with $-I \leq m_{I} \leq+I$ and $m_{J}= \pm 1 / 2$.
+
+The diagonalization of the matrix is straightforward. Let us consider the relevant case $I=3 / 2$. The states with $F=2$ and $m_{F}= \pm 2$ are simply given by $| \pm 3 / 2, \pm 1 / 2\rangle$ and one immediately finds that the energy of these states is given by
+
+$$
+E_{m_{F}=+2}=\frac{3}{4} A+\frac{1}{2} C
+$$
+
+and
+
+$$
+E_{m_{F}=-2}=\frac{3}{4} A-\frac{1}{2} C
+$$
+
+where $C=2 \mu_{B} B$. To calculate the energies of the other states we need only diagonalize $2 \times 2$ matrices. Let us first consider the matrix with $m_{J}+m_{I}=1$. The basis of this matrix is given by $|+3 / 2,-1 / 2\rangle$ and $|+1 / 2,+1 / 2\rangle$ and the corresponding eigenvalues are
+
+$$
+E_{m_{F}=+1}=-\frac{1}{4} A \pm \sqrt{\frac{3}{4} A^{2}+\frac{1}{4}(A+C)^{2}} .
+$$
+
+The eigenvalues of the matrix with $m_{J}+m_{I}=-1$ are simply obtained by replacing $C$ by $-C$ :
+
+$$
+E_{m_{F}=-1}=-\frac{1}{4} A \pm \sqrt{\frac{3}{4} A^{2}+\frac{1}{4}(A-C)^{2}} .
+$$
+
+Finally, the basis of the matrix with $m_{J}+m_{I}=0$ is given by $|+1 / 2,-1 / 2\rangle$ and $|-1 / 2,+1 / 2\rangle$. Its diagonalization yields the eigenvalues
+
+$$
+E_{m_{F}=0}=-\frac{1}{4} A \pm \sqrt{A^{2}+\frac{1}{4} C^{2}}
+$$
+
+![Figure 9.5 Hyperfine structure for an alkali atom with $I=3 / 2$ as a function of the intensity of the magnetic field.](figures/09_chapter_figure_05.jpg){#fig-09-05 fig-cap-location="margin"}
+
+In Figure 9.5 we plot the eight eigenvalues of the Hamiltonian (9.43). In the absence of a magnetic field ( $C=2 \mu_{B} B=0$ ) the eight levels are grouped into the two hyperfine levels $F=2$ and $F=1$ with energies $E=(3 / 4) A$ and $-(5 / 4) A$, respectively. However, in the limit of high magnetic fields they approach the two levels $E= \pm \mu_{B} B$. It is also worth mentioning that the interaction between atoms occupying different magnetic states is, in general, different. The value of the scattering length is actually sensitive to the details of the interatomic force as well as to the value of the external magnetic field.
+
+The rich structure of the atomic levels exhibited by alkalis and the availability of magnetic traps open important possibilities for atomic manipulation. Among them it is worth recalling the following:
+
+- The possibility of trapping atoms in different magnetic states, allowing for the realization of mixtures of condensates of different species trapped simultaneously in the same magnetic trap.
+- The possibility of inducing transitions between trapped and untrapped states (see following discussion), thereby controlling the mechanism of evaporation as well as the mechanism of coherent emission of atoms from the condensate.
+
+We are now ready to discuss the mechanism of trapping produced by a spatially varying magnetic field. We will make the adiabatic approximation in which we assume that the variation of the direction of the magnetic field, as seen in the atom frame, occurs on a time-scale much larger than the inverse of the Larmor frequency. This ensures that the atom will remain in the same quantum state relative to the instantaneous direction of the magnetic field. As a consequence, if the energy of a given quantum state increases with the magnetic field, then the atom in such a state will be driven towards the regions of low magnetic field (low-field-seeking states). On the
+other hand, if the energy decreases with increasing magnetic field, then the atom will be driven towards the regions of high magnetic field (high-field-seeking states). From result (9.44), which provides the interaction energy with the magnetic field in the linear limit, one concludes that the low-field-seeking states are the states in which $m_{F}=+2$ and $m_{F}=+1$ in the $F=2$ multiplet, where the hyperfine Landé factor $g_{F}(9.45)$ is positive, and the state $m_{F}=-1$ in the $F=1$ multiplet, where $g_{F}$ is negative. In the first experiments on rubidium and sodium the states $F=2, m_{F}=+2$ and $F=1$, $m_{F}=-1$, respectively, were employed to trap the gas. It is interesting to notice that the Landé factors (9.45) relative to the two hyperfine levels $F=2$ and $F=1$ are equal in modulus, but have opposite sign. This implies that the states $F=2, m_{F}=+1$ and $F=1, m_{F}=-1$ have the same magnetic moment (see eqn (9.44)) and consequently atoms occupying these states will feel the same confining potential.
+
+It is easy to show that the modulus of a static magnetic field cannot have a maximum in vacuum (Wing, 1984). In fact, from the relation $\nabla^{2} B_{i}=0$, which follows from the Maxwell equations, one derives the inequality
+
+$$
+\nabla^{2} B^{2}=2 \frac{\partial}{\partial x_{k}}\left(B_{i} \frac{\partial B_{i}}{\partial x_{k}}\right)=2 B_{i} \nabla^{2} B_{i}+2\left(\frac{\partial B_{i}}{\partial x_{k}}\right)^{2}>0 .
+$$
+
+This general result is incompatible with the existence of a maximum, which would require $\partial B^{2} / \partial x_{k}=0$ and $\partial^{2} B^{2} / \partial x_{k}^{2}<0$ for each $k$. This proves that high-fieldseeking states cannot be magnetically trapped, unless using RF of microwave dressing (Hofferberth et al., 2006). Good candidates for magnetic trapping in the case of the alkalis are hence the states $F=2, m_{F}=+2,+1$ and $F=1, m_{F}=-1$. In principle, the $F=2, m_{F}=0$ state is also a low-field-seeker due to second-order effects in the magnetic field.
+
+Let us consider the simplest case of a linear quadrupole trap. This was the first trap used to reach the BEC regime in alkalis. This trap is characterized by a magnetic field which varies linearly in all directions and can be generated by two coils in an 'anti-Helmholtz' configuration. The magnetic field is given by the simple law
+
+$$
+\boldsymbol{B}=B^{\prime}(x, y,-2 z),
+$$
+
+satisfying the conditions $\boldsymbol{\nabla} \cdot \boldsymbol{B}=0$ and curl $\boldsymbol{B}=0$. The intensity of the magnetic field has a minimum at the origin, so that atoms occupying low-field-seeking states will be driven towards the centre, while atoms occupying high-field-seeking states will be driven out of the trap.
+
+Since magnetic traps only confine low-field-seeking states, atoms will be lost if they make a transition into a high-field-seeking state. This happens if the value of the magnetic field is so small that atoms, due to their motion, are no longer able to follow adiabatically the direction of the magnetic field. These spin transitions are called 'Majorana' transitions (Majorana, 1932). In a quadrupole trap atoms spend most of the time near the centre of the trap, where the magnetic field vanishes, and have dramatic consequences at low temperatures, where the size of the gas is small. The final result is that quadrupole traps are not efficient at hosting a BEC gas unless additional precautions are taken. The first experimental realization of a BEC, carried
+out in Boulder, was actually achieved by superimposing a rapidly rotating, uniform magnetic field onto the quadrupole trap (Anderson et al., 1995). The corresponding trap is known as the TOP trap. The magnetic field in the TOP trap takes the form
+
+$$
+\boldsymbol{B}=\left(B^{\prime} x+B_{0} \cos \omega t, B^{\prime} y+B_{0} \sin \omega t,-2 B^{\prime} z\right)
+$$
+
+where $B^{\prime}$ is the radial gradient of the quadrupole trap, $B_{0}$ is the modulus of the rotating bias field, and $\omega$ is its angular velocity. The angular velocity should be much larger than the typical frequencies of the atomic motion so that one is permitted to take the time average for the modulus of $B$, but at the same time it should be smaller than the Larmor frequency so that the projection of the atomic magnetic moment on the instantaneous direction of $\boldsymbol{B}$ is constant. Typical values of $\omega$ are a few kHz . By expanding the modulus of (9.53) at short distances and taking the corresponding time average $\bar{B}$, one finds the result
+
+$$
+\bar{B} \simeq B_{0}+\frac{\left(B^{\prime}\right)^{2}}{4 B_{0}}\left(x^{2}+y^{2}+8 z^{2}\right)
+$$
+
+which explicitly shows that the magnetic field no longer vanishes in the centre of the trap and that the resulting potential felt by atoms, given by $g_{F} \mu_{B} m_{F} B$ (see eqn (9.44)), is harmonic.
+
+An alternative procedure to avoid Majorana spin-flip transitions was used in the first experiment on sodium, carried out at MIT (Davis et al., 1995). In this case a tightly focused blue-detuned laser beam was added to repel the atoms from the centre of the quadrupole trap. The mechanism of interaction of atoms with the laser field will be discussed in the next section.
+
+It is now possible to build different types of magnetic traps, which generate harmonic potentials with the help of a static bias field suppressing the Majorana transitions, and consequently overcome the difficulties of the quadrupole trap. With such traps it is possible to produce effective potentials of different symmetries, including cigar shape, triaxial, and even almost spherical traps. One of the most famous traps of this type is the so-called Ioffe-Pritchard trap. This trap consists of three sets of coils. A first set is provided by two pairs of linear bars parallel to the $z$-axis and placed at equal distance from it. The resulting magnetic field near the axis does not depend on $z$ and can be described as
+
+$$
+B_{x}=B^{\prime} x, \quad B_{y}=-B^{\prime} y,
+$$
+
+provided that the bars cross the $x$ - and $y$-axes and the currents in adjacent bars flow in opposite directions. This field ensures the radial confinement of atoms. To reach the confinement in the $z$-direction an auxiliary set of so-called pinch coils has to be added. These coils are assumed to be coaxial and are placed at the same distance from the origin. They have the same radius and carry the same current. The magnetic field generated by these coils near the origin is given by $B_{z}=B_{0}+\left(B^{\prime \prime} / 2\right)\left(z^{2}-r^{2} / 2\right)$ and $B_{r}=-(z r / 2) B^{\prime \prime}$, where $z$ and $r$ are the cylindrical coordinates. The third pair of coils, the bias coils, have a larger radius compared to the pinch coils and create
+a practically uniform field that permits the changing of the constant component $B_{0}$ without disturbing the quadratic terms. By assuming that the bias field $B_{0}$ is positive and sufficiently large, one can calculate $B=|\mathbf{B}|$ up to quadratic terms in $z$ and $r$. The result is
+
+$$
+B=B_{0}+\frac{1}{2} B^{\prime \prime} z^{2}+\frac{1}{2}\left(\frac{B^{\prime 2}}{B_{0}}-\frac{B^{\prime \prime}}{2}\right) r^{2}
+$$
+
+The shape of the trap can then be conveniently controlled by changing the value of the bias field $B_{0}$.
+
+All the magnetic traps mentioned here are commonly realized in the labs using coils tens of centimetres in size, placed outside the vacuum system. With the goal of miniaturization and towards the realization of transportable, atom-based devices, in the early 2000s (Hänsel et al., 2001) the first BEC on a chip was experimentally realized. The first microtraps produced a very strong harmonic confinement in the kHz range, with the possibility of approaching the quasi-one-dimensional regime.
+
+### 9.5 Interaction with the radiation field and optical traps
+
+The interaction of atoms with the laser field plays a crucial role in the manipulation of Bose-Einstein condensates and provides a rich variety of new possibilities for the confinement of atomic gases, enriching the performances already available with magnetic trapping (for a general review see, for example, Grimm et al. (2000)). This interaction can be treated with high accuracy in the dipole approximation, since the wavelength of the laser radiation is much larger than the typical atomic size. In the dipole approximation the interaction can be written as
+
+$$
+V(\mathbf{r}, t)=-\mathbf{d} \cdot \mathbf{E}(\mathbf{r}, t)
+$$
+
+where $\mathbf{d}$ is the electric dipole operator for a single atom and
+
+$$
+\mathbf{E}(\mathbf{r}, t)=\mathbf{E}(\mathbf{r}) e^{-i \omega t}+\text { c.c. }
+$$
+
+is a time-dependent electric field oscillating with frequency $\omega$. The interaction (9.57) induces a dipole polarization in the electronic structure of the atom, which oscillates with the same frequency of the radiation field as
+
+$$
+\langle\mathbf{d}\rangle=\alpha(\omega)\left(\mathbf{E}(\mathbf{r}) e^{-i \omega t}+\text { c.c. }\right),
+$$
+
+where
+
+$$
+\left.\alpha(\omega)=\hbar^{-1} \sum_{n}|\langle n| \mathbf{d} \cdot \hat{\epsilon}| 0\right\rangle\left.\right|^{2} \frac{2 \omega_{n 0}}{\omega_{n 0}^{2}-(\omega+i \eta)^{2}}
+$$
+
+is the dipole dynamic polarizability and $\hat{\epsilon}$ is the unit vector in the direction of the electric field. The polarization produces a change in the energy of the system (Stark
+shift), which can be calculated by using second-order perturbation theory. This energy change can be regarded as an effective potential
+
+$$
+U(\mathbf{r})=-\frac{1}{2} \alpha(\omega) \overline{\mathbf{E}^{2}(\mathbf{r}, t)}
+$$
+
+felt by each atom where the bar indicates a time average. The time averaging of the potential is justified by the fact that the time variation of the laser field (9.58) is much faster than the typical frequencies of the atomic motion. In deriving (9.61) we have assumed the applicability of linear response theory and the fact that $\alpha(\omega)$ is a real quantity. This means that $\omega$ should not be too close to the atomic resonances where absorption processes become important. The study of absorption effects requires the explicit inclusion of the imaginary part of $\alpha$.
+
+In contrast to the case of the magnetic interaction energy (9.44), which is linear in $B$ due to the intrinsic magnetic moment of the atom, the electric interaction energy (9.61) is quadratic in $E$ as a result of the dipole atomic polarizability. Let us also recall that one should not confuse the linear response function (9.60), which concerns the electronic degrees of freedom of a single atom, with the response function introduced in Chapter 7, which instead concerns the atomic degrees of freedom of the system.
+
+If the intensity of the radiation field varies with position, then the energy change (9.61) gives rise to a force
+
+$$
+\mathbf{f}=\alpha(\omega) \nabla \frac{\overline{E^{2}(\mathbf{r}, t)}}{2},
+$$
+
+which affects the motion of atoms. The behaviour of the force depends in a crucial way on the spatial distribution of the radiation intensity $\overline{\mathbf{E}^{2}(\mathbf{r}, t)}$ and on the exact value of the laser frequency. To appreciate the latter effect let us suppose that the dipole polarizability (9.60) is dominated by a single resonant frequency $\omega_{R}$. In this case, the value of $\alpha$ depends in a crucial way on the value of the so-called detuning $\delta=\omega-\omega_{R}$, given by the difference between the laser and the resonant frequencies, and near the resonance, where $|\delta| \ll \omega_{R}$, the polarizability behaves like $\alpha(\omega)=|\langle R| \mathbf{d} \cdot \hat{\epsilon}| 0\rangle\left.\right|^{2} / \hbar\left(\omega_{R}-\omega\right)$, where $|R\rangle$ is the resonance state. The detuning should be small in order to emphasize the effect of the dipole force, but should not be too small, otherwise absorption processes become important. The sign of the detuning is of crucial importance. In fact, if $\delta>0$ (blue detuning) the energy change (9.61) is positive and the laser field will force the atoms to move towards regions of low field (repulsive effect). On the other hand, if the detuning is negative (red detuning) atoms will be attracted towards the regions of higher electric field. We have already mentioned in the previous section that the interaction with a radiation field characterized by blue detuning was used in the first experiment at MIT to repel atoms from the centre of the quadrupole trap. In later experiments red detuning was instead employed to provide an optical confinement of Bose-Einstein condensates (optical traps).
+
+Optical traps provide useful alternatives to magnetic trapping (Stamper-Kurn et al., 1998a). They can in general be tighter and leave more freedom in the choice
+of the trapping frequencies along different directions. This has led to the possibility of realizing low-dimensional systems and accessing experimentally new, interesting phenomena
+
+Actually, BEC can be achieved in optical traps without using magnetic trapping (Barrett et al., 2001). Optical traps have many advantages. Trapping is not limited to specific magnetic states and can consequently be employed to investigate the coexistence of multi-spin components (including strong-field-seeking states) with the possible occurrence of new magnetic phases. Another interesting opportunity is given by the possibility of tuning the value of the scattering length by adding a magnetic field. Under special conditions the interaction between atoms can become extremely sensitive to the value of the applied magnetic field due to the occurrence of the Feshbach resonances, as discussed in Section 9.2. These modulations have been successfully implemented with the help of optical traps. The interaction with the laser field allows for many other manipulations of Bose-Einstein condensates. For example, they can be used to build box traps, low-dimensional traps, atom guides, optical lattices, rotating traps, etc. As an illustrative example we show how the dipole force generated by the radiation field can be used to generate an optical lattice. If the radiation field is retro-reflected along the $z$-direction to give rise to a standing wave of the form
+
+$$
+\mathbf{E}(\mathbf{r}, t)=E \cos (q z) e^{-i \omega t}+\text { c.c. },
+$$
+
+then the time-averaged effective field (9.61) takes the form
+
+$$
+U(\mathbf{r})=-\alpha(\omega) E^{2} \cos ^{2}(q z)
+$$
+
+corresponding to a periodic potential along the $z$-direction with wavelength $2 \lambda$, where $\lambda=2 \pi / q$ is the wavelength of the laser field. This periodic potential, superimposed onto a magnetic trap, can produce an array of condensates, provided that its intensity is sufficiently high. It is now possible to produce one-dimensional as well as two- and three-dimensional optical lattices. This permits investigation into new configurations of high physical interest.
+
+Other interesting applications of the interaction with the laser field can be achieved using a combination of two slightly detuned laser fields. In this case, one produces a time-dependent potential whose frequency is fixed by the detuning between the two lasers. The resulting time-dependent potential can be used to generate dynamic excitations in the gas, and hence to study the dynamic response of the system (see Section 12.9).
+
+Part II

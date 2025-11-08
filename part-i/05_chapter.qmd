@@ -1,0 +1,667 @@
+---
+bibliography: 05_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 5
+
+## Nonuniform Bose Gases at Zero Temperature
+
+In this chapter we develop the theory of nonuniform dilute Bose gases. The problem is important for at least two reasons. On one hand, Bose-Einstein condensation in atomic gases was experimentally achieved in traps, where gases are naturally nonuniform. On the other hand, nonuniformity gives rise to a new series of phenomena where the quantum nature of the system appears in a peculiar way. The theory can be developed for both stationary and nonstationary situations and hence permits the investigation of a wide class of physical problems. The formalism developed in this chapter will be extensively employed in the second part of this volume to discuss various situations of experimental interest.
+
+### 5.1 The Gross-Pitaevskii equation
+
+In order to study interacting nonuniform gases one must generalize the Bogoliubov theory introduced in the previous chapter. To this purpose we will use the Bogoliubov prescription for the field operator in its general form (2.20). This implies that, to the lowest-order approximation and at very low temperature, one can simply replace the operator $\hat{\Psi}(\mathbf{r}, t)$ with a classical field $\Psi(\mathbf{r}, t)$, also called the order parameter or the wave function of the condensate. This procedure has indeed a deep physical meaning. In fact the replacement is analogous to the transition from quantum electrodynamics to the classical description of electromagnetism. We know that this is justified if one has a large number of photons in the same quantum state. In this case the noncommutativity of the field operators is not important and one can describe the electromagnetic field employing classical functions, i.e. the electric and the magnetic fields, which obey the Maxwell equations. In our case the presence of a large number of atoms in a single state (Bose-Einstein condensate) permits the introduction of the classical function $\Psi(\mathbf{r}, t)$. However, we have not yet established the equation governing this field. For this purpose we remember that the field operator $\hat{\Psi}(\mathbf{r}, t)$, in the Heisenberg representation, fulfils the exact equation
+
+$$
+\begin{aligned}
+i \hbar \frac{\partial}{\partial t} \hat{\Psi}(\mathbf{r}, t)= & {[\hat{\Psi}(\mathbf{r}, t), \hat{H}]=\left[-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r}, t)\right.} \\
+& \left.+\int \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}, t\right) V\left(\mathbf{r}^{\prime}-\mathbf{r}\right) \hat{\Psi}\left(\mathbf{r}^{\prime}, t\right) d \mathbf{r}^{\prime}\right] \hat{\Psi}(\mathbf{r}, t)
+\end{aligned}
+$$
+
+which can be obtained using expression (4.3) for the Hamiltonian $\hat{H}$ and the commutation relations (2.2) for the field operator.
+
+We can now follow the same considerations used in Chapter 4. It would be wrong to replace $\hat{\Psi}(\mathbf{r}, t)$ with $\Psi(\mathbf{r}, t)$ for a realistic potential. The replacement is, however, accurate if one uses an effective soft potential $V_{e f f}$ where Born approximation is applicable. The potential $V_{e f f}$ should reproduce the same low-energy scattering properties given by the bare potential $V$. By assuming that the function $\Psi(\mathbf{r}, t)$ varies slowly on distances of the order of the range of the interatomic force, one can substitute $\mathbf{r}^{\prime}$ with $\mathbf{r}$ in the arguments of $\Psi$ to finally obtain the equation
+
+$$
+i \hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t)=\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r}, t)+g|\Psi(\mathbf{r}, t)|^{2}\right) \Psi(\mathbf{r}, t)
+$$
+
+for the order parameter with $g=\int V_{e f f}(\mathbf{r}) d \mathbf{r}$. By expressing this integral in terms of the $s$-wave scattering length $a$, one again recovers the relation (4.11)
+
+$$
+g=\frac{4 \pi \hbar^{2} a}{m}
+$$
+
+As explained in Chapter 4, the validity of equations (5.2) and (5.3) is not restricted to soft potentials, but holds in general for arbitrary forces, the $s$-wave scattering amplitude $a$ providing the relevant interaction parameter. Equation (5.2) was derived independently by Gross (1961) and Pitaevskii (1961) and is the main theoretical tool for investigating nonuniform dilute Bose gases at low temperature. It has the typical form of a mean field equation where the order parameter must be calculated in a self-consistent way.
+
+We have already anticipated that equation (5.2) for the order parameter $\Psi$ plays a role analogous to the Maxwell equations in classical electrodynamics. One can say that the condensate wave function represents the classical limit of the de Broglie wave, where the corpuscular aspect of matter is no longer important. Still, unlike the Maxwell equations, eqn (5.2) contains the quantum constant $\hbar$ explicitly. The reason for this difference is due to the different relation between energy ( $\epsilon$ ) and momentum ( $p$ ) in the case of photons and atoms, which implies a different relation between the frequency $\omega=\epsilon / \hbar$ and the wave vector $k=p / \hbar$ of the corresponding waves. For photons, the relation $\epsilon=c p$ provides the classical dispersion relation $\omega=c k$. For atoms, the relation $\epsilon=p^{2} / 2 m$ instead yields the dispersion law $\omega=\hbar k^{2} / 2 m$, containing explicitly $\hbar$. This implies, in particular, that the coherence phenomena, like interference, depend on the value of the Planck constant (see Chapter 15). Another important peculiarity of the Gross-Pitaevskii eqn (5.2) is its nonlinearity. This arises from the interaction among particles and introduces an important analogy between Bose-Einstein condensation in atomic gases and nonlinear optics. Coherence and interaction effects are important features which can be investigated starting from the Gross-Pitaevskii equation and which make the physics of Bose-Einstein condensation a rich field of experimental and theoretical research.
+
+Let us briefly discuss the conditions of applicability of eqn (5.2). First, the total number of atoms should be large enough because only in this case are we authorized
+to use the concept of Bose-Einstein condensation. Second, in order to replace the field operator with the classical field we must assume that the condition (4.3) of weak interactions is satisfied and that the temperature of the sample is low enough. This permits us to ignore both the quantum and the thermal depletion of the condensate and implies that the order parameter is normalized to the total number of atoms: $\int|\Psi|^{2} d \mathbf{r}=N$. The same conditions were also required to derive the Bogoliubov theory of weakly interacting Bose gases to lowest order (see Section 4.1) and imply that the density of the condensate coincides with the density of the gas:
+
+$$
+n(\mathbf{r})=|\Psi(\mathbf{r})|^{2}
+$$
+
+A further condition is that we are only allowed to use the Gross-Pitaevskii eqn (5.2) to investigate phenomena taking place over distances much larger than the scattering length. In fact, for microscopic distances the approximations needed to derive (5.2) are no longer valid.
+
+It is not difficult to build the many-body wave function corresponding to a given solution $\Psi_{a}$ of the Gross-Pitaevskii equation. In fact, as a consequence of the diluteness of the gas, one can ignore, to first approximation, correlations among particles, and write the many-body wave function of the system in the factorized form (Hartree-Fock approximation)
+
+$$
+\Phi_{a}\left(\mathbf{r}_{1}, \mathbf{r}_{2}, \ldots \mathbf{r}_{N}\right)=\left(\frac{1}{\sqrt{N}} \Psi_{a}\left(\mathbf{r}_{1}\right)\right)\left(\frac{1}{\sqrt{N}} \Psi_{a}\left(\mathbf{r}_{2}\right)\right) \ldots\left(\frac{1}{\sqrt{N}} \Psi_{a}\left(\mathbf{r}_{N}\right)\right)
+$$
+
+where $\Psi_{a}$ is the order parameter obtained by solving the Gross-Pitaevskii equation.
+Since the Gross-Pitaevskii equation is not linear, two solutions, $\Psi_{a}$ and $\Psi_{b}$, corresponding to different values $\mu_{a}$ and $\mu_{b}$ of the chemical potential, are not necessarily orthogonal, i.e. the quantity $N^{-1} \int d \mathbf{r} \Psi_{a}^{*} \Psi_{b}$ can be different from zero. At first sight this seems to contradict the orthogonality condition predicted by quantum mechanics. However, one should not confuse the order parameter with the many-body wave function. The nonlinearity of the GP equation for the order parameter follows directly from the nonlinearity of eqn (5.1) for the field operator. Actually, equation (5.5) permits us to easily understand why the nonlinearity of the GP equation is compatible with the orthogonality of the corresponding many-body wave functions. In fact, even if two solutions of the GP equation are not orthogonal, the corresponding many-body wave functions (5.5) become orthogonal in the thermodynamic limit, their scalar product being given by the expression $\left(\Phi_{a}, \Phi_{b}\right)=\left(N^{-1} \int d \mathbf{r} \Psi_{a}^{*} \Psi_{b}\right)^{N}$. This quantity tends to zero when $N \rightarrow \infty$, since the integral $N^{-1} \int d \mathbf{r} \Psi_{a}^{*} \Psi_{b}$ is always smaller than unity, except when $\Psi_{a} \equiv \Psi_{b}$. This result also confirms that the consistency of the mean field picture, expressed by the Gross-Pitaevskii equation, is only guaranteed for large values of $N$.
+
+An alternative way to derive the time-dependent eqn (5.2) is obtained by imposing the stationarity condition
+
+$$
+\delta\left[-i \hbar \int \Psi^{*} \frac{\partial}{\partial t} \Psi d \mathbf{r} d t+\int E d t\right]=0
+$$
+
+to the action, yielding the equation
+
+$$
+i \hbar \frac{\partial \Psi(\mathbf{r}, t)}{\partial t}=\frac{\delta E}{\delta \Psi^{*}(\mathbf{r}, t)}
+$$
+
+for the order parameter, where
+
+$$
+E=\int\left(\frac{\hbar^{2}}{2 m}|\nabla \Psi|^{2}+V_{e x t}(\mathbf{r})|\Psi|^{2}+\frac{g}{2}|\Psi|^{4}\right) d \mathbf{r}
+$$
+
+is the energy functional of the system.
+Let us discuss the conservation laws associated with eqn (5.2). First of all, this equation guarantees the conservation of the number of atoms $N=\int|\Psi|^{2} d \mathbf{r}$. Let us multiply (5.2) by $\Psi^{*}$ and subtract the complex conjugate of the resulting expression. One then easily obtains the continuity equation
+
+$$
+\frac{\partial n}{\partial t}+\operatorname{div} \mathbf{j}=0
+$$
+
+where we have used eqn (5.4) for the density of the gas, and introduced the current density
+
+$$
+\left.\mathbf{j}(\mathbf{r}, t)=-\frac{i \hbar}{2 m}\left(\Psi^{*} \nabla \Psi-\Psi \nabla \Psi^{*}\right)\right)=n \frac{\hbar}{m} \nabla S
+$$
+
+Here $S$ is the phase of the order parameter, defined by
+
+$$
+\Psi(\mathbf{r}, t)=\sqrt{n(\mathbf{r}, t)} e^{i S(\mathbf{r}, t)}
+$$
+
+From eqn (5.9) it immediately follows that $d N / d t=0$. Equation (5.10) shows that the vector
+
+$$
+\mathbf{v}_{s}(\mathbf{r}, t)=\frac{\hbar}{m} \nabla S(\mathbf{r}, t)
+$$
+
+is the velocity of the condensate flow which turns out to be irrotational ( $\operatorname{curl} \mathbf{v}_{s}=0$ ), a typical characteristic of superfluids, as we will discuss in Chapter 6.
+
+From eqn (5.2) it also follows that the energy (5.8) of the system is conserved, i.e. $d E / d t=0$. This can easily be checked by direct differentiation of (5.8) and use of the Gross-Pitaevskii eqn (5.2). Of course this result holds only if the external potential does not depend on time.
+
+Finally, the equation for the momentum density of the gas can be written in the form
+
+$$
+m \frac{\partial j_{i}}{\partial t}+\frac{\partial \Pi_{i k}}{\partial x_{k}}=-n \frac{\partial V_{e x t}}{\partial x_{i}}
+$$
+
+where
+
+$$
+\Pi_{i k}=\frac{\hbar^{2}}{4 m^{2}}\left[\frac{\partial \Psi}{\partial x_{i}} \frac{\partial \Psi^{*}}{\partial x_{k}}-\Psi \frac{\partial^{2} \Psi^{*}}{\partial x_{i} \partial x_{k}}+\text { c.c. }\right]+\frac{g n^{2}}{2} \delta_{i k}
+$$
+
+is the momentum flux tensor. Equation (5.13) explicitly shows that, in the absence of external fields, the total momentum $\mathbf{p}=m \int \mathbf{j} d \mathbf{r}$ is also conserved.
+
+It is also useful to derive an explicit equation for the phase $S$ of the order parameter. Inserting (5.11) into (5.2) one finds the equation
+
+$$
+\hbar \frac{\partial}{\partial t} S+\left(\frac{1}{2} m \mathbf{v}_{s}^{2}+V_{e x t}+g n-\frac{\hbar^{2}}{2 m \sqrt{n}} \nabla^{2} \sqrt{n}\right)=0
+$$
+
+It is worth pointing out that the equation of continuity (5.9) and the equation for the phase (5.15) provide a closed set of coupled equations, exactly equivalent to the original Gross-Pitaevskii equation. The Planck constant $\hbar$ enters the right-hand side of (5.15) through the term containing the gradient of the density. This is called the 'quantum pressure' term and reveals that the importance of quantum effects is emphasized in nonuniform gases.
+
+The Gross-Pitaevskii eqn (5.2) takes a simple form in the case of stationary solutions where the condensate wave function evolves in time according to the law (see eqn (2.22))
+
+$$
+\Psi(\mathbf{r}, t)=\Psi_{0}(\mathbf{r}) \exp \left(-\frac{i \mu t}{\hbar}\right)
+$$
+
+The time dependence is fixed by the chemical potential
+
+$$
+\mu=\frac{\partial E}{\partial N}
+$$
+
+while the Gross-Pitaevskii equation reduces to
+
+$$
+\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r})+g\left|\Psi_{0}(\mathbf{r})\right|^{2}-\mu\right) \Psi_{0}(\mathbf{r})=0
+$$
+
+where we have assumed that the external potential does not depend on time. The value of the chemical potential $\mu$ is fixed by the normalization condition $\int\left|\Psi_{0}(\mathbf{r})\right|^{2} d \mathbf{r}=N$. A mathematically rigorous proof that eqn (5.18) describes the ground state of a dilute Bose gas of particles interacting with repulsive forces has been given by Lieb et al. (2000). A rigorous derivation of the time-dependent GP eqn (5.2) has been given by Erdős et al. (2010).
+
+Equation (5.18) can be also obtained by imposing the stationarity condition to the energy (5.8) with respect to variations of $\Psi_{0}^{*}$, with the constraint that the number $N$ of atoms is fixed. This corresponds to using the grand canonical energy
+
+$$
+E^{\prime}=E-\mu \int\left|\Psi_{0}(\mathbf{r})\right|^{2} d \mathbf{r}
+$$
+
+instead of $E$ in the variational calculation. In this case the natural thermodynamic variable is the chemical potential rather than the number of particles, which can be determined using the relation $N=-\left(\partial E^{\prime} / \partial \mu\right)=\int\left|\Psi_{0}(\mathbf{r})\right|^{2} d \mathbf{r}$.
+
+Equation (5.18) admits different solutions. The solution with the lowest energy defines the order parameter of the ground state and in general turns out to be a real
+function. The excited solutions are instead usually given by complex functions, the vortex state being the most famous example. The Gross-Pitaevskii eqn (5.18) will be systematically employed in the second part of this volume to calculate the wave function of the condensate of interacting Bose gases confined in traps. An equation of similar form has also been considered in connection with the theory of superfluidity near the $\lambda$ point (Ginzburg and Pitaevskii, 1958) where, however, the coefficients of the equation have a different meaning.
+
+For a uniform gas, in the absence of the external potential, eqn (5.18) simply gives $\mu=g\left|\Psi_{0}\right|^{2}=g n$ in agreement with (4.16). In the same limit eqn (5.8) coincides with the Bogoliubov expression (4.10) for ground state energy. We then conclude that the theory presented in this section, when applied to the ground state, corresponds to the lowest-order approximation of Bogoliubov theory developed in Chapter 4 in the case of uniform gases.
+
+### 5.2 Thomas-Fermi limit
+
+If the density of the gas changes slowly in space, then the quantum pressure term proportional to $\hbar^{2}$ in eqn (5.15) can be neglected and the equations of motion simplify further. Let us indicate with $D$ the typical distance characterizing the density variations taking place in the system. This can be the size of the condensate if we are interested in the ground state, or the wavelength of the density oscillations if we consider time-dependent configurations. The quantum pressure term scales as $\nabla^{2} \sqrt{n} / \sqrt{n} \sim D^{-2}$ and, according to eqn (5.15), becomes negligible if $D$ is much larger than the healing length $\xi=\hbar / \sqrt{2 m g n}$ introduced in Chapter 4 (see eqn (4.39)) to discuss the transition between the phonon and single-particle regimes in the Bogoliubov excitation spectrum. It is interesting to compare the healing length with the average distance $d=n^{-1 / 3}$ between particles. The ratio
+
+$$
+\frac{\xi}{d}=\frac{1}{\sqrt{8 \pi}} \frac{1}{\left(n a^{3}\right)^{1 / 6}}
+$$
+
+increases by decreasing the value of the gas parameter. However, its dependence on the quantity $n a^{3}$ is very weak.
+
+If we neglect the quantum pressure term in eqn (5.15) (Thomas-Fermi approximation) we find the following equation for the gradient of the phase:
+
+$$
+m \frac{\partial}{\partial t} \mathbf{v}_{s}+\nabla\left(\frac{1}{2} m \mathbf{v}_{s}^{2}+V_{e x t}+g n\right)=0
+$$
+
+Notice that in eqn (5.21) the Planck constant has disappeared. Actually this equation coincides with the classical Euler's equation for potential flow of a non-viscous gas with pressure $P=g n^{2} / 2$. The sound velocity of such a gas is $c=\sqrt{g n / m}$, in agreement with the Bogoliubov result (4.15). On the other hand, the equation of continuity (5.9) can be rewritten in terms of the superfluid velocity $\mathbf{v}_{s}$ as
+
+$$
+\frac{\partial n}{\partial t}+\operatorname{div}\left(v_{s} n\right)=0
+$$
+
+Equations (5.21) and (5.22) have the typical form of the hydrodynamic equations of superfluids (see Chapter 6) and will be used extensively in this volume.
+
+In the Thomas-Fermi limit the ground state configuration takes a particularly simple form. In fact, using eqn (5.21) with $\boldsymbol{v}_{s}=0$ or, equivalently, neglecting the kinetic energy term in (5.18), one obtains the result
+
+$$
+g n(\boldsymbol{r})+V_{e x t}(\boldsymbol{r})=\mu
+$$
+
+where $\mu$ is the ground state chemical potential. Equation (5.23) expresses the condition of local equilibrium for a system whose chemical potential, in the absence of the external field, would be given by the Bogoliubov relation $\mu=g n$.
+
+### 5.3 Vortex line in the weakly interacting Bose gas
+
+As already anticipated, the stationary solutions of the Gross-Pitaevskii equation are characterized by an order parameter varying in time through a global phase fixed by the chemical potential (see eqn (5.16)), and the equation for the order parameter takes the form (5.18). The vortical solution of the GP equation, which will be discussed in the present section, exhibits nontrivial features due to the occurrence of a core region where the density goes to zero. The size of this region turns out to be of the order of the healing length so that the vortex solution cannot be described using the hydrodynamic equations developed in the previous section, but should be found including the quantum pressure term explicitly. Vortices are not, in general, stable configurations and only in a frame rotating at high angular velocity do they correspond to local or global minima of the energy functional (5.8). Quantized vortex lines were predicted by Onsager (1949) and Feynman (1955). The theory presented in this section was developed by Gross (1961) and Pitaevskii (1961).
+
+The study of vortices provides an important insight into the problem of rotations, a subject of great relevance in the physics of superfluids. In fact, it is well known that a superfluid cannot rotate as a normal fluid. In usual systems the velocity field corresponding to a rotation is given by the rigid-body form: $\boldsymbol{v}=\boldsymbol{\Omega} \times \boldsymbol{r}$ and is characterized by a diffused vorticity: curl $\boldsymbol{v}=2 \boldsymbol{\Omega} \neq 0$. This velocity field contradicts the irrotationality condition (5.12) of superfluids, which are consequently expected to rotate in a different way.
+
+Let us take a gas confined in a macroscopical cylindrical vessel of radius $R$ and length $L$ and let us look for a solution of the Gross-Pitaevskii equation corresponding to a rotation around the axis of the cylinder. Such a solution can be found in the form (see eqn (5.11))
+
+$$
+\Psi_{0}(\boldsymbol{r})=e^{i s \varphi}\left|\Psi_{0}(r)\right|
+$$
+
+where we have introduced the cylindrical coordinates $r, \varphi$, and $z$ and $\left|\Psi_{0}\right|=\sqrt{n}$. Due to the symmetry of the problem the modulus of the order parameter depends only on the radial variable $r$. The parameter $s$ is an integer in order to ensure that the wave function (5.24) is single valued. This wave function is an eigenstate of the angular momentum with $\ell_{z}=s \hbar$ so that the vortex carries a total angular momentum equal
+to $L_{z}=N s \hbar$. The wave function (5.24) represents a gas rotating around the $z$-axis with tangential velocity (see eqn (5.12))
+
+$$
+v_{s}=\frac{\hbar}{m} \frac{s}{r} .
+$$
+
+This law is completely different from the rigid rotational field $\mathbf{v}=\boldsymbol{\Omega} \times \mathbf{r}$ which is also tangential, but whose modulus increases with $r$ (see Figure 5.1). The circulation of the velocity field over a closed contour around the $z$-axis is given by
+
+$$
+\oint \mathbf{v}_{s} \cdot d \mathbf{l}=2 \pi s \frac{\hbar}{m}
+$$
+
+and turns out to be quantized in units of $h / m$, independent of the radius of the contour. This is the consequence of the fact that the vorticity of the velocity field (5.25) is concentrated on the $z$-axis according to the law
+
+$$
+\operatorname{curl}_{s}=2 \pi s \frac{\hbar}{m} \delta^{(2)}\left(\mathbf{r}_{\perp}\right) \hat{\mathbf{z}}
+$$
+
+where $\mathbf{r}_{\perp}$ is a two-dimensional vector in the $x, y$ plane, and $\hat{\mathbf{z}}$ is the unit vector in the $z$-th direction. Results (5.24) and (5.27) show that the irrotationality criterion, associated with the occurrence of Bose-Einstein condensation, is satisfied everywhere except on the line of the vortex.
+
+Substituting (5.24) into eqn (5.18) we obtain the following equation for $\left|\Psi_{0}\right|$ :
+
+$$
+-\frac{\hbar^{2}}{2 m} \frac{1}{r} \frac{d}{d r}\left(r \frac{d\left|\Psi_{0}\right|}{d r}\right)+\frac{\hbar^{2} s^{2}}{2 m r^{2}}\left|\Psi_{0}\right|+g\left|\Psi_{0}\right|^{3}-\mu\left|\Psi_{0}\right|=0 .
+$$
+
+![Figure 5.1 Tangential velocity field for irrotational ( $v_{i r r}$ ) and rigid rotational ( $v_{r i g}$ ) flow. The irrotational velocity field diverges like $1 / r$ as $r \rightarrow 0$. Here $r$ and $v$ are measured in arbitrary units (a.u.).](figures/05_chapter_figure_01.jpg){#fig-05-01 fig-cap-location="margin"}
+
+At large distances from the vortex line the density of the gas must approach its unperturbed uniform value $n$ and hence $\left|\Psi_{0}\right| \rightarrow \sqrt{n}$. This suggests the introduction of the dimensionless function
+
+$$
+\left|\Psi_{0}\right|=\sqrt{n} f(\eta),
+$$
+
+where $\eta=r / \xi$ and $\xi=\hbar / \sqrt{2 m g n}$ is the healing length. The real function $f(\eta)$ satisfies the equation
+
+$$
+\frac{1}{\eta} \frac{d}{d \eta}\left(\eta \frac{d f}{d \eta}\right)+\left(1-\frac{s^{2}}{\eta^{2}}\right) f-f^{3}=0,
+$$
+
+with the constraint $f(\infty)=1$. For $\eta \rightarrow 0$ the physical solution of (5.30) tends to zero as $f \sim \eta^{|s|}$, so the density $n(r)=\left|\Psi_{0}(r)\right|^{2}$ of the liquid tends to zero on the axis of the vortex. From the dimensionless nature of eqn (5.30) one sees that the core of the vortex line, i.e. the region near the axis where the density is perturbed in a significant way, is of the order of the healing length $\xi$. In Figure 5.2 the function $f(\eta)$ is shown for the values $s=1$ and $s=2$.
+
+The energy of the vortex is calculated by evaluating the integral (5.8) with the wave function (5.24) and subtracting from this expression the ground state energy of the uniform gas occupying the volume $V=L \pi R^{2}$ of the cylinder. This subtraction, however, should be made at fixed $N$ and should hence take into account the changes of the density of the gas at large distances, due to the presence of the vortical line. We can avoid this problem by carrying out the calculation at fixed chemical potential $\mu$ and using the grand canonical energy (5.19). In other words the energy of the vortex line is calculated as $E_{v}=E^{\prime}-E_{g}^{\prime}$, where $E_{g}^{\prime}=V g n^{2} / 2-\mu V n$. Now we can safely
+
+![Figure 5.2 Vortical solutions ( $s=1$, solid line; $s=2$, dashed line) of the Gross-Pitaevskii equation as a function of the radial coordinate $r / \xi$. The density of the gas is given by $n(\mathbf{r})= n f^{2}$, where $n$ is the density of the uniform gas.](figures/05_chapter_figure_02.jpg){#fig-05-02 fig-cap-location="margin"}
+
+introduce the chemical potential $\mu=g n$ into $E_{v}$, because corrections to $\mu$, due to the presence of the vortical line, are negligible. In terms of the dimensionless function $f$ we have
+
+$$
+E_{v}=\frac{L \pi \hbar^{2} n}{m} \int_{0}^{R / \xi}\left[\left(\frac{d f}{d \eta}\right)^{2}+\frac{s^{2}}{\eta^{2}} f^{2}+\frac{1}{2}\left(f^{2}-1\right)^{2}\right] \eta d \eta
+$$
+
+Integration of (5.31) with proper accuracy yields the result (Pitaevskii, 1961)
+
+$$
+E_{v}=L \pi n \frac{\hbar^{2}}{m} \ln \left(\frac{1.46 R}{\xi}\right)
+$$
+
+for the excitation energy of the $s=1$ vortex, holding for $R \gg \xi$. The main contribution to $E_{v}$ comes from the kinetic energy which provides the leading term arising from the large $r$ behaviour of the velocity field (5.25). The energy $E_{v}$ is macroscopically large since it increases with the size the sample as $L \ln R$. The relative change $E_{v} / E_{g}$ with respect to the ground state energy is, however, vanishingly small in the thermodynamic limit. This is consistent with the fact that the chemical potential of the gas has not changed in the same limit.
+
+Result (5.32) has been derived in the laboratory frame. In a frame rotating with angular velocity $\Omega$ one should consider the Hamiltonian
+
+$$
+H=H_{0}-\Omega L_{z}
+$$
+
+where $H_{0}$ ad $L_{z}$ are, respectively, the Hamiltonian and the angular momentum in the laboratory frame. It is then easy to see that in the rotating frame the vortex solution, which carries angular momentum $L_{z}=N \hbar$, becomes energetically favourable with respect to the ground state solution of $H_{0}$ if $\Omega$ is sufficiently high. This happens for angular velocities larger than the critical value
+
+$$
+\Omega_{c}=\frac{E_{v}}{N \hbar}=\frac{\hbar}{m R^{2}} \ln \left(\frac{1.46 R}{\xi}\right)
+$$
+
+### 5.4 Vortex rings
+
+In addition to the vortex configuration discussed in the preceding section one can also study solutions corresponding to vortex lines of more complicated form. In this section we consider the so-called vortex rings, i.e. closed vortex lines of circular form with radius $R_{0}$ (see Figure 5.3). These solutions are associated with a localized perturbation of the density profile moving with respect to the fluid at constant velocity. They consequently correspond to stationary solutions of the Gross-Pitaevskii equation in the frame moving with the velocity of the ring.
+
+For large rings, such that $R_{0} \gg \xi$, the energy of the vortex can be easily calculated starting from the results discussed in the preceding section. In fact, in this case it is possible to introduce a cut-off distance $R_{c}$ which separates the region near the vortex line ( $r_{\perp} \ll R_{c}$ ) from the region far from the line ( $r_{\perp} \gg R_{c}$ ). Here $r_{\perp}$ is the distance
+
+![Figure 5.3 For large vortex rings the phase $S$ exhibits a discontinuity on the surface enclosed by the ring.](figures/05_chapter_figure_03.jpg){#fig-05-03 fig-cap-location="margin"}
+
+from the vortex line and $R_{c}$ should satisfy the condition $\xi \ll R_{c} \ll R_{0}$. In the first region one can consider the vortex as a straight line and its energy can be calculated directly by employing eqn (5.32). In the second region the gas can be treated as an incompressible fluid whose excitation energy arises from the kinetic energy term. The sum of the two contributions does not depend on $R_{c}$ and one obtains the simple result (Amit and Gross, 1966; Roberts and Grant, 1971)
+
+$$
+\epsilon\left(R_{0}\right)=2 \pi^{2} R_{0} \frac{\hbar^{2}}{m} n \ln \left(\frac{1.59 R}{\xi}\right) .
+$$
+
+A peculiar feature of the vortex ring is that the corresponding velocity flow generates a net momentum $\mathbf{p}=m \int d \mathbf{r} n \mathbf{v}_{s}$. This can easily be calculated for large rings. In fact, if $\xi \ll R_{0}$ one can neglect the density inhomogeneity produced by the vortex line and write $\mathbf{p}=m n \int d \mathbf{r} \nabla S$. This integral can be transformed into the surface integral $m n \int d \mathbf{s} S$, where the surface should include a cut characterized by the $2 \pi$ discontinuity of the phase $S$. The integral finally yields the result
+
+$$
+\mathbf{p}=2 \pi^{2} \hbar n R_{0}^{2} \mathbf{n},
+$$
+
+where $\mathbf{n}$ is the unit vector perpendicular to the ring. One should, however, recall that the velocity $\mathbf{v}_{s}$ decreases at large distances like $1 / r^{3}$ so that the contribution from the remote surface containing the ring cannot be ignored without further considerations. We can always consider a nonstationary configuration corresponding to the creation of the ring at some initial time. Then for large, but finite times, the velocity $v_{s}$ is equal to zero at infinity and the integral over the remote surface vanishes (see also Pitaevskii, 2014).
+
+In contrast to the straight vortex line, the vortex ring is not at rest, but moves with velocity
+
+$$
+v=\frac{d \epsilon}{d p}=\frac{d \epsilon / d R_{0}}{d p / d R_{0}}
+$$
+
+and explicit differentiation yields the result
+
+$$
+v=\frac{\hbar}{2 m R_{0}} \ln \left(\frac{4.32 R}{\xi}\right)
+$$
+
+which holds for large rings satisfying the condition $R_{0} \gg \xi$. Equation (5.38) shows that the velocity becomes smaller and smaller as the size of the ring increases.
+
+Starting from the Gross-Pitaevskii equation it is also possible to obtain solutions for rings with size comparable to the healing length and for which results (5.35)-(5.38) do not apply. Let us consider a ring with its centre on the $z$-axis and moving in the $z$-direction. One can look for a solution of the equations of motion in the form
+
+$$
+\Psi(\mathbf{r}, t)=\Psi_{0}(r, z-v t) e^{-i \mu t / \hbar}
+$$
+
+where the velocity $v$ is a constant parameter. Let us introduce the dimensionless cylindrical variables $\eta=r / \xi$ and $\zeta=(z-v t) / \xi$ and write the order parameter as
+
+$$
+\Psi_{0}(r, z-v t)=\sqrt{n} f(\eta, \zeta)
+$$
+
+Substituting eqn (5.40) into (5.2), we find the following equation for the wave function $f$ :
+
+$$
+2 i U \frac{\partial f}{\partial \zeta}=\frac{1}{\eta} \frac{\partial}{\partial \eta}\left(\eta \frac{\partial f}{\partial \eta}\right)+\frac{\partial^{2} f}{\partial \zeta^{2}}+f\left(1-|f|^{2}\right)
+$$
+
+where the dimensionless velocity $U$ is defined by
+
+$$
+U=\frac{m v \xi}{\hbar}=\frac{v}{c \sqrt{2}}
+$$
+
+where $c$ is the usual velocity of sound and we have set $\mu=g n$. Equation (5.41) should be solved subject to the boundary conditions $f \rightarrow 1$ when $\eta, \zeta \rightarrow \infty$. This problem was solved by Jones and Roberts (1982). The important quantities to calculate are the energy and the momentum of the ring. The excitation energy $\epsilon$ can be calculated by subtracting the energy of a uniform gas from (5.8). Similar to the calculation of the vortex energy it is convenient to use the grand canonical energy $E^{\prime}$. In terms of the dimensionless variables one can write
+
+$$
+\epsilon=E^{\prime}-E_{g}^{\prime}=\frac{\hbar^{2}}{m} \xi n \widetilde{\epsilon},
+$$
+
+with
+
+$$
+\widetilde{\epsilon}=\frac{1}{2} \int\left[\left|\frac{\partial f}{\partial \eta}\right|^{2}+\left|\frac{\partial f}{\partial \zeta}\right|^{2}+\frac{1}{2}\left(1-|f|^{2}\right)^{2}\right] 2 \pi \eta d \eta d \zeta
+$$
+
+For the momentum of the vortex ring one instead finds the result
+
+$$
+p=\hbar n \xi^{2} \widetilde{p}
+$$
+
+with
+
+$$
+\widetilde{p}=\frac{i}{2} \int\left[(f-1) \frac{\partial f^{*}}{\partial \zeta}-\left(f^{*}-1\right) \frac{\partial f}{\partial \zeta}\right] 2 \pi \eta d \eta d \zeta
+$$
+
+In deriving result (5.46) we have subtracted from the total momentum $m \int d \mathbf{r} n \nabla S$ the quantity $(i n \hbar \xi) \int\left(\partial f^{*} / \partial \zeta-\partial f / \partial \zeta\right) \pi \eta d \eta d \zeta$, which can be transformed into an integral on the remote surface and, according to the arguments discussed after eqn (5.36), can be safely set equal to zero. This ensures the convergency of the integral (5.46). A remarkable feature of the above formalism is that the velocity $v$ of the ring, entering the ansatz (5.39) for the solution of the Gross-Pitaevskii equation, exactly satisfies the relationship $v=d \epsilon / d p$ or, in dimensionless units, $U=d \widetilde{\epsilon} / d \widetilde{p}$. This can be formally proven using eqn (5.41) and results (5.44) and (5.46). The calculation of $\epsilon$ and $p$ reveals interesting features. At small velocities $U$, corresponding to large rings, the energy and the momentum approach the results (5.35) and (5.36) and the phase of $f$ acquires the value $2 \pi$ around the vortical line. The radius of the ring decreases as $U$ increases and for $U=U_{1}=0.62$, corresponding to $v=0.88 c$, it becomes equal to zero. For $U>U_{1}$ the phase of the order parameter becomes single valued. Furthermore, both $\widetilde{\epsilon}$ and $\widetilde{p}$ have a minimum at $U=U_{2}=0.66$. This means that in the $\epsilon-p$ plane there are two branches of solutions, with a bifurcation at $U=U_{2}$ (see Figure 5.4). The upper branch is unstable. Since the value $U=1 / \sqrt{2}=0.71$ corresponds to $v=c$, the velocity $U_{2}$ of the excitation with the minimal energy is of the order, but smaller than, the velocity of sound. The velocity of the ring approaches the sound velocity for the excitations of the upper branch in the asymptotic limit $p, \epsilon \rightarrow \infty$. It is also worth noticing that the minimum value of the energy scales (see eqn (5.43)) like $\hbar^{2} \xi n / m \sim \mu /\left(n a^{3}\right)^{1 / 2}$ and is consequently much larger than the typical energies of the elementary excitations, fixed by the chemical potential.
+
+Another interesting problem is the one of vortex pairs, corresponding to two parallel vortices of opposite circulation and separated by a distance $d$. The problem can be easily solved if $d \gg \xi$. In this case the energy and momentum are calculated using the same procedure yielding eqns (5.35) and (5.36). Within logarithmic accuracy one finds the results
+
+$$
+\epsilon=2 \pi \frac{n \hbar^{2}}{m} \ln \left(\frac{d}{\xi}\right)
+$$
+
+for the energy per unit length, and
+
+$$
+p=2 \pi n \hbar d
+$$
+
+![Figure 5.4 Energy-momentum diagram for a vortex ring in reduced units (see text). The lower branch is stable, and for $\tilde{p} \gg \tilde{p}_{1}$ the circulation of the velocity field around the vortical line is different from zero. The upper branch is unstable. Its velocity approaches the sound velocity $(U=1 / \sqrt{2})$ for $\tilde{p} \gg 1$.](figures/05_chapter_figure_04.jpg){#fig-05-04 fig-cap-location="margin"}
+
+for the momentum per unit length. Similar to the ring, a vortex pair is not at rest, but moves with velocity $v=d \epsilon / d p=\hbar / m d$.
+
+Vortex pairs can also be investigated in the more microscopic regime where $d$ is of the order of the healing length or smaller. In this case it is convenient to rewrite eqn (5.41) in terms of the dimensionless Cartesian coordinates $x / \xi$ and $y / \xi$ (vortices are aligned along the $z$-th axis), and to express the energy and momentum per unit of length in the form $\epsilon=\left(\hbar^{2} / m\right) n \widetilde{\epsilon}$ and $p=\hbar n \xi \widetilde{p}$, respectively, where $\widetilde{\epsilon}$ and $\widetilde{p}$ are dimensionless quantities. The solutions can again be discussed as a function of the reduced velocity $U=m v \xi / \hbar$ (see eqn (5.42)). The properties of the new solutions are, however, different with respect to those found in the rings. There is again a critical value of the velocity taking place at $U=U_{1}=0.5$. If $U<U_{1}$ there are two points where the order parameter vanishes, corresponding to a vortex pair. However, the separation $d$ between the two vortices tends to zero when $U \rightarrow U_{1}$. For $U>U_{1}$ the solution no longer corresponds to a vortex pair, but rather to a localized density perturbation without any singularity. Such a solution also exists in the limit $\widetilde{p} \rightarrow 0$ where $U \rightarrow 1 / \sqrt{2}$ and $v \rightarrow c$ (Jones and Roberts, 1982). The dispersion law of the vortex pair excitation is shown in Figure 5.5.
+
+### 5.5 Solitons
+
+In this section we will consider special solutions of the time-dependent Gross-Pitaevskii eqns (5.2) called solitons. In the case of repulsive forces these solutions correspond to a localized modulation of the density profile moving in the medium at constant velocity, in such a way that the intrinsic shape of the system is preserved in time. The profile
+
+![Figure 5.5 Energy-momentum diagram for a vortex-antivortex pair in reduced units. For small momenta the slope approaches the sound velocity.](figures/05_chapter_figure_05.jpg){#fig-05-05 fig-cap-location="margin"}
+
+in the perturbed region is characterized by a suppression of the density with respect to the bulk value (grey soliton).
+
+The existence of grey solitons is directly related to the nonlinearity of the GP equations, whose effect is compensated by the quantum pressure term arising from the kinetic energy. The typical length characterizing the extension of the density modulation is then fixed by the healing length. In the present section we will consider one-dimensional solutions, where the order parameter $\Psi_{0}$ depends only on the coordinate $z$, through the combination $z-v t$. Introducing the dimensionless variables as in eqn (5.40), one can write $\Psi(z, t)=\Psi_{0}(z-v t) e^{-i \mu t / \hbar} \equiv \sqrt{n} f(\zeta) e^{-i \mu t / \hbar}$ obtaining, by analogy with (5.41), the equation
+
+$$
+2 i U \frac{\mathrm{~d} f}{\mathrm{~d} \zeta}=\frac{\mathrm{d}^{2} f}{\mathrm{~d} \zeta^{2}}+f\left(1-|f|^{2}\right),
+$$
+
+where
+
+$$
+\zeta=\frac{(z-v t)}{\xi}
+$$
+
+and now the wave function does not depend on the 'radial' variable $\eta$. Our goal is to construct a 'localized' solution satisfying the boundary conditions
+
+$$
+|f| \rightarrow 1, \frac{d f}{d \zeta} \rightarrow 0
+$$
+
+as $\zeta \rightarrow \pm \infty$. By multiplying eqn (5.49) by $f^{*}$ and subtracting the complex-conjugated equation one finds, after a simple integration,
+
+$$
+U\left(1-|f|^{2}\right)+f_{1} \frac{d f_{2}}{d \zeta}-f_{2} \frac{d f_{1}}{d \zeta}=0
+$$
+
+which is consistent with the boundary conditions (5.51), where $f_{1}$ and $f_{2}$ are, respectively, the real and imaginary part of the complex function $f=f_{1}+i f_{2}$. Equation (5.52) is actually the continuity eqn (5.9) expressed in the new variables. A second equation for the function $f$ can be derived by taking the imaginary part of (5.49). One finds:
+
+$$
+2 U \frac{\mathrm{~d} f_{1}}{\mathrm{~d} \zeta}=\frac{\mathrm{d}^{2} f_{2}}{\mathrm{~d} \zeta^{2}}+f_{2}\left(1-|f|^{2}\right)
+$$
+
+Exclusion of $d f_{1} / d \zeta$ from the last two equations gives:
+
+$$
+f_{2} \frac{\mathrm{~d}^{2} f_{2}}{\mathrm{~d} \zeta^{2}}-2 U f_{1} \frac{\mathrm{~d} f_{2}}{\mathrm{~d} \zeta}+\left(f_{2}^{2}-2 U^{2}\right)\left(1-|f|^{2}\right)=0
+$$
+
+This equation has an obvious solution $f_{2}=\sqrt{2} U=v / c$, satisfying the second boundary condition (5.51). Substitution into (5.52) yields the equation
+
+$$
+\sqrt{2} \frac{d f_{1}}{d \zeta}=\left(1-\frac{v^{2}}{c^{2}}-f_{1}^{2}\right)
+$$
+
+for the real part $f_{1}$. Integration of (5.55) is straightforward and yields the nontrivial result (Tsuzuki, 1971)
+
+$$
+\Psi_{0}(z-v t)=\sqrt{n}\left(i \frac{v}{c}+\sqrt{1-\frac{v^{2}}{c^{2}}} \tanh \left[\frac{z-v t}{\sqrt{2} \xi} \sqrt{1-\frac{v^{2}}{c^{2}}}\right]\right)
+$$
+
+for the time and space evolution of the order parameter, where we have reintroduced the initial physical variables. The density profile takes the form $n(z-v t)=\left|\Psi_{0}\right|^{2}= n+\delta n(z-v t)$, with
+
+$$
+\delta n(z-v t)=-n\left(1-\frac{v^{2}}{c^{2}}\right) \cosh ^{-2}\left(\frac{z-v t}{\sqrt{2} \xi} \sqrt{1-\frac{v^{2}}{c^{2}}}\right)
+$$
+
+Thus the density has a minimum in the centre of the soliton corresponding to $n(0)= n v^{2} / c^{2}$ (see Figure 5.6). This value is equal to zero for a soliton propagating with zero velocity (dark soliton). It is also worth noticing that the width of the soliton is fixed by the healing length $\xi$, but is amplified by the factor $1 / \sqrt{1-v^{2} / c^{2}}$, which becomes increasingly large as $v \rightarrow c$. Notice also that the phase of the wave function undergoes a finite change
+
+$$
+\Delta S \equiv S(+\infty)-S(-\infty)=-2 \arccos \left(\frac{v}{c}\right)
+$$
+
+as $z$ varies from $-\infty$ to $+\infty$. For a dark soliton the function $\Psi_{0}$ is real and odd and the phase change is given by $\Delta S=-\pi$.
+
+![Figure 5.6 Density profile of a 'grey' soliton. The width of the soliton is proportional to the healing length $\xi$ and becomes increasingly large as the velocity of the soliton approaches the sound velocity.](figures/05_chapter_figure_06.jpg){#fig-05-06 fig-cap-location="margin"}
+
+The energy $\epsilon$ of the soliton per unit surface can be evaluated by taking the difference between the grand canonical energies in the presence ( $E^{\prime}$ ) and in the absence ( $E_{g}^{\prime}$ ) of the soliton. The resulting expression
+
+$$
+\epsilon=\int_{-\infty}^{\infty}\left[\frac{\hbar^{2}}{2 m}\left|\frac{d \Psi_{0}}{d z}\right|^{2}+\frac{g}{2}\left(\left|\Psi_{0}\right|^{2}-n\right)^{2}\right] d z
+$$
+
+can be easily calculated by changing the integration variable from $z$ to $f_{1}$ and evaluating $d f_{1} / d z$ with the help of (5.55). The final result is
+
+$$
+\epsilon=\frac{4}{3} \hbar c n\left(1-\frac{v^{2}}{c^{2}}\right)^{3 / 2}=\frac{4}{3} \frac{\hbar}{\sqrt{m} g} \mu^{3 / 2}\left(1-\frac{m v^{2}}{\mu}\right)^{3 / 2},
+$$
+
+where, in the second identity, we have expressed the energy of the soliton per unit surface in terms of the velocity and of the chemical potential. The solitonic solution derived above exhibits some intriguing features which are worth discussing. First one notes that for small values of $v$ the soliton, according to eqn (5.60), behaves like a particle with negative mass $m_{s}=-4 \hbar n / c$ in accordance with the fact that the density perturbation (5.57) actually corresponds to a hole rather than to a particle. Another nontrivial feature of solitons concerns their momentum. In fact, while according to eqn (5.57) the velocity $v$ determines in an explicit way the time evolution of the density profile, the identification of the momentum of the soliton requires a more careful discussion. One can easily calculate the momentum $p=m \int d z j_{z}$ associated with the current $j_{z}=\hbar n(z) \partial_{z} S$ carried by the wave function (5.56). The result is
+
+$$
+p=-2 \hbar n \frac{v}{c} \sqrt{1-\frac{v^{2}}{c^{2}}}
+$$
+
+We will call this quantity the 'local momentum', as the main contribution to the current is produced in a region of space of the order of the width of the soliton. However, $p$ is not the full momentum of the soliton because of the occurrence of a counterflow taking place at large distances, which should compensate the asymptotic phase change (5.58). The counterflow carries momentum $\Delta p=-n \hbar \int \partial_{z} S d z=-\hbar n \Delta S$, but does not contribute to the energy, due to the large extension occupied by the counterflow. This effect is well understood if one considers a soliton built in a torus with a very large radius. Since the wave function should be single valued and at large distances from the soliton the phase difference is given by eqn (5.58), then the extra contribution $\Delta p$ to the momentum should arise from the remaining region of the torus where the density is uniform. In conclusion, the total momentum of the soliton is $p_{c}=p+\Delta p$, that is
+
+$$
+p_{c}=p-\hbar n \Delta S=2 \hbar n\left[\arccos \left(\frac{v}{c}\right)-\frac{v}{c} \sqrt{1-\frac{v^{2}}{c^{2}}}\right]
+$$
+
+It is not difficult to check that the momentum (5.62) satisfies the canonical relationship $v=\left(\partial \epsilon / \partial p_{c}\right)=(\partial \epsilon / \partial v)\left(\partial v / \partial p_{c}\right)$. Thus the momentum $p_{c}$ is the canonical momentum of the soliton. Notice also that $p_{c}$ is just the momentum, which should be transferred to the fluid to create the soliton and is the quantity which should be conserved, for example, in decay processes. For more detailed discussions see Jones and Roberts (1982), Shevchenko (1988), and Scott et al. (2011).
+
+For small velocities the local momentum tends to zero. The canonical momentum instead approaches the finite value $\pi \hbar n$, due to contribution of the counterflow. As $v \rightarrow c$, eqn (5.62) gives
+
+$$
+p_{c} \approx \frac{4 \hbar n}{3}\left(1-\frac{v^{2}}{c^{2}}\right)^{3 / 2}=\frac{\epsilon}{c}
+$$
+
+expressing the phonon-like nature of the perturbation in this limit.
+The solution discussed above is actually unstable with respect to fluctuations of the density profile along the transverse $x$ and $y$ directions (Kuznetsov and Turitsyn, 1988). Experimentally the instability can be suppressed by working with suitable geometries of confinement, for example using cigar-shaped traps (Burger et al., 1999, Denschlag et al., 2000). It is finally worth noting that the velocity of the soliton increases when its energy decreases. This implies that dissipative effects, due, for example, to collisions with thermal excitations, will result in an acceleration of the soliton which will eventually disappear when $v \rightarrow c$.
+
+If the interaction is attractive ( $a<0$ ) the GP equation admits another kind of solitonic solution which corresponds to a localized wave packet in the $z$-th direction (bright soliton). It is actually easy to check that the time-independent GP equation (5.18) is solved by the wave function
+
+$$
+\Psi_{0}(z)=\Psi_{0}(0) \frac{1}{\cosh [z / \sqrt{2} \xi]}
+$$
+
+where $n_{0}=\left|\Psi_{0}(0)\right|^{2}$ is the central density and we have defined $\xi=\hbar / \sqrt{2 m|g| n_{0}}$. The chemical potential corresponding to this solution is given by
+
+$$
+\mu=-\frac{1}{2}|g| n_{0}
+$$
+
+and is negative. This wave packet can move freely in space along the $z$-th direction like an ordinary particle. Bright solitons are not, however, stable configurations. They can be produced in traps with tight radial confinement where the mechanism of destabilization is reduced (Khaykovich et al., 2002; Strecker et al., 2002).
+
+### 5.6 Small-amplitude oscillations
+
+An important class of time-dependent solutions of the GP equation is small-amplitude oscillations, where the changes in space and time of the order parameter with respect to the stationary configuration are small. In many cases these solutions emphasize the collective behaviour exhibited by interacting Bose gases. In this section we present the general formalism of these oscillations, based on the classical GP theory. The smallamplitude oscillations can also be interpreted in terms of the elementary excitations of the system and they admit a natural quantum description which will be discussed later in this section. Many examples will be illustrated in the following chapters. In addition to the small-amplitude oscillations one can also explore large-amplitude solutions, including the most important problem of the expansion of the gas after releasing the trap. This problem will be addressed directly in Section 12.7.
+
+The small oscillations of the system around equilibrium can be investigated by writing the order parameter in the form
+
+$$
+\Psi(\mathbf{r}, t)=\Psi^{\prime}(\mathbf{r}, t) e^{-i \mu t / \hbar}=\left[\Psi_{0}(\mathbf{r})+\vartheta(\mathbf{r}, t)\right] e^{-i \mu t / \hbar}
+$$
+
+where $\vartheta$ is a small quantity for which we look for solutions of the form
+
+$$
+\vartheta(\mathbf{r}, t)=\sum_{i}\left[u_{i}(\mathbf{r}) e^{-i \omega_{i} t}+v_{i}^{*}(\mathbf{r}) e^{+i \omega_{i} t}\right]
+$$
+
+where $\omega_{i}$ is the frequency of the oscillation. Note that, using eqn (5.7), the GP equation for $\Psi^{\prime}(\mathbf{r}, t)$ can be written as
+
+$$
+i \hbar \frac{\partial \Psi^{\prime}(\mathbf{r}, t)}{\partial t}=\frac{\delta E^{\prime}}{\delta \Psi_{0}^{\prime *}(\mathbf{r}, t)}
+$$
+
+where $E^{\prime}$ is the grand canonical energy (5.19). The functions $u_{i}(\mathbf{r})$ and $v_{i}(\mathbf{r})$ are determined by solving the Gross-Pitaevskii equation in the linear limit. By collecting all the terms evolving in time like $e^{-i \omega_{i} t / \hbar}$ and $e^{i \omega_{i} t / \hbar}$ one obtains the following pair of differential equations (Bogoliubov equations).
+
+$$
+\begin{aligned}
+\hbar \omega_{i} u_{i}(\mathbf{r}) & =\left(\hat{H}_{0}-\mu+2 g n(\mathbf{r})\right) u_{i}(\mathbf{r})+g\left(\Psi_{0}(\mathbf{r})\right)^{2} v_{i}(\mathbf{r}), \\
+-\hbar \omega_{i} v_{i}(\mathbf{r}) & =\left(\hat{H}_{0}-\mu+2 g n(\mathbf{r})\right) v_{i}(\mathbf{r})+g\left(\Psi_{0}^{*}(\mathbf{r})\right)^{2} u_{i}(\mathbf{r}),
+\end{aligned}
+$$
+
+where $\hat{H}_{0}=-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{\text {ext }}(\mathbf{r})$ and the index $i$ labels the $i$-th solution. The formalism of eqns (5.69) was developed by Pitaevskii (1961) to describe the oscillations of a vortex line.
+
+Equations (5.69) provide the eigenfrequencies and the amplitudes $u$ and $v$ of the normal modes of the system. In general they must be solved numerically. An analytically soluble example is provided by the collective oscillations around the ground state of a uniform gas $\left(V_{\text {ext }}=0\right)$, where $\mu=g n$ and $\Psi_{0}$ is independent of $\mathbf{r}$ and can be chosen to be real ( $\Psi_{0}=\sqrt{n}$ ). In this case one finds the solutions $u(\mathbf{r})=u e^{i \mathbf{k} \cdot \mathbf{r}}$ and $v(\mathbf{r})=v e^{i \mathbf{k} \cdot \mathbf{r}}$, and eqn (5.69) reduces to
+
+$$
+\begin{aligned}
+\hbar \omega u & =\frac{\hbar^{2} k^{2}}{2 m} u+g n(u+v), \\
+-\hbar \omega v & =\frac{\hbar^{2} k^{2}}{2 m} v+g n(u+v) .
+\end{aligned}
+$$
+
+Equations (5.70) admit the analytic solution
+
+$$
+(\hbar \omega)^{2}=\left(\frac{\hbar^{2} k^{2}}{2 m}\right)^{2}+\frac{\hbar^{2} k^{2}}{m} g n
+$$
+
+for the frequency as a function of the wave vector $k$. Equation (5.71) coincides with the Bogoliubov dispersion law (4.31) after setting $p=\hbar k$ and $\epsilon=\hbar \omega$.
+
+The solutions of (5.69) exhibit important properties that are worth discussing. First, by taking suitable combinations of these equations one easily finds the result
+
+$$
+\left(\omega_{i}-\omega_{i}^{*}\right) \int d \mathbf{r}\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right)=0
+$$
+
+which shows that, unless $\int d \mathbf{r}\left|u_{i}\right|^{2}=\int d \mathbf{r}\left|u_{i}\right|^{2}$, the Bogoliubov equations (5.69) only admit solutions with a real frequency. The occurrence of a complex frequency is associated with a dynamic instability of the system. In the following we will only consider dynamically stable configurations. A second important property is that two solutions with frequencies $\omega_{i} \neq \omega_{j}$ satisfy the orthogonality relation
+
+$$
+\int\left(u_{i}^{*} u_{j}-v_{i}^{*} v_{j}\right) d \mathbf{r}=0 .
+$$
+
+Furthermore, for each solution $u_{i}$ and $v_{i}$ with frequency $\omega_{i}$ there exists another solution $v_{i}^{*}$ and $u_{i}^{*}$ with frequency $-\omega_{i}$. The two solutions represent the same physical oscillation as one can easily see by looking at eqn (5.67). It is also worth noticing that $\omega_{i}=0$ is always a solution of (5.69) with $u=\alpha \Psi_{0}$ and $v=-\alpha \Psi_{0}^{*}$. In this case the order parameter (5.66) takes the form $\Psi_{0}(\mathbf{r}, t)=\Psi_{0}(\mathbf{r})\left(1+\left(\alpha-\alpha^{*}\right)\right) \exp [-i \mu t / \hbar]$, corresponding to a gauge transformation in which the phase of the order parameter is modified by the quantity $\left(\alpha-\alpha^{*}\right) / i$. This transformation does not result in any physical excitation of the system.
+
+A useful quantity is the energy change associated with the small oscillations (5.66) around equilibrium. Since the definition of $\vartheta(5.66)$ contains the chemical potential $\mu$
+explicitly, it is convenient to start from the calculation of the grand canonical energy $E^{\prime}$ defined in (5.19). The potential $E^{\prime}$ has the property that its value, for a given choice of $\mu$, is stationary when $\Psi^{\prime}=\Psi_{0}$. This implies that in $E^{\prime}$ the terms which are linear in $\vartheta, \vartheta^{*}$ vanish and that consequently, up to terms quadratic in $\vartheta$ and $\vartheta^{*}$, we can write
+
+$$
+E^{\prime}=E_{0}^{\prime}+E^{(2)}
+$$
+
+where the equilibrium value $E_{0}^{\prime}$ is simply obtained by inserting the stationary solution $\Psi_{0}(\mathbf{r})$ into eqns (5.8) and (5.19). The term $E^{(2)}$, being quadratic in $\vartheta, \vartheta^{*}$, satisfies the Euler identity
+
+$$
+\int\left[\vartheta(\mathbf{r}) \frac{\delta E^{(2)}}{\delta \vartheta(\mathbf{r})}+\vartheta^{*}(\mathbf{r}) \frac{\delta E^{(2)}}{\delta \vartheta^{*}(\mathbf{r})}\right] d \mathbf{r}=2 E^{(2)}
+$$
+
+On the other hand, from the variational eqn (5.68) it follows that the function $\vartheta$ satisfies the equation
+
+$$
+i \hbar \frac{\partial \vartheta(\mathbf{r})}{\partial t}=\frac{\delta E^{(2)}}{\delta \vartheta *(\mathbf{r})}
+$$
+
+which, inserted into eqn (5.75), yields the result
+
+$$
+E^{(2)}=\frac{i \hbar}{2} \int\left[\vartheta^{*}(\mathbf{r}) \frac{\partial \vartheta(\mathbf{r})}{\partial t}-\frac{\partial \vartheta^{*}(\mathbf{r})}{\partial t} \vartheta(\mathbf{r})\right] d \mathbf{r}
+$$
+
+Substituting expression (5.67) for $\vartheta$ and using the orthogonality relations (5.73), one finally finds the expression
+
+$$
+E^{(2)}=\sum_{i} \int d \mathbf{r}\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right) \hbar \omega_{i}
+$$
+
+for the energy change. One can now use the theorem of 'small increments' (Landau and Lifshitz, 1980, Section 24) according to which the perturbative corrections to $E$ and $E^{\prime}$ coincide if calculated at fixed $N$ and $\mu$ respectively. This implies that the energy relative to the time-dependent solution is given by
+
+$$
+E=E_{0}+E^{(2)}
+$$
+
+with the same value $E^{(2)}$ entering the grand canonical energy.
+Equation (5.78) explicitly shows that the quantity $\int d \mathbf{r}\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right) \hbar \omega_{i}$ must be positive for each mode in order to ensure the stability of the system. The occurrence of solutions for which the above quantity is negative is a direct signature of an energetic instability and reveals that the stationary solution $\Psi_{0}$ does not correspond to a minimum of the energy functional (5.8). The energetic instability should not be confused with the dynamic instability associated with the appearance of an imaginary component in the value of $\omega_{i}$. In contrast to the dynamic instability, the energetic instability can destabilize the system in the presence of dissipative terms which drive it
+towards configurations with lower energy. Important examples of such instabilities are found in the study of quantized vortices and will be discussed in the Part II of this volume (see Chapter 14).
+
+Finally, it is useful to express the integral $\int d \mathbf{r}\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right)$ entering the energy (5.78) in terms of the variations $\delta n_{i}$ and $\delta S_{i}$ of the density and of the phase, respectively, of the order parameter (5.11) associated with the corresponding solution. The comparison with eqns (5.66) and (5.67) shows that $u_{i}=\left(\delta n_{i}^{+} /\left(2 n_{0}\right)+i \delta S_{i}^{+}\right) \Psi_{0}$ and $v_{i}=\left(\delta n_{i}^{+} /\left(2 n_{0}\right)-i \delta S_{i}^{+}\right) \Psi_{0}$, where $\delta n_{i}^{+}$and $\delta S_{i}^{+}$are defined by
+
+$$
+\begin{aligned}
+& \delta n_{i}(\mathbf{r}, t)=\delta n_{i}^{+}(\mathbf{r}) e^{-i \omega_{i} t}+\delta n_{i}^{-}(\mathbf{r}) e^{+i \omega_{i} t} \\
+& \delta S_{i}(\mathbf{r}, t)=\delta S_{i}^{+}(\mathbf{r}) e^{-i \omega_{i} t}+\delta S_{i}^{-}(\mathbf{r}) e^{+i \omega_{i} t}
+\end{aligned}
+$$
+
+This yields the identity
+
+$$
+\int d \mathbf{r}\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right)=-i \int d \mathbf{r}\left(\delta n_{i}^{+} \delta S_{i}^{-}-\text {c.c. }\right)
+$$
+
+Results (5.78) and (5.82) can be used to explore the conditions of stability employing the formalism of hydrodynamics where the normal modes are naturally described in terms of small oscillations of the density and of the phase $S$ (see Section 5.2), rather than in terms of the amplitudes $u$ and $v$.
+
+The solutions of the linearized Gross-Pitaevskii equations provide the eigenfrequencies corresponding to the small oscillations of the system. The interpretation of these solutions in terms of the eigenstates of the many-body Hamiltonian requires a procedure of quantization (Fetter, 1972). In the formalism of second quantization the Hamiltonian can be obtained from eqn (5.8) by replacing the classical field $\Psi$ with the corresponding field operator $\hat{\Psi}$, and takes the form
+
+$$
+\hat{H}=\int d \mathbf{r} \hat{\Psi}^{\dagger}(\mathbf{r})\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}\right) \hat{\Psi}(\mathbf{r})+\frac{g}{2} \int d \mathbf{r} d \mathbf{r}^{\prime} \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}(\mathbf{r})
+$$
+
+where we have properly taken into account the order of the field operators. It is useful to work in the Heisenberg representation and write the Bose-field operator in the form
+
+$$
+\hat{\Psi}(\mathbf{r}, t)=\left[\Psi_{0}(\mathbf{r})+\hat{\vartheta}(\mathbf{r}, t)\right] e^{-i \mu t / \hbar}
+$$
+
+where the operator $\hat{\vartheta}$, in analogy with the classical field (5.67), is
+
+$$
+\hat{\vartheta}(\mathbf{r}, t)=\sum_{i}\left[u_{i}(\mathbf{r}) \hat{b}_{i} e^{-i \omega_{i} t}+v_{i}^{*}(\mathbf{r}) \hat{b}_{i}^{\dagger} e^{i \omega_{i} t}\right] .
+$$
+
+Here $u_{i}, v_{i}$, and $\omega_{i}$ are the solutions of the Bogoliubov equations (5.69) and $\hat{b}_{i}$ and $\hat{b}_{i}^{\dagger}$ are, respectively, the annihilation and creation operators of the $i$-th elementary excitation, satisfying the usual Bose commutation rule $\left[b_{i}, b_{j}^{\dagger}\right]=\delta_{i j}$ and zero otherwise.
+
+Then, substituting (5.85) into (5.83) and using the orthogonality property (5.73) holding for the solutions of the linearized time-dependent Gross-Pitaevskii eqns (5.69), we obtain the expression
+
+$$
+H^{(2)}=\sum_{i} \int d \mathbf{r} \hbar \omega_{i}\left[\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right) \hat{b}_{i}^{\dagger} \hat{b}_{i}\right]
+$$
+
+which replaces the classical term (5.78) and where we have omitted a constant term arising from the commutation between the operators $\hat{b}_{i}$ and $\hat{b}_{i}^{\dagger}$. The proper calculation of this constant term, which contributes to the ground state energy, requires the renormalization of the scattering length, as discussed in the uniform case. The operator (5.86) takes the form
+
+$$
+H^{(2)}=\sum_{i} \hbar \omega_{i} \hat{b}_{i}^{\dagger} \hat{b}_{i}
+$$
+
+of the Hamiltonian of a gas of independent quasi-particles if the solutions of (5.69) are normalized to unity, i.e. if they satisfy the ortho-normalization conditions
+
+$$
+\int\left[u_{i}^{*}(\mathbf{r}) u_{j}(\mathbf{r})-v_{i}^{*}(\mathbf{r}) v_{j}(\mathbf{r})\right] d \mathbf{r}=\delta_{i j}
+$$
+
+With such a choice for the normalization the frequencies $\omega_{i}$ of the elementary excitations will be positive if the $i$-th solution is energetically stable, while they will be negative in the opposite case. The condition of normalization concludes the procedure of quantization, which generalizes to the case of nonuniform gases the Bogoliubov results presented in the previous chapter.
+
+Finally, it is worth pointing out that the ground state of the Hamiltonian (5.87) differs from the Hartree-Fock many-body wave function (5.5). In fact, it corresponds to the vacuum of quasi-particles ( $\hat{b}_{i} \mid 0>=0$ ) and is characterized by the occurrence of quantum correlations, which give rise to the quantum depletion of the condensate and to important changes in the correlation functions, as has already been discussed in the case of the uniform interacting gas in Chapter 3.

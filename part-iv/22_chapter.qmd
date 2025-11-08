@@ -1,0 +1,554 @@
+---
+bibliography: 22_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 22
+
+## Quantum Gases in Optical Lattices
+
+The availability of optical lattices has opened new frontiers of research in the physics of ultracold atomic gases. Optical lattices differ from traditional crystals in many important aspects. The period of the optical lattice is macroscopically large, which simplifies experimental observation. The lattice can be switched off, and its intensity can be tuned at will. Atoms, unlike electrons, are neutral, and furthermore their interaction is tunable thanks to the existence of Feshbach resonances. Lattices are static and practically perfect, being free of defects. Their shaking can give rise to artificial gauge fields and spin-orbit configurations. Disorder can be added in a controllable way by including random components in the optical field. Lastly, it is easy to produce one- and two-dimensional structures (see Chapters 23 and 24). In this chapter we present some basic properties exhibited by Bose and Fermi gases in the presence of optical lattices. After recalling some key features of the single-particle energies and wave functions in a periodic potential (Section 22.1), in Section 22.2 we discuss the equilibrium properties of BECs, while in Section 22.3 we consider localization effects caused by quasi-periodical configurations. The equilibrium properties of a Fermi gas in a periodic lattice are discussed in Section 22.4, while in Section 22.5 we address the problem of Bloch oscillations. Some features of the collective oscillations exhibited by quantum gases in the presence of periodic potentials are discussed in Sections 22.6 and 22.7. The formation of dimers in the presence of periodic potentials is the subject of Section 22. Finally, in Section 22.9 we briefly introduce some general features of Bose and Fermi Hubbard models.
+
+The study of periodic potentials in the physics of quantum gases has become an extremely popular subject of research for both theoretical and experimental studies in years. For more advanced and systematic discussions we refer to focused reviews and books (Morsch and Oberthaler, 2006; Lewenstein et al. (2012); Georges and Giamarchi (2012); Barmettler and Kollath (2014).
+
+### 22.1 Single-particle properties in an optical lattice
+
+An atom in a monochromatic electric field feels a time-averaged potential proportional to the square of the field amplitude, as discussed in Section 9.5. It is useful to work sufficiently close to the frequency $\omega_{0}$ of the absorption line of an atom, where the force on the atom becomes strong. The atoms are pulled into the strong-field region for $\omega<\omega_{0}$ ('red detuning') and pushed out of it for $\omega>\omega_{0}$ ('blue detuning').
+
+One-dimensional periodic potentials can be produced by a standing light wave. In this case, the potential energy is conveniently written as
+
+$$
+V_{o p t}(z)=s E_{R} \sin ^{2}(q z),
+$$
+
+where $q=2 \pi / \lambda$ is the wave vector of the laser, $E_{R}=\hbar^{2} q^{2} / 2 m$ is the 'recoil energy' (i.e. the energy acquired by the atom after absorbing a photon with momentum $\hbar q$ ), and $s$ is the dimensionless parameter proportional to the laser field intensity. The potential has a period $d=\lambda / 2=\pi / q$. If the two counter-propagating laser beams interfere under an angle $\theta$ less than $180^{\circ}$, the period is increased by the factor $\sin (\theta / 2)^{-1}$. Typical values of $s$ in experiments range from 1 to 20 . The quadratic expansion of the optical potential around the local minima gives rise to a harmonic potential with frequency
+
+$$
+\omega_{z}^{o p t}=\frac{2 \sqrt{s} E_{R}}{\hbar},
+$$
+
+which will be assumed to be much larger than magnetic trapping frequency $\omega_{z}$. This permits us to neglect, in first approximation, the magnetic trapping along the $z$ direction.
+
+In the presence of the one-dimensional periodic potential (22.1) the system exhibits a typical band structure (see Figure 22.1), the eigen solutions of the single-particle Schrödinger equation being characterized by the typical Bloch form (extension to three-dimensional periodic potentials is straightforward)
+
+$$
+\varphi_{p}(z)=e^{i p z / \hbar} u_{p}(z),
+$$
+
+where $p$ is the quasi-momentum and $u_{p}(z)$ is a periodic function of period $d$. According to definition (22.3), values of $p$ differing by $n 2 \pi \hbar / d$, with $n$ integers, are physically equivalent. This means that the value of the quasi-momentum $p$ can be restricted to the first Brillouin zone: $-\pi \hbar / d \leq p \leq \pi \hbar / d$.
+
+The $p$-dependence exhibited by the single-particle excitation energy is provided by the solution of the Schrödinger equation
+
+$$
+-\frac{\hbar^{2}}{2 m} \frac{d^{2}}{d z} \varphi_{p}(z)+V_{o p t}(z) \varphi_{p}(z)=\epsilon(p) \varphi_{p}(z),
+$$
+
+which can conveniently be written as the sum of Wannier functions $f(z)$ localized near the minima of the external potential
+
+$$
+\varphi_{p}(z)=\sum_{k=0, \pm 1 . . \pm k_{M}} e^{i p k d / \hbar} f(z-k d) .
+$$
+
+Equivalently, the Schrödinger equation for the periodic function $u_{p}(z)$ takes the form
+
+$$
+-\frac{\hbar^{2}}{2 m}\left(\frac{d}{d z}-i \frac{p}{\hbar}\right)^{2} u_{p}(z)+V_{o p t}(z) u_{p}(z)=\epsilon(p) u_{p}(z),
+$$
+
+![Figure 22.1 Bloch energy (22.7) as a function of the quasi-momentum $p$ in the presence of an optical potential of the form (22.1) with $s=3$. The first three bands are shown. The results correspond to the solution of eqn (22.4) in the absence of the interaction term. Energy and momentum are given, respectively, in units of the recoil energy $E_{r}$ and $q=\pi \hbar / d$.](figures/22_chapter_figure_01.jpg){#fig-22-01 fig-cap-location="margin"}
+
+which can easily be solved numerically, for example by expanding $u_{p}(z)$ in a Fourier series.
+
+In the following we will be interested only in the solutions corresponding to the lowest energy band where, in the tight binding limit (large $s$ ) one finds the result
+
+$$
+\varepsilon_{0}(p) \equiv \varepsilon(p)-\varepsilon(0)=2 \delta_{J} \sin ^{2} \frac{p d}{2 \hbar},
+$$
+
+with $\delta_{J}$ defined by
+
+$$
+\delta_{J}=-2 \frac{\hbar^{2}}{m}\left[f(z) \frac{d}{d z} f(z)\right]_{z=d / 2} .
+$$
+
+It is easy to check that this definition of $\delta_{J}$ coincides with the tunnelling energy defined in eqn (15.47). This directly follows from the fact that in the noninteracting case the radial and axial components of the wave functions $\varphi_{a, b}$ entering that equation are factorized. The energy gap between the first and second band coincides with the energy splitting (22.2) between the states in the harmonic potential produced by the optical potential around each local minimum.
+
+In the tight binding limit one can show (see, for example, Zwerger, 2003) that the tunnelling energy $\delta_{j}$ exhibits the asymptotic dependence $\delta_{j}=8 E_{R} s^{3 / 4} \exp (-2 \sqrt{s}) / \sqrt{\pi}$ on the intensity $s$ of the periodic potential. For large intensities of the laser field, the quantity $\delta_{J}$ becomes exponentially small revealing that the band width becomes increasingly small, approaching a flat configuration (see Figure 22.1).
+
+Equation (22.7) replaces the usual free-particle dispersion law $p^{2} / 2 m$, holding in the absence of periodic potentials. By expanding (22.7) for small $p$ one finds the law
+
+$$
+\epsilon_{0}(p) \rightarrow \frac{p^{2}}{2 m^{*}},
+$$
+
+which provides a definition of the effective mass. In the tight binding limit one finds
+
+$$
+m^{*}=\frac{\hbar^{2}}{\delta_{J} d^{2}},
+$$
+
+showing that, in this limit, $m^{*}$ is directly related to the probability of tunnelling crossing the barrier between two consecutive wells. Numerical results for $m^{*}$, obtained from the small $p$ dependence of the single-particle excitation energy, are reported in Figure 22.2 as a function of the laser intensity $s$. The concept of effective mass can be generalized to finite values of quasi-momentum, according to the general definition
+
+![Figure 22.2 Effective mass as a function of the laser intensity $s$, calculated by neglecting the effects of interaction and harmonic trapping. From Krämer et al. (2002).](figures/22_chapter_figure_02.jpg){#fig-22-02 fig-cap-location="margin"}
+
+$1 / m^{*}(p)=d^{2} \epsilon_{0}(p) / d p^{2}$, where $\epsilon_{0}$ is the single-particle excitation spectrum. In the tight binding limit one finds
+
+$$
+\frac{1}{m^{*}(p)}=\frac{1}{m^{*}(p=0)} \cos \frac{p d}{\hbar}
+$$
+
+showing that the effective mass becomes negative for $\pi \hbar / 2 d<|p|<\pi \hbar / d$. This has important consequences on the stability of a moving gas (see Section 22.6).
+
+In the results discussed so far the effects of two-body interactions are ignored and the energy $\epsilon_{0}(p)$, and hence the effective mass, do not depend on the density of the system, but only on the explicit form of $V_{o p t}$. The effects of two-body interactions on $\epsilon_{0}(p)$ are small for moderately interacting systems and will always be ignored in the following discussions. The accuracy of the quasi-momentum dependence of $\epsilon_{0}(p)$ predicted by the tight binding approximation (22.7) can be checked by comparison with the exact numerical solution of eqn (22.4). The comparison shows that the tight binding approximation is already accurate for $s \geq 5$.
+
+Direct information on the band structure of the excitation energy of a quantum gas trapped by an optical lattice, and in particular on the behaviour of the group velocity
+
+$$
+v_{g}=\frac{\partial \epsilon_{0}(p)}{\partial p},
+$$
+
+can be obtained from the study of Bloch oscillations (see Section 22.5).
+The results of this Section can be generalized to 3D periodic potentials (see eqn (22.32) below) yielding the expression (22.33) for the single particle dispersion law in the tight binding limit.
+
+### 22.2 Equilibrium properties of a Bose-Einstein condensate
+
+As a consequence of the periodic potential (22.1), the ground state solution $\varphi_{0}$, corresponding to quasi-momentum $p=0$, of the Schrödinger equation (22.4) is not a constant function and contains high-wavevector components at values $k_{z}=2 \pi \ell / d$ with $\ell= \pm 1, \pm 2 \ldots$. The use of the ideal gas model for the study of the high-momentum components of a Bose-Einstein condensate is justified because the inclusion of twobody interactions and of the additional harmonic trapping of magnetic nature are only important in determining the behaviour of the momentum distribution at a much smaller momentum scale, of the order of $\hbar / R$ where $R$ is the size of the condensate (see Section 11.2).
+
+The order parameter of the Bose-Einstein condensate, described by the singleparticle Hamiltonian $H=\mathbf{p}^{2} / 2 m+V_{\text {opt }}(z)$ and evaluated in a box of volume $L_{x} L_{y} L_{z}$, can be expanded in Fourier series as
+
+$$
+\Psi_{0}(z)=\frac{1}{\sqrt{L_{x} L_{y}}} \sum_{l=0, \pm 1, \ldots} f_{l} e^{i l 2 \pi z / d}
+$$
+
+with $f_{l}=(R / d) \int_{-d / 2}^{+d / 2} \Psi_{0}(z) e^{-i l 2 \pi z / d} d z$. The Fourier transform of (22.13) takes the form
+
+$$
+\Psi_{0}\left(p_{z}\right)=(2 \pi \hbar)^{1 / 2} \sum_{l=0, \pm 1, \ldots} f_{l} \delta\left(p_{z}-2 \pi \hbar l / d\right)
+$$
+
+with $p_{z}=\hbar k_{z}$ and, using the relation $\left[\delta\left(p_{z}-2 \pi \hbar l / d\right)\right]^{2}=(L / 2 \pi \hbar) \delta\left(p_{z}-2 \pi \hbar l / d\right)$, one finds that the longitudinal momentum distribution $\int d x d y\left|\Psi_{0}\left(p_{z}\right)\right|^{2}$ is given by the sum of delta peaks:
+
+$$
+n\left(p_{z}\right)=L_{z} \sum_{l=0, \pm 1, \ldots} P_{l} \delta\left(p_{z}-2 \pi \hbar l / d\right)
+$$
+
+located at $p_{z}=2 \pi \hbar l / d$, whose weights are given by $P_{l}=\left|f_{\ell}\right|^{2}$. In order to calculate the weights $P_{l}$ it is convenient to write the order parameter in the form
+
+$$
+\Psi_{0}(z)=\frac{1}{\sqrt{L_{x} L_{y}}} \sum_{k=0, \pm 1 \ldots \pm k_{M}} f(z-k d),
+$$
+
+where $k$ indicates the sites of the optical lattice. In the tight binding limit the Wannier wave functions $f(z-k d)$ turn out to be localized near the minima of $V_{o p t}$ and the wave function can consequently be regarded as a coherent array of condensates separated by the distance $d$. The actual value of $k_{M}$ fixes the number of wells and the length of the system according to $N_{w}=2 k_{M}+1$ and $L_{z}=d N_{w}$. A simple estimate for the function $f(z)$ can be obtained by using the Gaussian ansatz
+
+$$
+f(z)=\frac{1}{\pi^{1 / 4} \sigma^{1 / 2}} \exp \left(-z^{2} / 2 \sigma^{2}\right),
+$$
+
+and the value of $\sigma$ can be obtained by minimizing the energy $\int d z\left(\frac{\hbar^{2}}{2 m}\left(\partial_{z} f\right)^{2}+f^{2} V_{\text {opt }}\right)$, corresponding to the kinetic and optical trapping terms. In Figure 22.3 we show the resulting predictions for the ratio $\sigma / d$ as a function of the laser intensity $s$. These predictions are significant only for large laser intensities when the Gaussians occupying
+
+![Figure 22.3 Gaussian width of the condensate wave function relative to each well of the optical lattice, calculated by neglecting the effects of two-body interactions and magnetic trapping, as a function of the laser intensity factor $s$.](figures/22_chapter_figure_03.jpg){#fig-22-03 fig-cap-location="margin"}
+
+adjacent sites are well separated. For $s \gg 1$ one can expand $V_{\text {opt }}$ around its minima, yielding the asymptotic law $\sigma / d=1 /\left(\pi s^{1 / 4}\right)$.
+
+Using the Gaussian ansatz (22.17) and evaluating explicitly the Fourier components $f_{l}$, one finds that the relative weight of the $l$-peaks in momentum space is given by the law
+
+$$
+P_{l} / P_{0}=\exp \left(-\frac{4 \pi^{2} l^{2} \sigma^{2}}{d^{2}}\right),
+$$
+
+where $P_{0}$ is the weight of the $l=0$ peak. The population $P_{l}$ of the relative peaks can be measured by switching off the trapping potential and imaging the expanding cloud (Pedri et al., 2001). Atoms with momenta $p_{z}=2 \pi \hbar l / d$ and $l \neq 0$ expand fast along the $z$-direction according to the asymptotic law
+
+$$
+z_{l}(t)=l \frac{2 \pi \hbar}{d m} t,
+$$
+
+giving rise to visible lateral peaks (see Figure 22.4). The motion of these atoms is scarcely affected by two-body forces provided the kinetic energy $p_{z}^{2} / 2 m$ is significantly larger than the interaction energy which usually determines the expansion of the gas in the absence of the lattice (see Section 12.8). In this experiment the number of wells was about 200 and the relative population of the $l= \pm 1$ peak was measured for different laser intensities, finding good agreement with the theoretical prediction (22.18). The interference fringes exhibited by the expansion of the condensate array are the analogue of the Fraunhofer diffraction of light from a periodic grid.
+
+![Figure 22.4 Experimental density profile (crosses, arbitrary units) obtained from an absorption image integrated along the vertical direction. The continuous line corresponds to the calculated density profile for the expanded array of condensates for the experimental parameters $s=5$ and $t=29.5 \mathrm{~ms}$. From Pedri et al. (2001).](figures/22_chapter_figure_04.jpg){#fig-22-04 fig-cap-location="margin"}
+
+While the solution of the one-dimensional Schrödinger equation (22.4) is expected to be adequate to calculate the high momentum tails of the momentum distribution, the inclusion of the three-dimensional harmonic trapping and the interaction is crucial in estimating the effect of the optical lattice on the density profile of the condensate. In order to include these effects we generalize the ansatz (22.16) for the order parameter to the form
+
+$$
+\Psi_{0}(\mathbf{r})=\sum_{k=0, \pm 1 \ldots \pm k_{M}} \Psi_{k}\left(\mathbf{r}_{\perp}\right) f(z-k d),
+$$
+
+which accounts for the dependence of the order parameter on the radial coordinate $\mathbf{r}_{\perp}$ through the functions $\Psi_{k}\left(\mathbf{r}_{\perp}\right)$ which vary from site to site. For sufficiently intense optical fields the shape of the Wannier function $f$ is not affected by two-body interactions nor by magnetic trapping, and one can still use the Gaussian ansatz (22.17) with the value of $\sigma$ of Figure 22.3. On the other hand, interactions are important for fixing the shape of the wave function in the radial direction. Neglecting the small overlap between condensates occupying different sites as well as the quantum pressure term along the radial direction, the Gross-Pitaevskii energy functional (11.19) takes the form
+
+$$
+\begin{aligned}
+E= & {\left[\int d z\left(\frac{\hbar^{2}}{2 m}\left(\partial_{z} f\right)^{2}+f^{2} V_{o p t}\right)\right] \sum_{k} \int d \mathbf{r}_{\perp}\left|\Psi_{k}\right|^{2} } \\
+& +\frac{g}{2}\left[\int d z f^{4}\right] \sum_{k} \int d \mathbf{r}\left|\Psi_{k}\right|^{4}+\left[\int d z f^{2}\right] \sum_{k} \int d \mathbf{r} V_{h o}\left(\mathbf{r}_{\perp}, k d\right)\left|\Psi_{k}\right|^{2}
+\end{aligned}
+$$
+
+In the following we will always assume $f$ to be normalized to unity ( $\int d z f^{2}=1$ ). Minimization with respect to $\Psi_{k}$ yields the Thomas-Fermi profile for the radial wave function:
+
+$$
+\left|\Psi_{k}\left(\mathbf{r}_{\perp}\right)\right|^{2}=\frac{d}{\tilde{g}}\left(\mu-\frac{1}{2} m \omega_{z}^{2} k^{2} d^{2}-\frac{1}{2} m \omega_{\perp}^{2} r_{\perp}^{2}\right)
+$$
+
+where $r_{\perp}^{2}=x^{2}+y^{2}, \mu$ is the chemical potential, and $\tilde{g}=g d \int f^{4}(z) d z$ is a renormalized effective constant whose value depends explicitly on the actual shape of $f$. Using the Gaussian ansatz (22.17) one finds the result
+
+$$
+\frac{\tilde{g}}{g}=\frac{d}{\sqrt{2 \pi} \sigma} .
+$$
+
+As expected, the coupling constant increases by increasing the height of the barrier, which causes a squeezing of the function $f$ and a consequent enhancement of the interaction effects. By integrating (22.22) in the radial direction one can calculate the number of atoms occupying each site:
+
+$$
+N_{k}=\int d \mathbf{r}_{\perp}\left|\Psi_{k}\right|^{2}=N_{0}\left(1-\frac{k^{2}}{k_{M}^{2}}\right)^{2} .
+$$
+
+The $k$-dependence exhibited by $N_{k}$ is the consequence of the axial harmonic trapping. Here, $N_{0}$ is the number of atoms occupying the central site. By requiring $\sum_{k} N_{k}=N$ and replacing the sum with an integral one finds $N_{0}=(15 / 16) N / k_{M}$. The value of $k_{M}$, which fixes the number $N_{w}$ of occupied wells according to $N_{w}=2 k_{M}+1$, is related to the chemical potential by the relation
+
+$$
+\mu=\frac{1}{2} m \omega_{z}^{2} d^{2} k_{M}^{2}
+$$
+
+On the other hand, the value of the chemical potential $\mu$ is fixed by the normalization condition and is given by
+
+$$
+\mu=\frac{1}{2} \hbar \omega_{h o}\left(15 N \frac{a}{a_{h o}} \frac{\tilde{g}}{g}\right)^{2 / 5}
+$$
+
+Equation (22.26) has the same form as the usual Thomas-Fermi result (11.8) with a renormalized value of the coupling constant.
+
+Equation (22.22) has the typical form of an inverted parabola and generalizes the well-known Thomas-Fermi result holding for magnetically trapped condensates. By introducing a smoothed, 'macroscopic' density $n_{M}$ defined by the average of $\left|\Psi_{0}\right|^{2}$ taken over the distance $d$ separating two consecutive wells and recalling that $\int d z f^{2}=1$, one can write the density equilibrium profile as (see eqn (22.22))
+
+$$
+n(\mathbf{r})=\frac{\mu}{\tilde{g}}\left(1-\frac{r_{\perp}^{2}}{R_{\perp}^{2}}-\frac{z^{2}}{Z^{2}}\right)
+$$
+
+with the Thomas-Fermi radii defined by $\mu=(1 / 2) m \omega_{\perp}^{2} R_{\perp}^{2}=(1 / 2) \omega_{z}^{2} Z^{2}$. Equation (22.27) shows that, on this 'macroscopic' scale, the periodic potential only has the effect of renormalizing the coupling constant, leaving the shape of the condensate (and in particular the aspect ratio) unchanged. This is equivalent to saying that the equation of state of the system, expressed in terms of the smoothed density introduced above, is still given by the linear law
+
+$$
+\mu=\tilde{g} n
+$$
+
+with the coupling constant (22.23) replacing the old value $g=4 \pi \hbar^{2} a / m$.
+Another useful quantity to discuss is the relative increase in the size of the condensate, caused by the presence of the optical lattice. This quantity can be measured either in situ or through the analysis of the radial expansion following the sudden switching off of the magnetic trap (Morsch et al., 2002). Using result (22.26) for the chemical potential, one immediately finds the result
+
+$$
+\frac{R_{\perp}(s)}{R_{\perp}(0)}=\frac{Z(s)}{Z(0)}=\left(\frac{\tilde{g}}{g}\right)^{1 / 5}
+$$
+
+The above results for the solution of the GP equation have been obtained assuming full separation between the wave functions relative to each well and neglecting the effect
+of the two-body interaction in the determination of the function $f(z)$ characterizing the $z$ dependence of the condensate wave function within each well. This is a good approximation only if the interaction energy, of order $\mu$ is significantly smaller than the energy $\hbar \omega_{z}^{\text {opt }}$ fixed by the axial trapping frequency (22.2) produced by the optical lattice in each well. This condition is easily satisfied even for small values of $s$, due the large value of the recoil energy $E_{r}$.
+
+### 22.3 Localization in one-dimensional quasiperiodic potentials
+
+We have so far assumed that, even in the presence of an optical lattice, the ground state of the gas is a Bose-Einstein condensate, extended over the lattice and possessing a well-defined phase. However, delocalization and phase coherence are not always guaranteed. For instance, if the particles are confined in a tight optical lattice and the interaction strength exceeds a critical value, the system can undergo a transition to a Mott insulating phase (Mott, 1949), where particles are localized in each lattice site and phase coherence is lost (see Section 22.9). Localization can even occur in the absence of interactions, as in the case of Anderson localization (Anderson, 1958) in a random external potential, where the wave function is exponentially localized due purely to quantum mechanical effects induced by disorder. The investigation of Anderson localization in ultracold gases was boosted by experiments with atoms in disordered potentials generated by a laser speckle (Billy et al., 2008) and in quasiperiodic optical lattices (Roati et al., 2008).
+
+A one-dimensional quasiperiodic potential can be realized by superimposing two optical lattices of different intensities and wavelengths:
+
+$$
+V_{o p t}=s_{1} E_{R 1} \sin ^{2}\left(k_{1} z\right)+s_{2} E_{R 2} \sin ^{2}\left(k_{2} z+\phi\right) .
+$$
+
+Here we assume that the first (primary) lattice, with wave vector $k_{1}$ and period $d=\pi / k_{1}$, is much stronger than the second (secondary) lattice. The primary lattice is strong enough to apply the tight binding approximation, while the secondary lattice acts as a source of disorder. The potential is periodic for rational values of $\beta=k_{2} / k_{1}$, but the period diverges when $\beta$ approaches an irrational number, that is, when the two lattices are incommensurate. In practice, real systems have a finite size and experimentally the wavelengths can be given with a finite number of digits so that the actual value of $\beta$ is always rational. This means that what really matters is not the distinction between commensurable and incommensurable, but the actual degree of commensurability fixed by the ratio between the periodicity of the potential and the system size.
+
+By expanding the wave function $\Psi(z)=\sum_{k} \psi_{k} f(z-k d)$ over a set of Wannier functions localized at the minima of the primary lattice, the Hamiltonian takes the form
+
+$$
+H=-J \sum_{k}\left(\psi_{k+1} \psi_{k}^{*}+\psi_{k+1}^{*} \psi_{k}\right)+\Delta \sum_{k} \cos (2 \pi \beta k+\phi)\left|\psi_{k}\right|^{2}
+$$
+
+This is known as the Aubry-André model (Aubry and André, 1980) or Harper model (Harper, 1955). The parameter $J=\delta_{J} / 2$ is determined by the tunnelling
+energy (22.8) while the parameter $\Delta$, accounting for the disorder, is given by $\Delta=\left(s_{2} \beta^{2} / 2\right) E_{R 1} \exp \left(-\beta^{2} / \sqrt{s_{1}}\right)$ (Boers et al., 2007; see also Modugno, 2009). The model can be further generalized to include an external trapping potential as well as the mean-field interaction term proportional to $\sum_{k}\left|\psi_{k}\right|^{4}$.
+
+Under the action of the quasiperiodic potential, a noninteracting gas described by the Aubry-André model (22.31) undergoes a transition from extended to exponentially localized states analogous to Anderson localization. In contrast to Anderson localization, where in a purely random one-dimensional potential all states are localized for any value of the disorder strength, in the Aubry-André model the states are delocalized below a critical value of the ratio $\Delta / J$ and localized above it.
+
+In typical experiments, the optical lattice is superimposed onto a harmonic confinement and the transition from extended to localized states can then be seen by
+
+![Figure 22.5 Probing the localization with transport. In situ absorption images of a BoseEinstein condensate diffusing along the quasi-periodic lattice for different values of $\Delta$ and $J / \hbar=2 \pi \times 153 \mathrm{~Hz}$. For $\Delta / J>7$ the size of the condensate remains at its original value, reflecting the effect of localization. From Roati et al. (2008). Reprinted by permission from Nature, 453, 895; © 2008, Macmillan Publishers Ltd.](figures/22_chapter_figure_05.jpg){#fig-22-05 fig-cap-location="margin"}
+
+looking at the shape of the ground state wave function of the gas, which is Gaussian for extended states and exponentially decaying for localized states (Roati et al., 2008).
+
+Localization also dramatically affects the expansion of the condensate in the presence of the disordered optical potential (22.30), after release of the harmonic trap. The effects are shown in Figure 22.5. For large values of the disorder, accounted for by large values of the ratio $\Delta / J$, the expansion is strongly quenched. Figure 22.6 instead shows the behaviour of the momentum distribution, which is obtained by imaging the expanding cloud after switching off both the harmonic and the optical potential. In the absence of disorder one recovers the typical peaked structure already discussed in in the previous section (see Figure 22.4). By increasing $\Delta / J$, the momentum distribution broadens and its width eventually becomes comparable with that of the Brillouin zone, signalling that the extension of the localized states becomes comparable with the lattice spacing. For incommensurate ratios the Aubry-André model predicts a sharp transition from extended to localized states at $\Delta / J=2$ (Aubry and André, 1980). For the experimental parameters relevant for Figures 22.5 and 22.6, corresponding to $\beta=1.1972$, the transition is significantly broadened.
+
+An important question concerns the role of interaction in the interplay between diffusion and localization. In particular, depending on the strength of the interparticle
+
+![Figure 22.6 Momentum distribution. Experimental (a) and theoretical (b) momentum distributions $P(k)$ for increasing $\Delta / J$ values ( $0,1.1,7.2$, and 25 , from top to bottom). The interference pattern of a regular lattice observed at $\Delta=0$ is at first modified by the appearance of peaks at the beating between the two lattices, and then increasingly broadened. Momentum is measured along the horizontal axes in units of $k_{1}$. From Roati et al. (2008). Reprinted by permission from Nature, 453, 895; © 2008, Macmillan Publishers Ltd.](figures/22_chapter_figure_06.jpg){#fig-22-06 fig-cap-location="margin"}
+
+interaction, localized states can delocalize leading to a diffusive or sub-diffusive regime, or remain partially localized due to self-trapping (Larcher et al., 2009). The problem has been addressed experimentally by using Feshbach resonances to tune the interaction strength (Deissler et al., 2010; Lucioni et al., 2011).
+
+As already mentioned, a different way to produce a disordered potential is the use of speckles (Billy et al., 2008). The first experiments aimed at studying the role of disorder in Bose-Einstein condensates were reported by Lye et al. (2005), Clement et al. (2005), Fort et al. (2005), and Schulte et al. (2005). More recently, disordered configurations in higher dimensions have been realized (Kondov et al., 2011; Jendrzejewski et al., 2012; Semeghini et al., 2015). Major and still open questions concern the competition between disorder and interactions at finite temperatures and the general determination of the resulting phase diagram, which is now beginning to be addressed experimentally (Fallani et al., 2007; Pasienski et al., 2010; D'Errico et al., 2014).
+
+For general discussions and reviews on disorder and localization in ultracold atomic gases, see, for example, Aspect and Inguscio (2009), Modugno (2010) and SanchezPalencia and Lewenstein (2010).
+
+### 22.4 Equilibrium properties of a Fermi gas in a lattice
+
+As discussed in Section 22.1 the solution of the Schrödinger equation (22.4) in the tight binding limit of large $s$ is available analytically. The result is straightforwardly generalized to the three-dimensional periodic potential
+
+$$
+V_{o p t}(\mathbf{r})=s E_{R}\left[\sin ^{2}(q x)+\sin ^{2}(q y)+\sin ^{2}(q z)\right]
+$$
+
+generated by three mutually orthogonal laser beams. The single-particle dispersion law, in the lowest band and in the tight binding limit, takes the form
+
+$$
+\epsilon_{\mathbf{p}}=\epsilon(\mathbf{p})-\epsilon(0)=2 \delta_{J}\left[\sin ^{2} \frac{p_{x} d}{2 \hbar}+\sin ^{2} \frac{p_{y} d}{2 \hbar}+\sin ^{2} \frac{p_{z} d}{2 \hbar}\right]
+$$
+
+When $\mathbf{p} \rightarrow 0$, eqn (22.33) takes the simple form $\epsilon_{\mathbf{p}}=\mathbf{p}^{2} / 2 m^{*}$ where $m^{*}=\hbar^{2} /\left(\delta_{J} d^{2}\right)$ is the effective mass, directly related to the probability of tunnelling across the barrier between two consecutive wells (see Section 22.1).
+
+In an ideal Fermi gas at zero temperature all the states with excitation energy $\epsilon(\mathbf{p})$ are occupied up to values such that $\epsilon(\mathbf{p})=E_{F}$, where $E_{F}$ is the Fermi energy. The corresponding values of $\mathbf{p}$ characterize the Fermi surface.
+
+As with case of Bosons, it is important to distinguish between the quasimomentum $\mathbf{p}$ which labels the single-particle states and the true momentum fixed by the Fourier transform of the single-particle wave function $\varphi_{\mathbf{p}}(\mathbf{r})$. Experimentally, one can measure the momentum distribution by imaging the atomic cloud after release from the trapping potential. In fact, the spatial distribution $n(\mathbf{r})$ of a noninteracting expanding gas reproduces asymptotically the initial momentum distribution $n(\mathbf{p})$ according to the law $n(\mathbf{r}, t) \rightarrow(m / t)^{3} n(\mathbf{p}=m \mathbf{r} / t)$. This procedure is particularly appropriate for measuring the high-momentum components caused by the external periodic potential (interactions affect in a minor way the fast expansion of the highly
+energetic particles). In order to have access to the quasi-momentum distribution, a practical procedure instead consists of switching off the lattice potential in an adiabatic way so that each state in the lowest energy band with quasi-momentum $\mathbf{p}$ is adiabatically transformed into a state with momentum $\mathbf{p}$. The condition of adiabaticity requires that the lattice potential is switched off in times longer than the inverse of the energy gap between the first and second band. This procedure is actually employed to detect the Bloch oscillations (see next section).
+
+The inclusion of harmonic trapping can be accounted for by introducing the semiclassical distribution function which, at zero temperature, takes the form $f(\mathbf{p}, \mathbf{r})= \Theta\left[E_{F}-H(\mathbf{p}, \mathbf{r})\right]$, where $E_{F}$ is the Fermi energy and $\Theta$ is the usual Heaviside function. In the above equation $\mathbf{p}$ is the quasi-momentum variable and $H=\epsilon_{\mathbf{p}}+V_{h o}(\mathbf{r})$, with $\epsilon_{\mathbf{p}}$ given by (22.33). Starting from the distribution function, one can evaluate the quasi-momentum ( $q m$ ) distribution by integrating over $\mathbf{r}$ :
+
+$$
+n^{(q m)}(\mathbf{p})=\frac{\sqrt{2}}{3 \pi^{2} \hbar^{3}}\left(\frac{E_{F}-\epsilon_{\mathbf{p}}}{m \omega_{h o}^{2}}\right)^{3 / 2} \Theta\left(E_{F}-\epsilon_{\mathbf{p}}\right)
+$$
+
+where $\omega_{h o} \ll \omega_{\text {opt }}$ is the usual geometrical average of the harmonic frequencies of the potential $V_{h o}(\mathbf{r})$ and $\mathbf{p}$ is restricted to the first Brillouin zone.
+
+If the Fermi energy is much smaller than the band width $2 \delta_{J}$, one can expand the dispersion energy $\epsilon(\mathbf{p})$ up to terms quadratic in $\mathbf{p}$. In this case one recovers the same Thomas-Fermi form (17.8) that holds for the momentum distribution in the absence of the optical potential, the only difference being the presence of an effective-mass term, which renormalizes the trapping frequencies. In the opposite regime $E_{F} \gg 2 \delta_{J}$, but still $E_{F}<\hbar \omega_{o p t}$, the quasi-momentum distribution becomes flat within the first Brillouin zone, giving rise to a characteristic cubic shape for the Fermi surface. In this limit we find
+
+$$
+E_{F}=\left(\frac{3 \pi^{2}}{32}\right)^{2 / 3} \frac{\left(\hbar \omega_{h o}\right)^{2}}{E_{R}} N_{\sigma}^{2 / 3}
+$$
+
+where $N_{\sigma}$ is the number of fermions in each spin state. The experimental investigation of the Fermi surface in a three-dimensional optical lattice was carried out by Köhl et al. (2005), who observed the transition from the spherical to the cubic shape by increasing the intensity of the laser generating the optical lattice (see Figure 22.7). For the value $s=12$ (panel (e) in the figure), corresponding to $\delta_{J} \sim 10 \mathrm{nK}$, the values of the relevant parameters were $E_{R}=348 \mathrm{nK}, \hbar \omega_{h o}=2 \pi \hbar 191 \mathrm{~Hz}=9.2 \mathrm{nK}$ and $N=15000$, so that the conditions $\hbar \omega_{o p t} \gg E_{F} \gg 2 \delta_{J}$, needed to reach the cubic shape for the Fermi surface, were well satisfied.
+
+In the same limit $E_{F} \gg 2 \delta$ the coarse-grained density distribution takes the constant value $n_{\sigma}^{\max }=1 / d^{3}$ within the ellipsoid fixed by the radii ( $i=x, y, z$ )
+
+$$
+R_{i}=\left(\frac{3}{4 \pi}\right)^{1 / 3} N^{1 / 3} d \frac{\omega_{h o}}{\omega_{i}}
+$$
+
+where $d$ is the periodicity of the laser field. The constant value of the density reflects the insulating nature of the system. If the number of particles is further increased, the
+
+![Figure 22.7 Time-of-flight images obtained after adiabatically ramping down the optical lattice. Image (a) is obtained with $N_{\sigma}=3500$ and $s=5 E_{R}$. Images (b)-(e) are obtained with $N_{\sigma}=15000$ and correspond o $s=5 E_{R}$ (b), $s=6 E_{R}$ (c), $s=8 E_{R}$ (d) and $s=12 E_{R}$ (e). The images show the optical density (OD) integrated along the vertically oriented $z$-axis after 9 ms of ballistic expansion. From Köhl et al. (2005). Reprinted with permission from Physical Review Letters, 94, 080403; © 2005, American Physical Society.](figures/22_chapter_figure_07.jpg){#fig-22-07 fig-cap-location="margin"}
+
+Fermi energy (22.35) eventually becomes larger than $\hbar \omega_{o p t}$ and one starts filling the second band.
+
+### 22.5 Bloch oscillations
+
+Bloch oscillations are oscillations of a quantum gas in momentum space. They occur in both Bose and Fermi gases in the presence of periodic potentials, and are driven by the application of a uniform force causing the time evolution of the quasi-momentum of particles.
+
+A first strategy to excite Bloch oscillations is based on the adiabatic acceleration of the optical lattice. In this experiment one switches on linearly (in time) the detuning $\delta \omega$ of the frequencies of the two counter-propagating laser beams generating the lattice. This results in an acceleration $g$ of the lattice along the $z$ th direction, producing a lattice velocity given by $v_{L}=\delta \omega / q=g t$.
+
+The acceleration of the lattice gives rise to a time evolution of the quasi-momentum that can easily be calculated starting from the dynamic equation
+
+$$
+\frac{d p}{d t}=F,
+$$
+
+written in the noninertial frame of the lattice where atoms feel the inertial force $F= -m d v_{L} / d t$. In this problem it is convenient not to restrict $p$ to the first Brillouin zone and to allow $p$ to take arbitrary values, given by the simple law $p=-m v_{L}=-m g t$. Due to the periodicity of the wave function (22.3) one predicts that all the physical quantities will be periodic functions of $p$ with period $2 \pi \hbar / d$ and hence oscillate in time with the Bloch frequency
+
+$$
+\omega_{B}=\frac{m g d}{\hbar} .
+$$
+
+The periodicity of these Bloch oscillations is ensured by the periodicity of the optical lattice, and the theory is applicable if $\omega_{B} \ll \omega_{\text {opt }}$ in order to avoid Landau-Zener transitions.
+
+The current driven by the lattice is given, in the laboratory frame, by the expression $I_{l a b}=N v_{L}+N v_{g}$, where $v_{g}$ is the group velocity (22.12). The value of the measurable mean velocity in the laboratory frame can then be written in the useful form
+
+$$
+v_{m}=v_{L}+v_{g}(p) .
+$$
+
+In the presence of a very weak optical potential ( $s \rightarrow 0$ ) the group velocity approaches the free value $v_{g}=p / m=-v_{L}$. In this case the atoms are not driven by the lattice and $v_{m}=0$. In the opposite limit where the tunnelling is small, one has $v_{g} \rightarrow 0$ and the whole system is instead driven by the lattice and $v_{m}=v_{L}$.
+
+Experimentally, one can measure the mean velocity $v_{m}=I_{l a b} / N$ by imaging the expanding cloud after releasing the optical potential (see Figure 22.8a). By subtracting the instantaneous velocity of the lattice $v_{L}$ from $v_{m}$ one observes (Morsch et al., 2001) a typical Bloch oscillation (see Fig. 22.8b), in fair agreement with the theoretical prediction (22.12) for the group velocity.
+
+An alternative way to excite Bloch oscillations can be obtained by profiting from the presence of an external uniform force oriented along the direction of the lattice and generated, for example, by the field $V_{e x t}=-m g z$, where $g$ is now the acceleration caused by gravity.
+
+![Figure 22.8 Bloch oscillation of the condensate in an optical lattice with $s=2.3$. (a) Mean velocity $v_{m}$ in the laboratory frame as a function of the lattice velocity $v_{L}$. (b) Mean velocity $v_{m}-v_{L}$ in the rest frame of the lattice as a function of the lattice velocity $v_{L}$. Velocities are given in units of the Bloch velocity $v_{B}=2 q / m=2 \pi \hbar / d m$. The solid lines are the theoretical curves derived from the shape of the lowest Bloch band. From Morsch et al. (2001). Reprinted with permission from Physical Review Letters, 87, 140402; © 2001, American Physical Society.](figures/22_chapter_figure_08.jpg){#fig-22-08 fig-cap-location="margin"}
+
+In these experiments the vertical harmonic confinement is suddenly switched off and the atoms evolve in the presence of the lattice and gravitational potentials (Roati et al., 2004; Fattori et al., 2008a). The evolution of the quasi-momentum is dictated by the same law (22.37) as in the case of the adiabatic acceleration of the lattice discussed above. At the initial time the quasi-momentum distribution is centred at $p_{z}=0$. It will later move according to the law $n^{(q m)}\left(p_{z}, t\right)=n^{(q m)}\left(p_{z}-m g t\right)$. When the cloud reaches the edge of the Brillouin zone, it reappears on the opposite side and the quasi-momentum distribution acquires a two-peak character. At $t=2 \pi / \omega_{B}$ it regains its initial shape. After a given evolution time the lattice potential is adiabatically switched off in order to transfer the quasi-momentum distribution into the true momentum one. The cloud is then imaged after a given time of free expansion.
+
+It is worth observing that Bloch oscillations take place in momentum space and, for large values of $s$ do not produce significant changes in coordinate space. This is easily understood recalling that, if the system moves within the lowest band, the maximum kinetic energy $\epsilon_{p}$ acquired by the system at the border of the Brillouin zone is given by $2 \delta_{J}$ (see eqn (22.7)) and, due to energy conservation, the corresponding change $\Delta z$ in the position of the atomic cloud is given by $\delta V(z)=m g \Delta z=2 \delta_{J}$, resulting in an exponentially small amplitude of the spatial oscillation.
+
+![Figure 22.9 Bloch oscillations from 0 to 4 ms , in steps of 0.4 ms , for a condensate with (a) $100 a_{0}$, and (b) $1 a_{0}$ scattering length. The picture shows absorption images of the cloud after release from the lattice. The expansion lasts 12.5 ms and the scattering length is changed to $-33 a_{0}$ only 3 ms before image acquisition. The arrow shows the momentum separation $2 \hbar k$ between the interference peaks, where $k=2 \pi / \lambda$, with $\lambda$ the lattice wavelength. From Fattori et al. (2008a). Reprinted with permission from Physical Review Letters, 100, 080405; © 2008, American Physical Society.](figures/22_chapter_figure_09.jpg){#fig-22-09 fig-cap-location="margin"}
+
+Bloch oscillations have been observed in Bose gases both above (Ben Dahan et al., 1996; Cladé et al., 2006; Ferrari et al., 2006) and below (Anderson and Kasevich, 1998; Morsch et al., 2001) the critical temperature for Bose-Einstein condensation. A general limitation in the study of Bloch oscillations with bosons is caused by instabilities and damping effects produced by the interactions (see next section). This problem is overcome if one works with spin-polarized Fermi gases because of the absence of $s$-wave collisions (Roati et al., 2004). In the case of the Fermi gas it is important that the Fermi energy $E_{F}$ is smaller than $2 \delta$. Only in this case will the quasi-momentum distribution be localized in a narrow region around $p_{z}=0$, while the contrast deteriorates for larger values of $E_{F}$. Highly precise measurements have also been achieved in a dense BEC gas of ${ }^{39} \mathrm{~K}$ near a Feshbach resonance, which permits the tuning of the scattering length to vanishing values (Roati et al., 2007). In this case it was possible to strongly reduce the effects of instability caused by the interaction and observe several hundreds of oscillations, allowing for a very precise measurement of the Bloch frequency (see Figure 22.9).
+
+Highly precise measurements of Bloch oscillations are opening new perspectives in sensitive measurements of weak forces, like residual dipolar forces (Roati et al., 2007) or the Casimir-Polder force between atoms and a solid substrate (Carusotto et al., 2005).
+
+### 22.6 Elementary excitations of BEC gases in an optical lattice
+
+The dynamic behaviour of Bose-Einstein condensates in the presence of an optical trap exhibits many interesting features, including linear and nonlinear phenomena. In this section we will discuss some of the main properties regarding the elementary excitations of the system, which correspond to the linearized solutions of the time-dependent Gross-Pitaevskii equations. Unlike the single-particle excitation energies, which for moderately interacting systems are not significantly affected by two-body interactions, the spectrum of elementary excitations is affected by dynamic correlations in a profound way. In particular, the low $p$ behaviour is predicted to exhibit a linear phononic dispersion, like the Bogoliubov sound in uniform media.
+
+Let us consider a one-dimensional optical lattice and let us neglect the coupling with the radial degrees of freedom. The description is simplified if one assumes that the barriers between different wells are large enough to treat the system as an array of separated condensates coupled with each other through Josephson junctions (tight binding approximation). These form a set of canonically conjugate variables ( $N_{k}$ and $S_{k}$ ) in terms of which the order parameter can be written in the form
+
+$$
+\Psi(z, t)=\sum_{k=0, \pm 1, \ldots k_{M}} \sqrt{\frac{N_{k}(t)}{N_{0}}} f(z-k d) e^{i S_{k}(t)}
+$$
+
+where $N_{0}=N /\left(2 k_{m}+1\right)$ is the number of atoms occupying each site at equilibrium. This equation generalizes eqn (22.16) accounting for a modulation of the number of atoms in each well as well as for the occurrence of current terms generated by the phase difference between different sites. Both $N_{k}$ and $S_{k}$ are assumed to depend on time.
+
+By repeating the same considerations used to derive the Josephson Hamiltonian (15.48) in the double-well potential, one can build the multi-condensate Hamiltonian
+
+$$
+H_{J}=\frac{E_{C}}{4} \sum_{k}\left(N_{k}^{\prime}\right)^{2}-\delta_{J} \sum_{k} \sqrt{\left(N_{0}+N_{k+1}^{\prime}\right)\left(N_{0}+N_{k}^{\prime}\right)} \cos \left(S_{k+1}-S_{k}\right),
+$$
+
+where $N_{k}^{\prime}=N_{k}-N_{0}$ is the deviation of the number of particles occupying the $k$ th well from the equilibrium value $N_{0}$ and only tunnelling between adjacent wells has been considered. The quantities $E_{C}$ and $\delta_{J}$ are given by equations (15.38) and (15.47) with the wells $a$ and $b$ replaced by two adjacent wells in the array. In deriving the second term of eqn (22.41) we have accounted for the dependence of the Josephson parameter $E_{J}$ on the variables $N^{\prime}$. The $N^{\prime}$ dependence of $E_{J}$ is the analogue of the quantum pressure term in the usual derivation of the Bogoliubov equations. The formalism can be generalized to include magnetic trapping and employed to investigate nonlinear phenomena (Trombettoni and Smerzi, 2001).
+
+In the following we will consider the classical description, which is applicable if the phase fluctuations are small, i.e. if $E_{J} \gg E_{C}$. By taking the harmonic expansion of the Hamiltonian (22.41) around equilibrium ( $N_{k}^{\prime}=S_{k}=0$ ), the Josephson equations $\partial S_{k} / \partial t=\partial H_{J} / \partial\left(\hbar N_{k}^{\prime}\right)$ and $\partial\left(\hbar N_{k}^{\prime}\right) / \partial t=-\partial H_{J} / \partial S_{k}$ take the form
+
+$$
+\frac{\partial S_{k}}{\partial t}=-\frac{E_{C}}{2 \hbar} N_{k}^{\prime}+\frac{\delta_{J}}{4 N_{0}}\left(N_{k+1}^{\prime}-2 N_{k}^{\prime}+N_{k-1}^{\prime}\right)
+$$
+
+and
+
+$$
+\hbar \frac{\partial N_{k}^{\prime}}{\partial t}=-N_{0} \delta_{J}\left(S_{k+1}-2 S_{k}+S_{k-1}\right)
+$$
+
+By combining the two equations and looking for solutions of the form $S_{k} \propto \exp [i(k p d- \varepsilon(p) t) / \hbar]$ (and analogously for $N_{k}^{\prime}$ ) with the values of $p$ fixed by the boundary conditions, it is easy to find that the linearized Josephson equations (22.42) and (22.43) admit the dispersion relation (Javanainen, 1999)
+
+$$
+\varepsilon^{2}(p)=N_{0} E_{C} \varepsilon_{0}(p)+\varepsilon_{0}^{2}(p),
+$$
+
+with $\varepsilon_{0}(p)$ defined by eqn (22.7). Some comments are in order here:
+i) In the limit of the noninteracting gas ( $E_{C}=0$ ) one recovers the single-particle dispersion law $\varepsilon_{0}(p)$. Notice that in order to derive this limit the inclusion of the second term in the right-hand side of eqn (22.42) (quantum pressure term) is crucial.
+ii) The dispersion law (22.44) has the typical structure (4.31) of the Bogoliubov dispersion derived in uniform media, the single-particle energy $p^{2} / 2 m$ being replaced by $\varepsilon_{0}(p)$. In the long-wave limit one can neglect the second term and one recovers the phonon dispersion law $\varepsilon(p)=c p$, with the sound velocity given by
+
+$$
+c=\sqrt{\frac{N_{0} E_{C}}{2} \frac{\delta_{J} d^{2}}{\hbar^{2}}}
+$$
+
+Using definition (22.10) for the effective mass and the relation $E_{C}=2 \partial \mu / \partial N_{0}$, the sound velocity can be recast in the more familiar form
+
+$$
+c=\sqrt{\frac{n}{m^{*}} \frac{\partial \mu}{\partial n}},
+$$
+
+where we have used the identity $N_{0} \partial \mu / \partial N_{0}=n(\partial \mu / \partial n), n$ being the average density calculated in the interval separating two consecutive wells, and the expression (22.10) for $m^{*}$. The presence of the periodic lattice modifies the sound velocity both through the renormalization of $m^{*}$ and the change of the compressibility $\partial \mu / \partial n$ (see eqn (22.28)).
+iii) Due to the band structure exhibited by $\varepsilon_{0}(p)$, the 'free particle' regime $\varepsilon(p)=\varepsilon_{0}(p)$ is not always reachable in the lowest band. Indeed, the term in $\varepsilon_{0}^{2}(p)$ in (22.44) contributes to the dispersion law only if $\delta_{J} \geq N_{0} E_{C}$ or $E_{J} \geq N_{0}^{2} E_{C}$. If this condition is not satisfied the dispersion is always affected by the interaction term and in particular in the large interaction limit one finds $\varepsilon(p)=\sqrt{2 E_{J} E_{C}} \sin (p d / 2 \hbar)$. This should be compared with the result $\sqrt{E_{J} E_{C}}$ obtained for the plasma oscillation in the double-well potential (see eqn (15.40)). With respect to the double-well potential, the number of atoms per well in the case of the optical lattice is much smaller, with the consequence that the free-particle regime can more easily be reached. For example, in the experiment of Pedri et al. (2001) one has $N_{0} \sim 500, \delta_{J} / \hbar \sim 2 \pi 500 H z$ and $E_{C} / \hbar \sim 2 \pi H z$ and hence $E_{J} \simeq N_{0}^{2} E_{C}$. In Figure 22.10 we compare the dispersion law $\varepsilon(p)$ with the single-particle excitation energy $\varepsilon_{0}(p)$ for the choice $\delta_{J}=N_{0} E_{C}$.
+
+![Figure 22.10 Dispersion relation of elementary excitations in the presence of an optical lattice, calculated in the tight binding approximation. The dotted line is the prediction of the noninteracting model, while the solid line includes the effects of two-body forces for the choice $N_{0} E_{C} / \delta_{J}=1$ (see text).](figures/22_chapter_figure_10.jpg){#fig-22-10 fig-cap-location="margin"}
+
+Another interesting question is to understand how the Bogoliubov-like dispersion (22.44) is modified if the Bose-Einstein condensate, instead of staying in the $p=0$ state, occupies a state of finite quasi-momentum $p$. The problem is directly connected with the question of the critical velocity for the onset of an instability in a moving superfluid. The dispersion law relative to a fluid moving with quasi-momentum $p$ in the presence of a periodic potential was investigated by Wu and Niu (2001) and Smerzi et al. (2002). The result can be presented in the form
+
+$$
+\hbar \omega(q)=\sqrt{\cos ^{2}\left(\frac{p d}{\hbar}\right) \epsilon_{0}^{2}(q)+N_{0} E_{C} \cos \left(\frac{p d}{\hbar}\right) \epsilon_{0}(q)}-\sin \left(\frac{p d}{\hbar}\right) \epsilon_{0}(q)
+$$
+
+where $\epsilon_{0}(q)=2 \delta_{J} \sin ^{2}(q d / 2)$ is the single-particle dispersion law. If the quasimomentum $p$ is equal to zero, the dispersion reduces to (22.44). For finite values of $p$ it exhibits novel important features. In addition to the Doppler-like effect accounted for by the second term in (22.47) and depending on the sign of $p$, the frequency of the oscillation with small $q$ becomes complex for $p>\hbar \pi / 2 d$, giving rise to dynamic instability. The physical reason is that for such values of $p$ the effective mass of the gas, given in eqn (22.11), becomes negative. Experimentally, one can probe this behaviour by generating an optical lattice moving at constant velocity. By increasing the velocity of the lattice, Fallani et al. (2004) were actually able to identify the appearance of dynamic instability for velocities exceeding the critical value $v_{c r}=\hbar \pi / 2 d m$ (see Figure 22.11). This behaviour differs from that exhibited by a uniform system, where the analogue of eqn (22.47) takes the form $\hbar \omega(q)=\epsilon(q)-\hbar q p / m$, where $\epsilon(q)$ is the dispersion law of elementary excitations. In the uniform case, the momentum $p$ of the fluid is responsible for a simple Doppler effect and the system exhibits an energetic instability for values of $p$ larger than the critical value $p_{c}$ fixed by the well-known Landau criterion $v_{c}=p_{c} / m=\min (\epsilon(q) / q$ (see eqn (6.4)).
+
+So far, we have discussed the dynamic behaviour of the gas confined in a periodic potential. It is important to understand what happens in the presence of the additional harmonic trapping generated by the magnetic field. A simple description of the lowenergy dynamic behaviour is provided by a proper generalization of the hydrodynamic formalism. This approach is applicable to those oscillations whose space variations take place on lengths much larger than the separation distance $d$ between consecutive wells. An example of such oscillations, in the absence of magnetic trapping, is given by the propagation of one-dimensional sound waves corresponding to the low $p$ limit of eqn (22.44). The main changes introduced by the presence of a periodic potential in the hydrodynamic approach are caused by the replacement of the atomic mass with the effective mass (22.10) and by the renormalization of the coupling constant (see eqn 22.23)) and hence of the chemical potential. In the presence of a one-dimensional optical lattice, oriented along the $z$-direction, the equation of continuity is modified according to
+
+$$
+\frac{\partial n}{\partial t}+\partial_{x}\left(n v_{x}\right)+\partial_{y}\left(n v_{y}\right)+\partial_{z}\left(\frac{m}{m^{*}} n v_{z}\right)=0
+$$
+
+![Figure 22.11 Loss rates for a trapped BEC loaded in a moving optical lattice with $s=0.2$. The vertical line corresponds to the calculated threshold for the onset of dynamical instability (Modugno et al., 2004). The images show the density distribution of the expanded cloud. Near the zone boundary, where instability is faster, we observe the appearance of some complex structures, evidencing the loss of coherence in the BEC. From Fallani et al. (2004). Reprinted with permission from Physical Review Letters, 93, 140406; © 2004, American Physical Society.](figures/22_chapter_figure_11.jpg){#fig-22-11 fig-cap-location="margin"}
+
+and the hydrodynamic equations, in the linearized limit of small-amplitude oscillations, take the form ( $\delta n$ is the density change during the oscillation)
+
+$$
+\frac{\partial^{2} \delta n}{\partial t^{2}}-\partial_{x}\left(\frac{n}{m} \partial_{x}\left(\frac{\partial \mu}{\partial n} \delta n\right)\right)-\partial_{y}\left(\frac{n}{m} \partial_{y}\left(\frac{\partial \mu}{\partial n} \delta n\right)\right)-\partial_{z}\left(\frac{n}{m^{*}} \partial_{z}\left(\frac{\partial \mu}{\partial n} \delta n\right)\right)=0 .
+$$
+
+The generalization to two-dimensional or three-dimensional lattices is trivial. By setting $m^{*}=m$ and choosing $\mu=g n$, these equations reduce to the usual hydrodynamic equation (12.9) that was derived in Section 12.2 starting from the GP equations in the Thomas-Fermi approximation. By neglecting the density dependence of the effective mass and assuming the linear law (22.28) for the chemical potential, the frequencies of the collective oscillations are easily obtained from the ones derived in Section 12.2 by a simple replacement of the relevant parameters $m \rightarrow m^{*}$ and $g \rightarrow \tilde{g}$. In the presence of harmonic trapping, the collective frequencies do not actually depend on the value of the coupling constant and are hence obtained by the simple rescaling $\omega_{z} \rightarrow \sqrt{\left(m / m^{*}\right.} \omega_{z}$ of the oscillator frequency along $z$. In the case of the dipole oscillation, one finds the simple result
+
+$$
+\omega_{D}=\sqrt{\frac{m}{m^{*}}} \omega_{z} .
+$$
+
+The other modes involving a motion along $z$ will also be accordingly renormalized. For example, in an axial trap the frequency of the lowest axial compression mode is predicted to be equal to $(m / m *) \sqrt{5 / 2} \omega_{z}$ and scales with the simple $\sqrt{5 / 2}$ factor with respect to the dipole frequency.
+
+The centre-of-mass mode in the presence of the optical lattice was investigated experimentally by Cataliotti et al. (2001). The observed frequencies are reported in Figure 22.12 as a function of the laser intensity $s$ and compared with expression (22.50) based on the prediction of the noninteracting model for $m^{*}$. The agreement is reasonably good. The fact that the oscillation of the centre of mass in this experiment corresponds to a Josephson penetration of the condensate through the barriers generated by the optical lattice is further supported by Figure 22.13, where both the condensate and the thermal components of the gas are imaged at different times during the oscillation. The thermal part remains at rest, confirming that only the condensate component can tunnel in a coherent way. This oscillation provides further evidence of the superfluid behaviour of BEC systems. Also, the factor $\sqrt{5 / 2}$ predicted for quadrupole oscillation with respect to dipole oscillation was confirmed experimentally (Fort et al., 2003).
+
+Let us conclude this discussion by pointing out that the hydrodynamic equations (22.48) and (22.49) keep their validity in the description of the low macroscopic
+
+![Figure 22.12 Frequency of the centre-of-mass motion for a condensate trapped by the combined magnetic and optical potential (22.1) as a function of the laser intensity $s$. The solid circles and triangles are, respectively, the experimental and theoretical data of Cataliotti et al. (2001). The solid line is the prediction (22.50), with the effective mass calculated from Figure 22.2, From Krämer et al. (2002).](figures/22_chapter_figure_12.jpg){#fig-22-12 fig-cap-location="margin"}
+
+![Figure 22.13 Time-of-flight images of the centre-of-mass oscillation of a Bose gas in the presence of an optical lattice. The oscillation is initially produced by a sudden displacement of the magnetic trap. The condensate oscillates with the reduced frequency ( 22.50 ), while the thermal component remains at rest. The different behaviour exhibited by the two components confirms the Josephson-like nature of the oscillation. From Burger et al. (2002). Reprinted with permission from Proceedings 'Ernis Fermi' International School, course CXLVIII; © 2002, Societa Italiana di Fisica.](figures/22_chapter_figure_13.jpg){#fig-22-13 fig-cap-location="margin"}
+
+oscillations of the system not only in the tight binding limit of large $s$ where the effective mass is directly related to the Josephson tunnelling energy $\delta_{J}$, but also for smaller values of $s$ where the renormalization of the effective mass is simply the consequence of the periodicity of the external potential.
+
+### 22.7 Centre-of-mass oscillation of a Fermi gas in an optical lattice
+
+In the presence of a periodic potential, the behaviour of the centre-of-mass oscillation of a harmonically trapped ideal Fermi gas differs in a profound way from the one of a Bose gas discussed in the preceding section.
+
+To understand the origin of the differences let us consider the simplest case of a one-dimensional Fermi gas characterized by the dispersion law $\epsilon_{p_{z}}=2 \delta_{J} \sin ^{2}\left(p_{z} d / 2 \hbar\right)$ and trapped by the harmonic potential $m \omega_{z}^{2} z^{2} / 2$. Atoms with energy smaller than $2 \delta_{J}$ can perform closed orbits in the $z-p_{z}$ phase plane. These atoms oscillate around the centre of the trap. In contrast, atoms with energy higher than $2 \delta_{J}$ perform open orbits, being unable to fully transfer the potential energy into the Bloch energy $\epsilon_{p_{z}}$. They consequently perform small oscillations in space, remaining localized on one side of the harmonic potential. As a consequence, if $E_{F}>2 \delta_{J}$ the cloud no longer oscillates around the new centre of the trap but is trapped outside the centre and performs small oscillations around an offset point, reflecting the insulating nature of the system.
+
+In order to investigate a three-dimensional case, one can use a semiclassical collisionless kinetic equation for the distribution function (Pezzè et al., 2004). The results of the calculations show that, if $E_{F}>2 \delta_{J}$, in three dimensions the cloud is also unable to oscillate around the new equilibrium position, but exhibits damped oscillations around an offset point, similar to the one-dimensional case. The damping is due to the fact that different atoms oscillate with different frequencies as a consequence of the non-harmonic nature of the Hamiltonian. These phenomena were investigated experimentally using a Fermi gas of ${ }^{40} \mathrm{~K}$ atoms. In Figure 22.14 we show the observed time
+
+![Figure 22.14 Dipole oscillations of a Fermi gas of ${ }^{40} \mathrm{~K}$ atoms at $T=0.3 T_{F}$ in the presence (solid symbols and solid line) and in the absence (open symbols and dashed line) of a lattice with height $s=3$. The lines correspond to the theoretical predictions and the symbols to the experimental results. The horizontal dot-dash line represents the trap minimum. From Pezzè et al. (2004).](figures/22_chapter_figure_14.jpg){#fig-22-14 fig-cap-location="margin"}
+
+dependence of the $z$-coordinate of the cloud at $T=0.3 T_{F}$, both without and in the presence of the lattice. One clearly sees the offset of the oscillations as well as their damping. The interaction between spin-up and spin-down fermions is not expected to significantly modify the above scenario unless the system enters the superfluid phase. In a superfluid these oscillations are also predicted to exist in the presence of the lattice, thanks to the coherent tunnelling of atoms through the barriers separating consecutive wells. The main consequence of the lattice is a renormalization of the collective frequency determined by the effective mass of the superfluid (Pitaevskii, Stringari, and Orso, 2005), similar to the behaviour discussed in the preceding section in the case of a Bose-Einstein condensate.
+
+### 22.8 Dimer formation in periodic potentials
+
+In this section we discuss how the formation of a dimer, associated with the occurrence of Feshbach resonance (see Section 9.2), is perturbed by the presence of a periodic potential. The problem is nontrivial because, unlike with free space or harmonic trapping, the two-body problem can not simply be solved by separating the relative and centre-of-mass coordinates in the Schrödinger equation. In particular, the centre-of-mass motion affects the binding energy of the molecule.
+
+The problem of calculating the binding energy was considered by Fedichev, Bijlsma, and Zoller (2004) in the tight binding limit. For arbitrary laser intensities of the one-dimensional lattice it was solved by Orso et al. (2005). In contrast to free space, where dimers are created only for positive values of the scattering length, in the presence of the periodic potential bound dimers also exist for negative
+values of the scattering length, starting from a critical value $a_{c r}<0$. When the laser intensity becomes very large the dimer enters a quasi-two-dimensional regime. In this limit the two interacting atoms are localized at the bottom of the same optical well where, in first approximation, the potential is harmonic with frequency $\omega_{\text {opt }}$. Then the two-body problem can be solved analytically yielding, in particular, the value $\epsilon_{b}=-0.244 \hbar \omega_{o p t}=-0.488 \sqrt{s} E_{R}$ at unitarity (Petrov, Holzmann, and Shlyapnikov, 2000c; Idziaszek and Calarco, 2006).
+
+The formation of dimers also dramatically affects the tunnelling of particles through the barriers produced by the optical lattice, particularly the effective mass $M^{*}$, defined through the dispersion law $E\left(p_{z}\right)$ of a molecule as $1 / M^{*}=\left[\partial^{2} E\left(p_{z}\right) / \partial p_{z}^{2}\right]_{p_{z}=0}$. As a result, the effective mass $M^{*}$ of the dimer is significantly larger than the value $2 m^{*}$, where $m^{*}$ is the effective mass of a single atom in the presence of the same lattice potential (see Section 22.1). The difference is caused by the exponential dependence of the tunnelling rate on the mass of a tunnelling particle. Near the threshold $a=a_{\text {cr }}$ for the molecular formation $M^{*}$ approaches the noninteracting value $2 m^{*}$.
+
+We will now discuss the case of a three-dimensional lattice potential of the form (22.32), restricting the analysis to a lattice of high intensity $s$. In this case the atomic pair is confined near one of the minima of the lattice, where the potential can be considered harmonic and isotropic with frequency $\omega_{o p t}$, and the two-body problem
+
+![Figure 22.15 Binding energy of molecules measured with ${ }^{40} \mathrm{~K}$ atoms in a three-dimensional optical lattice. The data correspond to different intensities of the optical lattice: $s=6 E_{R}$ (triangles), $s=10 E_{R}$ (stars), $s=15 E_{R}$ (circles), and $s=22 E_{R}$ (squares). The solid line corresponds to eqn (22.51) with no free parameters. At the position of the Feshbach resonance ( $a \rightarrow \pm \infty$ ) the binding energy takes the value $\epsilon_{b}=-\hbar \omega_{o p t}$. From Stöferle et al. (2006). Reprinted with permission from Physical Review Letters, 96, 030401; © 2006, American Physical Society.](figures/22_chapter_figure_15.jpg){#fig-22-15 fig-cap-location="margin"}
+
+can be solved analytically (Bush et al., 1998). A bound state is found for any value of the scattering length, the binding energy being given by the solution of the equation
+
+$$
+\sqrt{2} \frac{\Gamma\left(-\epsilon_{b} / 2 \hbar \omega_{o p t}\right)}{\Gamma\left(-\epsilon_{b} / 2 \hbar \omega_{o p t}-1 / 2\right)}=\frac{a_{o p t}}{a}
+$$
+
+where $\Gamma$ is the Gamma function and $a_{\text {opt }}=\sqrt{\hbar / m \omega_{\text {opt }}}$. The resulting predictions are shown in Figure 22.15. For small and positive scattering lengths ( $a \ll a_{\text {opt }}$ ) eqn (22.51) yields the binding energy $\epsilon_{b}=-\hbar^{2} / m a^{2}$ relative to free space, while at unitarity one finds the result $\epsilon_{b}=-\hbar \omega_{\text {opt }}$. The formation of molecules driven by the presence of the lattice was observed in the experiment of Stöferle et al. (2006), where the lattice was formed by three orthogonal standing waves and the binding energy was measured by radio-frequency spectroscopy. The radio-frequency pulse dissociates dimers and transfers atoms in a different hyperfine state which does not exhibit a Feshbach resonance. Therefore, the fragments after dissociation are essentially noninteracting. The results are presented in Figure 22.15 for different values of $s$ and show excellent agreement with theory. In particular, one can clearly see the existence of bound states for negative values of $a$ which would be impossible in the absence of the lattice.
+
+### 22.9 Quantum fluctuations in optical lattices and the Bose-Hubbard model
+
+In the preceding sections we have discussed the properties of Bose gases in the presence of an optical lattice on the basis of Gross-Pitaevskii and Bogoliubov mean-field theories. By increasing the intensity of the laser beams producing the optical lattice one enhances the role of quantum fluctuations and eventually the mean-field picture is no longer adequate. The occurrence of this important scenario was pointed out in Section 15.6 in the context of the double-well problem, where we have shown that the smallness of the quantum depletion of the condensate, caused by the emergence of quantum fluctuations in the phase of the order parameter, requires the condition $E_{J} \ll N \delta_{J}$. A similar scenario takes place in the presence of an optical lattice. In general, the energetic balance is fixed by the competition between the kinetic and the interaction energies. If the tunnelling between adjacent sites is large enough, the system prefers to reduce the cost of the kinetic energy and the favoured phase corresponds to a uniform phase yielding Bose-Einstein condensation and superfluidity. In the opposite limit of very small tunnelling the effect of two-body interactions prevails, favouring the localization of atoms and the formation of a crystal phase (Mott insulator). In the latter regime the mean-field picture based on Gross-Pitaevskii theory is no longer applicable and consequently one should employ a different many-body scheme accounting for the transition between the two regimes.
+
+An efficient scheme is provided by the generalization of the Bose-Hubbard model, already introduced in Section 15.6, to the three-dimensional case in the presence of a periodic potential. This can be derived starting from the quantized version (5.83) of the Gross-Pitaevskii energy functional, written in terms of the field operators $\hat{\Psi}(\mathbf{r})$ and $\hat{\Psi}^{\dagger}(\mathbf{r})$, and expanding $\hat{\Psi}(\mathbf{r})$ in terms of the Wannier functions as
+$\hat{\Psi}(\mathbf{r})=\sum_{\mathbf{R}, n} f_{n}(\mathbf{r}-\mathbf{R}) \hat{a}_{\mathbf{R}, n}$. Here $\mathbf{R}$ are the lattice sites and the operator $\hat{a}_{\mathbf{R}, n}$ annihilates an atom in the $n$th Bloch band at a lattice site $\mathbf{R}$ and fulfils the commutation relation $\left[\hat{a}_{\mathbf{R}, n}, \hat{a}_{\mathbf{R}^{\prime}, n^{\prime}}^{\dagger}\right]=\delta_{\mathbf{R}, \mathbf{R}^{\prime}} \delta_{n, n^{\prime}}$.
+
+Restricting terms to the lowest band and neglecting the small overlap between the Wannier functions relative to different sites, the resulting many-body Hamiltonian takes the famous Bose-Hubbard form
+
+$$
+\hat{H}_{B H}=-\frac{1}{2} \delta_{J} \sum_{\left\langle\mathbf{R}, \mathbf{R}^{\prime}\right\rangle} \hat{a}_{\mathbf{R}}^{\dagger} \hat{a}_{\mathbf{R}^{\prime}}+\frac{E_{C}}{4} \sum_{\mathbf{R}} \hat{N}_{\mathbf{R}}\left(\hat{N}_{\mathbf{R}}-1\right),
+$$
+
+where $\hat{N}_{\mathbf{R}}=\hat{a}_{\mathbf{R}}^{\dagger} \hat{a}_{\mathbf{R}}$ is the number operator on the $\mathbf{R}$ th site. The sum over $\mathbf{R}$ in the second term runs over the sites of the lattice, while the sum $\left\langle\mathbf{R}, \mathbf{R}^{\prime}\right\rangle$ runs over pairs of first neighbours. The on-site energy coefficient $E_{C}$ is given by $E_{C}=2 g \int d \mathbf{r}|f(\mathbf{r})|^{4}$, while the tunnelling parameter $\delta_{J}$ can be safely calculated using the noninteracting model (see eqn (22.8)).
+
+It is instructive to consider the ground state of the Bose-Hubbard Hamiltonian in the two opposite limits of vanishing on-site interaction ( $V_{C}=0$ ) and of vanishing hopping amplitude ( $\delta_{J}=0$ ). In the first case the ground state corresponds to the condensate configuration where all the atoms occupy the single particle state:
+
+$$
+|\Psi\rangle=\frac{\left(\hat{a}_{\mathbf{p}=0}^{\dagger}\right)^{N}}{\sqrt{N!}}|0\rangle,
+$$
+
+where $\hat{a}_{\mathbf{p}=0}^{\dagger}=\left(1 / \sqrt{N_{\text {sites }}}\right) \sum_{\mathbf{R}} \hat{a}_{\mathbf{R}}^{\dagger}$ is the single-particle creation operator with zero quasi-momentum and $|0\rangle$ is the particle vacuum. This regime is compatible with the superfluid behaviour of the system. In the opposite limit of vanishing hopping the ground state corresponds to the so-called Mott insulator state
+
+$$
+|\Psi\rangle=\Pi_{R} \frac{\left(\hat{a}_{\mathbf{R}}^{\dagger}\right)^{\bar{n}}}{\sqrt{\bar{n}!}}|0\rangle,
+$$
+
+characterized by the occupation of $\bar{n}$ atoms per site. The value of $\bar{n}$ defines the filling factor.
+
+A typical prediction for the mean-field phase diagram of the Bose-Hubbard model is presented in Figure 22.16 as a function of the interaction and of the chemical potential. The superfluid vs insulating behaviour depends in a crucial way on the filling factor. The dark regions mark Mott lobes at different integer filling (MI). The grey region corresponds to the superfluid phase (SF). The dashed lines represent constant integer fillings which enter the Mott phase at different values of the critical parameter $z \delta_{J} / E_{C}$ ( $z$ is the number of first neighbours), depending on the filling factor. According to the prediction of mean-field theory applied to the Bose-Hubbard model, the phase transition between the superfluid and the Mott insulator regimes, if $z=6$ and the filling factor is equal to unity, takes place for $E_{C} / \delta_{J}=34.8$ (Fisher et al., 1989).
+
+![Figure 22.16 Mean-field phase diagram for the ground state of the Bose-Hubbard Hamiltonian (see text). From Barmettler and Kollath (2014). Reprinted with permission from Quantum Gas Experiments, ch3, P. Torma and K. Sengstock eds.; © 2014, Imperial College Press.](figures/22_chapter_figure_16.jpg){#fig-22-16 fig-cap-location="margin"}
+
+In the experiment of Greiner et al. (2002) the trapping potential was suddenly turned off after realizing the system choosing different values of the laser intensity. The atomic wave functions expand freely and interfere with each other. In the superfluid phase, where coherence takes place, one observes sharp interference maxima (see Figure 22.17). For values of $s$ larger than 13 one observes a noncoherent background, produced by the fluctuations of the phase. The critical value $s=13$ agrees well with the value predicted by calculating the ratio $E_{C} / \delta_{J}$ as a function of the intensity $s$ and setting $E_{C} / \delta_{J}=34.8$. One should, however, take into account that, due to the presence of harmonic trapping, the system is not uniform and is characterized by alternating regions of superfluid and insulator phases (Jaksch et al., 1998).
+
+The existence of the insulator phase can be experimentally tested in a very direct way, by measuring the gap in the excitation spectrum. If the system is in the insulator phase with one atom per site ( $N_{0}=1$ ) its lowest excitation corresponds to moving one atom from one site to its neighbour. This costs an energy $E_{C} / 2$. If an external potential gradient is applied, this excitation will be created when the potential difference between two sites is exactly equal to $E_{C} / 2$. The production of such excitations generates an effective heating of the system, which gives rise to a broadening of the interference peaks when the system is again brought into the superfluid phase by a suitable lowering of the laser intensity. The values of $E_{C}$ observed in this experiment well agree with the predictions of theory.
+
+![Figure 22.17 Interference patterns observed after expanding a gas initially confined in a three-dimensional optical lattice with different values for $s$ : (a) 0 , (b) 3 , (c) 7 , (d) 10 , (e) 13 , (f) 14, (g) 16, (h) 20. The disappearance of fringes for $s>13$ reveals the occurrence of the transition to the Mott insulator regime, where the relative phase between different lattice sites exhibits strong fluctuations. From Greiner et al. (2002). Reprinted by permission from Nature, 415, 41; © 2002, Macmillan Publishers Ltd.](figures/22_chapter_figure_17.jpg){#fig-22-17 fig-cap-location="margin"}
+
+A similar description holds also for a gas of interacting Fermi particles occupying two different spin states. In the simplest version, the Fermi-Hubbard Hamiltonian has the form:
+
+$$
+\hat{H}_{B H}=-\delta_{J} \sum_{\left\langle\mathbf{R}, \mathbf{R}^{\prime}\right\rangle}\left(\hat{c}_{\mathbf{R} \uparrow}^{\dagger} \hat{c}_{\mathbf{R} \uparrow}+\hat{c}_{\mathbf{R} \downarrow}^{\dagger} \hat{c}_{\mathbf{R} \downarrow}\right)+\frac{E_{C}}{2} \sum_{\mathbf{R}} \hat{N}_{\mathbf{R} \uparrow} \hat{N}_{\mathbf{R} \downarrow},
+$$
+
+where, according to Fermi statistics, only terms with opposite spin contribute to the on-site interaction term. Here $\hat{N}_{\mathbf{R} \sigma}=\hat{c}_{\mathbf{R} \sigma}^{\dagger} \hat{c}_{\mathbf{R} \sigma}$ is the number operator relative to the particles with spin $\sigma$ occupying the site $\mathbf{R}$. If $E_{C}=0$, the Hamiltonian gives rise to the dispersion law (22.33). The interaction parameter $E_{C}$ can have both positive and negative sign. This term corresponds to the energy shift produced by the interaction when two atoms of opposite spin are localized in one of the lattice sites. The perturbative calculation of the shift yields $E_{C}=\left(8 \pi \hbar^{2} a / m\right) \int d \mathbf{r}|f|^{4}$, where $f$ is the ground state wave function of an atom in the individual potential well and, in tight binding limit, one finds $E_{C}=\sqrt{32 / \pi} E_{R} s^{3 / 4} \pi a / d$. The use of perturbation theory is justified if the shift is small compared to the optical oscillator energy $|U| \ll \hbar \omega_{o p t}$, or equivalently if $|a| \ll a_{\text {opt }}$. This condition is equivalent to the requirement that the energy $U$ is small compared to the gap between the first and second bands. For higher values of $U$ the applicability of the Hubbard model (22.55) is questionable, since in this case the Hamiltonian should account also for higher bands.
+
+At zero temperature both the Bose- and the Fermi-Hubbard models are characterized by two parameters: the ratio $E_{C} / \delta_{J}$ between the interaction and the hopping coefficients and the average occupancy which, in the Fermi case, should be smaller or
+equal to 2 due to Fermi statistics. For repulsive Fermi gases the Hubbard model predicts the evolution of the system for increasing confinement from a compressible dilute metal into an insulating state. First experimental evidence for this transition was reported by Jördens et al. (2008) and Schneider et al. (2008).
+
+The phase diagram predicted by the Hubbard model is very rich, including the superfluid, the Mott insulator, and, in the Fermi case, various magnetic phases. Furthermore, the resulting phases are sensitive to the geometry of the lattice as well as to the dimensionality of the problem. The detailed theoretical discussion of the various phases available in interacting Bose and Fermi gases trapped by a periodic potential lies outside the scope of this work, so we refer to the recent reviews by Lewenstein et al. (2012) and Georges and Giamarchi (2012).

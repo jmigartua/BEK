@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">13</a></li>
+  <li><a href="#thermodynamics-of-a-trapped-bose-gas" id="toc-thermodynamics-of-a-trapped-bose-gas" class="nav-link" data-scroll-target="#thermodynamics-of-a-trapped-bose-gas">Thermodynamics of a Trapped Bose Gas</a>
+  <ul>
+  <li><a href="#role-of-interactions-scaling-and-thermodynamic-limit" id="toc-role-of-interactions-scaling-and-thermodynamic-limit" class="nav-link" data-scroll-target="#role-of-interactions-scaling-and-thermodynamic-limit">13.1 Role of interactions, scaling, and thermodynamic limit</a></li>
+  <li><a href="#the-hartree-fock-approximation" id="toc-the-hartree-fock-approximation" class="nav-link" data-scroll-target="#the-hartree-fock-approximation">13.2 The Hartree-Fock approximation</a></li>
+  <li><a href="#shift-of-the-critical-temperature" id="toc-shift-of-the-critical-temperature" class="nav-link" data-scroll-target="#shift-of-the-critical-temperature">13.3 Shift of the critical temperature</a></li>
+  <li><a href="#critical-region-near-boldsymbolt_boldsymbolc" id="toc-critical-region-near-boldsymbolt_boldsymbolc" class="nav-link" data-scroll-target="#critical-region-near-boldsymbolt_boldsymbolc">13.4 Critical region near <span class="math inline">\(\boldsymbol{T}_{\boldsymbol{c}}\)</span></a></li>
+  <li><a href="#below-boldsymbolt_boldsymbolc" id="toc-below-boldsymbolt_boldsymbolc" class="nav-link" data-scroll-target="#below-boldsymbolt_boldsymbolc">13.5 Below <span class="math inline">\(\boldsymbol{T}_{\boldsymbol{c}}\)</span></a></li>
+  <li><a href="#equation-of-state-and-density-profiles" id="toc-equation-of-state-and-density-profiles" class="nav-link" data-scroll-target="#equation-of-state-and-density-profiles">13.6 Equation of state and density profiles</a></li>
+  <li><a href="#collective-oscillations-at-a-finite-temperature" id="toc-collective-oscillations-at-a-finite-temperature" class="nav-link" data-scroll-target="#collective-oscillations-at-a-finite-temperature">13.7 Collective oscillations at a finite temperature</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">13</h2>
+</section>
+<section id="thermodynamics-of-a-trapped-bose-gas" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="thermodynamics-of-a-trapped-bose-gas">Thermodynamics of a Trapped Bose Gas</h2>
+<p>In Chapter 10 we have discussed the thermodynamic behaviour of the noninteracting gas. In this model BEC takes place below the critical temperature</p>
+<p><span class="math display">\[
+k_{B} T_{c}^{0}=\hbar \omega_{h o}(N / \zeta(3))^{1 / 3}
+\]</span></p>
+<p>and the fraction of atoms in the condensate and the energy of the system obey the simple laws (10.11) and (10.19), respectively. A major question is whether these predictions are adequate and under which conditions the effects of interactions become sizeable. In Section 13.1 we identify a dimensionless scaling parameter, fixed by a proper combination of the trapping potential and of the scattering length, in terms of which all the relevant thermodynamic functions can be calculated in the thermodynamic limit of large samples. In Sections 13.2-13.5 we develop the Hartree-Fock theory for nonuniform interacting Bose gases at low temperatures and discuss the problem of the shift of the critical temperature caused by interactions as well as the thermodynamic behaviour of the trapped gas below <span class="math inline">\(T_{c}\)</span> (Sections 13.2-13.5). In Section 13.6 we outline general procedures, holding not only for Bose gases, to determine the equation of state of uniform matter, starting from the knowledge of the density profile in the trap, which in many cases is available experimentally. Finally, in Section 13.7 we discuss some properties of the collective oscillations of a trapped Bose gas at a finite temperature.</p>
+<section id="role-of-interactions-scaling-and-thermodynamic-limit" class="level3">
+<h3 class="anchored" data-anchor-id="role-of-interactions-scaling-and-thermodynamic-limit">13.1 Role of interactions, scaling, and thermodynamic limit</h3>
+<p>The effects of two-body interactions in a harmonically trapped Bose gas are expected to be significant only in the presence of the condensate, since only in this case can the density become relatively high due to the occurrence of the peak in the centre of the trap. A first important consequence of repulsive forces is the broadening of the condensate peak. This effect at zero temperature was already discussed in Chapter 11. Its experimental observation provides important evidence of the role played by twobody forces (see Figure 11.2). The opposite happens in the presence of attractive forces, which produce a narrowing of the peak and a consequent increase of the peak density. In this chapter we will mainly discuss the case of systems composed of a large number of particles interacting with repulsive forces.</p>
+<p>Let us discuss the effects of a repulsive interaction by estimating the relevant energies of the system. At zero temperature the interaction energy per particle can be simply calculated using the Thomas-Fermi approximation <span class="math inline">\(E_{\text {int }} / N=(2 / 7) \mu\)</span>, where <span class="math inline">\(\mu\)</span> is the chemical potential (11.8). It is useful to compare <span class="math inline">\(E_{\text {int }} / N\)</span>, or equivalently <span class="math inline">\(\mu\)</span>, with the thermal energy <span class="math inline">\(k_{B} T\)</span>. If <span class="math inline">\(k_{B} T\)</span> is smaller than <span class="math inline">\(\mu\)</span>, one expects to observe significant interaction effects in the thermodynamic behaviour. If instead <span class="math inline">\(k_{B} T\)</span> is larger than <span class="math inline">\(\mu\)</span>, interactions will provide only perturbative corrections. Thus, for repulsive forces the chemical potential provides an important energy scale lying between the oscillator energy and the critical temperature: <span class="math inline">\(\hbar \omega_{h o}&lt;\mu&lt;k_{B} T_{c}^{0}\)</span>. A useful parameter is the ratio (Giorgini et al., 1997b)</p>
+<p><span class="math display">\[
+\eta=\frac{\mu(T=0)}{k_{B} T_{c}^{0}}=\alpha\left(N^{1 / 6} \frac{a}{a_{h o}}\right)^{2 / 5}
+\]</span></p>
+<p>between the <span class="math inline">\(T=0\)</span> value of chemical potential calculated in Thomas-Fermi approximation and the critical temperature for noninteracting particles in the same trap. Here <span class="math inline">\(\alpha=15^{2 / 5}(\zeta(3))^{1 / 3} / 2 \simeq 1.57\)</span>. If one uses the typical values for the parameters employed in current experiments with Bose-Einstein condensates, one finds that <span class="math inline">\(\eta\)</span> ranges from 0.35 to 0.40 . Thus, one expects that interaction effects will also be visible at values of <span class="math inline">\(T\)</span> of the order of <span class="math inline">\(T_{c}^{0}\)</span>.</p>
+<p>It is worth discussing the dependence of the parameter <span class="math inline">\(\eta\)</span> on the relevant parameters of the system. First, one should point out that this dependence is different from that of the Thomas-Fermi parameter <span class="math inline">\(N a / a_{h o}\)</span>, already introduced in Chapter 11 to account for the effects of two-body interactions. The parameter <span class="math inline">\(N a / a_{\text {ho }}\)</span> determines the value of the chemical potential in units of the oscillator energy, while <span class="math inline">\(\eta\)</span> fixes it in units of the critical temperature. This brings a very smooth dependence of <span class="math inline">\(\eta\)</span> on <span class="math inline">\(N\)</span> ( <span class="math inline">\(\eta \sim N^{1 / 15}\)</span> ). Thus, in order to change the value of this parameter, and consequently the effects of interactions on the thermodynamic behaviour, it is much more effective to modify the ratio <span class="math inline">\(a / a_{h o}\)</span> between the scattering and oscillator lengths rather than the value of <span class="math inline">\(N\)</span>.</p>
+<p>Another useful feature of the parameter <span class="math inline">\(\eta\)</span> is that it can be expressed in terms of the ‘gas parameter’ <span class="math inline">\(a^{3} n\)</span>, through the relation</p>
+<p><span class="math display">\[
+\eta=2.24\left[a^{3} n_{T=0}(0)\right]^{1 / 6}
+\]</span></p>
+<p>where <span class="math inline">\(n_{T=0}(0)\)</span> is the density at the centre of the trap evaluated at zero temperature. Due to the power <span class="math inline">\(1 / 6\)</span> entering this relation, the value of <span class="math inline">\(\eta\)</span> can easily be of order 1 , even if the gas parameter is very small. For example, taking <span class="math inline">\(a^{3} n=10^{-5}\)</span> one finds <span class="math inline">\(\eta=0.33\)</span>. This is a major difference with respect to the uniform Bose gas, where the ratio <span class="math inline">\(\mu(T=0) / k_{B} T_{c}^{0}=2\left(a^{3} n\right)^{1 / 3} \zeta(3 / 2)^{2 / 3}\)</span> exhibits a linear dependence on the scattering length, and the value of <span class="math inline">\(\eta\)</span>, for the same value of the gas parameter, is significantly smaller ( <span class="math inline">\(\eta=0.081\)</span> ).</p>
+<p>In the absence of the condensate ( <span class="math inline">\(T&gt;T_{c}\)</span> ), interaction effects are less important because the system is very dilute. In this case one can estimate the interaction energy using the expression <span class="math inline">\(E_{\text {int }} / N \simeq g N / R_{T}^{3}\)</span>, where <span class="math inline">\(R_{T}=\left(2 k_{B} T / m \omega_{h o}^{2}\right)^{1 / 2}\)</span> is the classical radius of the thermal cloud. For temperatures of the order of <span class="math inline">\(T_{c}\)</span> one finds</p>
+<p><span class="math display">\[
+\frac{E_{i n t}}{N k_{B} T_{c}^{0}} \sim N^{1 / 6} \frac{a}{a_{h o}} \sim \eta^{5 / 2} .
+\]</span></p>
+<p>This ratio depends on a higher power of <span class="math inline">\(\eta\)</span> as compared to the analogous ratio (13.2) involving the interaction energy at zero temperature. As a consequence interaction effects, as expected, are much smaller above <span class="math inline">\(T_{c}\)</span>.</p>
+<p>The above discussion emphasizes the importance of the dimensionless parameter (13.2), which can be used to discuss the effects of interactions on the thermodynamic behaviour of the system at both low and high temperatures. Actually, in the thermodynamic limit the system exhibits a scaling behaviour on this parameter. The thermodynamic limit for the noninteracting gas confined in a harmonic trap has already been discussed, in Section 10.4. This limit is reached by letting the total number of particles <span class="math inline">\(N\)</span> increase to infinity and the oscillator frequency <span class="math inline">\(\omega_{h o}\)</span> decrease to zero, with the product <span class="math inline">\(\omega_{h o} N^{1 / 3}\)</span> kept fixed, where <span class="math inline">\(\omega_{\mathrm{ho}}\)</span> is the geometrical average of the three frequencies. This procedure provides a natural extension of the usual thermodynamic limit holding in uniform systems in which one takes <span class="math inline">\(N \rightarrow \infty, V \rightarrow \infty\)</span>, and keeps the density <span class="math inline">\(n=N / V\)</span> fixed. In harmonic traps the quantity <span class="math inline">\(\omega_{h o} N^{1 / 3}\)</span> represents, together with <span class="math inline">\(T\)</span>, the relevant thermodynamic parameter of the system and replaces the role played by the density in uniform systems. In particular, it fixes the value of the critical temperature (13.1). In the thermodynamic limit all the thermodynamic properties of the noninteracting model can be expressed in terms of the critical temperature <span class="math inline">\(T_{c}^{0}\)</span> and the reduced temperature <span class="math inline">\(t=T / T_{c}^{0}\)</span>. Of course, dimensionless quantities, like the condensate fraction or the entropy per particle, will depend only on the reduced temperature <span class="math inline">\(t\)</span>.</p>
+<p>The thermodynamic limit discussed above also holds in the presence of repulsive interactions. In fact, the parameter <span class="math inline">\(\eta\)</span> defined by eqn (13.2) can be conveniently rewritten in the form</p>
+<p><span class="math display">\[
+\eta=1.59\left(\frac{k_{B} T_{c}^{0}}{\hbar^{2} / m a^{2}}\right)^{1 / 5},
+\]</span></p>
+<p>which shows that, for a given choice of <span class="math inline">\(a\)</span>, its value is determined by the transition temperature <span class="math inline">\(T_{c}^{0}\)</span> and is consequently well defined in the thermodynamic limit. In the same limit the dimensionless Thomas-Fermi parameter <span class="math inline">\(N a / a_{h o}\)</span>, which characterizes the effects of two-body interactions in the Gross-Pitaevskii equation for the ground state, behaves like <span class="math inline">\(N a / a_{h o} \sim N^{5 / 6} \eta^{5 / 2}\)</span>, becoming increasingly large as <span class="math inline">\(N \rightarrow \infty\)</span>. This means that in the thermodynamic limit the Thomas-Fermi parameter drops out of the problem and all the relevant quantities will depend on <span class="math inline">\(T_{c}^{0}, t\)</span>, and <span class="math inline">\(\eta\)</span>. For example, the chemical potential can be written in the form</p>
+<p><span class="math display">\[
+\mu=k_{B} T_{c}^{0} f(t, \eta),
+\]</span></p>
+<p>where <span class="math inline">\(f\)</span> is a dimensionless function depending on the reduced temperature <span class="math inline">\(t=T / T_{c}^{0}\)</span> and on the scaling parameter <span class="math inline">\(\eta\)</span>. Similar arguments apply to the other thermodynamic functions. A peculiar consequence of interactions is that, in contrast to the ideal gas, where the ratio <span class="math inline">\(R_{0} / R_{T}\)</span> between the condensate and the thermal radii behaves like <span class="math inline">\(\left(k_{B} T / \hbar \omega_{h o}\right)^{1 / 2}\)</span> (see eqn (10.28)) and hence tends to zero in the thermodynamic limit, the same ratio now approaches a finite value. In fact the radius of the condensate scales like <span class="math inline">\(R_{0} \sim \sqrt{\mu / m \omega_{\text {ho }}^{2}}\)</span> and hence one has <span class="math inline">\(R_{0} / R_{T} \sim \sqrt{t f(t, \eta)}\)</span>.</p>
+<p>An important question is to understand whether, in the available experimental conditions in which <span class="math inline">\(N\)</span> ranges between <span class="math inline">\(10^{4}\)</span> and <span class="math inline">\(10^{7}\)</span>, the thermodynamic limit is reached in practice or whether finite-size effects are still significant. Numerical investigations indicate that the scaling limit is already reached with good accuracy for <span class="math inline">\(N \sim 10^{4}-10^{5}\)</span>. For this reason, in the following we will discuss the behaviour of interacting Bose gases confined in harmonic traps, calculating directly the various physical quantities in the thermodynamic limit.</p>
+</section>
+<section id="the-hartree-fock-approximation" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="the-hartree-fock-approximation">13.2 The Hartree-Fock approximation</h3>
+<p>In Section 12.9 we have shown that at zero temperature the excitation spectrum of a trapped condensate is well described by the single-particle Hamiltonian (12.80), apart from effects of collectivity which are important only at very low energies. The form of this Hamiltonian is fixed by the density profile of the condensate which generates a repulsive potential. At finite temperatures one expects some significant changes. First, the condensate density is modified due to thermal depletion. Second, interaction effects involving the thermal component should be taken into account. The simplest theory which accounts in a self-consistent way for the above effects is the Hartree-Fock (HF) approximation (Goldman et al., 1981; Huse and Siggia, 1982). A natural way to derive the corresponding equations is to start from the many-body Hamiltonian (5.83)</p>
+<p><span class="math display">\[
+\hat{H}=\int d \mathbf{r} \hat{\Psi}^{\dagger}\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}\right) \hat{\Psi}+\frac{g}{2} \int d \mathbf{r} \hat{\Psi}^{\dagger} \hat{\Psi}^{\dagger} \hat{\Psi} \hat{\Psi}
+\]</span></p>
+<p>and to write the field operator in the form</p>
+<p><span class="math display">\[
+\hat{\Psi}(\mathbf{r})=\sum_{i} \varphi_{i}(\mathbf{r}) \hat{a}_{i}
+\]</span></p>
+<p>where <span class="math inline">\(\varphi_{i}(\mathbf{r})\)</span> are single-particle wave functions normalized to unity, and <span class="math inline">\(\hat{a}^{\dagger}\)</span> and <span class="math inline">\(\hat{a}\)</span> are the usual single-particle creation and annihilation operators. The HF approximation consists of assuming that, at equilibrium, the system can be described as a gas of statistically independent single-particle excitations with average occupation number</p>
+<p><span class="math display">\[
+n_{i}=\left\langle\hat{a}_{i}^{\dagger} \hat{a}_{i}\right\rangle .
+\]</span></p>
+<p>Consistent with the notation used in the previous chapters, the occupation number of the <span class="math inline">\(i=0\)</span> state (condensate) will be indicated with <span class="math inline">\(N_{0} \equiv n_{i=0}\)</span>. The rule for calculating the energy <span class="math inline">\(E=\langle H\rangle\)</span> in the HF approximation is simple. One retains only the terms containing an even number of particle operators and then sets</p>
+<p><span class="math display">\[
+\left\langle\hat{a}_{i}^{\dagger} \hat{a}_{k}\right\rangle=n_{i} \delta_{i k}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\left\langle\hat{a}_{i}^{\dagger} \hat{a}_{j}^{\dagger} \hat{a}_{k} \hat{a}_{l}\right\rangle=n_{i} n_{j}\left(\delta_{i k} \delta_{j l}+\delta_{i l} \delta_{j k}\right)
+\]</span></p>
+<p>for <span class="math inline">\(i \neq j\)</span>. When <span class="math inline">\(i=j\)</span> one has to use <span class="math inline">\(\left\langle\hat{a}_{i}^{\dagger} \hat{a}_{i}^{\dagger} \hat{a}_{i} \hat{a}_{i}\right\rangle=n_{i}\left(n_{i}-1\right)\)</span>. Terms like <span class="math inline">\(\left\langle\hat{a}_{i}^{\dagger} \hat{a}_{i}^{\dagger}\right\rangle\)</span> or <span class="math inline">\(\left\langle\hat{a}_{i} \hat{a}_{i}\right\rangle\)</span>, which play a crucial role in the derivation of the Bogoliubov equations, vanish in the HF approximation. It is now easy to calculate the various terms of the energy. By separating the condensate ( <span class="math inline">\(i=0\)</span> ) from the excitation states ( <span class="math inline">\(i \neq 0\)</span> ) one obtains the result</p>
+<p><span class="math display">\[
+\begin{aligned}
+E= &amp; \int d \mathbf{r}\left[\frac{\hbar^{2}}{2 m} N_{0}\left|\nabla \varphi_{0}\right|^{2}+\sum_{i \neq 0} \frac{\hbar^{2}}{2 m} n_{i}\left|\nabla \varphi_{i}\right|^{2}+V_{e x t}(\mathbf{r})\left(n_{0}(\mathbf{r})+n_{T}(\mathbf{r})\right)\right. \\
+&amp; \left.+\frac{g}{2} n_{0}(\mathbf{r})^{2}+2 g n_{0}(\mathbf{r}) n_{T}(\mathbf{r})+g n_{T}(\mathbf{r})^{2}\right]
+\end{aligned}
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+n_{0}(\mathbf{r})=N_{0}\left|\varphi_{0}(\mathbf{r})\right|^{2}=\left|\Psi_{0}(\mathbf{r})\right|^{2}
+\]</span></p>
+<p>is the condensate density fixed by the order parameter <span class="math inline">\(\Psi_{0}=\sqrt{N_{0}} \varphi_{0}\)</span>, while</p>
+<p><span class="math display">\[
+n_{T}(\mathbf{r})=\sum_{i \neq 0} n_{i}\left|\varphi_{i}(\mathbf{r})\right|^{2}
+\]</span></p>
+<p>is the thermal density. Actually, in the calculation of the interaction energy of the condensate (term in <span class="math inline">\(n_{0}^{2}(\mathbf{r})\)</span> ) we have assumed <span class="math inline">\(N_{0} \gg 1\)</span>, while in the calculation of the interaction term with <span class="math inline">\(i, j \neq 0\)</span> we have also used eqn (13.11) when <span class="math inline">\(i=j\)</span>. These approximations introduce small corrections of order <span class="math inline">\(1 / N\)</span>. Equation (13.13) shows that the expectation value of the interaction term is not simply given by <span class="math inline">\((g / 2) \int n^{2} d \mathbf{r}\)</span>, as happens at <span class="math inline">\(T=0\)</span>. This is the consequence of exchange effects, which affect the thermal contribution to the energy and the two-body correlation function (see also Section 3.3). In particular, above <span class="math inline">\(T_{c}\)</span> the energy is given by <span class="math inline">\(g \int n^{2} d \mathbf{r}\)</span>.</p>
+<p>The average occupation numbers <span class="math inline">\(n_{i}\)</span>, as well as the single-particle wave functions <span class="math inline">\(\varphi_{i}\)</span>, are determined by minimizing the grand canonical potential <span class="math inline">\(E-T S-\mu N\)</span>, where <span class="math inline">\(N=\sum_{i} n_{i}\)</span> and, consistently with the assumption of statistical independence of the single-particle excitations, the entropy is calculated using the ideal Bose gas formula</p>
+<p><span class="math display">\[
+S=k_{B} \sum_{i}\left[\left(1+n_{i}\right) \ln \left(1+n_{i}\right)-n_{i} \ln n_{i}\right] .
+\]</span></p>
+<p>Equivalently, one can minimize the energy at constant entropy and <span class="math inline">\(N\)</span>. Since <span class="math inline">\(S\)</span> depends only on the occupation numbers <span class="math inline">\(n_{i}\)</span>, the single-particle wave functions <span class="math inline">\(\varphi_{i}\)</span> are simply obtained by minimizing the energy (13.13) with the proper normalization constraint <span class="math inline">\(\int d \mathbf{r}\left|\varphi_{i}\right|^{2}=1\)</span> for each value of <span class="math inline">\(i\)</span>. This yields the Schrödinger-like equations</p>
+<p><span class="math display">\[
+\frac{\delta E}{\delta \varphi_{i}^{*}}=n_{i} \epsilon_{i} \varphi_{i}
+\]</span></p>
+<p>where <span class="math inline">\(\epsilon_{i}\)</span> physically represents the energy of the <span class="math inline">\(i\)</span> th single-particle level. Equation (13.17) also applies to the <span class="math inline">\(i=0\)</span> state for which <span class="math inline">\(n_{i=0}=N_{0}\)</span>. Within the same Hartree-Fock scheme the important identity</p>
+<p><span class="math display">\[
+\epsilon_{i}=\frac{\delta E}{\delta n_{i}}
+\]</span></p>
+<p>holds. With the help of the above equations it is now immediate to carry out the variation <span class="math inline">\(\delta(E-T S-\mu N) / \delta n_{i}=0\)</span>, which yields the standard result</p>
+<p><span class="math display">\[
+n_{i}=\frac{1}{\exp \beta\left(\epsilon_{i}-\mu\right)-1}
+\]</span></p>
+<p>of Bose-Einstein statistics. The mechanism of Bose-Einstein condensation now proceeds according to the general rules of the independent-particle model. BEC starts when the chemical potential approaches the energy <span class="math inline">\(\epsilon_{0}\)</span> of the lowest single-particle energy. In this case the Schrödinger equations (13.17) takes the form (Goldman et al., 1981; Huse and Siggia, 1982)</p>
+<p><span class="math display">\[
+\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r})+g\left[n_{0}(\mathbf{r})+2 n_{T}(\mathbf{r})\right]\right) \Psi_{0}=\mu \Psi_{0}
+\]</span></p>
+<p>for the condensate wave function <span class="math inline">\(\Psi_{0}\)</span>, and</p>
+<p><span class="math display">\[
+\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r})+2 g n(\mathbf{r})\right) \varphi_{i}(\mathbf{r})=\epsilon_{i} \varphi_{i}(\mathbf{r})
+\]</span></p>
+<p>for the excited single-particle states. Equations (13.19)-(13.21), together with the normalization constraint</p>
+<p><span class="math display">\[
+N=\int d \mathbf{r} n(\mathbf{r})=\int d \mathbf{r}\left(n_{0}(\mathbf{r})+n_{T}(\mathbf{r})\right)
+\]</span></p>
+<p>provide the complete (Hartree-Fock) set of equations, which should be solved in a self-consistent way. Some important remarks are in order here: (i) The equation for the order parameter approaches, at <span class="math inline">\(T=0\)</span>, the stationary GP eqn (11.1), which can consequently be regarded as a Hartree-Fock equation for the ground state. At finite temperatures, eqn (13.20) includes the interaction with the thermal component. Notice that the combination which characterizes the interaction term in this equation is given by <span class="math inline">\(n_{0}+2 n_{T}\)</span>. As already pointed out, the factor 2 arises from the exchange term in the calculation of <span class="math inline">\(\langle H\rangle\)</span>. (ii) The equation for the single-particle excitations generalizes the <span class="math inline">\(T=0\)</span> result (12.80), where the condensate density is now replaced by the total density.</p>
+<p>In a uniform system <span class="math inline">\(\left(V_{\text {ext }}=0\right)\)</span> eqn (13.20) provides the simple result</p>
+<p><span class="math display">\[
+\mu=g\left(n_{0}+2 n_{T}\right)
+\]</span></p>
+<div id="fig-13-01" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-13-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/13_chapter_figure_01.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-13-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Figure 13.1 Chemical potential of a uniform Bose gas as a function of <span class="math inline">\(T\)</span>, calculated from the Hartee-Fock prediction (eqn (13.23)) with <span class="math inline">\(g n / k_{B} T_{c}=0.3\)</span>. The ideal gas prediction is also shown. From Papoular et al.&nbsp;(2012).
+</figcaption>
+</figure>
+</div>
+<p>for the chemical potential below <span class="math inline">\(T_{c}\)</span>. Above <span class="math inline">\(T_{C}\)</span> eqn (13.20) is not relevant and eqn (13.21) provides the result</p>
+<p><span class="math display">\[
+\mu=\mu^{I B G}+2 g n,
+\]</span></p>
+<p>where <span class="math inline">\(\mu^{I B G}\)</span> is the ideal Bose gas value of the chemical potential. The temperature dependence of the chemical potential, for a fixed value of the density, is shown in Figure 13.1 and exhibits a nonmonotonic behaviour, responsible for a peculiar thermomechanical effect (Papoular et al., 2012). In particular, the chemical potential increases by a of factor 2 when the temperature goes from <span class="math inline">\(T=0\)</span> to <span class="math inline">\(T=T_{c}^{0}\)</span>.</p>
+<p>We have already pointed out that in a trapped gas the condensate and the thermal densities have very different shapes. As a consequence, the thermodynamic behaviour of such systems can exhibit rather different features with respect to the uniform gas.</p>
+<p>Finally, let us remark that the solutions of the Hartree-Fock eqns (13.20) and (13.21) are not orthogonal since the interaction terms in the corresponding effective Hamiltonians are different. This difficulty can be solved by explicitly imposing the orthogonality condition on the wave functions <span class="math inline">\(\phi_{i}\)</span> in the variational derivation. This introduces additional nonlocal terms which modify the effective Hamiltonian of the Hartree-Fock equations (Huse and Siggia, 1982). The resulting corrections affect only a limited number of states and can be neglected in the calculation of the thermodynamic properties of the system.</p>
+</section>
+<section id="shift-of-the-critical-temperature" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="shift-of-the-critical-temperature">13.3 Shift of the critical temperature</h3>
+<p>As anticipated in the previous section, at the onset of BEC the system is very dilute and one does not expect large corrections to the critical temperature due to two-body interactions. Nevertheless, the role of interactions on the critical phenomena is an important question from a conceptual viewpoint. It is interesting to understand, in particular, the differences between the behaviour of uniform and nonuniform Bose gases.</p>
+<p>In the noninteracting model the system can be cooled, remaining in the normal phase, down to the temperature <span class="math inline">\(T_{c}^{0}\)</span>, which satisfies the condition <span class="math inline">\(n(0) \lambda_{T_{c}}^{3}=\zeta(3 / 2) \simeq 2.61\)</span>. Here <span class="math inline">\(\lambda_{T}=\left[2 \pi \hbar^{2} /\left(m k_{B} T\right)\right]^{1 / 2}\)</span> is the thermal wavelength and <span class="math inline">\(n(0)\)</span> is the density at the centre of the trap, which, at the critical temperature, can be evaluated by setting <span class="math inline">\(T=T_{c}^{0}\)</span> in eqn (10.27). The presence of repulsive interactions has the effect of expanding the atomic cloud, with a consequent decrease of density. Lowering the peak density then has the effect of lowering the critical temperature. This effect is absent in the case of a uniform gas where the density is kept fixed.</p>
+<p>The shift in the critical temperature in a trapped gas can easily be estimated by treating the interaction in the mean-field approximation. The simplest scheme is the Hartree-Fock theory developed in the previous section. In this theory the motion of thermal atoms is described by the single-particle Hamiltonian (see eqn (13.21))</p>
+<p><span class="math display">\[
+H_{s p}=-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e f f}(\mathbf{r}),
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+V_{e f f}=V_{e x t}+2 g n(\mathbf{r})
+\]</span></p>
+<p>plays the role of an effective potential. If <span class="math inline">\(k T \gg \hbar \omega_{h o}\)</span> one can use the semiclassical expression</p>
+<p><span class="math display">\[
+n_{\mathbf{p}}(\mathbf{r})=\frac{1}{\exp \left[\left(p^{2} / 2 m+V_{e f f}(\mathbf{r})-\mu\right) / k_{B} T\right]-1}
+\]</span></p>
+<p>for the particle distribution function of the thermal component, which generalizes the free-particle result (10.26). Integration in momentum space yields the expression</p>
+<p><span class="math display">\[
+n_{T}(\mathbf{r})=\frac{1}{\lambda_{T}^{3}} g_{3 / 2}\left(e^{-\left(V_{\mathrm{eff}}(\mathbf{r})-\mu\right) / k_{B} T}\right)
+\]</span></p>
+<p>for the thermal density. Bose-Einstein condensation starts at the temperature for which the normalization condition</p>
+<p><span class="math display">\[
+N=\int d \mathbf{r} n_{T}\left(\mathbf{r}, T_{c}, \mu_{c}\right)
+\]</span></p>
+<p>can be satisfied, with the value of the chemical potential <span class="math inline">\(\mu_{c}\)</span> corresponding to the lowest eigenvalue of the Hamiltonian (13.25). For large systems the leading contribution arises from interaction effects and can easily be obtained by neglecting the kinetic energy in eqn (13.25). This yields</p>
+<p><span class="math display">\[
+\mu_{c}=2 g n(0)
+\]</span></p>
+<p>Furthermore, if one works to the lowest order in <span class="math inline">\(g\)</span> (dilute gas approximation), one can calculate the central density <span class="math inline">\(n(0)\)</span> using the noninteracting model. Equation (13.30) clearly ignores finite-size effects originating from the kinetic energy.</p>
+<p>By expanding the right-hand side of (13.29) around <span class="math inline">\(\mu_{c}=0\)</span> and <span class="math inline">\(T_{c}=T_{c}^{0}\)</span>, one obtains the following result for the shift <span class="math inline">\(\delta T_{c}=T_{c}-T_{c}^{0}\)</span> of the critical temperature (Giorgini, Pitaevskii, and Stringari, 1996):</p>
+<p><span class="math display">\[
+\frac{\delta T_{c}}{T_{c}^{0}}=-1.32 \frac{a}{a_{h o}} N^{1 / 6}=-0.43 \eta^{5 / 2},
+\]</span></p>
+<p>where, in the second equality, we have introduced the scaling parameter (13.2). To lowest order in the coupling constant, the shift of <span class="math inline">\(T_{c}\)</span> is hence negative (we assume <span class="math inline">\(a&gt;0\)</span> ) and linear in the scattering length. The relative shift (13.31) can also be written in the form <span class="math inline">\(\delta T_{c} / T_{c}^{0}=-3.43 a / \lambda_{0}\)</span>, where <span class="math inline">\(\lambda_{0}=2.6 a_{h o}\)</span> is the thermal wavelength calculated at the critical temperature (13.1). It has been measured with good accuracy in harmonically trapped Bose gases by Gerbier et al.&nbsp;(2004) and, more recently, by Smith et al.&nbsp;(2011), confirming the mean-field prediction (13.31) for small values of the ratio <span class="math inline">\(a / a_{h o}\)</span> (see Figure 13.2).</p>
+<div id="fig-13-02" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-13-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/13_chapter_figure_02.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-13-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Figure 13.2 Interaction shift of the critical temperature. Data points were taken with <span class="math inline">\(N \approx 2 \times 10^{5}\)</span> (circles), <span class="math inline">\(4 \times 10^{5}\)</span> (squares), and <span class="math inline">\(8 \times 10^{5}\)</span> (triangles) atoms. The dashed line is the mean-field result <span class="math inline">\(\Delta T_{c} / T_{c}^{0}=-3.426 a / \lambda_{0}\)</span>. The solid line shows a second-order polynomial fit to the data. Vertical error bars show standard statistical errors. Horizontal error bars reflect the 0.1 G uncertainty in the position of the Feshbach resonance. From Smith et al.&nbsp;(2011). Reprinted with permission from Physical Review Letters, 106, 250403; © 2011, American Physical Society.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="critical-region-near-boldsymbolt_boldsymbolc" class="level3">
+<h3 class="anchored" data-anchor-id="critical-region-near-boldsymbolt_boldsymbolc">13.4 Critical region near <span class="math inline">\(\boldsymbol{T}_{\boldsymbol{c}}\)</span></h3>
+<p>In the mean-field approach discussed in the previous section, the relation between <span class="math inline">\(T_{c}\)</span> and the critical density in the centre of the trap remains the same as for the noninteracting model. In fact, according to eqns (13.28) and (13.30), one has <span class="math inline">\(\mu_{c}= V_{e f f}(0)\)</span> and eqn (13.28) yields the relationship <span class="math inline">\(n(0) \lambda_{T_{c}}^{3}=2.61\)</span>. It is interesting to look for effects which violate this relation. These can be either finite-size or manybody effects beyond-mean-field theory. In general, one expects that the deviations from mean-field theory will be important near the transition point, in the so-called ‘critical region’. The effects of many-body correlations near <span class="math inline">\(T_{c}\)</span> have been the object of systematic theoretical work in the uniform gas in recent years, using a variety of approaches based on Path Integral Monte Carlo simulations, renormalization group theory, etc. A first important question is to understand whether the leading correction to <span class="math inline">\(T_{c}\)</span> is linear in the scattering length <span class="math inline">\(a\)</span>. We present here a brief discussion based on general considerations.</p>
+<p>First of all, one should notice that in the mean-field approximation the distribution function (13.27) of a uniform gas is simply obtained from the one of the ideal gas by substituting the chemical potential <span class="math inline">\(\mu\)</span> with the renormalized expression <span class="math inline">\(\tilde{\mu}=\mu- 2 g n\)</span>. The onset of BEC in the mean-field picture then corresponds to the condition <span class="math inline">\(\tilde{\mu}=0\)</span>. However, the mean-field approach is not applicable for small <span class="math inline">\(\tilde{\mu}\)</span> because of the occurrence of critical fluctuations. By using perturbation theory one can calculate the first corrections to thermodynamics due to these fluctuations. It occurs that these corrections are small if the Ginzburg-like condition</p>
+<p><span class="math display">\[
+|\tilde{\mu}| \gg \frac{m^{3} g^{2}\left(k_{B} T_{c}^{0}\right)^{2}}{\hbar^{6}}
+\]</span></p>
+<p>is satisfied (see, for example, Landau and Lifshitz, 1980, §146). Here <span class="math inline">\(k_{B} T_{c}^{0}= 3.31 \hbar^{2} n^{2 / 3} / m\)</span> is the critical temperature (3.28) of the ideal uniform gas (not to be confused with the critical temperature in the trap). If the condition (13.32) is not satisfied, many-body effects become important. They change, in particular, the behaviour of the momentum distribution in the region of small momenta where <span class="math inline">\(p^{2} / 2 m \leq m^{3} g^{2}\left(k_{B} T_{c}^{0}\right)^{2} / \hbar^{6}\)</span>, corresponding to</p>
+<p><span class="math display">\[
+p \leq p_{c} \equiv \frac{g m^{2} k_{B} T_{c}^{0}}{\hbar^{3}}
+\]</span></p>
+<p>The same argument also suggests that the critical value <span class="math inline">\(\tilde{\mu_{c}}\)</span> is of the order of <span class="math inline">\(m^{3} g^{2}\left(T_{c}^{0}\right)^{2} / \hbar^{6}\)</span>.</p>
+<p>Using the above considerations one can estimate the many-body correction to the critical temperature in a uniform gas. If one works at fixed density, the critical temperature <span class="math inline">\(T_{c}=T_{c}^{0}+\delta T_{c}\)</span> can be calculated by imposing the condition <span class="math inline">\(n\left(\tilde{\mu}_{c}, T_{c}\right)=n^{0}\left(0, T_{c}^{0}=T_{c}-\delta T_{c}\right)\)</span>, where <span class="math inline">\(n\)</span> and <span class="math inline">\(n^{0}\)</span> are fixed by the equation of state in the interacting and ideal gas, respectively. By expanding <span class="math inline">\(n^{0}\left(0, T_{c}-\delta T_{c}\right) \approx n^{0}\left(0, T_{c}\right)-\frac{3}{2} n \delta T_{c} / T_{c}\)</span>, one obtains the equation</p>
+<p><span class="math display">\[
+\frac{3}{2} n \frac{\delta T_{c}}{T_{c}^{0}}=\int\left(n_{\mathbf{p}}^{0}-n_{\mathbf{p}}\right) \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}
+\]</span></p>
+<p>where we have expressed the densities <span class="math inline">\(n\left(\tilde{\mu}_{c}, T_{c}\right)\)</span> and <span class="math inline">\(n^{0}\left(0, T_{c}\right)\)</span> as integrals of the corresponding momentum distributions <span class="math inline">\(n_{\mathbf{p}}\)</span> and <span class="math inline">\(n_{\mathbf{p}}^{0}\)</span>, and we have set <span class="math inline">\(n^{0} \sim n\)</span> in the left-hand side. The order of magnitude of the right-hand side of this equation can be estimated by noticing that the crucial contribution to the integral arises from the small values <span class="math inline">\(p \sim p_{c}\)</span>. For larger momenta the effects of the interaction can be neglected. When <span class="math inline">\(p \sim p_{c}\)</span>, both <span class="math inline">\(n_{\mathbf{p}}\)</span> and <span class="math inline">\(n_{\mathbf{p}}^{0}\)</span> are of the order of <span class="math inline">\(k_{B} T_{c} m / p_{c}^{2}\)</span>, but there is no exact cancellation between the two terms. By multiplying this quantity by <span class="math inline">\(d \mathbf{p} \sim p_{c}^{3}\)</span> one finally finds that the relative shift of the critical temperature follows the law (Baym et al., 1999)</p>
+<p><span class="math display">\[
+\frac{\delta T_{c}}{T_{c}^{0}} \sim \frac{k_{B} T_{c}^{0} m p_{c}}{n \hbar^{3}} \sim a n^{1 / 3}
+\]</span></p>
+<p>The fact that the shift of <span class="math inline">\(T_{c}\)</span> in the uniform gas is predicted to be linear in the scattering length is not at all a trivial result and different predictions have been formulated in the past for such an effect (for a review discussion see Baym et al., 2000, 2001 and Arnold and Moore, 2001). Also, the mean-field shift (13.31) of <span class="math inline">\(T_{c}\)</span> in the presence of a harmonic trap is linear in <span class="math inline">\(a\)</span>. However, the physical origin of the effect is completely different in the two cases. The above arguments do not provide an analytic way to estimate the value of the coefficient of <span class="math inline">\(a n^{1 / 3}\)</span>, and even the sign cannot be predicted with simple arguments. The coefficient was estimated by Baym et al.&nbsp;(1999) using diagrammatic techniques. A safer quantitative estimate is provided by Monte Carlo simulations, which give the result (Kashurnikov et al., 2001; Arnold and Moore, 2001)</p>
+<p><span class="math display">\[
+\frac{\delta T_{c}}{T_{c}^{0}}=1.3 a n^{1 / 3}
+\]</span></p>
+<p>Result (13.36) applies to a uniform gas, but cannot be used in the presence of harmonic trapping. Actually, it is possible to show that in this case the inclusion of many-body effects results in higher-order corrections in the coupling constant. This can be understood by noticing that the region affected by the critical behaviour discussed above is restricted to a small volume near the centre of the trap. Furthermore, in the presence of trapping it is possible to show that the many-body correction to <span class="math inline">\(T_{c}\)</span> is no longer linear, but behaves like <span class="math inline">\(a^{2} \log a\)</span> (Arnold and Tomášik, 2001). In conclusion, the leading correction to the critical temperature in the presence of harmonic trapping is dominated by the mean-field effect (13.31), while the inclusion of critical fluctuations provides only higher-order corrections.</p>
+</section>
+<section id="below-boldsymbolt_boldsymbolc" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="below-boldsymbolt_boldsymbolc">13.5 Below <span class="math inline">\(\boldsymbol{T}_{\boldsymbol{c}}\)</span></h3>
+<p>Below the critical temperature <span class="math inline">\(T_{c}\)</span>, Bose-Einstein condensation results in a sharp enhancement of the density in the central region of the trap. This makes interaction effects much more important than for temperatures above <span class="math inline">\(T_{c}\)</span>, as discussed in Section 13.1. We start our discussion by considering the perturbative scheme developed in Section 13.2, based on Hartree-Fock theory.</p>
+<p>As a consequence of the harmonic trapping the thermal density <span class="math inline">\(n_{T}\)</span> is much smaller than the condensate density <span class="math inline">\(n_{0}\)</span>, even if the fraction of atoms in the thermal cloud is comparable to <span class="math inline">\(N_{0}\)</span>, and can consequently be neglected in eqn (13.20) (this is a major difference with respect to the uniform gas). As a result, as long as <span class="math inline">\(N_{0}(T) a / a_{h o} \gg 1\)</span> the Thomas-Fermi approximation (11.7) also provides a good description for the condensate density at finite temperatures. Equation (11.8) then permits us to estimate the temperature dependence of the chemical potential, whose value is fixed by the number of atoms in the condensate. One finds</p>
+<p><span class="math display">\[
+\mu\left(N_{0}, T\right) \simeq \mu(N, T=0)\left(\frac{N_{0}}{N}\right)^{2 / 5}=\eta k_{B} T_{c}^{0}\left(1-t^{3}\right)^{2 / 5}
+\]</span></p>
+<p>where we have used definition (13.2) for <span class="math inline">\(\eta\)</span> and the noninteracting prediction <span class="math inline">\(N_{0}= N\left(1-t^{3}\right)\)</span> for the number of atoms in the condensate. The inclusion of corrections to this law would yield higher-order effects. Equation (13.37) provides a useful estimate of <span class="math inline">\(\mu\)</span>, which is expected to be accurate in the range <span class="math inline">\(\mu&lt;T&lt;T_{c}^{0}\)</span>. For smaller temperatures, eqn (13.37) misses the thermal contributions arising from collective excitations. These effects give rise, however, to very small corrections and will be ignored in the present discussion. Above <span class="math inline">\(T_{c}\)</span> interactions provide corrections of order <span class="math inline">\(\eta^{5 / 2}\)</span> to the ideal Bose gas prediction for the chemical potential and can also be ignored in first approximation. In Figure 13.3 we show the prediction for the temperature dependence of the chemical potential evaluated using the self-consistent Popov (1965) approximation (see, for example, Griffin, 1996), which provides very similar results to Hartree-Fock theory in the region of temperatures <span class="math inline">\(\mu&lt;k_{B} T&lt;T_{c}\)</span>. It is worth noticing the different behaviour exhibited by the chemical potential with respect to the uniform gas (see Figure 13.1) and in particular the absence of the nonmonotonic dependence.</p>
+<p>Let us now discuss in more detail the behaviour of the condensed and thermal components of the gas. At high temperatures the thermal part can be treated as a gas of free particles governed by the effective mean-field potential <span class="math inline">\(V_{\text {eff }}(\mathbf{r})\)</span> of eqn (13.26). The form of this potential can be further simplified by ignoring the contribution to the density <span class="math inline">\(n(\mathbf{r})\)</span> due to the dilute thermal component and by evaluating the condensate density in the Thomas-Fermi approximation. This yields the simple result</p>
+<p><span class="math display">\[
+V_{e f f}(\mathbf{r})-\mu=\left|V_{e x t}(\mathbf{r})-\mu\right|
+\]</span></p>
+<p>which shows that the effective potential coincides with the trapping potential <span class="math inline">\(V_{\text {ext }}\)</span> outside the condensate, where <span class="math inline">\(n \sim 0\)</span>, while it is drastically changed inside where it becomes repulsive (see also Figure 12.11). In practice, most of thermal atoms occupy regions of space lying outside the condensate, where <span class="math inline">\(V_{\text {ext }}&gt;\mu\)</span> and <span class="math inline">\(V_{e f f}=V_{e x t}\)</span>. However, this does not mean that interaction effects are negligible. In fact, the chemical</p>
+<div id="fig-13-03" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-13-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/13_chapter_figure_03.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-13-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Figure 13.3 Chemical potential of a harmonically trapped Bose gas as a function of <span class="math inline">\(T / T_{0}^{c}\)</span> in the thermodynamic limit (see text). The dotted line refers to the noninteracting case ( <span class="math inline">\(\eta=0\)</span> ), while the solid and dashed lines refer to <span class="math inline">\(\eta=0.4\)</span> and 0.6 , respectively.
+</figcaption>
+</figure>
+</div>
+<p>potential (13.37) is quite different from the noninteracting value and the contribution of thermal atoms to the thermodynamic averages is consequently very different. Using the semiclassical result (13.27) one can easily evaluate the number of atoms out of the condensate:</p>
+<p><span class="math display">\[
+N_{T}=\int \frac{d \mathbf{r} d \mathbf{p}}{(2 \pi \hbar)^{3}} \frac{1}{\exp \left[\left(p^{2} / 2 m+V_{e f f}(\mathbf{r})-\mu\right) / k_{B} T\right]-1} .
+\]</span></p>
+<p>Explicit integration of (13.39), using the Thomas-Fermi approximation (13.38) for the effective mean-field potential, leads to the result</p>
+<p><span class="math display">\[
+\frac{N_{0}}{N}=1-t^{3}-\frac{\zeta(2)}{\zeta(3)} \eta t^{2}\left(1-t^{3}\right)^{2 / 5},
+\]</span></p>
+<p>which is valid to the lowest order in the interaction parameter <span class="math inline">\(\eta\)</span>. Equation (13.40) shows that the effects of the interaction on the condensate fraction depend linearly on <span class="math inline">\(\eta\)</span> and are consequently expected to be much larger than the ones exhibited by the shift of the critical temperature (13.31), which behave like <span class="math inline">\(\eta^{5 / 2}\)</span>. For example, taking <span class="math inline">\(\eta=0.4\)</span> and <span class="math inline">\(t=0.6\)</span> one finds that interactions reduce the value of <span class="math inline">\(N_{0}\)</span> by <span class="math inline">\(20 \%\)</span> as compared to the prediction of the noninteracting model. The quenching of the condensate fraction due to the interactions is a peculiar feature of trapped Bose gases and takes place because the thermal component of the gas is, in large part, spatially separated from the condensate. In a uniform system one observes an opposite effect. In fact, in this case, the condensate and the thermal components completely overlap and the effective potential is enhanced due to the interaction term <span class="math inline">\(2 g n\)</span> in the effective interaction. This effect is only partially compensated for by the presence of the chemical potential and the final result is a suppression of the thermal component with consequent increase of the condensate fraction with respect to the ideal case.</p>
+<p>Result (13.40) can also be written in the useful form</p>
+<p><span class="math display">\[
+\frac{N_{T}}{N_{c}}=1+\frac{\zeta(2)}{\zeta(3)} \frac{\mu\left(N_{0}, T\right)}{k_{B} T},
+\]</span></p>
+<p>where <span class="math inline">\(N_{c}=N t^{3}=\zeta(3)\left(k_{B} T / \hbar \omega_{h o}\right)^{3}\)</span> is ideal gas model prediction for the number of thermal atoms for <span class="math inline">\(T \leq T_{c}\)</span> (see equations (10.10) and (10.11)). Equation (13.41) is particularly useful in discussing the violation of saturation caused by interactions. Without interactions ( <span class="math inline">\(\eta=0\)</span> ) the number <span class="math inline">\(N_{T}\)</span> of thermal atoms, below <span class="math inline">\(T_{c}\)</span> depends uniquely on the temperature, and if one adds more particles at fixed <span class="math inline">\(T\)</span> they will all be Bose-Einstein condensed. In the presence of interactions part of the added particles will instead become thermal, thereby violating the saturation property predicted by the ideal gas. The effect has been experimentally investigated by Tammuz et al.&nbsp;(2011) and the experimental results are reported in Figure 13.4, together with the prediction of eqn (13.41). It is worth pointing out that the violation of saturation due to interactions is particularly important in harmonically trapped Bose gases where interaction effects, at finite temperatures, scale like <span class="math inline">\(\eta\)</span> and hence like <span class="math inline">\(a^{2 / 5}\)</span>. In uniform matter the effects are expected to scale linearly with <span class="math inline">\(a\)</span> and are hence much smaller. Schmidutz et al.&nbsp;(2014)</p>
+<div id="fig-13-04" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-13-04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/13_chapter_figure_04.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-13-04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Figure 13.4 Lack of saturation of a quantum degenerate atomic Bose gas. <span class="math inline">\(N^{\prime} \equiv N_{T}\)</span> (upper points) and <span class="math inline">\(N_{0}\)</span> (lower points) versus the total atom number <span class="math inline">\(N\)</span> at a temperature <span class="math inline">\(T=177 \mathrm{nK}\)</span> and a scattering length <span class="math inline">\(a=135 a_{0}\)</span>. The corresponding theoretical predictions, based on eqn (13.41), are also shown (solid lines). The critical point <span class="math inline">\(N=N_{\mathrm{c}}\)</span> is marked by a vertical dotted line. From Tammuz et al.&nbsp;(2011). Reprinted with permission from Physical Review Letters, 106, 230401; © 2011, American Physical Society.
+</figcaption>
+</figure>
+</div>
+<p>have shown actually experimentally with excellent accuracy that the weakly interacting uniform Bose gas exhibits saturation.</p>
+<p>In a similar way one can calculate the energy of the system as well as all the other thermodynamic quantities. The main effects of temperature and interactions are twofold. On one hand, the number of atoms in the condensate is reduced at finite temperatures and the density in the central region of the trap decreases. As a consequence the atom cloud becomes larger but more dilute and the interaction energy is reduced as compared to the zero-temperature case. On the other hand, the particles out of the condensate are distributed with a modified Bose factor as in (13.39). By explicitly calculating the two contributions, one finds that the total energy of the system exhibits the following temperature dependence:</p>
+<p><span class="math display">\[
+\frac{E}{N k_{B} T_{c}^{0}}=\frac{3 \zeta(4)}{\zeta(3)} t^{4}+\frac{1}{7} \eta\left(1-t^{3}\right)^{2 / 5}\left(5+16 t^{3}\right) .
+\]</span></p>
+<p>Notice that the contribution of the interaction, which is again linear in <span class="math inline">\(\eta\)</span>, can be obtained more directly starting from result (13.37) for the chemical potential by integrating the thermodynamic equation</p>
+<p><span class="math display">\[
+\frac{\partial E}{\partial N}=\mu-T \frac{\partial \mu}{\partial T}
+\]</span></p>
+<p>which follows from the relationship <span class="math inline">\(\partial S / \partial N=-\partial \mu / \partial T\)</span>. Analogously to eqns (13.37) and (13.40), expression (13.42) is valid in the temperature regime <span class="math inline">\(\mu&lt;T&lt;T_{c}\)</span> and to lowest order in the parameter <span class="math inline">\(\eta\)</span>.</p>
+<p>Another useful quantity is the release energy, which corresponds to the energy of the system after switching off the trap. Using the same approximations discussed above, one finds the result</p>
+<p><span class="math display">\[
+\frac{E_{r e l}}{N k_{B} T_{c}^{0}} \equiv \frac{E-E_{h o}}{N k_{B} T_{c}^{0}}=\frac{3 \zeta(4)}{2 \zeta(3)} t^{4}+\frac{1}{7} \eta\left(1-t^{3}\right)^{2 / 5}\left(2+\frac{17}{2} t^{3}\right) .
+\]</span></p>
+<p>The release energy can be extracted from time-of-flight measurements and, consequently, the comparison with theory permits us to check experimentally the effects of two-body interactions at finite temperatures (see Figure 13.5).</p>
+<p>The mean-field approach can also be used to calculate the density profile of the trapped gas at finite temperatures. A typical prediction is shown in Figure 13.6, in fair agreement with experiments.</p>
+<p>Expansions similar to the ones discussed in this section can also be carried out in the opposite limit of low temperatures <span class="math inline">\(t&lt;\eta\)</span>, which is the analogue of the phonon regime of uniform superfluids. Though this regime is not easy to study experimentally, its theoretical investigation is rather interesting. The lowtemperature properties of trapped Bose gases are in fact strongly influenced by the thermal excitation of the single-particle states localized near the surface of the condensate (Giorgini et al., 1997a).</p>
+<div id="fig-13-05" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-13-05-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/13_chapter_figure_05.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-13-05-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Figure 13.5 Release energy as a function of <span class="math inline">\(T / T_{0}^{c}\)</span> in the thermodynamic limit. The curves refer to the same values of <span class="math inline">\(\eta\)</span> as in Figure 13.3. Solid circles are the experimental data of Ensher et al.&nbsp;(1996). Reprinted with permission from Physical Review Letters, 77, 4984; (C) 1996, American Physical Society.
+</figcaption>
+</figure>
+</div>
+<div id="fig-13-06" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-13-06-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/13_chapter_figure_06.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-13-06-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Figure 13.6 Axial profiles of a cloud of sodium atoms at two different temperatures. The experimental data (solid line) are from Stamper-Kurn and Ketterle (1998) for the temperature <span class="math inline">\(T=0.7 \mu \mathrm{~K}\)</span>. The theoretical curve (dotted line) was obtained by solving the Popov equations (see text) using <span class="math inline">\(N\)</span> and <span class="math inline">\(T\)</span> as fitting parameters: <span class="math inline">\(T=0.8 \mu \mathrm{~K}\)</span> and <span class="math inline">\(N=1.4 \times 10^{7}\)</span>. From Dalfovo et al.&nbsp;(1999).
+</figcaption>
+</figure>
+</div>
+<p>At finite temperatures one can derive exact results for the thermodynamic behaviour through quantum Monte Carlo calculations for a Bose gas of hard spheres. First calculations in this direction were carried out by Krauth (1996). The results of the quantum simulation, concerning the temperature dependence of the condensate fraction and the density profiles, turn out to be in close agreement with the predictions of the mean-field approach.</p>
+</section>
+<section id="equation-of-state-and-density-profiles" class="level3">
+<h3 class="anchored" data-anchor-id="equation-of-state-and-density-profiles">13.6 Equation of state and density profiles</h3>
+<p>In the previous sections we have discussed the thermodynamic behaviour of an interacting Bose gas in the presence of an external trapping potential. We have presented the predictions of the mean-field approach concerning the density profile as well as the effect of the interactions on the value of the critical temperature. The thermodynamic behaviour of the trapped gas can also be investigated by employing an alternative approach, based on the knowledge of the equation of state of uniform matter and on the use of the so-called local density approximation (LDA). For large systems one in fact expects that, locally, the system can be treated as a piece of uniform matter and that its chemical potential <span class="math inline">\(\mu_{0}\)</span> can consequently be written as the sum of the value <span class="math inline">\(\mu[n(\mathbf{r}, T)]\)</span> of the chemical potential, evaluated in uniform matter at the local value of the density, and of the external potential <span class="math inline">\(V_{\text {ext }}\)</span> :</p>
+<p><span class="math display">\[
+\mu_{0}=\mu(n, T)+V_{e x t}(\mathbf{r}) .
+\]</span></p>
+<p>Equation (13.45) then provides an implicit equation for the density profile <span class="math inline">\(n(\mathbf{r}, T)\)</span> of the trapped gas at a given temperature <span class="math inline">\(T\)</span>. The value <span class="math inline">\(\mu_{0}\)</span> is fixed by the normalization condition</p>
+<p><span class="math display">\[
+N=\int n\left[\mu_{0}-V_{e x t}(\mathbf{r}), T\right] d \mathbf{r}
+\]</span></p>
+<p>which permits us to determine the thermodynamics of the trapped gas in terms of the thermodynamic behaviour of the uniform system (Damle et al., 1996). The LDA result (13.45) can also be derived starting from the variational procedure</p>
+<p><span class="math display">\[
+\delta\left[\int d \mathbf{r}\left\{\epsilon[n(\mathbf{r})]-T s(\mathbf{r})+V_{e x t}(\mathbf{r}) n(\mathbf{r})-\mu_{0} n(\mathbf{r})\right\}\right]=0
+\]</span></p>
+<p>applied to the grand canonical potential calculated in the local density approximation, where <span class="math inline">\(\epsilon[n(\mathbf{r}, T)]\)</span> and <span class="math inline">\(s[n(\mathbf{r}, T)]\)</span> are the energy and entropy densities, respectively, and we have used the thermodynamic relation <span class="math inline">\(\mu(n)=(\partial(\epsilon(n)-T s(n)) / \partial n)_{T}\)</span>.</p>
+<p>The LDA is expected to be a reliable approximation for sufficiently large systems where finite-size corrections and gradient terms in the density profile are negligible. It is justified if the relevant energies are larger than the single-particle excitation energies. The LDA can be applied to a large variety of systems, independent of quantum statistics (bosons and fermions), once one knows the equation of state <span class="math inline">\(\mu(n, T)\)</span>. For example, in Chapter 17 it will be applied to strongly interacting Fermi gases.</p>
+<p>For a weakly interacting Bose gas at <span class="math inline">\(T=0\)</span>, where <span class="math inline">\(\mu=g n\)</span>, eqn (13.45) immediately yields the Thomas-Fermi result <span class="math inline">\(n(\mathbf{r})=\left(\mu_{0}-V_{\text {ext }}(\mathbf{r})\right) / g\)</span> for the ground state density, already discussed in the previous chapter.</p>
+<p>An interesting feature of the local density approximation is the possibility of approaching the problem from a complementary point of view, i.e.&nbsp;that which entails determining the equation of state of complex systems starting from the (experimental) knowledge of the density profiles. Recently, this possibility has found a very efficient and rich field of applications in both interacting Bose and Fermi gases, at zero as well as at finite temperatures. The starting point for determining the equation of state from the behaviour of the density profiles is provided by a proper integration of the Gibbs-Duhem thermodynamic relation</p>
+<p><span class="math display">\[
+d P=n d \mu+s d T
+\]</span></p>
+<p>where <span class="math inline">\(P, n, \mu, s\)</span>, and <span class="math inline">\(T\)</span> are the local values of the pressure, density, chemical potential, entropy density, and temperature respectively. Let us consider a trapped configuration at equilibrium where the temperature is uniform. Using the LDA equation (13.45) we can write <span class="math inline">\(d \mu(n)=d\left(\mu_{0}-V_{\text {ext }}\right)=-d V_{\text {ext }}\)</span>, where <span class="math inline">\(V_{\text {ext }}\)</span> can now be regarded as an integration variable. Integrating eqn (13.48) at a given temperature from the value <span class="math inline">\(V_{\text {ext }}(x=y=0, z)\)</span>, where the local pressure of the gas takes the value <span class="math inline">\(P=P(x=y= 0, z)\)</span>, up to <span class="math inline">\(V_{\text {ext }}=\infty\)</span> where <span class="math inline">\(P=0\)</span>, we obtain</p>
+<p><span class="math display">\[
+P(z) \equiv P(x=y=0, z)=\int_{V_{e x t}(x=y=0, z)}^{\infty} n\left[\left(\mu_{0}-V_{e x t}\right)\right] d V_{e x t}
+\]</span></p>
+<p>In the case of harmonic trapping we can integrate eqn (13.49) in the <span class="math inline">\(x-y\)</span> plane for a fixed value of <span class="math inline">\(z\)</span>, using the differential relationship <span class="math inline">\(d V_{\text {ext }}=(1 / 2) m d\left(\omega_{x}^{2} x^{2}+\omega_{y}^{2} y^{2}\right)\)</span>, thereby obtaining the useful result (Cheng and Yip, 2007; Ho and Zhou, 2009)</p>
+<p><span class="math display">\[
+P(z)=\frac{m \omega_{x} \omega_{y}}{2 \pi} n_{1}(z)
+\]</span></p>
+<p>which relates the local pressure to the doubly integrated (also called one-dimensional) density <span class="math inline">\(n_{1}(z)=\int d x d y n(\mathbf{r})\)</span>. This relation shows that, in the presence of harmonic trapping, we can determine the local pressure at the point ( <span class="math inline">\(x=0, y=0, z\)</span> ) by simply measuring the doubly integrated density. The point ( <span class="math inline">\(x=0, y=0, z\)</span> ) corresponds to a local region of uniform matter with temperature <span class="math inline">\(T\)</span> and chemical potential <span class="math inline">\(\mu= \mu_{0}-\left(m \omega_{z}^{2} / 2\right) z^{2}\)</span>, so that one can also write</p>
+<p><span class="math display">\[
+P\left[\mu=\mu_{0}-\left(\frac{m \omega_{z}^{2}}{2}\right) z^{2}, T\right]=\frac{m \omega_{\perp}^{2}}{2 \pi} n_{1}(z, T)
+\]</span></p>
+<p>The previous analysis completes the determination of the equation of state once we know the value of <span class="math inline">\(\mu_{0}\)</span> and <span class="math inline">\(T\)</span> of the trapped gas. Experimentally one possibility is to explore the behaviour of the measured pressure <span class="math inline">\(P(z)\)</span> for large values of <span class="math inline">\(z\)</span> where the gas behaves classically and to use the expression</p>
+<p><span class="math display">\[
+P(z \rightarrow \infty)=k_{B} T \lambda_{T}^{-3} e^{\mu / k_{B} T}=k_{B} T \lambda_{T}^{-3} e^{\mu_{0} / k_{B} T} e^{-\beta m \omega_{z}^{2} z^{2} / 2 k_{B} T},
+\]</span></p>
+<p>from which we can, in principle, extract the value of <span class="math inline">\(T\)</span> and <span class="math inline">\(\mu_{0}\)</span>. When the temperature is low this method is not very efficient due to the weakness of the signal in the tails of the density, and alternative methods should be found. For example, the temperature can be measured adding another gas in thermal equilibrium behaving like a ‘thermometer’. This approach has been used by Nascimbene et al.&nbsp;(2010b) to determine the equation of state of a dilute Bose gas across the BEC phase transition.</p>
+<p>If the trapping potential exhibits significant anharmonicities, the relationship (13.51) does not hold and in order to determine the local pressure one should rely on the more general equation (13.49), whose implementation requires the actual knowledge of the local density as a function of the external potential. The experimental determination of the local density can be achieved by applying the inverse Abel transform to the measured column density (Shin et al., 2008). This approach only requires that the radial potential is elliptically symmetric, i.e.&nbsp;dependent on the combination <span class="math inline">\(\alpha x^{2}+\beta y^{2}\)</span>.</p>
+<p>Alternatively, the local value of the density can be determined from the relation</p>
+<p><span class="math display">\[
+n=\left(\frac{\partial P}{\partial \mu}\right)_{T}=-\left(\frac{\partial P}{V_{e x t}}\right)_{T}
+\]</span></p>
+<p>which follows from the Gibbs-Duhem relation (13.48). Once the local density and pressure are known, a third thermodynamic quantity should be determined in order to build the equation of state. In alternative to the measurement of the temperature, which can be problematic at very low temperature, one can measure an other thermodynamic quantity, like the isothermal compressibility</p>
+<p><span class="math display">\[
+\kappa_{T}(z)=\frac{1}{n^{2}}\left(\frac{\partial n}{\partial \mu}\right)_{T}=-\frac{1}{n^{2}}\left(\frac{\partial n}{\partial V_{e x t}}\right)_{T},
+\]</span></p>
+<p>which can be inferred from the gradient of the density. The temperature of the gas can then be extracted a posteriori through the use of thermodynamic relations involving the density, the compressibility, and the pressure. This procedure has been successfully applied to determine the universal thermodynamic functions of the Fermi gas at unitarity (Ku et al., 2012; see also Chapter 16), including the determination of the critical temperature, and of two-dimensional Bose gases (Desbuquois et al., 2014; see also Chapter 23).</p>
+<p>An important determination of the equation of state, starting from the measurement of the density profiles of three-dimensional Bose gases at <span class="math inline">\(T \simeq 0\)</span>, was made by Navon et al.&nbsp;(2011). In this case the value of the chemical potential along the <span class="math inline">\(z\)</span>-axis was identified using the LDA expression <span class="math inline">\(\mu(z)=\mu_{0}-(m / 2) \omega_{z}^{2} z^{2}\)</span>, with <span class="math inline">\(\mu_{0}=(m / 2) \omega_{z}^{2} Z^{2}\)</span> fixed by the Thomas-Fermi radius <span class="math inline">\(Z\)</span>, where the density vanishes. The Thomas-Fermi radius was measured using an iterated scheme based on fitting procedures of the one-dimensional density beyond the mean-field prescription (11.7). In this way these authors were able to measure accurately the pressure <span class="math inline">\(P\)</span> of uniform matter as a function of the chemical potential in the form <span class="math inline">\(P(\mu)=\left(\hbar^{2} / m a^{5}\right) h(\nu)\)</span> where <span class="math inline">\(\nu=\mu a^{3} / g\)</span>, and to point out the deviations of the equation of state from the mean-field value <span class="math inline">\(h(\nu)=2 \pi \nu^{2}\)</span>, caused by the many-body Lee, Huang, and Yang corrections (see Figure 4.2).</p>
+</section>
+<section id="collective-oscillations-at-a-finite-temperature" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="collective-oscillations-at-a-finite-temperature">13.7 Collective oscillations at a finite temperature</h3>
+<p>In Chapter 12 we studied the collective excitations of a trapped Bose gas at zero temperature. In this case, all the atoms are in the condensate and the compressibility of the gas is defined by the mean-field interaction between particles; this interaction generates a collective oscillation which is sometimes called Bogoliubov sound.</p>
+<p>At finite temperatures the situation is more complicated. On one hand, both the condensate and the thermal cloud can oscillate. On the other hand, collisions between excitations can play an important role and one must distinguish between a collisional and a collisionless regime.</p>
+<p>Mean-field approaches have been used to predict the properties of the collective excitations mainly in the collisionless regime. This regime is achieved at low temperatures and for low densities of the thermal cloud. In this case, the oscillations of the condensate behave similarly to the <span class="math inline">\(T=0\)</span> case and can still be called Bogoliubov sound modes. Most of these approaches treat the thermal component as a static thermal bath, and do not account for damping mechanisms. In order to include damping, one actually needs a dynamic description of the oscillations of both the condensate and the thermal cloud. This dynamic coupling can also be important in the determination of the temperature dependence of the frequency shift (see, for example, Giorgini, 2000).</p>
+<p>At high temperatures and/or high densities, collisions are more important and can affect the nature of the collective excitations. In Bose superfluids the collisional regime is described by the equations of two-fluid hydrodynamics and is characterized by the occurrence of two distinct oscillations: first and second sound. As discussed in Section 6.6, in a weakly interacting Bose gas first sound mainly involves the thermal cloud, except at extremely low temperatures, and reduces to the usual hydrodynamic sound above <span class="math inline">\(T_{c}\)</span>; conversely, second sound is essentially the oscillation of the condensate and disappears above <span class="math inline">\(T_{c}\)</span>. This behaviour differs significantly from the case of highly incompressible fluids, like liquid helium or the unitary Fermi gas (see Chapter 19), where second sound is mainly an entropy oscillation and the normal and superfluid components move out of phase, the total density remaining practically constant. The propagation of second sound in an elongated Bose gas has been observed by Meppelink et al.&nbsp;(2009), who were able to excite a sound wave in an elongated configuration at a finite temperature. The hydrodynamic regime was achieved working with a dense sample of sodium atoms. This work has confirmed that the superfluid density of a dilute Bose gas practically coincides with the density of the condensate.</p>
+<p>The discretized oscillations of a trapped Bose gas at finite temperatures permit an easy description in the hydrodynamic regime. For example, the frequency of the quadrupole oscillation is given by the simple expression <span class="math inline">\(\sqrt{2} \omega_{h o}\)</span>, independent of temperature, and this differs from the collisionless frequency <span class="math inline">\(2 \omega_{h o}\)</span>, so that the measurement of the</p>
+<div id="fig-13-07" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-13-07-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/13_chapter_figure_07.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-13-07-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Figure 13.7 The imaginary part of <span class="math inline">\(\omega\)</span> versus its real part for the low <span class="math inline">\(m=0\)</span> mode in a cigar trap. The solid line is the interpolation formula (13.55) calculated for <span class="math inline">\(\omega_{C}=2 \omega_{z}\)</span> and <span class="math inline">\(\omega_{H}=(12 / 5)^{1 / 2} \omega_{z}\)</span>. The solid circle is the measurement of Stamper-Kurn et al.&nbsp;(1998c). The open circles are the measurements of Leduc et al.&nbsp;(2002).
+</figcaption>
+</figure>
+</div>
+<p>quadrupole oscillation can be employed as a useful indicator of the achievement of the collisional regime. The transition from the collisionless to the hydrodynamic regimes takes place when <span class="math inline">\(\omega \tau\)</span> is of order 1 , where <span class="math inline">\(\tau\)</span> is a typical collision time. A useful interpolation formula between the two regimes is provided by the law</p>
+<p><span class="math display">\[
+\omega^{2}=\omega_{C}^{2}+\frac{\omega_{H D}^{2}-\omega_{C}^{2}}{1+i \omega \tau}
+\]</span></p>
+<p>predicted by general theory of relaxation phenomena (Landau and Lifshitz, 1987a, §81). Here, <span class="math inline">\(\omega_{C}=2 \omega_{h o}\)</span> and <span class="math inline">\(\omega_{H D}=\sqrt{2} \omega_{h o}\)</span> are the frequencies of the quadrupole mode in the collisionless and hydrodynamic regimes, respectively. A peculiar property predicted by eqn (13.55) is the occurrence of an imaginary part in the collective frequency. Damping is maximum in the intermediate regime, where <span class="math inline">\(\omega \tau \sim 1\)</span>. The shift of the frequencies in the two regimes and the enhancement of damping represent peculiar features characterizing the transition between the collisionless and the collisional regimes (see Figure 13.7). Evidence for a significant damping of the quadrupole oscillation in cigar-type configurations has been found (Stamper-Kurn et al., 1998c; Leduc et al., 2002), in reasonable agreement with the theory.</p>
+<p>Let us finally point out the importance of other nonequilibrium processes which are associated with the exchange of atoms between the condensate and the thermal cloud. A pioneering experiment in this area of study was carried out at MIT by suddenly cooling an atomic cloud below the BEC transition and measuring the time evolution of the condensate fraction (Miesner et al., 1998). The collisional mechanisms at finite temperatures, in the presence of Bose-Einstein condensation, have been the object of rather extensive theoretical work whose discussion goes beyond the scope of this volume (for a general review see, for example, Griffin et al., 2009).</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

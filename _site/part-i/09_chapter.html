@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">9</a></li>
+  <li><a href="#atomic-gases-collisions-and-trapping" id="toc-atomic-gases-collisions-and-trapping" class="nav-link" data-scroll-target="#atomic-gases-collisions-and-trapping">Atomic Gases: Collisions and Trapping</a>
+  <ul>
+  <li><a href="#metastability-and-the-role-of-collisions" id="toc-metastability-and-the-role-of-collisions" class="nav-link" data-scroll-target="#metastability-and-the-role-of-collisions">9.1 Metastability and the role of collisions</a></li>
+  <li><a href="#low-energy-collisions-and-scattering-length" id="toc-low-energy-collisions-and-scattering-length" class="nav-link" data-scroll-target="#low-energy-collisions-and-scattering-length">9.2 Low-energy collisions and scattering length</a></li>
+  <li><a href="#low-energy-collisions-in-two-dimensions" id="toc-low-energy-collisions-in-two-dimensions" class="nav-link" data-scroll-target="#low-energy-collisions-in-two-dimensions">9.3 Low-energy collisions in two dimensions</a></li>
+  <li><a href="#zeeman-effect-and-magnetic-trapping" id="toc-zeeman-effect-and-magnetic-trapping" class="nav-link" data-scroll-target="#zeeman-effect-and-magnetic-trapping">9.4 Zeeman effect and magnetic trapping</a></li>
+  <li><a href="#interaction-with-the-radiation-field-and-optical-traps" id="toc-interaction-with-the-radiation-field-and-optical-traps" class="nav-link" data-scroll-target="#interaction-with-the-radiation-field-and-optical-traps">9.5 Interaction with the radiation field and optical traps</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">9</h2>
+</section>
+<section id="atomic-gases-collisions-and-trapping" class="level2">
+<h2 class="anchored" data-anchor-id="atomic-gases-collisions-and-trapping">Atomic Gases: Collisions and Trapping</h2>
+<p>After general considerations about the metastability of ultracold atomic gases, in this chapter we provide a summary of some relevant interatomic collisional properties at low energy and a brief description of the most important trapping schemes, based on the interaction of atoms with magnetic and electromagnetic fields. Low-energy collisions allow for a fundamental understanding of the role of interactions in dilute gases and are determined by the s-wave scattering length. This is the basic interaction parameter that permits us to describe an important variety of many-body properties of dilute Bose-Einstein condensed gases as well as of superfluid Fermi gases. This interaction parameter also allows us to describe the formation of bound pairs of atoms in the presence of a Feshbach resonance. A special discussion is devoted to the study of collisional effects in two dimensions (Section 9.3). The last part of the chapter illustrates typical schemes for magnetic (Section 9.4) and optical (Section 9.5) trapping, which are currently employed to confine neutral atoms.</p>
+<section id="metastability-and-the-role-of-collisions" class="level3">
+<h3 class="anchored" data-anchor-id="metastability-and-the-role-of-collisions">9.1 Metastability and the role of collisions</h3>
+<p>All interacting atomic systems, with the exception of helium, undergo a phase transition to the solid phase at low enough temperatures. This behaviour is illustrated in Figure 9.1, where we show a typical pressure-temperature phase diagram. In the figure we also draw the <span class="math inline">\(P(T)\)</span> line characterizing the BEC phase transition of the ideal Bose gas (see eqn 3.41). Above this line a dilute gas would be Bose-Einstein condensed. However, this configuration is unstable since thermodynamic equilibrium, under these conditions of pressure and temperature, corresponds to the crystal phase. <span class="math inline">\({ }^{1}\)</span> Notice that this scenario cannot be avoided since the gas in equilibrium with the solid is always classical and hence the <span class="math inline">\(P(T)\)</span> line separating the solid from the gas stays below the BEC line. At low temperatures the decay mechanism of the BEC gas phase is mainly dominated by three-body recombination events, which are responsible for the formation of molecules, eventually bringing the system into the thermodynamically stable solid phase. At first sight this discussion rules out the possibility of reaching Bose-Einstein</p>
+<p>[^1]condensation. The BEC phase can however be ensured in conditions of metastability if some important criteria are satisfied:</p>
+<ul>
+<li>The density of the gas should be so low that three-body collisions are rare. Actually, typical densities reached in the gaseous BEC regime correspond to <span class="math inline">\(10^{13}-10^{15}\)</span> atoms <span class="math inline">\(/ \mathrm{cm}^{3}\)</span>. For higher densities recombination effects become important. Such small values of the density imply that, in order to point out the effects of quantum statistics, one should work at extremely low temperatures, of the order of microkelvins.</li>
+<li>The gas should be kept far from any material wall, where the interaction with other atoms would favour the formation of molecules.</li>
+</ul>
+<p>The above conditions can be achieved by confining a very dilute, cold and spinpolarized gas in a magnetic trap. This has actually been the natural route followed in the experiments aimed at realizing Bose-Einstein condensation in atomic gases, though it is now also possible to confine and realize BEC gases in optical traps. It is not the intention of this book to discuss the various intermediate steps which have permitted the experimental realization of BEC in atomic gases. These include sophisticated cooling, trapping, and imaging techniques (for a recent review see, for example, Inguscio and Fallani, 2013). In this chapter we will mention only a few features of the trapping schemes employed for cold gases in the BEC regime which are relevant for the general discussion of the book.</p>
+<p>The fact that inelastic processes (and in particular three-body recombination) are suppressed by the diluteness of the gas and that the full equilibrium configuration is characterized by the solid phase does not exclude the possibility for the gas to</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/09_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 9.1 Typical <span class="math inline">\(P-T\)</span> phase diagram. The BEC line lies in the region where the system, at equilibrium, is solid. The Bose-Einstein condensed phase of the gas can consequently exist only in conditions of metastability.</figcaption>
+</figure>
+</div>
+<p>be in kinetic equilibrium with respect to two-body collisions. These collisions ensure thermalization, provided the corresponding relaxation times are significantly shorter than the lifetime of the sample (typically a few seconds in the presently available configurations). Two-body collisions then play a crucial role in the realization of BoseEinstein condensation in trapped atomic gases. Actually, the mechanism of evaporative cooling, which represents the last cooling step bringing the system into the BEC phase, would be impossible if the system were not able to thermalize sufficiently fast. In evaporative cooling, high-energy atoms are allowed to escape from the sample via radio-frequency transitions so that the average energy of the remaining atoms is reduced. Two-body collisions redistribute the energy among the atoms such that the velocity distribution reassumes the statistical equilibrium form, but at a lower temperature. This allows the atomic sample to be cooled by many orders of magnitude. Two-body collisional processes are not just important for ensuring kinetic equilibrium. They are also at the origin of sizeable interaction effects, which characterize in a unique way the behaviour of the gas in the Bose-Einstein condensed phase. Actually, interactions affect many measurable quantities of high physical relevance like the equilibrium density profiles, the ground state energy and the collective frequencies. In a dilute and cold gas, collisions are properly accounted for by the <span class="math inline">\(s\)</span>-wave scattering length, which represents the key interaction parameter for such systems.</p>
+<p>As already pointed out, three-body recombinations instead play a crucial role in the destabilization of the system and in particular in the loss rate of atoms. Kagan et al.&nbsp;(1985) pointed out that three-body recombinations should be a factor <span class="math inline">\(3!=6\)</span> less than in a thermal cloud at the same density, as a consequence of the quantum statistical correlations characterizing the wave function of the condensate. This effect has been confirmed by the experiment of Burt et al.&nbsp;(1997).</p>
+</section>
+<section id="low-energy-collisions-and-scattering-length" class="level3">
+<h3 class="anchored" data-anchor-id="low-energy-collisions-and-scattering-length">9.2 Low-energy collisions and scattering length</h3>
+<p>In this section we will recall some basic features of the theory of elastic scattering of slow particles (see, for example, Landau and Lifshitz, 1987b). Neglecting small relativistic spin-spin and spin-orbital interactions, the problem of calculating the scattering amplitude of two colliding atoms reduces to the solution of the Schrödinger equation</p>
+<p><span class="math display">\[
+\left(-\frac{\hbar^{2}}{2 m^{*}} \Delta+V(r)-E\right) \psi(\mathbf{r})=0
+\]</span></p>
+<p>for the relative motion with positive energy ( <span class="math inline">\(E&gt;0\)</span> ). Here <span class="math inline">\(\mathbf{r}=\mathbf{r}_{1}-\mathbf{r}_{2}\)</span> and <span class="math inline">\(m^{*}= m_{1} m_{2} /\left(m_{1}+m_{2}\right)\)</span> is the reduced mass of the two atoms. One needs to find a solution of this equation in the asymptotic region <span class="math inline">\(r \gg r_{0}\)</span>, where <span class="math inline">\(r_{0}\)</span> is the range of the potential <span class="math inline">\(V\)</span>. In this region the solution can be written as</p>
+<p><span class="math display">\[
+\psi(\mathbf{r})=e^{i k z}+f(\theta) \frac{e^{i k r}}{r}
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+k=\sqrt{\frac{2 m^{*} E}{\hbar^{2}}}
+\]</span></p>
+<p>and <span class="math inline">\(\theta\)</span> is the angle between the direction of <span class="math inline">\(\mathbf{r}\)</span> and the <span class="math inline">\(z\)</span>-axis. The function <span class="math inline">\(f(\theta)\)</span> is called the scattering amplitude. In general it depends on the scattering energy <span class="math inline">\(E\)</span> and determines the scattering cross-section according to</p>
+<p><span class="math display">\[
+d \sigma=|f(\theta)|^{2} d \Omega=|f(\theta)|^{2} 2 \pi \sin \theta d \theta,
+\]</span></p>
+<p>with <span class="math inline">\(0&lt;\theta&lt;\pi\)</span>. As we will soon show, as <span class="math inline">\(E \rightarrow 0\)</span> the scattering amplitude tends to a constant value, independent of <span class="math inline">\(E\)</span> and <span class="math inline">\(\theta\)</span> :</p>
+<p><span class="math display">\[
+f(\theta)_{E \rightarrow 0}=-a .
+\]</span></p>
+<p>The quantity <span class="math inline">\(a\)</span> is called the <span class="math inline">\(s\)</span>-wave scattering length and plays a crucial role in the scattering processes at low energies. Its value is determined by the interatomic potential entering the Schrödinger eqn (9.1). Result (9.4) is valid for the scattering of nonidentical particles, for example atoms of different isotopes or atoms occupying different states. For identical atoms the orbital part of the wave function must be symmetric or anti-symmetric, depending on whether the total spin of the two particles is even or odd. Accordingly, the cross-section takes the form</p>
+<p><span class="math display">\[
+d \sigma=|f(\theta) \pm f(\pi-\theta)|^{2} d \Omega,
+\]</span></p>
+<p>with <span class="math inline">\(0 \leq \theta \leq \pi / 2\)</span>. For fully polarized bosons the total spin is even, so one has to consider the positive sign in this equation. In contrast, for fully polarized fermions one has to consider the negative sign. This implies that as <span class="math inline">\(E \rightarrow 0\)</span> the scattering crosssection of polarized fermions tends to zero, while the total cross-section for polarized bosons will approach the value</p>
+<p><span class="math display">\[
+\sigma=8 \pi a^{2} .
+\]</span></p>
+<p>In order to calculate the scattering amplitude one must expand the wave function with respect to the values <span class="math inline">\(l\)</span> of the angular momentum. This expansion takes the form</p>
+<p><span class="math display">\[
+\psi(\mathbf{r})=\sum_{l=0}^{\infty} P_{l}(\cos \theta) \frac{\chi_{k l}(r)}{k r},
+\]</span></p>
+<p>where <span class="math inline">\(P_{l}\)</span> are the Legendre polynomials and the radial functions <span class="math inline">\(\chi_{k l}(r)\)</span> satisfy the equation</p>
+<p><span class="math display">\[
+\frac{d^{2} \chi_{k l}}{d r^{2}}-\frac{l(l+1)}{r^{2}} \chi_{k l}+\frac{2 m^{*}}{\hbar^{2}}[E-V(r)] \chi_{k l}=0 .
+\]</span></p>
+<p>For large distances <span class="math inline">\(r \gg r_{0}\)</span> one can neglect the interaction as well as the centrifugal term in (9.9). Then the solution of the equation takes the general form</p>
+<p><span class="math display">\[
+\chi_{k l}(r)=A_{l} \sin \left(k r-\frac{\pi l}{2}+\delta_{l}\right),
+\]</span></p>
+<p>where <span class="math inline">\(\delta_{l}(k)\)</span> are the so-called phase shifts and <span class="math inline">\(k\)</span> is given by eqn (9.3). Using the expansion of the exponent <span class="math inline">\(e^{i k z}=e^{i k r \cos \theta}\)</span> in terms of the Legendre polynomials, namely</p>
+<p><span class="math display">\[
+e^{i k z}=\frac{1}{2 i k r} \sum_{l=0}^{\infty}(2 l+1) P_{l}(\cos \theta)\left[e^{i k r}-e^{-i(k r-\pi l)}\right],
+\]</span></p>
+<p>and choosing <span class="math inline">\(A_{l}=(2 l+1) i^{l} e^{i \delta_{l}}\)</span> in order to cancel the factor <span class="math inline">\(e^{-i k r}\)</span> in the difference <span class="math inline">\(\psi-e^{i k z}\)</span> (see eqn (9.2)), one easily obtains the result</p>
+<p><span class="math display">\[
+f(\theta)=\frac{1}{2 i k} \sum_{l=0}^{\infty}(2 l+1) P_{l}(\cos \theta)\left(e^{2 i \delta_{l}}-1\right)
+\]</span></p>
+<p>For identical particles only even or odd values of <span class="math inline">\(l\)</span> contribute to the cross-section (9.6), depending on the symmetry of the two-body wave function.</p>
+<p>To calculate explicitly the phase shifts <span class="math inline">\(\delta_{l}\)</span> one must solve the Schrödinger eqn (9.9). The situation is simple for the low-energy solutions satisfying the condition</p>
+<p><span class="math display">\[
+k r_{0} \ll 1 .
+\]</span></p>
+<p>Then, for distances <span class="math inline">\(r \ll 1 / k\)</span> one can set <span class="math inline">\(E=0\)</span> in eqn (9.9). As we will see, this reduced equation is sufficient to calculate the phase shifts and hence the scattering amplitude (9.12). Let us discuss the most important case of <span class="math inline">\(l=0\)</span>, where the reduced equation takes the form</p>
+<p><span class="math display">\[
+\frac{d^{2} \chi_{k 0}}{d r^{2}}-\frac{2 m^{*}}{\hbar^{2}} V(r) \chi_{k 0}=0
+\]</span></p>
+<p>A schematic behaviour of the solutions of eqn (9.14) is shown in Figure 9.2(a,b) for positive and negative values, respectively, of the scattering length. The solution of (9.14) should be matched with the asymptotic form (9.10) in the region</p>
+<p><span class="math display">\[
+r_{0} \ll r \ll \frac{1}{k} .
+\]</span></p>
+<p>In fact, in this interval both eqns (9.10) and (9.14) are applicable. In the region <span class="math inline">\(r \gg r_{0}\)</span> one can neglect the interaction term in (9.14) and the solution takes the linear form</p>
+<p><span class="math display">\[
+\chi_{k 0}=c_{0}(1-\kappa r)
+\]</span></p>
+<p>the value of <span class="math inline">\(\kappa\)</span> depending explicitly on the choice of the potential <span class="math inline">\(V(r)\)</span>. On the other hand, if <span class="math inline">\(k r \ll 1\)</span> eqn (9.10) can also be expanded, yielding the same form (9.16) with <span class="math inline">\(c_{0}=e^{i \delta_{0}} \sin \delta_{0}\)</span> and</p>
+<p><span class="math display">\[
+\kappa=-k \cot \delta_{0}
+\]</span></p>
+<p>This permits us to determine the relevant phase shift <span class="math inline">\(\delta_{0}\)</span> starting from the <span class="math inline">\(k\)</span> independent eqn (9.14). Notice that the matching condition (9.16) satisfied by the function (9.10) can also be formulated in the form of the boundary condition (Bethe and Peierls, 1935)</p>
+<p><span class="math display">\[
+\kappa=-\left[\frac{1}{\chi_{k 0}} \frac{d \chi_{k 0}}{d r}\right]_{r=0} .
+\]</span></p>
+<p>As <span class="math inline">\(k \rightarrow 0\)</span>, eqn (9.17) yields the linear law</p>
+<p><span class="math display">\[
+\delta_{0}=-\frac{k}{\kappa}
+\]</span></p>
+<p>for the phase shift <span class="math inline">\(\delta_{0}\)</span>. A similar investigation shows that the phase shifts at higher values of <span class="math inline">\(l\)</span> behave like <span class="math inline">\(\delta_{l} \propto k^{2 l+1}\)</span>, and hence contribute to the low- <span class="math inline">\(k\)</span> behaviour of</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/09_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 9.2 Schematic behaviour of the solutions of eqn (9.14) for the scattering problem. The curves in (a) and (b) correspond to positive and negative values, respectively, of the scattering length.</figcaption>
+</figure>
+</div>
+<p>the scattering amplitude (9.12) with higher-order terms. In conclusion, as <span class="math inline">\(k \rightarrow 0\)</span> only the <span class="math inline">\(l=0\)</span> term survives and one can identify the scattering length (9.5) through the relation</p>
+<p><span class="math display">\[
+a=-\frac{\delta_{0}}{k}=\frac{1}{\kappa}
+\]</span></p>
+<p>Thus the wave function in the region (9.15) has the form</p>
+<p><span class="math display">\[
+\psi_{k 0}=c_{0}\left(\frac{1}{r}-\frac{1}{a}\right)
+\]</span></p>
+<p>The above considerations can be presented in a different form, which is useful for many applications. Rather than imposing the boundary condition (9.18), one can replace the real two-body potential <span class="math inline">\(V(r)\)</span> with the ‘pseudopotential’</p>
+<p><span class="math display">\[
+\hat{V}_{p s}(r)=\frac{2 \pi \hbar^{2} a}{m^{*}} \delta(\mathbf{r}) \frac{d}{d r} r
+\]</span></p>
+<p>It is, in fact, easy to check that the wave function (9.21) is a solution of the equation</p>
+<p><span class="math display">\[
+\left(-\frac{\hbar^{2}}{2 m^{*}} \Delta+\hat{V}_{p s}(r)\right) \psi_{k 0}(\mathbf{r})=0
+\]</span></p>
+<p>Indeed, <span class="math inline">\(\hat{V}_{p s}(r) \psi_{k 0}=-c_{0} 2 \pi \hbar^{2} \delta(\mathbf{r}) / m^{*}\)</span> and <span class="math inline">\(\Delta(1 / r)=-4 \pi \delta(\mathbf{r})\)</span>. Thus the use of the pseudopotential is exactly equivalent to imposing the boundary condition (9.18).</p>
+<p>In Chapters 4 and 5 we have shown that the value of the scattering length plays a crucial role in the physics of Bose-Einstein condensed gases, being the crucial interaction parameter of the theory. For this reason its knowledge, based on direct experimental measurements, is very important. The value of <span class="math inline">\(a\)</span> is available using several experimental techniques. These include measurements based on bound state molecular and photoassociation spectroscopy as well as more macroscopic determinations of the elastic cross-section <span class="math inline">\(8 \pi a^{2}\)</span>, based on the study of relaxation phenomena (for reviews see Dalibard, 1999 and Heinzen, 1999). The value of the scattering length, at low external fields, can range from very small values, as happens in spin-polarized hydrogen where <span class="math inline">\(a\)</span> is of the order of the Bohr radius, to relatively large values in <span class="math inline">\({ }^{87} \mathrm{Rb}\)</span> and <span class="math inline">\({ }^{23} \mathrm{Na}\)</span> where <span class="math inline">\(a\)</span> is of the order of a few nanometres. In some cases the scattering length is negative, as happens in the case of <span class="math inline">\({ }^{7} \mathrm{Li}\)</span> or <span class="math inline">\({ }^{85} \mathrm{Rb}\)</span>. Furthermore, as we will discuss later, in some cases the value of <span class="math inline">\(a\)</span> can be tuned, profiting from the presence of a Feshbach resonance. This gives new possibilities for manipulating the interaction between atoms. For an exhaustive discussion about the values of the scattering lengths in alkalis, including the distinction between triplet and singlet configurations, we refer to Heinzen (1999) or to Pethick and Smith (2008). A complete updated review, reporting the measured scattering properties for most of the investigated atomic species and mixtures, can be found in Chin et al.&nbsp;(2010).</p>
+<p>An interesting case to discuss is when the two colliding atoms have a bound state at an energy just below the threshold of dissociation. In this case the radial wave function of the bound state has the asymptotic form (for simplicity we assume here <span class="math inline">\(l=0\)</span> and set <span class="math inline">\(m_{1}=m_{2}=m\)</span> )</p>
+<p><span class="math display">\[
+\psi=A \frac{e^{-r \sqrt{m|\varepsilon|} / \hbar}}{r}
+\]</span></p>
+<p>for <span class="math inline">\(r \gg r_{0}\)</span>, where <span class="math inline">\(\varepsilon&lt;0\)</span> is the energy of the bound state. If the condition</p>
+<p><span class="math display">\[
+\frac{\sqrt{m|\varepsilon|}}{\hbar} r_{0} \ll 1
+\]</span></p>
+<p>is satisfied, the wave function (9.24) solves the Schröodinger eqn (9.9) in a wide interval of values of <span class="math inline">\(r \gg r_{0}\)</span>, where the potential <span class="math inline">\(V\)</span> can be safely ignored. By repeating the same considerations made above, we find that eqn (9.24) can be expanded in the form (9.21), yielding the identification <span class="math inline">\(a=\hbar / \sqrt{m|\varepsilon|}\)</span>. One can then express the binding energy in terms of the scattering length as</p>
+<p><span class="math display">\[
+\varepsilon=-\frac{\hbar^{2}}{m a^{2}} .
+\]</span></p>
+<p>In general, if the value <span class="math inline">\(a\)</span> is large, including the case of the weakly bound state discussed above, the energy dependence of the scattering amplitude is important even at small <span class="math inline">\(k\)</span>. From the expression <span class="math inline">\(f=\left(e^{2 i \delta_{0}}-1\right) /(2 i k)\)</span> for the s-wave scattering amplitude and result (9.17) for <span class="math inline">\(\cot \delta_{0}\)</span>, we obtain the relationship</p>
+<p><span class="math display">\[
+f=-\frac{1}{\kappa+i k},
+\]</span></p>
+<p>yielding, for <span class="math inline">\(\kappa=0\)</span>, the divergent behaviour <span class="math inline">\(\sigma=8 \pi / k^{2}\)</span> for the cross-section (unitary limit). Actually, eqn (9.27) provides only the first two terms of the expansion of <span class="math inline">\(f^{-1}\)</span> in powers of ( <span class="math inline">\(i k\)</span> ). In general, the next term, of order of <span class="math inline">\(k^{2} \sim E\)</span>, may also be important, and in this case it is convenient to present the scattering amplitude in the form</p>
+<p><span class="math display">\[
+f=-\frac{1}{m^{1 / 2} \beta\left(E-\varepsilon_{0}\right) / \hbar+i k}
+\]</span></p>
+<p>where <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\epsilon_{0}\)</span> are parameters whose physical meaning will become clear. If the energy <span class="math inline">\(\epsilon_{0}\)</span> is positive and <span class="math inline">\(\beta\)</span> is large enough so that <span class="math inline">\(\beta^{2} \varepsilon_{0} \gg 1\)</span>, the amplitude has a strong resonant character at <span class="math inline">\(E=\varepsilon_{0}\)</span>. Near the resonance ( <span class="math inline">\(E \simeq \epsilon_{0}\)</span> ) the scattering amplitude can be written as</p>
+<p><span class="math display">\[
+f \approx-\frac{\Gamma / 2}{\left(m \varepsilon_{0} / \hbar^{2}\right)^{1 / 2}\left(E-\varepsilon_{0}+i \Gamma / 2\right)},
+\]</span></p>
+<p>where the quantity <span class="math inline">\(\Gamma=2 \varepsilon_{0}^{1 / 2} / \beta \ll \epsilon_{0}\)</span> is the width of the resonance. In this case the relationship between the energy <span class="math inline">\(\epsilon_{0}\)</span> of the resonance and the scattering length <span class="math inline">\(a\)</span>, defined by (9.5), is not given by (9.26) but by the expression <span class="math inline">\(a=\left(\Gamma / 2 \epsilon_{0}\right)\left(m \epsilon_{0} / \hbar^{2}\right)^{-1 / 2} \ll \left(m \epsilon_{0} / \hbar^{2}\right)^{-1 / 2}\)</span>. In the opposite case <span class="math inline">\(\beta^{2}\left|\varepsilon_{0}\right| \ll 1\)</span>, one can neglect <span class="math inline">\(E\)</span> in (9.28) and we recover eqn (9.27) with <span class="math inline">\(\kappa=-m^{1 / 2} \beta \varepsilon_{0} / \hbar\)</span>, including the case (9.26) corresponding to <span class="math inline">\(\epsilon_{0}&lt;0\)</span>.</p>
+<p>It is important to point out that the boundary constant <span class="math inline">\(\kappa\)</span> can be very sensitive to the actual value of the interatomic potential, as well as to the presence of external fields. A particularly important situation is given by the occurrence of the so-called Fano-Feshbach resonance. While Feshbach’s work originated in the context of nuclear physics (Feshbach, 1958, 1962), Fano approached the problem from the background of atomic physics (Fano, 1961), reformulating and extending his earlier work (Fano, 1935). Nowadays, the term ‘Feshbach resonance’ is most widely used in the literature for the resonance phenomenon itself. A typical mechanism, giving rise to a Feshbach resonance in atomic physics, is illustrated in Figure 9.3. The lower line describes the potential felt by the scattering atoms in the absence of any coupling with the closed channel (upper line). In our case the closed channel may describe the interaction between atoms in</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/09_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 9.3 Mechanism giving rise to a Feshbach resonance. The lower line describes the scattering potential between two atoms in a given spin state. The upper curve represents the interaction potential in a different spin state. By tuning the relative position between the two curves with an external magnetic field one can realize resonance configurations (see text). In (a) and (b) the bound state is, respectively, just below and just above the threshold.</figcaption>
+</figure>
+</div>
+<p>spin states different from those considered in the scattering channel. If the magnetic moments of the atoms considered in the two channels are different, the relative position between the two curves can be tuned continuously by changing the external magnetic field. One can consequently go from a situation where a bound state is just below (Figure 9.3a) to a situation where the same bound state is just above (Figure 9.3b) the threshold. The transition between the two regimes takes place at some value of the magnetic field, hereafter indicated by <span class="math inline">\(B_{0}\)</span>. In the presence of a small coupling between the two channels, induced for example by exchange interactions, one consequently expects that the parameter <span class="math inline">\(\kappa\)</span>, providing the behaviour of the scattering amplitude at low energy, will be positive if the state is bound (Figure 9.3a) and negative in the opposite case. By expanding <span class="math inline">\(\kappa=0\)</span> around <span class="math inline">\(B=B_{0}\)</span> and using eqn (9.20) one obtains the result <span class="math inline">\(a \sim 1 /\left(B-B_{0}\right)\)</span> for the scattering length near the resonance. Instead, if the bound state is significantly far from the resonance the scattering length will take a constant value <span class="math inline">\(\tilde{a}\)</span>, so that the scattering length as a function of the magnetic field can be usefully parameterized in the form</p>
+<p><span class="math display">\[
+a=\tilde{a}\left(1-\frac{\Delta}{B-B_{0}}\right),
+\]</span></p>
+<p>where <span class="math inline">\(\Delta\)</span> fixes the width of the resonance. Figure 9.4 shows the observation of a Feshbach resonance as reported by Inouye et al.&nbsp;(1998) for an optically trapped BEC of Na atoms. This early example highlights the two most striking features of a Feshbach resonance: the tunability of the scattering length and the fast loss of atoms in the resonance region. The latter can be attributed to strongly enhanced three-body recombination and molecule formation near a Feshbach resonance.</p>
+<p>So far we have mainly considered two identical particles involved in the scattering process, but the mechanism describing Feshbach resonances also works for atoms in different internal states or even in cases of two atoms of different species. In recent years a long series of Feshbach resonances in single species, multi-component, and multi-species have been experimentally observed. Chin et al., (2010) report on such measurements providing a complete scenario including single species and mixtures. In particular, the availability of Feshbach resonances in fermionic atoms occupying different hyperfine states has paved the way to the realization of strongly interacting Fermi gases and to the investigation of the BCS-BEC crossover (see Chapter 16).</p>
+<p>Not all atoms or mixtures naturally possess convenient Feshbach resonances that can be used to tune the scattering length. Position and width of the resonance can in some cases represent an experimental limitation. Another mechanism that allows us to modify and finely tune interactions between atoms can be introduced by playing with the dimensionality of the system. A strong confinement along one or two spatial directions can lead, for low enough temperatures, to the population of only the ground state of the harmonic oscillator along such directions and to a shift in the position of the Feshbach resonance by tuning the oscillator frequency of the confining potential. This mechanism was first theoretically predicted (Olshanii, 1998) and observed in quasi-one-dimensional geometry in fermionic (Moritz et al., 2005) and bosonic (Haller et al., 2010) systems.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/09_chapter_figure_04.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 9.4 Observation of a magnetically tuned Feshbach resonance in an optically trapped BEC of Na atoms. The upper panel shows a strong loss of atoms near the resonance, which is due to enhanced three-body recombination. The lower panel shows the dispersive shape of the scattering length <span class="math inline">\(a\)</span>, normalized to the background value <span class="math inline">\(\tilde{a}\)</span> near the resonance. The magnetic field is given in G , where <span class="math inline">\(1 G=10^{-4} T\)</span>. From Inouye et al.&nbsp;(1998). Reprinted by permission from Nature, 392, 151; © 1998, Macmillan Publishers Ltd.</figcaption>
+</figure>
+</div>
+<p>In the case of mixtures of different atomic species, species-selective optical manipulation (LeBlanc et al., 2007) (see Section 9.4) has led to the realization of systems with components in different dimensionalities whose interaction is described by mixed-dimensional resonances (Massignan et al., 2006; Nishida et al., 2008; Lamporesi et al., 2010).</p>
+</section>
+<section id="low-energy-collisions-in-two-dimensions" class="level3">
+<h3 class="anchored" data-anchor-id="low-energy-collisions-in-two-dimensions">9.3 Low-energy collisions in two dimensions</h3>
+<p>Modern experimental techniques permit the creation of external fields which freeze the atomic motion along the <span class="math inline">\(z\)</span>-direction. In this case the scattering of slow atoms has a two-dimensional nature and behaves very differently with respect to the threedimensional case. We will present here a brief discussion of the corresponding theory, which holds under the condition</p>
+<p><span class="math display">\[
+k r_{0} \ll 1,
+\]</span></p>
+<p>where <span class="math inline">\(k=\sqrt{k_{x}^{2}+k_{y}^{2}}\)</span> is the two-dimensional wave vector of the relative motion and <span class="math inline">\(r_{0}\)</span> is the range of the two-body potential. The scattering problem requires the solution of eqn (9.1), where <span class="math inline">\(\Delta\)</span> is the two-dimensional Laplacian operator and <span class="math inline">\(\mathbf{r} \equiv \rho\)</span> is the radius vector in the <span class="math inline">\(x-y\)</span> plane. The asymptotic behaviour of the wave function, for <span class="math inline">\(\rho \gg 1 / k\)</span>, can be written as</p>
+<p><span class="math display">\[
+\psi(\rho)=e^{i k x}+f_{2 D} \frac{e^{i k \rho}}{\sqrt{-i \rho}}
+\]</span></p>
+<p>The function <span class="math inline">\(f_{2 D}(k, \varphi)\)</span> has the meaning of a two-dimensional scattering amplitude, <span class="math inline">\(\varphi\)</span> being the angle between <span class="math inline">\(\mathbf{k}\)</span> and the <span class="math inline">\(x\)</span>-axis. Notice that in three dimensions the analogous asymptotic equation (9.2) is valid at the weaker condition <span class="math inline">\(r \gg r_{0}\)</span>. The factor <span class="math inline">\(\sqrt{-i}\)</span> in the denominator is introduced to simplify the formalism. In analogy with the three-dimensional eqn (9.8), one can present the wave function as</p>
+<p><span class="math display">\[
+\psi=\sum_{m=-\infty}^{\infty} Q_{l}(\rho) e^{i l \varphi},
+\]</span></p>
+<p>and the low-energy scattering is dominated by the <span class="math inline">\(l=0\)</span> term. As a result the scattering amplitude <span class="math inline">\(f_{2 D}\)</span> does not depend on the angle but, in contrast to the three-dimensional case, depends on energy, as we will discuss.</p>
+<p>To find the limiting equation for <span class="math inline">\(f_{2 D}\)</span> satisfying the condition (9.31), let us consider the wave function on distances <span class="math inline">\(\rho \gg r_{0}\)</span>. Taking into account the isotropy of the lowenergy scattering solution, it is sufficient to replace in (9.32) the function <span class="math inline">\(e^{i k \rho} / \sqrt{-i \rho}\)</span> with the exact <span class="math inline">\(l=0\)</span> solution of the two-dimensional equation of the free motion</p>
+<p><span class="math display">\[
+\frac{1}{r} \frac{d}{d r} r \frac{d \Phi}{d r}+k^{2} \Phi=0
+\]</span></p>
+<p>satisfying the asymptotic behaviour <span class="math inline">\(e^{i k \rho} / \sqrt{-i \rho}\)</span> for large <span class="math inline">\(\rho\)</span>. The wave function satisfying this condition is</p>
+<p><span class="math display">\[
+\psi(\rho)=e^{i k x}+f_{2 D} \sqrt{\frac{\pi k}{2}} i H_{0}^{(1)}(k \rho),
+\]</span></p>
+<p>where <span class="math inline">\(H_{0}^{(1)}(x)\)</span> is the Hankel function and <span class="math inline">\(f_{2 D}\)</span> is independent of <span class="math inline">\(\varphi\)</span>. Using the small- <span class="math inline">\(x\)</span> expansion</p>
+<p><span class="math display">\[
+H_{0}^{(1)}(x)_{x \rightarrow 0}=-i \frac{2}{\pi} \ln \frac{2 i}{e^{\gamma} x}
+\]</span></p>
+<p>where <span class="math inline">\(\gamma\)</span> is the Euler constant, we can present the wave function in the interval <span class="math inline">\(r_{0} \ll \rho \ll 1 / k\)</span> as <span class="math inline">\(\psi \approx c_{1}-c_{2} \ln (k r)\)</span>, where</p>
+<p><span class="math display">\[
+c_{1}=1+f_{2 D} \sqrt{\frac{2 k}{\pi}} \ln \frac{2 i}{e^{\gamma}}, c_{2}=f_{2 D} \sqrt{\frac{2 k}{\pi}}
+\]</span></p>
+<p>The ratio <span class="math inline">\(c_{1} / c_{2}\)</span> is fixed by solution of the two-dimensional Schrödinger equation with <span class="math inline">\(E=0\)</span>, in analogy to the three-dimensional case (see eqn (9.14)). Let us set <span class="math inline">\(c_{1} / c_{2}= \ln \left(k a_{2 D}\right)\)</span>, where <span class="math inline">\(a_{2 D}\)</span> is a positive constant of dimensionality of length, which is called the two-dimensional scattering length. It is defined in such a way that, for a scattering on a two-dimensional barrier of infinite height, the length <span class="math inline">\(a_{2 D}\)</span> is equal to the radius of the barrier. Then the two-dimensional scattering amplitude takes the form</p>
+<p><span class="math display">\[
+f_{2 D}(k)=-\sqrt{\frac{\pi}{2 k}} \frac{1}{\ln \left[2 /\left(e^{\gamma} k a_{2 D}\right)\right]+i \pi / 2}
+\]</span></p>
+<p>and the corresponding total two-dimensional cross-section reads</p>
+<p><span class="math display">\[
+\sigma_{2 D}=2 \pi\left|f_{2 D}\right|^{2}=\frac{\pi^{2}}{k} \frac{1}{\ln ^{2}\left[2 /\left(e^{\gamma} k a_{2 D}\right)\right]+\pi^{2} / 4}
+\]</span></p>
+<p>For <span class="math inline">\(k a_{2 D}=2 e^{-\gamma}\)</span> the cross-section takes its maximum value <span class="math inline">\(4 / k\)</span>. This is called the two-dimensional unitarity limit. However, due to the logarithmic dependence of the denominator, the resonance is very smooth as a function of the energy.</p>
+<p>It is well known that, if the two-body potential gives rise to a bound state with energy <span class="math inline">\(\epsilon&lt;0\)</span>, the scattering amplitude as a function <span class="math inline">\(k\)</span> has a pole at the imaginary value <span class="math inline">\(k=i \sqrt{2 m^{*}|\epsilon|}\)</span>, where <span class="math inline">\(m^{*}=m_{1} m_{2} /\left(m_{1}+m_{2}\right)\)</span> is the reduced mass of the two interacting particles. From (9.38) it follows that this divergent behaviour corresponds to the following expression for the binding energy:</p>
+<p><span class="math display">\[
+\epsilon=-\frac{2 \hbar^{2}}{m^{*}\left(e^{\gamma} a_{2 D}\right)^{2}},
+\]</span></p>
+<p>the size of the corresponding bound state being <span class="math inline">\(e^{\gamma} a_{2 D} / 2\)</span>. The logarithmic dependence of the two-dimensional scattering amplitude is responsible for a novel behaviour of the interaction coupling constant to be used in the many-body description of dilute two dimensional quantum gases. This problem will be discussed in Chapter 23.</p>
+</section>
+<section id="zeeman-effect-and-magnetic-trapping" class="level3">
+<h3 class="anchored" data-anchor-id="zeeman-effect-and-magnetic-trapping">9.4 Zeeman effect and magnetic trapping</h3>
+<p>Magnetic trapping for neutral atoms is based on the use of inhomogeneous magnetic fields. To understand this mechanism of trapping, it is crucial to briefly summarize the spin properties which determine the interaction of atomic systems with an external magnetic field. Let us focus, for simplicity, on the case of alkali atoms (spin <span class="math inline">\(\mathrm{S}=1 / 2\)</span> ). The electronic structure of the alkalis is very simple since all the electrons, exception made for the external valence electron, occupy closed shells. As the orbital angular momentum <span class="math inline">\(L\)</span> is zero in the ground state, the total electronic angular momentum <span class="math inline">\(J\)</span> is equal to <span class="math inline">\(1 / 2\)</span>. The value of the nuclear spin <span class="math inline">\(I\)</span>, instead, depends on the isotopic species. Since in the alkalis the number of protons is odd, the quantum statistical nature of the system is determined by the number of neutrons. If this number is even, then the nuclear spin is odd and the atom is a boson. On the other hand, if the number of neutrons is odd then the nuclear spin is even and the atom is a fermion. The same classification holds for the hydrogen atom and its isotopes. The coupling between the electron and nuclear spins yields two possibilities for the total angular momentum</p>
+<p><span class="math display">\[
+\mathbf{F}=\mathbf{I}+\mathbf{J}
+\]</span></p>
+<p>of the atom: one has either <span class="math inline">\(F=I-1 / 2\)</span> or <span class="math inline">\(F=I+1 / 2\)</span>. In Table 9.1 we report the quantum numbers <span class="math inline">\(F\)</span> in the ground state of the alkali atoms.</p>
+<p>In the absence of an external magnetic field the coupling between the electron and nuclear spins (hyperfine coupling) can remove the degeneracy of the two configurations. This interaction is usually represented in the form <span class="math inline">\(H_{h f}=A \mathbf{I} \cdot \mathbf{J}\)</span>, where <span class="math inline">\(A\)</span> is the relevant coupling constant. One can easily express <span class="math inline">\(H_{h f}\)</span> in terms of the quantum numbers <span class="math inline">\(I, J\)</span>, and <span class="math inline">\(F\)</span> using the standard relation</p>
+<p><span class="math display">\[
+\mathbf{I} \cdot \mathbf{J}=\frac{1}{2}(F(F+1)-I(I+1)-J(J+1)) .
+\]</span></p>
+<p>The energy splitting produced by the Hamiltonian <span class="math inline">\(H_{h f}\)</span> between the two hyperfine states <span class="math inline">\(F=I \pm 1 / 2\)</span> is then easily calculated and is given by the formula <span class="math inline">\(\Delta E= A(I+1 / 2)\)</span>. Typical values range between 1 and 10 GHz .</p>
+<p>In the presence of an external magnetic field we have to add the magnetic interaction with the external field to the hyperfine interaction. This yields the total Hamiltonian</p>
+<p><span class="math display">\[
+H=A \mathbf{I} \cdot \mathbf{J}+2 \mu_{B} J_{z} B,
+\]</span></p>
+<p>Table 9.1 Quantum numbers in the ground state of alkali atoms. | atom | <span class="math inline">\({ }^{6} \mathrm{Li}\)</span> | <span class="math inline">\({ }^{7} \mathrm{Li}\)</span> | <span class="math inline">\({ }^{23} \mathrm{Na}\)</span> | <span class="math inline">\({ }^{39} \mathrm{~K}\)</span> | <span class="math inline">\({ }^{40} \mathrm{~K}\)</span> | <span class="math inline">\({ }^{41} \mathrm{~K}\)</span> | <span class="math inline">\({ }^{85} \mathrm{Rb}\)</span> | <span class="math inline">\({ }^{87} \mathrm{Rb}\)</span> | <span class="math inline">\({ }^{133} \mathrm{Cs}\)</span> | | :— | :—: | :—: | :—: | :—: | :—: | :—: | :—: | :—: | :—: | | <span class="math inline">\(I\)</span> | 1 | <span class="math inline">\(\frac{3}{2}\)</span> | <span class="math inline">\(\frac{3}{2}\)</span> | <span class="math inline">\(\frac{3}{2}\)</span> | 4 | <span class="math inline">\(\frac{3}{2}\)</span> | <span class="math inline">\(\frac{5}{2}\)</span> | <span class="math inline">\(\frac{3}{2}\)</span> | <span class="math inline">\(\frac{7}{2}\)</span> | | <span class="math inline">\(F\)</span> | <span class="math inline">\(\frac{1}{2} ; \frac{3}{2}\)</span> | <span class="math inline">\(1 ; 2\)</span> | <span class="math inline">\(1 ; 2\)</span> | <span class="math inline">\(1 ; 2\)</span> | <span class="math inline">\(\frac{7}{2} ; \frac{9}{2}\)</span> | <span class="math inline">\(1 ; 2\)</span> | <span class="math inline">\(2 ; 3\)</span> | <span class="math inline">\(1 ; 2\)</span> | <span class="math inline">\(3 ; 4\)</span> |</p>
+<p>where <span class="math inline">\(\mu_{B}=|e| \hbar / 2 m_{e}\)</span> is the Bohr magneton and <span class="math inline">\(z\)</span> indicates the direction of the magnetic field. In eqn (9.43) we have neglected the small contribution due to the interaction between the nuclear magnetic moment and the magnetic field. Since the unperturbed states are eigenstates of <span class="math inline">\(\mathbf{J}^{2}, \mathbf{I}^{2}, \mathbf{F}^{2}\)</span> and <span class="math inline">\(F_{z}\)</span>, for small magnetic fields we obtain the following result for the interaction energy between the atom and the external field:</p>
+<p><span class="math display">\[
+E_{B}=\left\langle F, m_{F}\right| 2 \mu_{B} J_{z} B\left|F, m_{F}\right\rangle=g_{F} \mu_{B} m_{F} B
+\]</span></p>
+<p>where <span class="math inline">\(m_{F}\)</span> is the eigenvalue of <span class="math inline">\(F_{z}\)</span> and</p>
+<p><span class="math display">\[
+g_{F}=\frac{F(F+1)+J(J+1)-I(I+1)}{2 F(F+1)} g_{J}
+\]</span></p>
+<p>is the hyperfine Landé factor, with <span class="math inline">\(g_{J}\)</span> being the fine-structure Landé factor <span class="math inline">\(\left(g_{J} \simeq 2\right.\)</span> when <span class="math inline">\(\mathrm{L}=0\)</span> and <span class="math inline">\(\mathrm{S}=\mathrm{J}=1 / 2\)</span> ) (Foot, 2005).</p>
+<p>For arbitrary magnetic fields the eigenstates and eigenvalues of (9.43) should be determined by diagonalization. The eigenstates will be labelled with the quantum numbers <span class="math inline">\(F\)</span> and <span class="math inline">\(m_{F}\)</span>. By expressing <span class="math inline">\(\mathbf{I} \cdot \mathbf{J}\)</span> in terms of the usual raising and lowering operators according to <span class="math inline">\(\mathbf{I} \cdot \mathbf{J}=I_{z} J_{z}+\left(I_{+} J_{-}+I_{-} J_{+}\right) / 2\)</span>, one can easily construct the matrix elements of (9.43) on the basis <span class="math inline">\(\left|m_{I}, m_{J}\right\rangle\)</span>, with <span class="math inline">\(-I \leq m_{I} \leq+I\)</span> and <span class="math inline">\(m_{J}= \pm 1 / 2\)</span>.</p>
+<p>The diagonalization of the matrix is straightforward. Let us consider the relevant case <span class="math inline">\(I=3 / 2\)</span>. The states with <span class="math inline">\(F=2\)</span> and <span class="math inline">\(m_{F}= \pm 2\)</span> are simply given by <span class="math inline">\(| \pm 3 / 2, \pm 1 / 2\rangle\)</span> and one immediately finds that the energy of these states is given by</p>
+<p><span class="math display">\[
+E_{m_{F}=+2}=\frac{3}{4} A+\frac{1}{2} C
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+E_{m_{F}=-2}=\frac{3}{4} A-\frac{1}{2} C
+\]</span></p>
+<p>where <span class="math inline">\(C=2 \mu_{B} B\)</span>. To calculate the energies of the other states we need only diagonalize <span class="math inline">\(2 \times 2\)</span> matrices. Let us first consider the matrix with <span class="math inline">\(m_{J}+m_{I}=1\)</span>. The basis of this matrix is given by <span class="math inline">\(|+3 / 2,-1 / 2\rangle\)</span> and <span class="math inline">\(|+1 / 2,+1 / 2\rangle\)</span> and the corresponding eigenvalues are</p>
+<p><span class="math display">\[
+E_{m_{F}=+1}=-\frac{1}{4} A \pm \sqrt{\frac{3}{4} A^{2}+\frac{1}{4}(A+C)^{2}} .
+\]</span></p>
+<p>The eigenvalues of the matrix with <span class="math inline">\(m_{J}+m_{I}=-1\)</span> are simply obtained by replacing <span class="math inline">\(C\)</span> by <span class="math inline">\(-C\)</span> :</p>
+<p><span class="math display">\[
+E_{m_{F}=-1}=-\frac{1}{4} A \pm \sqrt{\frac{3}{4} A^{2}+\frac{1}{4}(A-C)^{2}} .
+\]</span></p>
+<p>Finally, the basis of the matrix with <span class="math inline">\(m_{J}+m_{I}=0\)</span> is given by <span class="math inline">\(|+1 / 2,-1 / 2\rangle\)</span> and <span class="math inline">\(|-1 / 2,+1 / 2\rangle\)</span>. Its diagonalization yields the eigenvalues</p>
+<p><span class="math display">\[
+E_{m_{F}=0}=-\frac{1}{4} A \pm \sqrt{A^{2}+\frac{1}{4} C^{2}}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/09_chapter_figure_05.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 9.5 Hyperfine structure for an alkali atom with <span class="math inline">\(I=3 / 2\)</span> as a function of the intensity of the magnetic field.</figcaption>
+</figure>
+</div>
+<p>In Figure 9.5 we plot the eight eigenvalues of the Hamiltonian (9.43). In the absence of a magnetic field ( <span class="math inline">\(C=2 \mu_{B} B=0\)</span> ) the eight levels are grouped into the two hyperfine levels <span class="math inline">\(F=2\)</span> and <span class="math inline">\(F=1\)</span> with energies <span class="math inline">\(E=(3 / 4) A\)</span> and <span class="math inline">\(-(5 / 4) A\)</span>, respectively. However, in the limit of high magnetic fields they approach the two levels <span class="math inline">\(E= \pm \mu_{B} B\)</span>. It is also worth mentioning that the interaction between atoms occupying different magnetic states is, in general, different. The value of the scattering length is actually sensitive to the details of the interatomic force as well as to the value of the external magnetic field.</p>
+<p>The rich structure of the atomic levels exhibited by alkalis and the availability of magnetic traps open important possibilities for atomic manipulation. Among them it is worth recalling the following:</p>
+<ul>
+<li>The possibility of trapping atoms in different magnetic states, allowing for the realization of mixtures of condensates of different species trapped simultaneously in the same magnetic trap.</li>
+<li>The possibility of inducing transitions between trapped and untrapped states (see following discussion), thereby controlling the mechanism of evaporation as well as the mechanism of coherent emission of atoms from the condensate.</li>
+</ul>
+<p>We are now ready to discuss the mechanism of trapping produced by a spatially varying magnetic field. We will make the adiabatic approximation in which we assume that the variation of the direction of the magnetic field, as seen in the atom frame, occurs on a time-scale much larger than the inverse of the Larmor frequency. This ensures that the atom will remain in the same quantum state relative to the instantaneous direction of the magnetic field. As a consequence, if the energy of a given quantum state increases with the magnetic field, then the atom in such a state will be driven towards the regions of low magnetic field (low-field-seeking states). On the other hand, if the energy decreases with increasing magnetic field, then the atom will be driven towards the regions of high magnetic field (high-field-seeking states). From result (9.44), which provides the interaction energy with the magnetic field in the linear limit, one concludes that the low-field-seeking states are the states in which <span class="math inline">\(m_{F}=+2\)</span> and <span class="math inline">\(m_{F}=+1\)</span> in the <span class="math inline">\(F=2\)</span> multiplet, where the hyperfine Landé factor <span class="math inline">\(g_{F}(9.45)\)</span> is positive, and the state <span class="math inline">\(m_{F}=-1\)</span> in the <span class="math inline">\(F=1\)</span> multiplet, where <span class="math inline">\(g_{F}\)</span> is negative. In the first experiments on rubidium and sodium the states <span class="math inline">\(F=2, m_{F}=+2\)</span> and <span class="math inline">\(F=1\)</span>, <span class="math inline">\(m_{F}=-1\)</span>, respectively, were employed to trap the gas. It is interesting to notice that the Landé factors (9.45) relative to the two hyperfine levels <span class="math inline">\(F=2\)</span> and <span class="math inline">\(F=1\)</span> are equal in modulus, but have opposite sign. This implies that the states <span class="math inline">\(F=2, m_{F}=+1\)</span> and <span class="math inline">\(F=1, m_{F}=-1\)</span> have the same magnetic moment (see eqn (9.44)) and consequently atoms occupying these states will feel the same confining potential.</p>
+<p>It is easy to show that the modulus of a static magnetic field cannot have a maximum in vacuum (Wing, 1984). In fact, from the relation <span class="math inline">\(\nabla^{2} B_{i}=0\)</span>, which follows from the Maxwell equations, one derives the inequality</p>
+<p><span class="math display">\[
+\nabla^{2} B^{2}=2 \frac{\partial}{\partial x_{k}}\left(B_{i} \frac{\partial B_{i}}{\partial x_{k}}\right)=2 B_{i} \nabla^{2} B_{i}+2\left(\frac{\partial B_{i}}{\partial x_{k}}\right)^{2}&gt;0 .
+\]</span></p>
+<p>This general result is incompatible with the existence of a maximum, which would require <span class="math inline">\(\partial B^{2} / \partial x_{k}=0\)</span> and <span class="math inline">\(\partial^{2} B^{2} / \partial x_{k}^{2}&lt;0\)</span> for each <span class="math inline">\(k\)</span>. This proves that high-fieldseeking states cannot be magnetically trapped, unless using RF of microwave dressing (Hofferberth et al., 2006). Good candidates for magnetic trapping in the case of the alkalis are hence the states <span class="math inline">\(F=2, m_{F}=+2,+1\)</span> and <span class="math inline">\(F=1, m_{F}=-1\)</span>. In principle, the <span class="math inline">\(F=2, m_{F}=0\)</span> state is also a low-field-seeker due to second-order effects in the magnetic field.</p>
+<p>Let us consider the simplest case of a linear quadrupole trap. This was the first trap used to reach the BEC regime in alkalis. This trap is characterized by a magnetic field which varies linearly in all directions and can be generated by two coils in an ‘anti-Helmholtz’ configuration. The magnetic field is given by the simple law</p>
+<p><span class="math display">\[
+\boldsymbol{B}=B^{\prime}(x, y,-2 z),
+\]</span></p>
+<p>satisfying the conditions <span class="math inline">\(\boldsymbol{\nabla} \cdot \boldsymbol{B}=0\)</span> and curl <span class="math inline">\(\boldsymbol{B}=0\)</span>. The intensity of the magnetic field has a minimum at the origin, so that atoms occupying low-field-seeking states will be driven towards the centre, while atoms occupying high-field-seeking states will be driven out of the trap.</p>
+<p>Since magnetic traps only confine low-field-seeking states, atoms will be lost if they make a transition into a high-field-seeking state. This happens if the value of the magnetic field is so small that atoms, due to their motion, are no longer able to follow adiabatically the direction of the magnetic field. These spin transitions are called ‘Majorana’ transitions (Majorana, 1932). In a quadrupole trap atoms spend most of the time near the centre of the trap, where the magnetic field vanishes, and have dramatic consequences at low temperatures, where the size of the gas is small. The final result is that quadrupole traps are not efficient at hosting a BEC gas unless additional precautions are taken. The first experimental realization of a BEC, carried out in Boulder, was actually achieved by superimposing a rapidly rotating, uniform magnetic field onto the quadrupole trap (Anderson et al., 1995). The corresponding trap is known as the TOP trap. The magnetic field in the TOP trap takes the form</p>
+<p><span class="math display">\[
+\boldsymbol{B}=\left(B^{\prime} x+B_{0} \cos \omega t, B^{\prime} y+B_{0} \sin \omega t,-2 B^{\prime} z\right)
+\]</span></p>
+<p>where <span class="math inline">\(B^{\prime}\)</span> is the radial gradient of the quadrupole trap, <span class="math inline">\(B_{0}\)</span> is the modulus of the rotating bias field, and <span class="math inline">\(\omega\)</span> is its angular velocity. The angular velocity should be much larger than the typical frequencies of the atomic motion so that one is permitted to take the time average for the modulus of <span class="math inline">\(B\)</span>, but at the same time it should be smaller than the Larmor frequency so that the projection of the atomic magnetic moment on the instantaneous direction of <span class="math inline">\(\boldsymbol{B}\)</span> is constant. Typical values of <span class="math inline">\(\omega\)</span> are a few kHz . By expanding the modulus of (9.53) at short distances and taking the corresponding time average <span class="math inline">\(\bar{B}\)</span>, one finds the result</p>
+<p><span class="math display">\[
+\bar{B} \simeq B_{0}+\frac{\left(B^{\prime}\right)^{2}}{4 B_{0}}\left(x^{2}+y^{2}+8 z^{2}\right)
+\]</span></p>
+<p>which explicitly shows that the magnetic field no longer vanishes in the centre of the trap and that the resulting potential felt by atoms, given by <span class="math inline">\(g_{F} \mu_{B} m_{F} B\)</span> (see eqn (9.44)), is harmonic.</p>
+<p>An alternative procedure to avoid Majorana spin-flip transitions was used in the first experiment on sodium, carried out at MIT (Davis et al., 1995). In this case a tightly focused blue-detuned laser beam was added to repel the atoms from the centre of the quadrupole trap. The mechanism of interaction of atoms with the laser field will be discussed in the next section.</p>
+<p>It is now possible to build different types of magnetic traps, which generate harmonic potentials with the help of a static bias field suppressing the Majorana transitions, and consequently overcome the difficulties of the quadrupole trap. With such traps it is possible to produce effective potentials of different symmetries, including cigar shape, triaxial, and even almost spherical traps. One of the most famous traps of this type is the so-called Ioffe-Pritchard trap. This trap consists of three sets of coils. A first set is provided by two pairs of linear bars parallel to the <span class="math inline">\(z\)</span>-axis and placed at equal distance from it. The resulting magnetic field near the axis does not depend on <span class="math inline">\(z\)</span> and can be described as</p>
+<p><span class="math display">\[
+B_{x}=B^{\prime} x, \quad B_{y}=-B^{\prime} y,
+\]</span></p>
+<p>provided that the bars cross the <span class="math inline">\(x\)</span> - and <span class="math inline">\(y\)</span>-axes and the currents in adjacent bars flow in opposite directions. This field ensures the radial confinement of atoms. To reach the confinement in the <span class="math inline">\(z\)</span>-direction an auxiliary set of so-called pinch coils has to be added. These coils are assumed to be coaxial and are placed at the same distance from the origin. They have the same radius and carry the same current. The magnetic field generated by these coils near the origin is given by <span class="math inline">\(B_{z}=B_{0}+\left(B^{\prime \prime} / 2\right)\left(z^{2}-r^{2} / 2\right)\)</span> and <span class="math inline">\(B_{r}=-(z r / 2) B^{\prime \prime}\)</span>, where <span class="math inline">\(z\)</span> and <span class="math inline">\(r\)</span> are the cylindrical coordinates. The third pair of coils, the bias coils, have a larger radius compared to the pinch coils and create a practically uniform field that permits the changing of the constant component <span class="math inline">\(B_{0}\)</span> without disturbing the quadratic terms. By assuming that the bias field <span class="math inline">\(B_{0}\)</span> is positive and sufficiently large, one can calculate <span class="math inline">\(B=|\mathbf{B}|\)</span> up to quadratic terms in <span class="math inline">\(z\)</span> and <span class="math inline">\(r\)</span>. The result is</p>
+<p><span class="math display">\[
+B=B_{0}+\frac{1}{2} B^{\prime \prime} z^{2}+\frac{1}{2}\left(\frac{B^{\prime 2}}{B_{0}}-\frac{B^{\prime \prime}}{2}\right) r^{2}
+\]</span></p>
+<p>The shape of the trap can then be conveniently controlled by changing the value of the bias field <span class="math inline">\(B_{0}\)</span>.</p>
+<p>All the magnetic traps mentioned here are commonly realized in the labs using coils tens of centimetres in size, placed outside the vacuum system. With the goal of miniaturization and towards the realization of transportable, atom-based devices, in the early 2000s (Hänsel et al., 2001) the first BEC on a chip was experimentally realized. The first microtraps produced a very strong harmonic confinement in the kHz range, with the possibility of approaching the quasi-one-dimensional regime.</p>
+</section>
+<section id="interaction-with-the-radiation-field-and-optical-traps" class="level3">
+<h3 class="anchored" data-anchor-id="interaction-with-the-radiation-field-and-optical-traps">9.5 Interaction with the radiation field and optical traps</h3>
+<p>The interaction of atoms with the laser field plays a crucial role in the manipulation of Bose-Einstein condensates and provides a rich variety of new possibilities for the confinement of atomic gases, enriching the performances already available with magnetic trapping (for a general review see, for example, Grimm et al.&nbsp;(2000)). This interaction can be treated with high accuracy in the dipole approximation, since the wavelength of the laser radiation is much larger than the typical atomic size. In the dipole approximation the interaction can be written as</p>
+<p><span class="math display">\[
+V(\mathbf{r}, t)=-\mathbf{d} \cdot \mathbf{E}(\mathbf{r}, t)
+\]</span></p>
+<p>where <span class="math inline">\(\mathbf{d}\)</span> is the electric dipole operator for a single atom and</p>
+<p><span class="math display">\[
+\mathbf{E}(\mathbf{r}, t)=\mathbf{E}(\mathbf{r}) e^{-i \omega t}+\text { c.c. }
+\]</span></p>
+<p>is a time-dependent electric field oscillating with frequency <span class="math inline">\(\omega\)</span>. The interaction (9.57) induces a dipole polarization in the electronic structure of the atom, which oscillates with the same frequency of the radiation field as</p>
+<p><span class="math display">\[
+\langle\mathbf{d}\rangle=\alpha(\omega)\left(\mathbf{E}(\mathbf{r}) e^{-i \omega t}+\text { c.c. }\right),
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\left.\alpha(\omega)=\hbar^{-1} \sum_{n}|\langle n| \mathbf{d} \cdot \hat{\epsilon}| 0\right\rangle\left.\right|^{2} \frac{2 \omega_{n 0}}{\omega_{n 0}^{2}-(\omega+i \eta)^{2}}
+\]</span></p>
+<p>is the dipole dynamic polarizability and <span class="math inline">\(\hat{\epsilon}\)</span> is the unit vector in the direction of the electric field. The polarization produces a change in the energy of the system (Stark shift), which can be calculated by using second-order perturbation theory. This energy change can be regarded as an effective potential</p>
+<p><span class="math display">\[
+U(\mathbf{r})=-\frac{1}{2} \alpha(\omega) \overline{\mathbf{E}^{2}(\mathbf{r}, t)}
+\]</span></p>
+<p>felt by each atom where the bar indicates a time average. The time averaging of the potential is justified by the fact that the time variation of the laser field (9.58) is much faster than the typical frequencies of the atomic motion. In deriving (9.61) we have assumed the applicability of linear response theory and the fact that <span class="math inline">\(\alpha(\omega)\)</span> is a real quantity. This means that <span class="math inline">\(\omega\)</span> should not be too close to the atomic resonances where absorption processes become important. The study of absorption effects requires the explicit inclusion of the imaginary part of <span class="math inline">\(\alpha\)</span>.</p>
+<p>In contrast to the case of the magnetic interaction energy (9.44), which is linear in <span class="math inline">\(B\)</span> due to the intrinsic magnetic moment of the atom, the electric interaction energy (9.61) is quadratic in <span class="math inline">\(E\)</span> as a result of the dipole atomic polarizability. Let us also recall that one should not confuse the linear response function (9.60), which concerns the electronic degrees of freedom of a single atom, with the response function introduced in Chapter 7, which instead concerns the atomic degrees of freedom of the system.</p>
+<p>If the intensity of the radiation field varies with position, then the energy change (9.61) gives rise to a force</p>
+<p><span class="math display">\[
+\mathbf{f}=\alpha(\omega) \nabla \frac{\overline{E^{2}(\mathbf{r}, t)}}{2},
+\]</span></p>
+<p>which affects the motion of atoms. The behaviour of the force depends in a crucial way on the spatial distribution of the radiation intensity <span class="math inline">\(\overline{\mathbf{E}^{2}(\mathbf{r}, t)}\)</span> and on the exact value of the laser frequency. To appreciate the latter effect let us suppose that the dipole polarizability (9.60) is dominated by a single resonant frequency <span class="math inline">\(\omega_{R}\)</span>. In this case, the value of <span class="math inline">\(\alpha\)</span> depends in a crucial way on the value of the so-called detuning <span class="math inline">\(\delta=\omega-\omega_{R}\)</span>, given by the difference between the laser and the resonant frequencies, and near the resonance, where <span class="math inline">\(|\delta| \ll \omega_{R}\)</span>, the polarizability behaves like <span class="math inline">\(\alpha(\omega)=|\langle R| \mathbf{d} \cdot \hat{\epsilon}| 0\rangle\left.\right|^{2} / \hbar\left(\omega_{R}-\omega\right)\)</span>, where <span class="math inline">\(|R\rangle\)</span> is the resonance state. The detuning should be small in order to emphasize the effect of the dipole force, but should not be too small, otherwise absorption processes become important. The sign of the detuning is of crucial importance. In fact, if <span class="math inline">\(\delta&gt;0\)</span> (blue detuning) the energy change (9.61) is positive and the laser field will force the atoms to move towards regions of low field (repulsive effect). On the other hand, if the detuning is negative (red detuning) atoms will be attracted towards the regions of higher electric field. We have already mentioned in the previous section that the interaction with a radiation field characterized by blue detuning was used in the first experiment at MIT to repel atoms from the centre of the quadrupole trap. In later experiments red detuning was instead employed to provide an optical confinement of Bose-Einstein condensates (optical traps).</p>
+<p>Optical traps provide useful alternatives to magnetic trapping (Stamper-Kurn et al., 1998a). They can in general be tighter and leave more freedom in the choice of the trapping frequencies along different directions. This has led to the possibility of realizing low-dimensional systems and accessing experimentally new, interesting phenomena</p>
+<p>Actually, BEC can be achieved in optical traps without using magnetic trapping (Barrett et al., 2001). Optical traps have many advantages. Trapping is not limited to specific magnetic states and can consequently be employed to investigate the coexistence of multi-spin components (including strong-field-seeking states) with the possible occurrence of new magnetic phases. Another interesting opportunity is given by the possibility of tuning the value of the scattering length by adding a magnetic field. Under special conditions the interaction between atoms can become extremely sensitive to the value of the applied magnetic field due to the occurrence of the Feshbach resonances, as discussed in Section 9.2. These modulations have been successfully implemented with the help of optical traps. The interaction with the laser field allows for many other manipulations of Bose-Einstein condensates. For example, they can be used to build box traps, low-dimensional traps, atom guides, optical lattices, rotating traps, etc. As an illustrative example we show how the dipole force generated by the radiation field can be used to generate an optical lattice. If the radiation field is retro-reflected along the <span class="math inline">\(z\)</span>-direction to give rise to a standing wave of the form</p>
+<p><span class="math display">\[
+\mathbf{E}(\mathbf{r}, t)=E \cos (q z) e^{-i \omega t}+\text { c.c. },
+\]</span></p>
+<p>then the time-averaged effective field (9.61) takes the form</p>
+<p><span class="math display">\[
+U(\mathbf{r})=-\alpha(\omega) E^{2} \cos ^{2}(q z)
+\]</span></p>
+<p>corresponding to a periodic potential along the <span class="math inline">\(z\)</span>-direction with wavelength <span class="math inline">\(2 \lambda\)</span>, where <span class="math inline">\(\lambda=2 \pi / q\)</span> is the wavelength of the laser field. This periodic potential, superimposed onto a magnetic trap, can produce an array of condensates, provided that its intensity is sufficiently high. It is now possible to produce one-dimensional as well as two- and three-dimensional optical lattices. This permits investigation into new configurations of high physical interest.</p>
+<p>Other interesting applications of the interaction with the laser field can be achieved using a combination of two slightly detuned laser fields. In this case, one produces a time-dependent potential whose frequency is fixed by the detuning between the two lasers. The resulting time-dependent potential can be used to generate dynamic excitations in the gas, and hence to study the dynamic response of the system (see Section 12.9).</p>
+<p>Part II</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

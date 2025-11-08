@@ -1,0 +1,332 @@
+---
+title: "Index"
+page-layout: article
+---
+
+## Index
+
+## A
+
+adiabatic sweep theorem 345, 350, 481
+adiabatic transformation 164, 308
+angular momentum 85, 124, 143, 261
+antiferromagnetism 408
+attractive forces 59, 182, 295
+
+## B
+
+BCS-BEC crossover 305, 319, 320
+in 2D 475-81
+BCS transition 312
+wave function 328
+Berezinskii-Kosterlitz-Thoules transition 467-71
+Bertch parameter 313, 336
+Bethe-Peierls boundary condition 135
+beyond mean field
+collective oscillations 196
+condensate density 40
+energy 35, 308, 310
+equilibrium profile 181
+Bloch oscillations 442-4
+Bogoliubov
+de Gennes equations 323-7, 381
+equations $60,185,446$
+inequality 102
+prescription for particle operator 31, 43, 103
+spectrum 35, 61, 446, 448
+in presence of dipolar force 522-3
+transformation 34, 299, 324
+experimental check 212
+Bose, Fermi integrals 19-20, 306
+bound states (dimers) 136, 309-11, 342, 453-4, 504
+Bragg scattering (two-photon) 203-7, 274, 281
+bulge effect 259, 471
+
+## C
+
+chemical potential $14,17,18,33,48,313$, 325, 509
+in Hartree-Fock approximation 222
+in low dimensions 460, 483
+in nonuniform systems 48, 170, 174, 180, 333-4
+Clogston-Chandrasckhar condition 385, 389
+coherence factor, see visibility
+coherent state 279
+collapse 183, 518
+collective oscillations
+dipole 185, 392, 406, 450-2
+in low dimensions 192, 462, 485, 502-3
+in mixtures 392-3, 412-413
+mode coupling 199
+monopole (breathing) 189, 195, 358, 360, 463
+in optical traps 449, 450-2
+in presence of dipolar force
+in presence of Raman coupling 417, 422-3
+quadrupole 190, 195, 358
+scaling solutions 198, 360-1, 371, 463, 521
+shift of frequency due to rotation 250, 261
+surface excitations 189
+in Thomas-Fermi limit 187, 356-7
+collisions 236, 355, 362, 372
+column density 159
+completeness relation 96
+compressibility $23,32,98,235,315$
+sum rule 98
+condensate density (fraction) $20,41,155$, 331-2
+in ${ }^{4} \mathrm{He} 127$
+confinement induced resonance 496
+contact 343, 345-7, 481
+total contact 350
+continuity equation $45,70,76,242,412,448$
+Cooper pairs 312
+coupling constant $32,43,324,326,337$, 402-3, 408, 435
+in low dimensions 461, 463-4, 495-6
+critical temperature $20,110,155,304,312$, 314, 317, 339, 466
+shift 225,227
+critical angular velocity $86,254-5$
+critical velocity (Landau criterion) 66, 112, 238, 240, 269, 362-5, 406, 417, 448
+current density 45, 288
+
+## D
+
+damping
+Belaiev 74-5, 114
+decoherence 296-7
+density matrix one-body $10,82,126,273-4$, 465, 492, 510
+two-body 26, 96, 349
+density of states 156, 215, 306
+density distribution 158, 170, 234, 335-9
+in optical lattice 435
+in presence of dipole force 517-18
+depletion of the condensate
+quantum 41,84
+thermal $19,41,84$
+detuning blue and red 149
+dimers, see bound state
+dipole-dipole interaction 512-16
+domain wall 413-14
+effective mass $322,388,394,418,431-2,453$
+dipolar force coupling constant 512-13
+effective range of 514
+
+## E
+
+elementary excitations $37,312,322,404$, 446-7  
+energy bands 430  
+equation of state $112,233,314,328-9$  
+expansion and release energy 161, 174, 200, 247, 270, 336, 351, 361, 434484  
+
+## F  
+
+$f$-sum rule $97,103,265$  
+FFLO state 386  
+Fermi energy 306  
+ferromagnetism 384, 408  
+Feshbach resonance 138, 140, 310-11  
+Feynman energy 101, 110, 116  
+field operators 9, 30  
+fluctuations  
+condensate density $27-8,84$  
+phase 81, 465, 492-3  
+fluctuation-dissipation theorem 93, 98  
+Fock state 279, 293  
+four-wave mixing 283-4  
+fragmentation 273, 279  
+
+## G  
+
+Galilean transformation (invariance) 65, 69, 417  
+gas parameter 30, 182, 197  
+gauge fields 414  
+gauge invariance 14, 37, 321  
+Gibbs-Duhem equation 234, 346  
+Gorkov, Melik-Barkhudarov correction 312, 327, 331  
+Gross-Pitaevskii equation 43-6, 169, 185, 242, 402, 412, 516  
+
+## H  
+
+half-vortices 414  
+Hartree-Fock theory 44, 220-3  
+healing length $38,47,169,172,414,422-4$, 461, 484  
+Higgs modes 323  
+
+Hubbord Hamiltonian, Bose 297-301, 455, 457  
+Fermi 457  
+hydrodynamic equations  
+collisonal regime 236,370  
+superfluids 47, 70, 187, 242, 355  
+two-fluids 76, 370  
+one dimensional 372  
+hyperfine coupling 143  
+I  
+interference 276-8  
+in momentum space 281-2  
+in presence of vortex 278-9  
+
+## J  
+
+Josephson effect internal 290, 413  
+uncertainty relation 291  
+Josephson equations 286-91  
+
+## K  
+
+kinetic energy 40,174,196,347  
+Kramers-Kronig relations 90  
+
+## L  
+
+$\lambda$-point 110, 119, 314, 317  
+Landau spectrum 110  
+Lee-Huang-Yang correction, see beyond mean field  
+Lieb-Liniger equation 496  
+Lieb spectrum 500  
+Local density approximation 208, 233  
+localization 438  
+long range order 12  
+Lowest Landau level 259, 472-5  
+Luttinger liquid 493, 509-10  
+
+## M  
+
+magnetic sucseptibility 384  
+Majorana transitions 146  
+particles 322  
+miscibility and immiscibility 387, 402-3, 408  
+mixtures  
+Bose-Bose 401-7  
+Fermi-Bose 424-7  
+moment of inertia $241-5$, 244-8 377-8  
+momentum distribution, $10-12$, 25, 39, 82, 104, 158, 173, 212, 306, 308, 327, 330, 335, 339-40, 347-8, 441, 465, 510, 526  
+in ${ }^{4} \mathrm{He} 126$  
+in low dimensions 465, 493, 499  
+momentum flux 46  
+Mott isolator 455-6  
+mutual friction 87  
+
+## N  
+
+normal density 68  
+number-squeezed state 295  
+
+## O  
+
+off-diagonal long range order 11, 273, 320  
+offset point 451  
+one-body density matrix $9-13$  
+order parameter 14, 43, 321  
+overcritical branch 251  
+
+## P  
+
+pair correlation function 27, 96, 118  
+pairing field 321  
+particle occupation number 34-6  
+phase blocking 412, 422  
+phase separation 387-93, 403  
+phase shifts $134-5,515$  
+phonons $37,73,74,112,323,422,510$  
+plasma frequency 287  
+polaron 394-7  
+principle of detailed balancing 90  
+pseudopotential 136, 308, 323, 348  
+
+## Q  
+
+quantum of circulation 85, 252, 380  
+quantum pressure $46,47,483$  
+
+## R  
+
+Rabi frequency (coupling) 409  
+Raman transition (coupling) 415  
+recoil energy 95, 208, 210, 429  
+recombination 130, 308, 311  
+release energy, see expansion  
+repulsive Fermi gas 307  
+response function (dynamic polarizability) 67, 89  
+current 98  
+density 94  
+ideal, weakly interacting Bose gas 105-9  
+revival time 297  
+rotons 112, 119, 523-4  
+
+## S  
+
+saturation property of ideal Bose gas 21, 230  
+scattering amplitude (length) 29 , 133, 310, 344  
+one-dimensional 496  
+renormalization 33, 40  
+two-dimensional 141-2, 464  
+scissors mode 246,378  
+self-trapping 287  
+separatrix 290  
+solitonic vortex 488-90  
+solitons $55-60,324,486,500-2$  
+bright 59  
+sound velocity (first and second sound) 32, 77-9, 188, 314, 323, 356, 373, 376, 405-6, 446, 483  
+specific heat $22,39,315,323,498$  
+spin orbit coupling 414-24  
+spin waves 412,510  
+spinor gases 407-9  
+stability  
+elementary excitations 61, 406  
+equation of state $32,182,313-14,403,413$, 425  
+mixtures 403, 406, 408, 413, 425  
+vortex lines 266-7  
+structure (form) factor  
+dynamic 90 , 202, 366, 504-5  
+eikonal approximation 210, 211  
+of ${ }^{4} \mathrm{He} 115$  
+ideal, weakly interacting Bose gas 105-8  
+impulse approximation $95,128,209,274$  
+moments of 92  
+static 96, 108, 115-17, 348-50  
+sum rules $92-3,95,97,100-2,107,193,260$, 393, 486  
+superfluidity 65  
+superfluid and normal densities 68, 99, 120, 318-19, 376, 466, 468  
+superfluid pairing gap 312, 322, 367-70  
+states low-field- and high-field-seeking 145, 146, 150  
+symmetry breaking 14, 321  
+synthetic gauge field, spin orbit coupling 416  
+
+## T  
+
+Tan relations, see contact  
+thermodynamic limit 10, 161, 219  
+Thomas-Fermi approximation (limit) 47, 170, 220-3  
+corrections to 179,196  
+parameter 171  
+radii $172,337,436,518$  
+tight binding $430-1,518$  
+Tkachenko oscillations 264-6  
+Tonks-Girardeau gas 497  
+super gas 502  
+trapping, magnetic, optical 143, 148  
+
+## U  
+
+uncertainty inequality 104, 160, 275, 291  
+unitarity limit 137, 313, 346  
+
+## V  
+
+virial coefficients 316, 317  
+virial theorem 174, 352  
+visibility $275,292,295,300$  
+vortex lines 48-50, 85, 252, 267, 379-80  
+in ${ }^{4} \mathrm{He} 121-5$  
+lattice 258  
+oscillations 87  
+precession 268  
+in spin orbit coupled BEC 418  
+vortex rings 51-3, 488-9  
+of small radius $53-5$  
+
+
+[^0]:    Trento  
+L.P.  
+
+July, 2015  
+S.S.  
+
+[^1]:    ${ }^{1}$ An exception is provided by hydrogen atoms with parallel electronic spins. Such atoms exhibit a strong repulsive interaction and spin-polarized hydrogen remains a gas down to zero temperature (Hecht, 1959; Stwalley and Nosanow, 1976). As a result Bose-Einstein condensation of H atoms in a strong magnetic field can be realized in true equilibrium (Fried et al., 1998).

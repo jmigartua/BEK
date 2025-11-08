@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">2</a></li>
+  <li><a href="#long-range-order-symmetry-breaking-and-order-parameter" id="toc-long-range-order-symmetry-breaking-and-order-parameter" class="nav-link" data-scroll-target="#long-range-order-symmetry-breaking-and-order-parameter">Long-range Order, Symmetry Breaking, and Order Parameter</a>
+  <ul>
+  <li><a href="#one-body-density-matrix-and-long-range-order" id="toc-one-body-density-matrix-and-long-range-order" class="nav-link" data-scroll-target="#one-body-density-matrix-and-long-range-order">2.1 One-body density matrix and long-range order</a></li>
+  <li><a href="#order-parameter" id="toc-order-parameter" class="nav-link" data-scroll-target="#order-parameter">2.2 Order parameter</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">2</h2>
+</section>
+<section id="long-range-order-symmetry-breaking-and-order-parameter" class="level2">
+<h2 class="anchored" data-anchor-id="long-range-order-symmetry-breaking-and-order-parameter">Long-range Order, Symmetry Breaking, and Order Parameter</h2>
+<p>Long-range order, symmetry breaking, and order parameter are key concepts underlying the phenomenon of Bose-Einstein condensation (BEC). These concepts are usually discussed in the context of uniform macroscopic systems. Since an important part of this book is devoted to discussing BEC in atomic gases confined in traps, it is useful to develop from the very beginning a formalism accounting for the new features exhibited by nonuniform systems and to discuss to what extent these fundamental concepts of statistical mechanics can be extended to finite samples.</p>
+<p>The concept of long-range order and Bose-Einstein condensation also plays a crucial role in Fermi gases. Noninteracting fermions do not exhibit the phenomenon of Bose-Einstein condensation, but interactions can give rise to pairing effects which appear, in the superfluid phase, in a characteristic long range order exhibited by the two-body density matrix. This behaviour will be discussed in Section 16.7.</p>
+<section id="one-body-density-matrix-and-long-range-order" class="level3">
+<h3 class="anchored" data-anchor-id="one-body-density-matrix-and-long-range-order">2.1 One-body density matrix and long-range order</h3>
+<p>Let us start our discussion by introducing the one-body density matrix</p>
+<p><span class="math display">\[
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\left\langle\hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}\left(\mathbf{r}^{\prime}\right)\right\rangle,
+\]</span></p>
+<p>where <span class="math inline">\(\hat{\Psi}^{\dagger}(\mathbf{r})(\hat{\Psi}(\mathbf{r}))\)</span> is the field operator creating (annihilating) a particle at point <span class="math inline">\(\mathbf{r}\)</span>. The meaning of the average <span class="math inline">\(\langle\cdots\rangle\)</span> will be discussed later. Since <span class="math inline">\(n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)= \left(n^{(1)}\left(\mathbf{r}^{\prime}, \mathbf{r}\right)\right)^{*}\)</span> the matrix <span class="math inline">\(n^{(1)}\)</span> is hermitian.</p>
+<p>Equation (2.1) provides a very general definition which applies to any system, independently of statistics, in as well as out of equilibrium. In the latter case the density matrix will of course depend on time. For a system of bosons the field operators of eqn (2.1) satisfy the well-known commutation relations</p>
+<p><span class="math display">\[
+\left[\hat{\Psi}(\mathbf{r}), \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}\right)\right]=\delta\left(\mathbf{r}-\mathbf{r}^{\prime}\right), \quad\left[\hat{\Psi}(\mathbf{r}), \hat{\Psi}\left(\mathbf{r}^{\prime}\right)\right]=\left[\hat{\Psi}^{\dagger}(\mathbf{r}), \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}\right)\right]=0 .
+\]</span></p>
+<p>The one-body density matrix (2.1) contains information on important physical observables. By setting <span class="math inline">\(\mathbf{r}=\mathbf{r}^{\prime}\)</span> one finds the diagonal density of the system:</p>
+<p><span class="math display">\[
+n(\mathbf{r})=\left\langle\hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}(\mathbf{r})\right\rangle=n^{(1)}(\mathbf{r}, \mathbf{r}) .
+\]</span></p>
+<p>The total number of particles is then <span class="math inline">\(N=\int d \boldsymbol{r} n(\boldsymbol{r})=\int d \boldsymbol{r} n^{(1)}(\boldsymbol{r}, \boldsymbol{r})\)</span>. This equation defines the normalization of the one-body density matrix. The density matrix (2.1) also determines the momentum distribution</p>
+<p><span class="math display">\[
+n(\mathbf{p})=\left\langle\hat{\Psi}^{\dagger}(\mathbf{p}) \hat{\Psi}(\mathbf{p})\right\rangle
+\]</span></p>
+<p>where <span class="math inline">\(\hat{\Psi}(\mathbf{p})=(2 \pi \hbar)^{-3 / 2} \int d \mathbf{r} \exp [-i \mathbf{p} \cdot \mathbf{r} / \hbar] \hat{\Psi}(\mathbf{r})\)</span> is the field operator in momentum representation. By inserting the above expression for <span class="math inline">\(\hat{\Psi}(\mathbf{p})\)</span> into eqn (2.4) one immediately finds the relation</p>
+<p><span class="math display">\[
+n(\mathbf{p})=\frac{1}{(2 \pi \hbar)^{3}} \int d \mathbf{R} d \mathbf{s} n^{(1)}\left(\mathbf{R}+\frac{\mathrm{s}}{2}, \mathbf{R}-\frac{\mathrm{s}}{2}\right) e^{-i \mathbf{p} \cdot \mathbf{s} / \hbar}
+\]</span></p>
+<p>between the one-body density matrix and the momentum distribution, where <span class="math inline">\(\mathbf{s}=\mathbf{r}-\mathbf{r}^{\prime}\)</span> and <span class="math inline">\(\mathbf{R}=\left(\mathbf{r}+\mathbf{r}^{\prime}\right) / 2\)</span>. The momentum distribution has the same normalization <span class="math inline">\(\int d \mathbf{p} n(\mathbf{p})=N\)</span> as the diagonal density, fixed by the total number of particles.</p>
+<p>If the system occupies a pure state, described by the <span class="math inline">\(N\)</span>-body wave function <span class="math inline">\(\Psi_{n}\left(\boldsymbol{r}_{1}, \ldots, \boldsymbol{r}_{N}\right)\)</span>, then the average (2.1) is taken following the standard rules of quantum mechanics and the one-body density matrix can be written as</p>
+<p><span class="math display">\[
+n_{n}^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=N \int d \mathbf{r}_{2} \ldots d \mathbf{r}_{N} \Psi_{n}^{*}\left(\mathbf{r}, \mathbf{r}_{2}, \ldots, \mathbf{r}_{N}\right) \Psi_{n}\left(\mathbf{r}^{\prime}, \mathbf{r}_{2}, \ldots, \mathbf{r}_{N}\right)
+\]</span></p>
+<p>involving the integration over the <span class="math inline">\(N-1\)</span> variables <span class="math inline">\(\boldsymbol{r}_{2}, \ldots \boldsymbol{r}_{N}\)</span>. The many-body wave function <span class="math inline">\(\Psi_{n}\left(\mathbf{r}_{1}, \ldots, \mathbf{r}_{N}\right)\)</span> is here normalized to 1 . The above formalism is easily extended to include additional degrees of freedom, like spin.</p>
+<p>For the more general case of a statistical mixture, expression (2.6) should be averaged according to the probability of a system occupying the different states <span class="math inline">\(n\)</span>. The most important example is a system in thermodynamic equilibrium. In this case the states <span class="math inline">\(\Psi_{n}\)</span> are eigenstates of the Hamiltonian with energy <span class="math inline">\(E_{n}\)</span> and the weight of each state is fixed by the factor <span class="math inline">\(\exp \left(-E_{n} / k_{B} T\right)\)</span>, so that the density matrix becomes</p>
+<p><span class="math display">\[
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\frac{1}{Q} \sum_{n} e^{-E_{n} / k_{B} T} n_{n}^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right),
+\]</span></p>
+<p>where <span class="math inline">\(Q=\Sigma_{n} \exp \left(-E_{n} / k_{B} T\right)\)</span> is the partition function. Let us first consider the case of a uniform and isotropic system of <span class="math inline">\(N\)</span> particles occupying a volume <span class="math inline">\(V\)</span> in the absence of external potentials. In the thermodynamic limit, where <span class="math inline">\(N, V \rightarrow \infty\)</span> with the density <span class="math inline">\(n=N / V\)</span> kept fixed, the one-body density depends only on the modulus of the relative variable <span class="math inline">\(\mathbf{s}=\mathbf{r}-\mathbf{r}^{\prime}: n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=n^{(1)}(s)\)</span> and one can write</p>
+<p><span class="math display">\[
+n^{(1)}(s)=\frac{1}{V} \int d \mathbf{p} n(\mathbf{p}) e^{i \mathbf{p} \cdot \mathbf{s} / \hbar}
+\]</span></p>
+<p>For a normal system the momentum distribution has a smooth behaviour at small momenta and consequently the one-body density vanishes when <span class="math inline">\(s \rightarrow \infty\)</span>. The situation is different in the presence of Bose-Einstein condensation where, due to the macroscopic occupation of the single particle state with momentum <span class="math inline">\(\mathbf{p}=0\)</span>, the momentum distribution contains a delta-function term</p>
+<p><span class="math display">\[
+n(\mathbf{p})=N_{0} \delta(\mathbf{p})+\tilde{n}(\mathbf{p})
+\]</span></p>
+<p>whose weight <span class="math inline">\(N_{0}\)</span> is proportional to the total number of particles. The quantity <span class="math inline">\(N_{0} / N \leq 1\)</span> is called the condensate fraction. By taking the Fourier transform (2.8) one finds that, in the presence of BEC , the one-body density matrix does not vanish at large distances but approaches a finite value:</p>
+<p><span class="math display">\[
+n^{(1)}(s)_{s \rightarrow \infty} \rightarrow n_{0},
+\]</span></p>
+<p>fixed by the parameter <span class="math inline">\(n_{0}=N_{0} / V\)</span>. This behaviour was pointed out by Landau and Lifshitz (1951), Penrose (1951), and Penrose and Onsager (1956), and is often referred to as off-diagonal long-range order, since it involves the nondiagonal components ( <span class="math inline">\(\mathbf{r} \neq \mathbf{r}^{\prime}\)</span> ) of the one-body density (2.1). The above considerations also hold in the presence of interactions which of course affect the value of the parameter <span class="math inline">\(n_{0}\)</span>. For example, while in the ideal gas all the particles are in the condensate at <span class="math inline">\(T=0\)</span> and <span class="math inline">\(N_{0}=N\)</span>, in the presence of interactions one has <span class="math inline">\(N_{0}&lt;N\)</span> even at <span class="math inline">\(T=0\)</span>. The condensate fraction <span class="math inline">\(N_{0} / N\)</span> depends on the temperature of the sample and vanishes above the critical temperature <span class="math inline">\(T_{c}\)</span> for Bose-Einstein condensation where the system exhibits a normal behaviour. In Figure 2.1 we show the typical behaviour of <span class="math inline">\(n^{(1)}(s)\)</span> at different temperatures. For completeness it is also useful to carry out the low- <span class="math inline">\(s\)</span> expansion of the one-body density matrix. From eqn (2.8) one immediately finds the result</p>
+<p><span class="math display">\[
+n^{(1)}(s)_{s \rightarrow 0}=n\left(1-\frac{1}{2}\left\langle p_{z}^{2}\right\rangle \frac{s^{2}}{\hbar^{2}}+\ldots\right),
+\]</span></p>
+<p>where we have chosen <span class="math inline">\(\mathbf{s}\)</span> oriented along <span class="math inline">\(z\)</span> and we have defined <span class="math inline">\(\left\langle p_{z}^{2}\right\rangle=N^{-1} \int d \mathbf{p} n(\mathbf{p}) p_{z}^{2}\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/02_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 2.1 Off-diagonal one-body density as a function of the relative distance <span class="math inline">\(s\)</span>. For temperatures below the critical temperature, <span class="math inline">\(n^{(1)}(s)\)</span> approaches, for large <span class="math inline">\(s\)</span>, the value <span class="math inline">\(n_{0}=N_{0} / V\)</span>, where <span class="math inline">\(N_{0}\)</span> is the number of particles in the condensate. At <span class="math inline">\(s=0, n^{(1)}(s)\)</span> coincides with the diagonal density <span class="math inline">\(n=N / V\)</span>.</figcaption>
+</figure>
+</div>
+<p>The long-range order exhibited by the one-body density matrix is strongly connected with the behaviour of its eigenvalues <span class="math inline">\(n_{i}\)</span> defined by the solution of the eigen equation</p>
+<p><span class="math display">\[
+\int d \mathbf{r}^{\prime} n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right) \varphi_{i}\left(\mathbf{r}^{\prime}\right)=n_{i} \varphi_{i}(\mathbf{r})
+\]</span></p>
+<p>The solutions of (2.12) provide a natural basis of ortho-normalized single-particle wave functions: <span class="math inline">\(\int \varphi_{i}^{*} \varphi_{j} d \mathbf{r}=\delta_{i j}\)</span>. By multiplying (2.12) by <span class="math inline">\(\varphi_{i}^{*}(\mathbf{r})\)</span> and integrating over <span class="math inline">\(\mathbf{r}\)</span>, one finds the normalization condition <span class="math inline">\(\Sigma_{i} n_{i}=N\)</span> which follows from the completeness relation <span class="math inline">\(\Sigma_{i} \varphi_{i}^{*}(\mathbf{r}) \varphi_{i}^{*}\left(\mathbf{r}^{\prime}\right)=\delta\left(\mathbf{r}-\mathbf{r}^{\prime}\right)\)</span> and from the normalization of the diagonal density. Notice that the single-particle wave functions <span class="math inline">\(\varphi_{i}\)</span> are well defined not only for an ideal gas, but also for interacting and nonuniform systems. The knowledge of the functions <span class="math inline">\(\varphi_{i}\)</span> and of the eigenvalues <span class="math inline">\(n_{i}\)</span> permits us to write the density matrix in the useful diagonalized form:</p>
+<p><span class="math display">\[
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\Sigma_{i} n_{i} \varphi_{i}^{*}(\mathbf{r}) \varphi_{i}\left(\mathbf{r}^{\prime}\right)
+\]</span></p>
+<p>In the language of second quantization (see eqn (2.18)) the eigenvalues <span class="math inline">\(n_{i}\)</span> provide the single-particle occupation numbers relative to the single-particle states <span class="math inline">\(\varphi_{i}\)</span>.</p>
+<p>Bose-Einstein condensation occurs when one of the single-particle states (hereafter called the condensate, <span class="math inline">\(i=0\)</span> ) is occupied in a macroscopic way, i.e.&nbsp;when <span class="math inline">\(n_{i=0} \equiv N_{0}\)</span> is a number of order <span class="math inline">\(N\)</span>, while the other single-particle states have a microscopic occupation of order 1 . In this case eqn (2.13) can be conveniently rewritten in the separated form</p>
+<p><span class="math display">\[
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=N_{0} \varphi_{0}^{*}(\mathbf{r}) \varphi_{0}\left(\mathbf{r}^{\prime}\right)+\sum_{i \neq 0} n_{i} \varphi_{i}^{*}(\mathbf{r}) \varphi_{i}\left(\mathbf{r}^{\prime}\right)
+\]</span></p>
+<p>In the thermodynamic limit <span class="math inline">\((N \rightarrow \infty)\)</span> the sum with <span class="math inline">\(i \neq 0\)</span> can be replaced by a proper integration which consequently tends to zero at large distances <span class="math inline">\(s=\left|\mathbf{r}-\mathbf{r}^{\prime}\right|\)</span>. Vice versa, the contribution of the condensate remains finite up to distances <span class="math inline">\(\left|\mathbf{r}-\mathbf{r}^{\prime}\right|\)</span> fixed by the extension of the function <span class="math inline">\(\varphi_{0}\)</span>.</p>
+<p>For uniform systems the solutions of (2.12) are plane waves</p>
+<p><span class="math display">\[
+\varphi_{\mathbf{p}_{i}}(\mathbf{r})=\frac{1}{\sqrt{V}} e^{i \mathbf{p}_{i} \cdot r / \hbar}
+\]</span></p>
+<p>with the value of <span class="math inline">\(\mathbf{p}_{i}\)</span> determined by the boundary conditions. In this case one finds a direct relation between the occupation numbers <span class="math inline">\(n_{\mathbf{p}_{i}}\)</span> and the momentum distribution <span class="math inline">\(n(\mathbf{p})\)</span>. In fact, inserting (2.14) into (2.5) one finds the result</p>
+<p><span class="math display">\[
+n(\mathbf{p})=N_{0} \delta(\mathbf{p})+\sum_{\mathbf{p}_{i} \neq 0} n_{\mathbf{p}_{i}} \delta\left(\mathbf{p}-\mathbf{p}_{i}\right)
+\]</span></p>
+<p>from which, by replacing the sum over the states <span class="math inline">\(\mathbf{p}_{i} \neq 0\)</span> with the integral <span class="math inline">\(V /(2 \pi \hbar)^{3} \int d \mathbf{p}\)</span>, one immediately obtains eqn (2.9) with the identification</p>
+<p><span class="math display">\[
+\tilde{n}(\mathbf{p})=\frac{V}{(2 \pi \hbar)^{3}} n_{\mathbf{p}}
+\]</span></p>
+<p>If the system is not uniform the solutions of (2.12) are no longer plane waves and must be in general determined numerically. Provided <span class="math inline">\(N\)</span> is sufficiently large, the concept of Bose-Einstein condensation is also well defined in this case, being associated with the macroscopic occupation of a single-particle state.</p>
+</section>
+<section id="order-parameter" class="level3">
+<h3 class="anchored" data-anchor-id="order-parameter">2.2 Order parameter</h3>
+<p>A major consequence of the diagonalization (2.13) is given by the possibility of identifying in an unambiguous way the single-particle wave functions <span class="math inline">\(\varphi_{i}\)</span> for both interacting and nonuniform systems. These functions can be used to write the field operator <span class="math inline">\(\hat{\Psi}(\mathbf{r})\)</span> in the form</p>
+<p><span class="math display">\[
+\hat{\Psi}(\mathbf{r})=\sum_{i} \varphi_{i} \hat{a}_{i}
+\]</span></p>
+<p>where <span class="math inline">\(\hat{a}_{i}\left(\hat{a}_{i}^{\dagger}\right)\)</span> are the annihilation (creation) operators of a particle in the state <span class="math inline">\(\varphi_{i}\)</span> and obey the commutation relations</p>
+<p><span class="math display">\[
+\left[\hat{a}_{i}, \hat{a}_{j}^{\dagger}\right]=\delta_{i j},\left[\hat{a}_{i}, \hat{a}_{j}^{\dagger}\right]=\left[\hat{a}_{i}^{\dagger}, \hat{a}_{j}^{\dagger}\right]=0
+\]</span></p>
+<p>Inserting eqn (2.18) into (2.1) and comparing with eqn (2.14) one finds that the expectation value of the operators <span class="math inline">\(\hat{a}_{j}^{\dagger} \hat{a}_{i}\)</span> is given by <span class="math inline">\(\left\langle\hat{a}_{j}^{\dagger} \hat{a}_{i}\right\rangle=\delta_{i j} n_{i}\)</span>. The wave function relative to the macroscopic eigenvalue <span class="math inline">\(N_{0}\)</span> plays a crucial role in the theory of BEC and characterizes the so-called wave function of the condensate. It is useful to separate in the field operator (2.18) the ‘condensate’ term <span class="math inline">\(i=0\)</span> from the other components:</p>
+<p><span class="math display">\[
+\hat{\Psi}(\mathbf{r})=\varphi_{0}(\mathbf{r}) \hat{a}_{0}+\sum_{i \neq 0} \varphi_{i}(\mathbf{r}) \hat{a}_{i}
+\]</span></p>
+<p>This equation provides the natural starting point for introducing the Bogoliubov approximation, which consists of replacing the operators <span class="math inline">\(\hat{a}_{0}\)</span> and <span class="math inline">\(\hat{a}_{0}^{\dagger}\)</span> with the <span class="math inline">\(c\)</span>-number <span class="math inline">\(\sqrt{N_{0}}\)</span>. This is equivalent to ignoring the noncommutativity of the operators <span class="math inline">\(\hat{a}_{0}\)</span> and <span class="math inline">\(\hat{a}_{0}^{\dagger}\)</span> and is a good approximation for describing the macroscopic phenomena associated with BEC, where <span class="math inline">\(N_{0}=\left\langle a_{0}^{\dagger} a_{0}\right\rangle \gg 1\)</span>. In fact, the commutator between the operators <span class="math inline">\(a_{0}\)</span> and <span class="math inline">\(a_{0}^{\dagger}\)</span> is equal to 1 , while the operators themselves are of order <span class="math inline">\(\sqrt{N_{0}}\)</span>. The Bogoliubov approximation is equivalent to treating the macroscopic component <span class="math inline">\(\varphi_{0} \hat{a}_{0}\)</span> of the field operator (2.20) as a classical field so that eqn (2.20) can be rewritten as</p>
+<p><span class="math display">\[
+\hat{\Psi}(\mathbf{r})=\Psi_{0}(\mathbf{r})+\delta \hat{\Psi}(\mathbf{r}),
+\]</span></p>
+<p>where we have defined <span class="math inline">\(\Psi_{0}=\sqrt{N_{0}} \varphi_{0}\)</span> and <span class="math inline">\(\delta \hat{\Psi}=\sum_{i \neq 0} \varphi_{i} a_{i}\)</span>. If one can neglect the noncondensed component <span class="math inline">\(\delta \hat{\Psi}\)</span>, as happens, for example, in dilute Bose gases at very low temperatures, then the field operator coincides exactly with the classical field <span class="math inline">\(\Psi_{0}\)</span> and the system behaves like a classical object. This is the analogue of the classical limit of quantum electrodynamics where the classical electromagnetic field entirely replaces the microscopic description of photons. Though the separation (2.21) is particularly useful in the case of dilute gases, where it is possible to obtain closed equations for the field <span class="math inline">\(\Psi_{0}\)</span> (see Chapter 5), it can also be employed in the case of strongly interacting systems like superfluid helium, its validity being guaranteed by the occurrence of a macroscopic occupation of a single-particle state ( <span class="math inline">\(N_{0} \gg 1\)</span> ).</p>
+<p>The function <span class="math inline">\(\Psi_{0}(\boldsymbol{r})\)</span> is called the wave function of the condensate and plays the role of an order parameter. It is a complex quantity, characterized by a modulus and a phase:</p>
+<p><span class="math display">\[
+\Psi_{0}(\mathbf{r})=\left|\Psi_{0}(\mathbf{r})\right| e^{i S(\mathbf{r})}
+\]</span></p>
+<p>The modulus determines the contribution of the condensate to the diagonal density (2.3). The phase <span class="math inline">\(S(\boldsymbol{r})\)</span> plays, as we will see, a major role in characterizing the coherence and superfluid phenomena. The order parameter (2.22) characterizes the Bose-Einstein condensed phase and vanishes above the critical temperature. As one can see from its definition (2.14), the order parameter <span class="math inline">\(\Psi_{0}=\sqrt{N_{0}} \varphi_{0}\)</span> is defined only up to a constant phase factor. One can always multiply this function by the numerical factor <span class="math inline">\(e^{i \alpha}\)</span> without changing any physical property. This reflects the gauge symmetry exhibited by all the physical equations of the problem. Making an explicit choice for the value of the order parameter (and hence for the phase) corresponds to a formal breaking of gauge symmetry.</p>
+<p>The Bogoliubov ansatz (2.21) for the field operator can be interpreted by saying that the expectation value <span class="math inline">\(\langle\hat{\Psi}\rangle\)</span> of the field operator is different from zero. This would not be possible if the states on the left and on the right had exactly the same number of particles. From a physical point of view, this symmetry breaking means that the condensate plays the role of a reservoir. Since <span class="math inline">\(N_{0} \gg 1\)</span> adding a particle in the condensate does not change the physical properties of the system. In other words the state <span class="math inline">\(|N\rangle\)</span> containing <span class="math inline">\(N\)</span> particles and the states <span class="math inline">\(|N+1\rangle \propto a_{0}^{\dagger}|N\rangle\)</span> and <span class="math inline">\(|N-1\rangle \propto a_{0}|N\rangle\)</span> are physically equivalent, apart from corrections of order <span class="math inline">\(1 / N_{0}\)</span>. In conclusion, one can write <span class="math inline">\(\Psi_{0}=\langle\hat{\Psi}\rangle\)</span>, having in mind that the states on the left have one less particle in the condensate than those on the right. Similarly, one has <span class="math inline">\(\Psi_{0}^{*}=\left\langle\hat{\Psi}^{\dagger}\right\rangle\)</span>. If we take this average over stationary states, whose time dependence is governed by the law <span class="math inline">\(e^{-i E t / \hbar}\)</span>, it is easy to see that the time dependence of the order parameter is given by the law</p>
+<p><span class="math display">\[
+\Psi_{0}(\mathbf{r}, t)=\Psi_{0}(\mathbf{r}) e^{-i \mu t / \hbar}
+\]</span></p>
+<p>where <span class="math inline">\(\mu=E(N)-E(N-1) \approx \partial E / \partial N\)</span> is the chemical potential. It is interesting to remark that the time evolution of the order parameter is not governed by the energy, as happens with usual wave functions, but by the chemical potential which emerges as a key parameter in the physics of Bose-Einstein condensates.</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

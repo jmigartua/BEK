@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-trailing-material" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Trailing Material</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-trailing-material">    
+        <li>
+    <a class="dropdown-item" href="../book-references.html">
+ <span class="dropdown-text">References</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../book-index.html">
+ <span class="dropdown-text">Index</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">20</a></li>
+  <li><a href="#spin-polarized-fermi-gases" id="toc-spin-polarized-fermi-gases" class="nav-link" data-scroll-target="#spin-polarized-fermi-gases">Spin-polarized Fermi Gases</a>
+  <ul>
+  <li><a href="#magnetic-properties-of-the-weakly-repulsive-fermi-gas" id="toc-magnetic-properties-of-the-weakly-repulsive-fermi-gas" class="nav-link" data-scroll-target="#magnetic-properties-of-the-weakly-repulsive-fermi-gas">20.1 Magnetic properties of the weakly repulsive Fermi gas</a></li>
+  <li><a href="#superfluidity-and-magnetization" id="toc-superfluidity-and-magnetization" class="nav-link" data-scroll-target="#superfluidity-and-magnetization">20.2 Superfluidity and magnetization</a></li>
+  <li><a href="#phase-separation-at-unitarity" id="toc-phase-separation-at-unitarity" class="nav-link" data-scroll-target="#phase-separation-at-unitarity">20.3 Phase separation at unitarity</a></li>
+  <li><a href="#phase-separation-in-harmonic-traps-at-unitarity" id="toc-phase-separation-in-harmonic-traps-at-unitarity" class="nav-link" data-scroll-target="#phase-separation-in-harmonic-traps-at-unitarity">20.4 Phase separation in harmonic traps at unitarity</a></li>
+  <li><a href="#the-fermi-polaron" id="toc-the-fermi-polaron" class="nav-link" data-scroll-target="#the-fermi-polaron">20.5 The Fermi polaron</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">20</h2>
+</section>
+<section id="spin-polarized-fermi-gases" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="spin-polarized-fermi-gases">Spin-polarized Fermi Gases</h2>
+<p>The description of Fermi superfluidity presented in the previous sections was based on the assumption that the gas has an equal number of atoms occupying two different spin states. One can also consider more complex configurations of spin imbalance where the number of atoms in the two spin states is different ( <span class="math inline">\(N_{\uparrow} \neq N_{\downarrow}\)</span> ) as well as mixtures of atomic species with different masses <span class="math inline">\(\left(m_{\uparrow} \neq m_{\downarrow}\right)\)</span>, including Fermi-Fermi and Bose-Fermi mixtures. This chapter is mainly devoted to the discussion of the magnetic properties of the repulsive Fermi gas (Section 20.1), the competition between superfluidity and spin polarization (Sections 20.2-20.4) and the problem of the Fermi polaron (Section 20.5).</p>
+<section id="magnetic-properties-of-the-weakly-repulsive-fermi-gas" class="level3">
+<h3 class="anchored" data-anchor-id="magnetic-properties-of-the-weakly-repulsive-fermi-gas">20.1 Magnetic properties of the weakly repulsive Fermi gas</h3>
+<p>In Section 16.3 we discussed the behaviour of a weakly repulsive Fermi gas. In the presence of a Feshbach resonance the resulting configuration corresponds to a metastable branch with positive values of the scattering length. Experimentally, it can be produced by switching the scattering length on adiabatically starting from a noninteracting configuration ( <span class="math inline">\(a=0\)</span> ). This branch is metastable since a more stable configuration corresponds to the formation of dimers, resulting, at low temperatures, in a BoseEinstein condensed phase, corresponding to the BEC limit of the BCS-BEC crossover discussed in Chapter 16.</p>
+<p>An interesting question concerns the magnetic properties of the repulsive branch. In fact, systems interacting with a sufficiently strong repulsive force are expected to undergo a phase transition to a ferromagnetic phase (itinerant ferromagnetism). First experimental attempts to realize such a phase were reported by Jo et al.&nbsp;(2009). The emergence of the phase transition is associated with the occurrence of the socalled Stoner instability (Stoner, 1933), initially introduced to describe itinerant ferromagnetism in an electron gas with screened Coulomb interaction (see, for example, Snoke, 2008).</p>
+<p>A simple model which captures the qualitative features of the expected phase transition is provided by the expression <span class="math inline">\(E=E_{\text {kin }}+E_{\text {int }}\)</span>, with <span class="math inline">\(E_{\text {kin }}=(3 / 5) N_{\uparrow} E_{F}^{\uparrow}+ (3 / 5) N_{\downarrow} E_{F}^{\downarrow}\)</span> and <span class="math inline">\(E_{\text {int }}=g N_{\uparrow} N_{\downarrow} / V\)</span> with <span class="math inline">\(g=4 \pi \hbar^{2} a / m\)</span>. In terms of the magnetization <span class="math inline">\(\eta=\left(n_{\uparrow}-n_{\downarrow}\right) / n\)</span> of the gas, where <span class="math inline">\(n_{\uparrow, \downarrow}=(n / 2)(1 \pm \eta)\)</span> are the densities of the two spin components and <span class="math inline">\(n=n_{\uparrow}+n_{\downarrow}\)</span> is the total density, the energy per particle of the interacting configuration takes the simple form</p>
+<p><span class="math display">\[
+\frac{E}{N}=\frac{3}{5} E_{F}\left[\frac{1}{2}(1+\eta)^{5 / 3}+\frac{1}{2}(1-\eta)^{5 / 3}+\frac{10}{9 \pi} k_{F} a(1+\eta)(1-\eta)\right]
+\]</span></p>
+<p>which reduces to the first two terms of the expansion (16.8) in the absence of magnetization ( <span class="math inline">\(\eta=0\)</span> ). In this simple model the lowest energy configuration is the result of the competition between the repulsive term which favours magnetization, and the kinetic energy which instead favours equal population of the two spin states. If the repulsive term <span class="math inline">\(k_{F} a\)</span> is too large the system undergoes phase separation characterized by the formation of spin domains (itinerant ferromagnetism). The corresponding (secondorder) phase transition takes place when the second derivative of <span class="math inline">\(E\)</span> with respect to the magnetization becomes negative, corresponding to the onset of a negative value of the magnetic susceptibility.</p>
+<p>Using eqn (20.1) it can immediately be found that the instability takes place for <span class="math inline">\(k_{F} a_{c}=\pi / 2 \sim 1.57\)</span>. For smaller values of <span class="math inline">\(k_{F} a\)</span> the energy (20.1) exhibits a minimum at <span class="math inline">\(\eta=0\)</span>. For larger values of <span class="math inline">\(k_{F} a\)</span> the value <span class="math inline">\(\eta=0\)</span> instead corresponds to a local maximum and the system exhibits spontaneous magnetization. One should, however, point out that the mean-field description (20.1) is expected to be accurate only for small values of the interaction parameter <span class="math inline">\(k_{F} a\)</span> and consequently this theory can provide only a rough estimate of the ferromagnetic phase transition. A better insight into the problem is obtained by evaluating the inverse magnetic susceptibility <span class="math inline">\(\chi\)</span> of the repulsive Fermi gas up to quadratic terms in the scattering length <span class="math inline">\(a\)</span>, taking into account beyond-mean-field corrections, in analogy with the second-order expansion (16.5) of the energy in terms of the scattering length. The result is (see, for example, Recati and Stringari, 2011)</p>
+<p><span class="math display">\[
+\frac{\chi_{0}}{\chi}=1-\frac{2}{\pi} k_{F} a-\frac{16(2+\ln 2)}{15 \pi^{2}}\left(k_{F} a\right)^{2},
+\]</span></p>
+<p>where <span class="math inline">\(\chi_{0}=3 n / 2 E_{F}\)</span> is the susceptibility of the ideal Fermi gas. If extrapolated to the critical point where <span class="math inline">\(\chi^{-1}=0\)</span>, the second-order expansion (20.2) gives a smaller critical value <span class="math inline">\(k_{F} a_{c} \sim 1.05\)</span>. Quantum Monte Carlo simulations (Pilati et al., 2010; Chang et al., 2011), applied to a Fermi gas interacting with repulsive forces, predict the ferromagnetic phase transition for even smaller critical values ( <span class="math inline">\(k_{F} a_{c} \sim 0.8\)</span> ). The precise determination of the critical value of <span class="math inline">\(k_{F} a\)</span> actually depends on the explicit model assumption for the interatomic potential, as the thermodynamic properties of the system cannot be expressed in a universal form as a function of the parameter <span class="math inline">\(k_{F} a\)</span> unless one limits the analysis to the small-a expansion (20.2). The nature of the phase transition, including second-order effects in the scattering length, was investigated by Duine and MacDonald (2005) who concluded that the transition is of first-order nature, different from the prediction of mean-field theory.</p>
+<p>In the presence of a Feshbach resonance the fate of the system for large values of <span class="math inline">\(k_{F} a\)</span> is dominated by collisional effects, which bring the system into the energetically more favourable molecular configuration belonging to the superfluid branch of the BCS-BEC crossover. Through a careful analysis of the spin fluctuations exhibited by the repulsive Fermi gas for large values of the scattering length, Sanner et al.&nbsp;(2012) have actually shown that the instability observed in the experiment of Jo et al.&nbsp;(2009) is not due to the onset of itinerant ferromagnetism and that the system exhibits a transition to the more stable molecular configuration of dimers (see Section 16.4) before reaching the ferromagnetic instability.</p>
+<p>More promising perspectives to observe the Stoner instability are provided by finitetemperature configurations. He et al.&nbsp;(2014) have predicted that the unitary Fermi gas undergoes the ferromagnetic transition at above <span class="math inline">\(1.5 T_{F}\)</span>, above which the decay rate into pair formation becomes vanishingly small.</p>
+</section>
+<section id="superfluidity-and-magnetization" class="level3">
+<h3 class="anchored" data-anchor-id="superfluidity-and-magnetization">20.2 Superfluidity and magnetization</h3>
+<p>The problem of spin imbalance has a long history in the context of BCS theory of superconductivity. In superconductors, due to the fast relaxation between different spin states leading to balanced spin populations, the only possibility for creating the asymmetry is to add an external magnetic field. However, in bulk superconductors this field is screened by the orbital motion of electrons (Meissner effect). The situation in superfluid Fermi gases is more favourable. In fact, in this case, the relaxation time is very long and the numbers of atoms occupying different spin states can be considered as independent variables.</p>
+<p>Let us recall that the mechanism of BCS superfluidity, in the regime of small and negative scattering lengths, arises from the pairing of particles of different spinoccupying states with opposite momenta, close to the Fermi surface. This mechanism is inhibited by the presence of spin imbalance, since the Fermi surfaces of the two components do not coincide and pairs with zero total momentum are difficult to form. Eventually, if the gap between the two Fermi surfaces is too large, superfluidity is broken and the system undergoes a quantum phase transition towards a normal state. The existence of a critical value for the polarization is easily understood by noticing that, at zero temperature, the unpolarized gas is superfluid, while a fully polarized gas is normal due to the absence of interactions. The occurrence of such a transition was first suggested by Clogston (1962) and Chandrasekhar (1962) who predicted the occurrence of a first-order transition from the normal to the superfluid state. This transition takes place when the gain in the grand-canonical energy <span class="math inline">\(E\left(N_{\uparrow}, N_{\downarrow}\right)-\mu_{\uparrow} N_{\uparrow}- \mu_{\downarrow} N_{\downarrow}\)</span> associated with the finite polarization of the normal phase is equal to the energy difference between the normal and the superfluid unpolarized states. In the BCS regime one finds the critical condition</p>
+<p><span class="math display">\[
+h \equiv \frac{\mu_{\uparrow}-\mu_{\downarrow}}{2}=\frac{\Delta_{\mathrm{g} a p}}{\sqrt{2}},
+\]</span></p>
+<p>where we have used expression (16.20) for the ground state energy in the superfluid phase and <span class="math inline">\(\Delta_{g a p}=(2 / e)^{7 / 3} E_{F} e^{\pi / 2 k_{F} a}\)</span> is the BCS gap. We have also assumed the spindown particles to be the minority component. The chemical potential difference <span class="math inline">\(h\)</span> in the above equation plays the role of an effective magnetic field. In terms of the polarization</p>
+<p><span class="math display">\[
+P=\frac{N_{\uparrow}-N_{\downarrow}}{N_{\uparrow}+N_{\downarrow}},
+\]</span></p>
+<p>it can be expressed through the relationship <span class="math inline">\(h=2 E_{F} P / 3\)</span>, which holds if <span class="math inline">\(P \ll 1\)</span>. The condition (20.3) then immediately yields the critical value of <span class="math inline">\(P\)</span> at which the system phase separates:</p>
+<p><span class="math display">\[
+P_{c}=\frac{3}{\sqrt{8}}\left(\frac{2}{e}\right)^{7 / 3} e^{-\pi / 2 k_{F}|a|}
+\]</span></p>
+<p>For <span class="math inline">\(P&gt;P_{c}\)</span> the system is normal and corresponds to a uniform mixture of the two spin components. For <span class="math inline">\(P&lt;P_{c}\)</span> the system is instead in a mixed state, where the unpolarized BCS superfluid coexists with the normal phase which accommodates the excess polarization. In this mixed state, the chemical potential difference of the normal phase retains the critical value (20.3) irrespective of polarization, a decrease in <span class="math inline">\(P\)</span> being accounted for by an increase in the volume fraction of the superfluid phase which eventually occupies the entire volume for <span class="math inline">\(P=0\)</span>. An important remark concerning the Clogston-Chandrasekhar condition (20.3) is that the critical effective magnetic field <span class="math inline">\(h\)</span> is smaller than the superfluid gap <span class="math inline">\(\Delta_{g a p}\)</span>. If one had <span class="math inline">\(h&gt;\Delta_{g a p}\)</span> the above scenario would not apply because the system would prefer to accommodate the excess polarization by breaking pairs and creating quasi-particles. The gapless superfluid realized in this way would be homogeneous and the transition to the normal state would be continuous. Such a uniform phase is indeed expected to occur in the deep BEC regime.</p>
+<p>The physical understanding of polarized Fermi gases became more complicated when exotic superfluid phases were proposed, such as the inhomogeneous superfluid Fulde-Ferrell-Larkin-Ovchinnikov (FFLO) state (Fulde and Ferrell, 1964; Larkin and Ovchinnikov, 1964). In the FFLO state the superfluid exhibits a spontaneous breaking of translational symmetry with a periodic structure of the order parameter of the form <span class="math inline">\(\Delta(x) \propto \cos (q x)\)</span>, where the direction of the <span class="math inline">\(x\)</span>-axis is arbitrary (Fulde and Ferrell actually predicted the occurrence of an order parameter of the form <span class="math inline">\(\exp (i q x)\)</span> causing the appearance of a current in the ground state wave function). The wave vector <span class="math inline">\(q\)</span> is proportional to the difference of the two Fermi wave vectors <span class="math inline">\(q \propto k_{F \uparrow}-k_{F \downarrow}\)</span> with a proportionality coefficient of order unity. The excess spin-up atoms are concentrated near the zeros of the order parameter <span class="math inline">\(\Delta(x)\)</span>. One can show that in the BCS limit the FFLO phase exists for <span class="math inline">\(h&lt;0.754 \Delta_{\text {gap }}\)</span>, corresponding to the tiny interval of polarization <span class="math inline">\(0&lt;P&lt;1.13 \Delta_{g a p} / E_{F}\)</span>, while for <span class="math inline">\(P&gt;1.13 \Delta_{g a p} / E_{F}\)</span> the system is normal (see, for example, Takada and Izuyama, 1969). In the deep BCS regime this scenario is more energetically favourable compared to the Clogston-Chandrasekhar transition which would take place at <span class="math inline">\(P_{c}=1.06 \Delta_{g a p} / E_{F}\)</span>. The FFLO state is of interest both in condensed matter physics and in elementary particle physics, even though direct experimental evidence of this phase is still lacking (for reviews, see Casalbuoni and Nardulli (2004) and Combescot (2007)).</p>
+<p>In ultracold gases the BCS regime is not easily achieved due to the smallness of the gap parameter and one is naturally led to explore configurations with larger values of <span class="math inline">\(k_{F}|a|\)</span>, where the concept of Fermi surface loses its meaning due to the broadening produced by pairing. A major question is whether the FFLO phase survives when correlations are stronger and if it can be realized in trapped configurations. Its existence at unitarity is still a debated question (for a recent review see Zwerger, 2012). An important region of the phase diagram is also the deep BEC regime of small and positive scattering lengths, where the energetically favourable phase consists of a uniform mixture of a superfluid gas of bosonic dimers and of a normal gas of spin-polarized fermions. The general problem of an interacting mixture of bosons and fermions was investigated by Viverit, Pethick, and Smith (2000) who derived the conditions of miscibility in terms of the values of the densities and masses of the two components and of the boson-boson and boson-fermion scattering lengths (see Section 21.5).</p>
+</section>
+<section id="phase-separation-at-unitarity" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="phase-separation-at-unitarity">20.3 Phase separation at unitarity</h3>
+<p>A possible scenario for the equation of state of spin-imbalanced configurations at unitarity is based on the phase separation between an unpolarized superfluid and a polarized normal gas similar to the Clogston-Chandrasekhar transition discussed in the previous section (De Silva and Mueller, 2006a; Haque and Stoof 2006; Chevy, 2006a). An important ingredient of this scenario, not accounted for by the mean-field description, is the proper inclusion of interaction effects in the normal phase (Chevy 2006b; Lobo et al., 2006; Bulgac and Forbes, 2007). While there is not at present a formal proof that the phase-separated state is the most energetically favourable, the resulting predictions agree well with the experimental findings (see next section).</p>
+<p>The unpolarized superfluid phase was described in detail in Section 16.6 and is characterized, at unitarity, by the <span class="math inline">\(T=0\)</span> equation of state</p>
+<p><span class="math display">\[
+\frac{E_{S}}{N}=\frac{3}{5} \xi_{B} E_{F}
+\]</span></p>
+<p>where <span class="math inline">\(E_{S}\)</span> is the energy of the system, <span class="math inline">\(N\)</span> is the total number of atoms, <span class="math inline">\(\xi_{B}\)</span> is the Bertsch parameter, and <span class="math inline">\(E_{F}=\left(\hbar^{2} / 2 m\right)\left(3 \pi^{2} n_{S}\right)^{2 / 3}\)</span> is the Fermi energy with <span class="math inline">\(n_{S}=2 n_{\uparrow}=2 n_{\downarrow}\)</span> the total density of the gas. Starting from (20.6) one can derive the pressure <span class="math inline">\(P_{S}=-\partial E / \partial V\)</span> and the chemical potential <span class="math inline">\(\mu_{S}=\partial E_{S} / \partial N\)</span>.</p>
+<p>In contrast to the superfluid, the normal phase is polarized and consequently its equation of state will also depend on the concentration</p>
+<p><span class="math display">\[
+x=n_{\downarrow} / n_{\uparrow}
+\]</span></p>
+<p>which, in the following, will be assumed to be smaller or equal to 1 , corresponding to <span class="math inline">\(N_{\uparrow} \geq N_{\downarrow}\)</span>. A convenient way to build the <span class="math inline">\(x\)</span>-dependence of the equation of state is to take the point of view of a dilute mixture where a few spin-down atoms are added to a non-interacting gas of spin-up particles. When <span class="math inline">\(x \ll 1\)</span>, the energy of the system can be written in the form (Lobo et al., 2006)</p>
+<p><span class="math display">\[
+\frac{E_{N}\left(n_{\uparrow}, x\right)}{N_{\uparrow}}=\frac{3}{5} E_{F \uparrow}\left[1-A x+\frac{m}{m^{*}} x^{5 / 3}+\ldots\right]
+\]</span></p>
+<p>where <span class="math inline">\(E_{F \uparrow}=\left(\hbar^{2} / 2 m\right)\left(6 \pi^{2} n_{\uparrow}\right)^{2 / 3}\)</span> is the Fermi energy of the spin-up particles. The first term in eqn (20.8) corresponds to the energy per particle of the noninteracting gas, while the term linear in <span class="math inline">\(x\)</span> gives the binding energy of the spin-down particles. Equation (20.8) assumes that, when we add spin-down particles creating a small finite density <span class="math inline">\(n_{\downarrow}\)</span>, they form a Fermi gas of quasi-particles with effective mass <span class="math inline">\(m^{*}\)</span> occupying, at zero temperature, all the states with wave vector <span class="math inline">\(k\)</span> up to <span class="math inline">\(k_{F_{\downarrow}}=\left(6 \pi^{2} n_{\downarrow}\right)^{1 / 3}\)</span> and contributing to the total energy (20.8) with the quantum pressure term proportional to <span class="math inline">\(x^{5 / 3}\)</span>. The interaction between the spin-down and spin-up particles is accounted for by the dimensionless parameters <span class="math inline">\(A\)</span> and <span class="math inline">\(m / m^{*}\)</span>. The expansion (20.8) should in principle include additional terms originating from the interaction between quasi-particles and exhibiting a higher-order dependence on <span class="math inline">\(x\)</span>.</p>
+<p>The values of the coefficients entering (20.8) can be calculated using fixed-node diffusion Monte Carlo simulations where one spin-down atom is added to a noninteracting Fermi gas of spin-up particles. The results of these calculations are <span class="math inline">\(A=0.97(2)\)</span> and <span class="math inline">\(m^{*} / m=1.04(3)\)</span> (Lobo et al., 2006). The same value of <span class="math inline">\(A\)</span> has been obtained from a diagrammatic Monte Carlo calculation (Prokof’ev and Svistunov, 2007) and also employing a simple variational approach based on a single particle-hole wave function (Chevy, 2006b; Combescot et al., 2007). These latter approaches provide a larger value of the effective mass ( <span class="math inline">\(m^{*} / m \sim 1.2\)</span> ). The prediction of eqn (20.8) for the equation of state is reported in Figure 20.1, where we also show the FN-DMC results obtained for</p>
+<div id="fig-20-01" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-20-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/20_chapter_figure_01.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-20-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Figure 20.1 Equation of state of a normal Fermi gas as a function of the concentration <span class="math inline">\(x\)</span>. The solid line is a polynomial best fit to the QMC results (circles). The dashed line corresponds to the expansion (20.8). The dot-dash line is the coexistence line between the normal and the unpolarized superfluid states, and the arrow indicates the critical concentration <span class="math inline">\(x_{c}\)</span> above which the system phase separates. For <span class="math inline">\(x=1\)</span>, both the energy of the normal and of the superfluid (diamond) states are shown. From Giorgini et al.&nbsp;(2008).
+</figcaption>
+</figure>
+</div>
+<p>finite values of the concentration <span class="math inline">\(x\)</span>. It is remarkable to see that the expansion (20.8) reproduces quite well the best fit to the FN-DMC results, up to the large values of <span class="math inline">\(x\)</span> where the transition to the superfluid phase takes place. In particular, the repulsive term in <span class="math inline">\(x^{5 / 3}\)</span>, associated with the Fermi quantum pressure of the minority species, plays a crucial role in determining the <span class="math inline">\(x\)</span>-dependence of the equation of state. Notice that when <span class="math inline">\(x=1\left(N_{\uparrow}=N_{\downarrow}=N / 2\right)\)</span> the energy per particle in the normal phase is smaller than the ideal gas value <span class="math inline">\(3 E_{F \uparrow} / 5\)</span>, reflecting the attractive nature of the force, but larger than the value in the superfluid phase <span class="math inline">\((0.42) 3 E_{F \uparrow} / 5\)</span> predicted by the same Monte Carlo algorithm.</p>
+<p>We can now determine the conditions of equilibrium between the normal and the superfluid phase. A first condition is obtained by imposing that the pressures of the two phases are equal:</p>
+<p><span class="math display">\[
+\frac{\partial E_{S}}{\partial V_{S}}=\frac{\partial E_{N}}{\partial V_{N}},
+\]</span></p>
+<p>where <span class="math inline">\(V_{S}\)</span> and <span class="math inline">\(V_{N}\)</span> are the volumes occupied by the two phases, respectively. A second condition is obtained by requiring that the chemical potential of each pair of spin-up-spin-down particles is the same in the two phases. In order to exploit this latter condition one takes advantage of the thermodynamic identity <span class="math inline">\(\mu_{S}=\left(\mu_{\uparrow}+\mu_{\downarrow}\right) / 2\)</span> for the chemical potential in the superfluid phase, yielding the additional relation</p>
+<p><span class="math display">\[
+\frac{\partial E_{S}}{\partial N}=\frac{1}{2}\left(\frac{\partial E_{N}}{\partial N_{\uparrow}}+\frac{\partial E_{N}}{\partial N_{\downarrow}}\right),
+\]</span></p>
+<p>where we have used the expression <span class="math inline">\(\mu_{\uparrow(\downarrow)}=\partial E_{N} / \partial N_{\uparrow(\downarrow)}\)</span> for the chemical potentials of the spin-up and spin-down particles calculated in the normal phase. Equation (20.10), combined with (20.9), permits us to determine the critical values of the thermodynamic parameters characterizing the equilibrium between the two phases. For example, if applied to the BCS regime where <span class="math inline">\(E_{N}=3 / 5\left(N_{\uparrow} E_{F \uparrow}+N_{\downarrow} E_{F \downarrow}\right)\)</span> and <span class="math inline">\(E_{S}=E_{N}-3 N \Delta_{g a p}^{2} / 8 E_{F}\)</span> (see eqn (16.20)), this approach reproduces the ClogstonChandrasekhar condition (20.5) (Bedaque, Caldas, and Rupak, 2003). In contrast, at unitarity, a calculation based on the QMC values of <span class="math inline">\(E_{N}\)</span> and <span class="math inline">\(E_{S}\)</span> yields the values <span class="math inline">\(x_{c}=0.44\)</span>, corresponding to <span class="math inline">\(P_{c}=\left(1-x_{c}\right) /\left(1+x_{c}\right)=0.39\)</span>, and <span class="math inline">\(\left(n_{N} / n_{S}\right)_{c}=0.73\)</span>, where <span class="math inline">\(n_{N}=n_{\uparrow}+n_{\downarrow}\)</span> is the density of the normal phase in equilibrium with the superfluid (Lobo et al., 2006). For values of the polarization larger than <span class="math inline">\(P_{c}=0.39\)</span> the stable configuration is the uniform normal phase, while if we increase the number of the spin-down particles (corresponding to a reduction of <span class="math inline">\(P\)</span> ) there will be a phase separation between a normal phase with the concentration <span class="math inline">\(x_{c}=0.44\)</span> and a superfluid unpolarized phase. The phase transition has first-order character, consistent with the critical value <span class="math inline">\(h=0.81 \Delta_{\text {gap }}\)</span> being smaller than the superfluid gap. In particular, while the spin-up density is practically continuous, the density of the spin-down particles exhibits a significant jump at the transition. Let us finally point out that the parameters characterizing the transition between the superfluid and the normal phases depend in a crucial way on the many-body scheme employed for the calculation. For example, if instead of the Monte Carlo results we use the BCS mean-field theory of Section 16.8 and the noninteracting expression <span class="math inline">\(E_{N}=3 / 5\left(N_{\uparrow} E_{F \uparrow}+N_{\downarrow} E_{F \downarrow}\right)\)</span> for the energy of the normal phase, we find the very different value <span class="math inline">\(x_{c}=0.04\)</span> for the critical concentration.</p>
+</section>
+<section id="phase-separation-in-harmonic-traps-at-unitarity" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="phase-separation-in-harmonic-traps-at-unitarity">20.4 Phase separation in harmonic traps at unitarity</h3>
+<p>The results presented in the previous section can be used to calculate the density profiles in the presence of harmonic trapping. We make use of the local density approximation, which permits us to express the local value of the chemical potential of each spin species as</p>
+<p><span class="math display">\[
+\mu_{\uparrow(\downarrow)}(\mathbf{r})=\mu_{\uparrow(\downarrow)}^{0}-V_{h o}(\mathbf{r}),
+\]</span></p>
+<p>the values of <span class="math inline">\(\mu_{\uparrow(\downarrow)}^{0}\)</span> being fixed by the proper normalization of the spin-up and spin-down densities.</p>
+<p>For small concentrations of the spin-down particles ( <span class="math inline">\(N_{\downarrow} \ll N_{\uparrow}\)</span> ) only the normal state is present and one can ignore the change in the chemical potential <span class="math inline">\(\mu_{\uparrow}^{0}\)</span> of the majority component due to the interaction with the spin-down atoms. In this case, <span class="math inline">\(n_{\uparrow}\)</span> reduces to the Thomas-Fermi profile (17.7) of an ideal Fermi gas. The density profile of the minority component is instead affected by the interaction with the spin-up atoms. Using the expansion (20.8) one can easily calculate the first correction to the equation of state of the spin-down particles. One finds <span class="math inline">\(\left(\mu_{\downarrow}(\mathbf{r})\right)=-(3 / 5) A \mu_{\uparrow}(\mathbf{r})=-(3 / 5) A\left(\mu_{\uparrow}^{0}-V_{h o}(\mathbf{r})\right)\)</span>, so that the spin-down particles feel an effective potential given by <span class="math inline">\(V_{h o}^{e f f}=(1+3 A / 5) V_{h o}\)</span>, corresponding to renormalized effective oscillator frequencies <span class="math inline">\(\omega_{i}=\omega_{i}^{0} \sqrt{1+3 A / 5}\)</span>. The confining potential felt by the spin-down atoms is stronger due to the attraction produced by the spin-up atoms.</p>
+<p>When in the centre of the trap the local concentration of spin-down particles reaches the critical value <span class="math inline">\(x_{c}=0.44\)</span> (see previous section) a superfluid core starts to nucleate in equilibrium with a polarized normal gas outside the superfluid. The radius <span class="math inline">\(R_{S F}\)</span> of the superfluid is determined by the equilibrium conditions between the two phases discussed in the previous section (we assume here isotropic trapping in order to simplify the discussion). Towards the periphery of the polarized normal phase the density of the spin-down particles will eventually approach a vanishing value corresponding to <span class="math inline">\(R_{\downarrow}\)</span>. For even larger values of the radial coordinate, only the density of the spin-up particles will be different from zero up to the radius <span class="math inline">\(R_{\uparrow}\)</span>. In this peripherical region the normal phase corresponds to a fully polarized, noninteracting Fermi gas.</p>
+<p>By using the Monte Carlo equation of state discussed in the previous section one finds that the superfluid core disappears for polarizations <span class="math inline">\(P&gt;P_{c}^{\text {trap }}=0.77\)</span> (Lobo et al., 2006). The sizable difference between the critical value <span class="math inline">\(P_{c}^{\text {trap }}\)</span> and the value <span class="math inline">\(P_{c}=0.39\)</span> obtained for uniform gases (see previous section) reflects the inhomogeneity of the trapping potential. In Figure 20.2 we show the calculated radii of the superfluid and of the spin-down and spin-up components as a function of <span class="math inline">\(P\)</span>. The radii are given in units of the noninteracting radius of the majority component <span class="math inline">\(R_{\uparrow}^{0}=a_{h o}\left(48 N_{\uparrow}\right)^{1 / 6}\)</span>. The figure explicitly points out the relevant features of the problem. When <span class="math inline">\(P \rightarrow 0\)</span> one approaches the standard unpolarized superfluid phase, where the three radii ( <span class="math inline">\(R_{S F}, R_{\uparrow}\)</span> and <span class="math inline">\(R_{\downarrow}\)</span> ) coincide with the value <span class="math inline">\(\xi_{B}^{1 / 4} R_{\uparrow}^{0} \simeq 0.81 R_{\uparrow}^{0}\)</span> (see eqn (17.12)). By increasing <span class="math inline">\(P\)</span> one</p>
+<div id="fig-20-02" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-20-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/20_chapter_figure_02.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-20-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Figure 20.2 Radii of the three phases in the trap in units of the radius <span class="math inline">\(R_{\uparrow}^{0}=a_{h o}\left(48 N_{\uparrow}\right)^{1 / 6}\)</span> of a noninteracting fully polarized gas. From Giorgini et al.&nbsp;(2008).
+</figcaption>
+</figure>
+</div>
+<p>observes the typical shell structure with <span class="math inline">\(R_{S F}&lt;R_{\downarrow}&lt;R_{\uparrow}\)</span>. The spin-up radius increases and eventually approaches the noninteracting value when <span class="math inline">\(P \rightarrow 1\)</span>. The spin-down radius instead decreases and eventually vanishes as <span class="math inline">\(P \rightarrow 1\)</span>. Finally, the radius <span class="math inline">\(R_{S F}\)</span> of the superfluid component decreases and vanishes for <span class="math inline">\(P_{c}^{\text {trap }}=0.77\)</span>, corresponding to the disappearance of the superfluid phase.</p>
+<p>The predicted value for the critical polarization is in good agreement with the findings of the MIT experiments (Zwierlein et al., 2006a; Shin et al., 2006), where the interplay between the superfluid and the normal phase was investigated by varying the polarization <span class="math inline">\(P\)</span> of the gas (the value of <span class="math inline">\(P_{c}^{\text {trap }}\)</span> is independent of the deformation of the trap, provided one can apply the local density approximation). The experimental evidence for superfluidity in a spin-imbalanced gas emerges from measurements of the condensate fraction and of the vortex structure in fast-rotating configurations (Zwierlein et al., 2006a). Shin et al.&nbsp;(2006) directly measured the in situ density difference <span class="math inline">\(n_{\uparrow}(\mathbf{r})-n_{\downarrow}(\mathbf{r})\)</span> with phase contrast techniques. Phase separation was observed by correlating the presence of a core region with <span class="math inline">\(n_{\uparrow}-n_{\downarrow}=0\)</span> with the presence of a condensate of pairs. At unitarity these results reveal that the superfluid core appears for <span class="math inline">\(P \leq 0.75\)</span>. An interesting quantity that can be directly extracted from these measurements is the doubly integrated density difference</p>
+<p><span class="math display">\[
+n_{d}^{(1)}(z)=\int d x d y\left[n^{\uparrow}(\mathbf{r})-n^{\downarrow}(\mathbf{r})\right]
+\]</span></p>
+<p>which is reported in Figure 20.3 for a unitary gas with <span class="math inline">\(P=0.58\)</span>. The figure reveals the occurrence of a characteristic central region where <span class="math inline">\(n_{d}^{(1)}(z)\)</span> is constant. The physical</p>
+<div id="fig-20-03" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-20-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/20_chapter_figure_03.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-20-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Figure 20.3 Double integrated density difference measured at unitarity in an ultracold trapped Fermi gas of <span class="math inline">\({ }^{6} \mathrm{Li}\)</span> with polarization <span class="math inline">\(P=0.58\)</span> (from Shin et al., 2006). The theoretical curves correspond to the theory of Sections 20.3 and 20.4 based on the local density approximation (solid line) and to the predictions of a noninteracting gas with the same value of <span class="math inline">\(P\)</span> (dashed line). From Recati et al.&nbsp;(2008).
+</figcaption>
+</figure>
+</div>
+<p>origin of this plateau can be understood using the local density approximation (De Silva and Mueller, 2006a; Haque and Stoof, 2006): it is a consequence of the existence of a core region with <span class="math inline">\(n^{\uparrow}(\mathbf{r})=n^{\downarrow}(\mathbf{r})\)</span>, which is naturally interpreted as the superfluid core. Furthermore, the value of <span class="math inline">\(z\)</span> where the density exhibits the small cusp corresponds to the Thomas-Fermi radius <span class="math inline">\(R_{S F}\)</span> of the superfluid. In the same figure we show the theoretical predictions, based on the Monte Carlo results for the equation of state of the superfluid and normal phases (solid line), which agree well with the experimental data (Recati et al., 2008).</p>
+<p>The theoretical predictions discussed above are based on a zero-temperature assumption and on the local density approximation applied to the various phases of the trapped Fermi gas. While the applicability of the LDA seems to be adequate to describe the MIT data, the Rice experiments (Partridge et al., 2006), carried out with a very elongated trap, have revealed the occurrence of important surface tension effects (De Silva and Mueller, 2006b; Haque and Stoof, 2007).</p>
+<p>Valuable information on the nature of the spin-polarized phase is also provided by its dynamic behaviour. A first important case is that of high polarization, where the gas is in the normal phase and, according to the discussion after eqn (20.11), the effective trapping frequency, felt by the minority component, is renormalized by the factor <span class="math inline">\(\sqrt{1+3 A / 5}\)</span>. This results in the value</p>
+<p><span class="math display">\[
+\omega_{i}^{d i p o l e}=\omega_{i} \sqrt{\left(1+\frac{3}{5} A\right) \frac{m}{m^{*}}} \simeq 1.23 \omega_{i}
+\]</span></p>
+<p>with <span class="math inline">\(i=x, y, z\)</span>, for the frequency of the dipole oscillation of the spin-down particles, where we have included an additional effective mass term caused by the interaction with the spin-up particles. In this regime the impurities behave like polarons (see next section). The effective mass <span class="math inline">\(m^{*}\)</span> also enters the expansion (20.8). Also, the excitations of higher multipolarity, like the axial breathing mode of the spin-down particles, will be affected by the same factor <span class="math inline">\(\sqrt{\left(1+\frac{3}{5} A\right) \frac{m}{m^{*}}}\)</span> with respect to the noninteracting prediction. In the experiment of Nascimbene et al.&nbsp;(2009) the value <span class="math inline">\(m^{*} / m=1.17\)</span> was extracted from the study of the axial breathing mode of the minority component at unitarity. The same experiment also confirmed that in the regime of high polarization the spin-up component behaves like a noninteracting Fermi gas whose axial breathing frequency is given by the ideal gas value <span class="math inline">\(2 \omega_{i}\)</span>.</p>
+<p>As the polarization of the gas decreases and the system enters the superfluid regime below <span class="math inline">\(P \sim 0.77\)</span>, the dynamic behaviour of the superfluid component is governed by hydrodynamic theory. In this case, the axial breathing mode of the minority component is expected to exhibit the same superfluid collective frequency as in the absence of polarization. Nascimbene et al.&nbsp;(2009) actually used the sum rule estimate (Menotti and Stringari, 2002)</p>
+<p><span class="math display">\[
+\omega^{2}=-2 \frac{\left\langle z^{2}\right\rangle}{\partial\left\langle z^{2}\right\rangle / \partial \omega_{z}^{2}}
+\]</span></p>
+<p>for the frequency of the axial breathing mode. At unitarity the LDA imposes that the radii scale with the trapping frequencies in the same way as in the ideal Fermi gas, irrespective of the value of polarization. One then finds the same value <span class="math inline">\(\omega=\sqrt{12 / 5} \omega_{z}\)</span> for the frequency of the axial breathing mode, already derived for an unpolarized</p>
+<div id="fig-20-04" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-20-04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/20_chapter_figure_04.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-20-04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Figure 20.4 Frequency of the breathing mode normalized to the axial trapping frequency <span class="math inline">\(\omega_{z}\)</span> as a function of the population imbalance. The frequencies in the superfluid ( <span class="math inline">\(\omega_{H D}= \sqrt{12 / 5} \omega_{z}\)</span> ) and collisionless ( <span class="math inline">\(\omega_{C L}=2 \omega_{z}\)</span> ) limits are indicated by the dashed lines. The axial (radial) trap frequency is <span class="math inline">\(28.9(1) \mathrm{Hz}(420 \mathrm{~Hz})\)</span>. From Nascimbene et al.&nbsp;(2009). Reprinted with permission from Physical Review Letters, 103, 170402; © 2009, American Physical Society.
+</figcaption>
+</figure>
+</div>
+<p>Fermi gas in the limit of highly elongated traps (see Section 19.1). Experimentally, the hydrodynamic formula is found to be very accurate except for high values of the polarization, close to the critical value for the transition to the normal phase, where a large damping is observed and the frequency moves towards the collisionless value <span class="math inline">\(2 \omega_{z}\)</span> (see Figure 20.4).</p>
+</section>
+<section id="the-fermi-polaron" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="the-fermi-polaron">20.5 The Fermi polaron</h3>
+<p>Result (20.8) shows that in the limit of very high polarization the energy of a single spin-down impurity embedded in the Fermi sea of spin-up particles is equal to <span class="math inline">\(\mu_{\downarrow}= -(3 / 5) A E_{F}^{\uparrow} \sim-0.6 E_{F}^{\uparrow}\)</span> at unitarity. The impurity is also characterized by an effective mass <span class="math inline">\(m^{*} \sim 1.2 m\)</span>. The negative sign in the energy reflects the attractive nature of the force between the impurity and the Fermi sea. The dressed particle is called the Fermi polaron, in analogy with solid-state physics concepts used to describe electrons dressed by optical phonons. The polaron concept is not, of course, limited to the strongly interacting conditions of unitarity. In particular, for a weakly interacting regime of small scattering lengths, one can use perturbation theory, yielding, up to second order in <span class="math inline">\(k_{F} a\)</span>, the results</p>
+<p><span class="math display">\[
+\mu_{\downarrow}=-E_{F}^{\uparrow}\left(\frac{4 k_{F} a}{3 \pi}+\frac{2\left(k_{F} a\right)^{2}}{\pi^{2}}\right)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+m^{*}=m\left(1+\frac{4}{3 \pi^{2}}\left(k_{F} a\right)^{2}\right)
+\]</span></p>
+<p>A nontrivial many-body problem concerns the evaluation of the chemical potential, and the effective mass of the polaron along the whole BEC-BCS crossover as a function of the dimensionless parameter <span class="math inline">\(1 / k_{F} a\)</span>. A very insightful ansatz for the wave function <span class="math inline">\(\Psi\)</span> of the polaron was provided by Chevy (2006b), who suggested the form</p>
+<p><span class="math display">\[
+|\Psi\rangle=\phi_{0}|0\rangle_{\downarrow}|0\rangle_{\uparrow}+\sum_{|\mathbf{q}|&lt;k_{F}}^{|\mathbf{k}|&gt;k_{F}} \phi_{\mathbf{q k}}|\mathbf{q}-\mathbf{k}\rangle_{\downarrow} c_{\mathbf{k} \uparrow}^{\dagger} c_{\mathbf{q} \uparrow}|0\rangle_{\uparrow}
+\]</span></p>
+<p>for a configuration with zero total momentum, where <span class="math inline">\(c_{\mathbf{k} \uparrow}^{\dagger}\)</span> and <span class="math inline">\(c_{\mathbf{q} \uparrow}\)</span> are the creation and annihilation operators of atoms in the spin-up bath with momentum <span class="math inline">\(\mathbf{k}\)</span> and <span class="math inline">\(\mathbf{q}\)</span>, respectively. In the first term both the spin-up atoms and the impurity occupy the ground state of the noninteracting model, the value <span class="math inline">\(\left|\phi_{0}\right|^{2}\)</span> providing the quasi-particle residue associated with the impurity. The coefficients <span class="math inline">\(\phi_{0}\)</span> and <span class="math inline">\(\phi_{\mathbf{q k}}\)</span> are found by minimizing the total energy, employing, as usual, the zero range potential and the corresponding regularization in terms of the scattering length. The result is</p>
+<p><span class="math display">\[
+\mu_{\downarrow}=\sum_{|\mathbf{q}|&lt;k_{F}} f\left(\mu_{\downarrow}, \mathbf{q}\right),
+\]</span></p>
+<p>with</p>
+<p><span class="math display">\[
+\frac{1}{f\left(\mu_{\downarrow}, \mathbf{q}\right)}=\frac{m}{4 \pi a}-\sum_{|\mathbf{k}|} \frac{m}{k^{2}}+\sum_{|\mathbf{k}|&gt;k_{F}} \frac{1}{\epsilon_{k}+\epsilon_{|\mathbf{q}-\mathbf{k}|}-\epsilon_{q}-\mu_{\downarrow}},
+\]</span></p>
+<p>where <span class="math inline">\(\epsilon_{k}=k^{2} / 2 m\)</span> is the single-particle energy. The formalism is easily extended to include configurations with total momentum different from zero, allowing for the determination of the effective mass of the impurity.</p>
+<p>The predictions of the above variational procedure for the energy of the polaron turn out to be in close agreement with the predictions of FN-DMC and diagrammatic Monte Carlo simulations (Prokof’ev and Svistunov, 2008). On the BEC side of the Feshbach resonance, for positive values of the scattering length, the polaron does not correspond to the lowest energy configuration since in this case the spin-down impurity may like to couple with one spin-up particle and form a molecule. The diagrammatic Monte Carlo simulations by Prokof’ev and Svistunov (2008) have actually shown that this happens for values of <span class="math inline">\(1 / k_{F} a\)</span> larger than 0.9 .</p>
+<p>In Figure 20.5 we show the predictions of the solution of eqn (20.18)-(20.19) as a function of the dimensionless parameter <span class="math inline">\(1 / k_{F} a\)</span>, together with the experimental results of Schirotzek et al.&nbsp;(2009), based on radiofrequency (rf) spectroscopy measurements.</p>
+<p>The structure of the rf transitions is determined by the Zeeman diagram of the hyperfine states in the presence of an external magnetic field. Starting from a sample where two hyperfine states <span class="math inline">\(\uparrow\)</span> and <span class="math inline">\(\downarrow\)</span> are occupied, corresponding in our case to the majority and minority components, respectively, one considers single-particle transitions</p>
+<div id="fig-20-05" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-20-05-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/20_chapter_figure_05.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-20-05-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Figure 20.5 Peak position of the impurity spectrum as a measure of the polaron energy <span class="math inline">\(E_{\downarrow}\)</span> for various interaction strengths in the limit of low concentration <span class="math inline">\(x=5(2) \%\)</span> (solid circles). Dotted line: polaron energy from the variational ansatz (20.18)-(20.19); the solid line including weak final state interactions. Solid (open) diamonds: diagrammatic MC energy of the polaron (molecule) (Prokof’ev and Svistunov, 2008). From Schirotzek et al.&nbsp;(2009). Reprinted with permission from Physical Review Letters, 102, 230402; © 2009, American Physical Society.
+</figcaption>
+</figure>
+</div>
+<p>from the spin-down state <span class="math inline">\(|\downarrow\rangle\)</span> to a third, initially unoccupied state <span class="math inline">\(|f\rangle\)</span>. The typical excitation operator characterizing these rf transitions has the form</p>
+<p><span class="math display">\[
+\hat{O}=\hbar \Omega_{R} \int d \mathbf{r} \hat{\psi}_{f}^{\dagger}(\mathbf{r}) \hat{\psi}_{\downarrow}(\mathbf{r})+h . c .
+\]</span></p>
+<p>where <span class="math inline">\(\Omega_{R}\)</span> is the Rabi frequency and <span class="math inline">\(\hat{\psi}_{f}^{\dagger}(\mathbf{r})\)</span> and <span class="math inline">\(\hat{\psi}_{\downarrow}(\mathbf{r})\)</span> are the field operators for the atoms in the internal states <span class="math inline">\(|f\rangle\)</span> and <span class="math inline">\(|\downarrow\rangle\)</span>, respectively. The rf operator <span class="math inline">\(\hat{O}\)</span> promotes the impurity into the final state <span class="math inline">\(|f\rangle\)</span>, which is assumed to be free of interactions, without momentum transfer. The experimental signature of the transition is given by the appearance of atoms in the final state <span class="math inline">\(|f\rangle\)</span> or by the reduction of atoms in the initial state <span class="math inline">\(|\downarrow\rangle\)</span>. In the absence of interatomic forces between the spin-up and spindown particles, the transition is resonant at the difference between the corresponding values of the Zeeman energies (free atom transition). In the presence of interactions the rf cross section provides information on the energy of the impurity in the initial configuration. In fact, according to Fermi’s golden rule, the rf strength for the system prepared initially in the state <span class="math inline">\(\left|\Psi_{i}\right\rangle\)</span> is given by</p>
+<p><span class="math display">\[
+\left.\Gamma(\omega)=\frac{2 \pi}{\hbar} \sum_{f}\left|\left\langle\psi_{f}\right| \hat{O}\right| \Psi_{i}\right\rangle\left.\right|^{2} \delta\left(\hbar \omega-E_{f}+E_{i}\right)
+\]</span></p>
+<p>where the sum is over all the possible final states and <span class="math inline">\(\omega\)</span> is measured with respect to the bare frequency of the <span class="math inline">\(|\downarrow\rangle \rightarrow|f\rangle\)</span> atomic transition, <span class="math inline">\(E_{f}\)</span> and <span class="math inline">\(E_{i}\)</span> here being the final and initial energies of the many-body system calculated without the hyperfine contribution. The strength is easily calculated assuming the variational wave function (20.17). One finds:</p>
+<p><span class="math display">\[
+\Gamma(\omega)=2 \pi \hbar \Omega_{R}^{2}\left[\left|\phi_{0}\right|^{2} \delta\left(\hbar \omega+\mu_{\downarrow}\right)+\sum_{q&lt;k_{F}}^{k&gt;k_{F}}\left|\phi_{\mathbf{q k}}\right|^{2} \delta\left(\hbar \omega+\mu_{\downarrow}-\epsilon_{k}+\epsilon_{q}-\epsilon_{|\mathbf{q}-\mathbf{k}|}\right)\right]
+\]</span></p>
+<p>The first term corresponds to the so-called coherent contribution, and is responsible for the position of the peak in the rf signal. The second term instead consists of a continuum of excitation frequencies. In practice, the coherent contribution is also broadened, due to the fact that we have a Fermi gas of impurities which occupy states with momenta different from zero. The resulting broadening of the coherent part can be used to extract information on the effective mass of the impurity (Schirotzek et al., 2009). The rf measurements of Schirotzek et al.&nbsp;(2009) have provided direct measurement of the residue <span class="math inline">\(Z=\left|\phi_{0}\right|^{2}\)</span> along the BEC-BCS crossover, as well as evidence for the transition from polaronic to molecular binding. For sufficiently small and positive values of the scattering length <span class="math inline">\(a\)</span>, the impurity in fact energetically prefers to couple to an atom of the majority species, thereby forming a molecule. The transition from polarons to molecules is evident in a different frequency distribution of the residue <span class="math inline">\(Z\)</span> for the majority component. While for a polaron only the minority component exhibits the coherent term at the energy <span class="math inline">\(\mu_{\downarrow}\)</span>, according to (20.22), the emergence of molecular binding is associated with an equal residue of the spin-up and spin-down components at the same energy. According to the predictions of Prokof’ev and Svistunov (2008), based on a diagrammatic Monte Carlo calculation, the transition between the polaron and the molecular regime takes place at the value <span class="math inline">\(k_{F} a \sim 0.9\)</span>. This calculation does not, however, take into account the fact that, even for small concentrations of the minority components, these molecules form a Bose-Einstein condensed gas interacting with the polarized Fermi gas. Experimentally, a significantly smaller value ( <span class="math inline">\(k_{F} a \sim 0.76\)</span> ) was actually found for the vanishing of the polaron peak in the rf spectrum. The experimental value is close to the prediction <span class="math inline">\(k_{F} a \sim 0.73\)</span> (Pilati and Giorgini, 2008) for the occurrence of a critical point where a phase separation takes place between mixtures of fermionic polarons and bosonic molecules immersed in a Fermi sea. For a recent review paper on the physics of impurities in ultracold Fermi gases, including polarons and dressed molecules, see Massignan et al.&nbsp;(2014). The equation of state of the zerotemperature spin-imbalanced unitary gas was measured by Nascimbene et al.&nbsp;(2010a).</p>
+<p>Part IV</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

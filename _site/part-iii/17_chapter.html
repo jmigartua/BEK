@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">17</a></li>
+  <li><a href="#fermi-gas-in-the-harmonic-trap" id="toc-fermi-gas-in-the-harmonic-trap" class="nav-link" data-scroll-target="#fermi-gas-in-the-harmonic-trap">Fermi Gas in the Harmonic Trap</a>
+  <ul>
+  <li><a href="#the-harmonically-trapped-ideal-fermi-gas" id="toc-the-harmonically-trapped-ideal-fermi-gas" class="nav-link" data-scroll-target="#the-harmonically-trapped-ideal-fermi-gas">17.1 The harmonically trapped ideal Fermi gas</a></li>
+  <li><a href="#equation-of-state-and-density-profiles" id="toc-equation-of-state-and-density-profiles" class="nav-link" data-scroll-target="#equation-of-state-and-density-profiles">17.2 Equation of state and density profiles</a></li>
+  <li><a href="#momentum-distribution" id="toc-momentum-distribution" class="nav-link" data-scroll-target="#momentum-distribution">17.3 Momentum distribution</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">17</h2>
+</section>
+<section id="fermi-gas-in-the-harmonic-trap" class="level2">
+<h2 class="anchored" data-anchor-id="fermi-gas-in-the-harmonic-trap">Fermi Gas in the Harmonic Trap</h2>
+<p>This chapter deals with Fermi gases confined in harmonic traps. After a summary of some key properties of the harmonically trapped ideal gas (Section 17.1) we focus on the effect of interactions, employing the local density approximation to calculate the density profiles and the momentum distribution along the BCS-BEC crossover (Sections 17.2 and 17.3).</p>
+<section id="the-harmonically-trapped-ideal-fermi-gas" class="level3">
+<h3 class="anchored" data-anchor-id="the-harmonically-trapped-ideal-fermi-gas">17.1 The harmonically trapped ideal Fermi gas</h3>
+<p>The ideal Fermi gas trapped by a harmonic potential of the form</p>
+<p><span class="math display">\[
+V_{h o}=\frac{1}{2} m \omega_{x}^{2} x^{2}+\frac{1}{2} m \omega_{y}^{2} y^{2}+\frac{1}{2} m \omega_{z}^{2} z^{2}
+\]</span></p>
+<p>is a model system with many applications in different fields of physics, ranging from nuclear physics to more recent studies of quantum dots. Here, we will mainly focus on the most relevant features of the model, emphasizing the large <span class="math inline">\(N\)</span> behaviour, where many single-particle states are occupied and the semiclassical approach can safely be used. The simplest approach is to use the semiclassical description of the Fermi distribution function for a given spin species:</p>
+<p><span class="math display">\[
+f_{\sigma}(\mathbf{r}, \mathbf{p})=\frac{1}{\exp \left[\beta\left(p^{2} / 2 m+V_{\mathrm{ho}}(\mathbf{r})-\mu_{\sigma}\right)\right]+1},
+\]</span></p>
+<p>where <span class="math inline">\(\beta=1 / k_{B} T\)</span> and <span class="math inline">\(\mu_{\sigma}\)</span> is the chemical potential of each species, fixed by the normalization condition</p>
+<p><span class="math display">\[
+N_{\sigma}=\int \frac{d \mathbf{r} d \mathbf{p}}{(2 \pi \hbar)^{3}} f_{\sigma}(\mathbf{r}, \mathbf{p})
+\]</span></p>
+<p>For simplicity, in eqn (17.2) we have assumed that the trapping potential is the same for the two spin species. As in the case of the uniform gas (see eqn (16.3)) one can introduce the single-particle density of states <span class="math inline">\(g(\epsilon)\)</span> whose energy dependence is given, in the case of harmonic trapping, by eqn (10.15). In terms of the density of states one can calculate all the relevant thermodynamic functions. For example, the energy of the Fermi gas is given by the expression</p>
+<p><span class="math display">\[
+E(T)=\int_{0}^{\infty} d \epsilon \frac{\epsilon g(\epsilon)}{e^{\beta(\epsilon-\mu)}+1}
+\]</span></p>
+<p>At <span class="math inline">\(T=0\)</span> the chemical potential <span class="math inline">\(\mu\)</span> coincides with the Fermi energy</p>
+<p><span class="math display">\[
+E_{F}^{h o} \equiv k_{B} T_{F}^{h o}=\left(6 N_{\sigma}\right)^{1 / 3} \hbar \omega_{h o},
+\]</span></p>
+<p>where <span class="math inline">\(\omega_{\mathrm{ho}}=\left(\omega_{x} \omega_{y} \omega_{z}\right)^{1 / 3}\)</span> is the geometrical average of the three trapping frequencies and the energy takes the value <span class="math inline">\(E(0)=(3 / 4) E_{F}^{h o} N_{\sigma}\)</span>. It is worth noting that the Fermi energy (17.5) has the same dependence on the number of trapped atoms and on the oscillator frequency <span class="math inline">\(\omega_{\text {ho }}\)</span> as the critical temperature for Bose-Einstein condensation (see eqn (10.10)) and provides a typical scale of energy (and hence of temperature) for the emergence of quantum degeneracy effects.</p>
+<p>Another important quantity to investigate is the release energy <span class="math inline">\(E_{\text {rel }}\)</span> defined as the energy of the gas after a sudden switch-off of the confining potential. In the ideal Fermi gas model it coincides with the kinetic energy. The release energy is directly accessible in time-of-flight experiments and, as a consequence of the equipartition theorem applied to the ideal gas with harmonic confinement, is equal to <span class="math inline">\(E_{\text {rel }}=E / 2\)</span>, where <span class="math inline">\(E(T)\)</span> is the total energy (17.4). At low <span class="math inline">\(T\)</span> the energy per particle deviates from the classical value <span class="math inline">\(3 k_{B} T\)</span> due to quantum statistical effects, as clearly demonstrated in the JILA experiment (DeMarco and Jin, 1999; DeMarco, Papp, and Jin, 2001) reported in Figure 17.1.</p>
+<p>The Fermi energy (17.5) can be used to define typical length and momentum scales characterizing the Fermi distribution in coordinate and momentum space, respectively. The radii</p>
+<p><span class="math display">\[
+R_{i}=\sqrt{2 E_{F}^{h o} / m \omega_{i}^{2}}=a_{\mathrm{ho}}\left(48 N_{\sigma}\right)^{1 / 6} \frac{\omega_{h o}}{\omega_{i}},
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/17_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 17.1 Evidence for quantum degeneracy effects in trapped Fermi gases. The average energy per particle, extracted from absorption images, is shown for two-spin mixtures. In the quantum degenerate regime the data agree well with the ideal Fermi gas prediction (solid line). The horizontal dashed line corresponds to the result of a classical gas. From DeMarco et al.&nbsp;(2001). Reprinted with permission from Physical Review Letters, 86, 5409; © 2001, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>also called Thomas Fermi radii, where <span class="math inline">\(a_{h o}=\sqrt{\hbar / m \omega_{h o}}\)</span>, give the width of the density distribution at <span class="math inline">\(T=0\)</span>, which can be calculated by integrating the distribution function in momentum space:</p>
+<p><span class="math display">\[
+n_{\sigma}(\mathbf{r})=\int \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}} f_{\sigma}(\mathbf{r}, \mathbf{p})=\frac{8}{\pi^{2}} \frac{N_{\sigma}}{R_{x} R_{y} R_{z}}\left[1-\left(\frac{x}{R_{x}}\right)^{2}-\left(\frac{y}{R_{y}}\right)^{2}-\left(\frac{z}{R_{z}}\right)^{2}\right]^{3 / 2}
+\]</span></p>
+<p>The Fermi momentum <span class="math inline">\(p_{F}=\sqrt{2 m E_{F}^{h o}}\)</span> instead fixes the width of the momentum distribution</p>
+<p><span class="math display">\[
+n_{\sigma}(\mathbf{p})=\int \frac{d \mathbf{r}}{(2 \pi \hbar)^{3}} f_{\sigma}(\mathbf{r}, \mathbf{p})=\frac{8}{\pi^{2}} \frac{N_{\sigma}}{\left(p_{F}\right)^{3}}\left[1-\left(\frac{p}{p_{F}}\right)^{2}\right]^{3 / 2}
+\]</span></p>
+<p>obtained by integrating the <span class="math inline">\(T=0\)</span> distribution function in coordinate space. The Fermi momentum permits us to define the Fermi wave vector</p>
+<p><span class="math display">\[
+k_{F}^{0}=\frac{p_{F}}{\hbar}=\frac{1}{a_{h o}}(48)^{1 / 6} N_{\sigma}^{1 / 6}
+\]</span></p>
+<p>which will often be employed as a useful inverse length scale. Equations (17.7) and (17.8), which are normalized to the total number of particles <span class="math inline">\(N_{\sigma}\)</span>, hold for positive values of their arguments and are often referred to as the <span class="math inline">\(T=0\)</span> Thomas-Fermi distributions. Equation (17.8) is the analogue of the most familiar momentum distribution <span class="math inline">\(\left(3 N_{\sigma} /\left(4 \pi p_{F}^{3}\right)\right) \Theta\left(1-p^{2} / p_{F}^{2}\right)\)</span> characterizing a uniform Fermi gas in terms of the Fermi momentum <span class="math inline">\(p_{F}\)</span>. The broadening of the Fermi surface with respect to the uniform case is the consequence of harmonic trapping. Notice that the value of <span class="math inline">\(k_{F}^{0}\)</span> defined above coincides with the Fermi wave vector <span class="math inline">\(k_{F}^{0}=\left[6 \pi^{2} n_{\sigma}(0)\right]^{1 / 3}\)</span> calculated for a uniform gas with the central density <span class="math inline">\(n_{\sigma}(0)\)</span>. It is worth comparing eqns (17.7) and (17.8) with the analogous results holding for a trapped Bose-Einstein condensed gas in the Thomas-Fermi limit (see Section 11.3). The shapes of the Fermi and Bose profiles do not look very different in coordinate space. In both cases the radius of the atomic cloud increases with <span class="math inline">\(N\)</span>, although the explicit dependence is slightly different ( <span class="math inline">\(N^{1 / 5}\)</span> for bosons and <span class="math inline">\(N^{1 / 6}\)</span> for fermions). Notice, however, that the form of the density profiles has a significantly different physical origin in the two cases; for bosons it is fixed by the repulsive two-body interactions, while in the Fermi case is determined by the quantum pressure.</p>
+<p>In momentum space, however, the Bose and Fermi distributions differ in a profound way. First, as a consequence of the semiclassical picture, the momentum distribution of the Fermi gas is isotropic even if the trapping potential is deformed (see eqn (17.8)). This behaviour differs from what happens in the BEC case, where the momentum distribution is given by the square of the Fourier transform of the condensate wave function and is hence sensitive to the anisotropy of the confinement (see eqn (11.18)). Second, the width of the momentum distribution of a trapped Bose-Einstein condensed gas decreases with increasing <span class="math inline">\(N\)</span> while, according to eqns (17.8) and (17.9), the momentum width of a trapped Fermi gas increases with the number of particles.</p>
+<p>It is finally useful to calculate the time evolution of the density profile after turning off the trapping potential. For a noninteracting gas, the distribution function follows the ballistic law <span class="math inline">\(f(\mathbf{r}, \mathbf{p}, t)=f_{0}(\mathbf{r}-\mathbf{p} t / m, \mathbf{p})\)</span>, where <span class="math inline">\(f_{0}\)</span> is the distribution function at <span class="math inline">\(t=0\)</span> given by (17.2). By integrating over <span class="math inline">\(\mathbf{p}\)</span> one can easily calculate the time evolution of the density and one finds the following result for the mean square radii ( <span class="math inline">\(i=x, y, z\)</span> ):</p>
+<p><span class="math display">\[
+\left\langle r_{i}^{2}\right\rangle=\frac{E(T)}{N_{\sigma}} \frac{1}{3 m \omega_{i}^{2}}\left(1+\omega_{i}^{2} t^{2}\right)
+\]</span></p>
+<p>The asymptotic isotropy predicted by eqn (17.10) is the consequence of the absence of collisions during the expansion and reflects the isotropy of the momentum distribution (17.8).</p>
+</section>
+<section id="equation-of-state-and-density-profiles" class="level3">
+<h3 class="anchored" data-anchor-id="equation-of-state-and-density-profiles">17.2 Equation of state and density profiles</h3>
+<p>In Chapter 16 we discussed the interaction effects in a uniform Fermi gas. These results provide a useful tool for investigating the behaviour of the gas in conditions of external trapping, thanks to the use of the local density approximation (LDA).</p>
+<p>The LDA is based on the assumption that, locally, the system can be treated as a piece of uniform matter (see also the discussion in Section 13.6). This means that the chemical potential <span class="math inline">\(\mu_{0}\)</span> of the trapped gas can be calculated using the expression</p>
+<p><span class="math display">\[
+\mu_{0}=\mu(n, T)+V_{h o}(\mathbf{r})
+\]</span></p>
+<p>where <span class="math inline">\(\mu(n, T)\)</span> is the chemical potential of uniform matter calculated for a fixed value of density and temperature. We have here considered the case of equal numbers of atoms in each atomic species and assumed equal trapping potentials. Equation (17.11) provides an implicit equation for the density <span class="math inline">\(n(\mathbf{r}, T)\)</span>, the chemical potential <span class="math inline">\(\mu_{0}\)</span> being fixed by the normalization condition <span class="math inline">\(\int d \mathbf{r} n(\mathbf{r}, T)=N\)</span>.</p>
+<p>The LDA is expected to be a reliable approximation for sufficiently large systems where finite-size corrections and gradient terms in the density profile are small. While in the case of Bose-Einstein condensed gases this condition is ensured by the repulsive interaction among atoms, in the Fermi case the situation is different. In fact, thanks to the quantum pressure term related to the Pauli principle, even in the noninteracting case one can apply the LDA relationship (17.11) and one recovers directly the result (17.7) for the density distribution of the noninteracting Fermi gas.</p>
+<p>Interactions modify the shape and size of the density profile. A simple result is obtained at unitarity at zero temperature where the chemical potential of uniform matter <span class="math inline">\(\left(\mu=\xi_{B}\left(\hbar^{2} / 2 m\right)\left(3 \pi^{2} n\right)^{2 / 3}\right)\)</span> has the same density dependence as the ideal Fermi gas, apart from the dimensionless Bertsch factor <span class="math inline">\(\xi_{B}\)</span> accounting for the interactions (see Section 16.6). By dividing eqn (17.11) by <span class="math inline">\(\xi_{B}\)</span>, one finds that the <span class="math inline">\(T=0\)</span> results at unitarity are obtained from those of the ideal Fermi gas simply by rescaling the trapping frequencies and the chemical potential according to <span class="math inline">\(\omega_{i} \rightarrow \omega_{i} / \sqrt{\xi_{B}}\)</span> and <span class="math inline">\(\mu_{0} \rightarrow \mu_{0} / \xi_{B}\)</span>. In particular, the density profile at unitarity takes the same form (17.7) as in the ideal gas, the Thomas-Fermi radii being given by the rescaled law</p>
+<p><span class="math display">\[
+R_{i}=\xi_{B}^{1 / 4} R_{i}^{0}=\xi_{B}^{1 / 4} a_{h o}(24 N)^{1 / 6} \frac{\omega_{h o}}{\omega_{i}} .
+\]</span></p>
+<p>From the above results one also finds the useful expression <span class="math inline">\(E_{\mathrm{ho}}=\xi_{B}^{1 / 2} E_{h o}^{0}\)</span> for the oscillator energy</p>
+<p><span class="math display">\[
+E_{h o}=\int d \mathbf{r} V_{h o} n(\mathbf{r})
+\]</span></p>
+<p>of the trapped gas in terms of the ideal gas value <span class="math inline">\(E_{h o}^{0}=(3 / 8) N E_{F}^{h o}\)</span>. In the BCS regime, where <span class="math inline">\(a\)</span> is negative and small, the effects of pairing are exponentially small and the first correction to the noninteracting density profile (17.7) can be calculated using perturbation theory. The first correction to the energy of uniform matter has the same form as for a weakly repulsive Fermi gas (see eqn (16.5)) and the corresponding correction to the local chemical potential is negative and takes the form <span class="math inline">\(4 \pi \hbar^{2} a n / 2 m\)</span>. The resulting density profile is compressed with respect to the ideal gas prediction and the Thomas-Fermi radii reduce according to the law</p>
+<p><span class="math display">\[
+R_{i}=R_{i}^{0}\left(1+\frac{256}{315 \pi^{2}} k_{F}^{0} a\right),
+\]</span></p>
+<p>which holds if <span class="math inline">\(k_{F}^{0}|a| \ll 1\)</span>, where <span class="math inline">\(k_{F}^{0}\)</span> is the Fermi wave vector (17.9) of the noninteracting gas. The above discussion shows that the Thomas-Fermi radii are reduced with respect to the ideal Fermi gas prediction both at unitarity and in the BCS regime, reflecting the attractive nature of the potential.</p>
+<p>Another interesting case is the BEC limit, where one treats the interaction between dimers using the mean-field term <span class="math inline">\(\mu_{d}=g_{d} n / 2\)</span> in the equation of state. The coupling constant <span class="math inline">\(g_{d}=2 \pi \hbar^{2} a_{d d} / m\)</span> is fixed by the molecule-molecule scattering length <span class="math inline">\(a_{d d}= 0.60 a\)</span>. In this limit the density is given by the typical inverted parabola profile (11.7) of BEC gases and the Thomas-Fermi radii reduce to</p>
+<p><span class="math display">\[
+R_{i}=a_{h o}\left(\frac{15}{2} N \frac{a_{d d}}{a_{h o}}\right)^{1 / 5} \frac{\omega_{h o}}{\omega_{i}} .
+\]</span></p>
+<p>In Figure 17.2 we show the first measurements obtained by Bartenstein et al.&nbsp;(2004a) for the in situ density profiles in the presence of a harmonically trapped Fermi gas at low temperatures. The plotted profile is the doubly integrated density <span class="math inline">\(n^{(1)}(z)=\int d x d y n(\mathbf{r})\)</span>, corresponding to the quantity measured in the experiment. The attractive nature of the interactions at unitarity is explicitly revealed by the comparison of the width in the BCS regime, where the density profile approaches the ideal Fermi gas shape. At unitarity, where theory predicts</p>
+<p><span class="math display">\[
+n^{(1)}(z)=\frac{N}{R_{z}} \frac{16}{5 \pi}\left(1-\frac{z^{2}}{R_{z}^{2}}\right)^{5 / 2},
+\]</span></p>
+<p>with <span class="math inline">\(R_{z}\)</span> given by eqn (17.12), a best fit to the experimental points yields the value <span class="math inline">\(\xi_{B} \sim 0.3\)</span> for the Bertsch parameter. More accurate values of <span class="math inline">\(\xi_{B}\)</span> have now become available (see Section 16.6).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/17_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 17.2 Experimental results of the double-integrated density profiles along the BCSBEC crossover for a gas of <span class="math inline">\({ }^{6} \mathrm{Li}\)</span> atoms. The results at 850 G correspond to unitarity, while those at 809 G and 882 G correspond respectively to the BEC and BCS sides of the resonance. The continuous curve at unitarity is the best fit based on eqn (17.16). The dashed lines correspond to the predictions for a noninteracting gas. From Bartenstein et al.&nbsp;(2004a). Reprinted with permission from Physical Review Letters, 92, 120401; © 2004, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>Understanding the behaviour of the density profiles of interacting fermions at finite temperatures does, of course, require more elaborated procedures. In the BEC regime of small and positive scattering lengths, however, the situation is relatively simple because of the emergence of a typical bimodal distribution characterized by a narrow Bose-Einstein condensate of molecules surrounded by a broader cloud of thermal molecules. The experimental observation of this bimodal distribution, which was actually measured after expansion via time-of-flight measurements (Greiner, Regal, and Jin, 2003; Bartenstein et al., 2004a; Zwierlein et al., 2003; Bourdel et al., 2004; Partridge et al., 2005), represents the most spectacular and direct evidence of the emergence of Bose-Einstein condensation in an interacting Fermi gas (see Figure 1.2). In this BEC regime the critical temperature for the superfluid transition is given by the well-known expression <span class="math inline">\(k_{B} T_{B E C}=\hbar \omega_{h o}\left[N_{d} / \zeta(3)\right]^{1 / 3}\)</span>, where <span class="math inline">\(N_{d}=N / 2\)</span> is the number of dimers and <span class="math inline">\(\zeta(3) \simeq 1.202\)</span>. In terms of the Fermi temperature (17.5) of the harmonic oscillator model this result reads</p>
+<p><span class="math display">\[
+T_{\mathrm{BEC}}^{h o}=0.52 T_{F}^{h o}
+\]</span></p>
+<p>Due to large interaction effects in the superfluid and in the thermal cloud, the bimodal structure becomes less and less pronounced as one approaches the resonance, and consequently it becomes more difficult to reveal the normal-superfluid phase transition looking at the density profile.</p>
+<p>The temperature dependence of the thermodynamic functions of a Fermi gas in a harmonic trap along the crossover has been calculated in a series of papers using self-consistent many-body approaches (see the review book edited by Zwerger (2012) and references therein). The most recent predictions, based on the use of LDA and advanced many-body approaches in uniform matter, provide the value</p>
+<p><span class="math display">\[
+k_{B} T_{c}^{h o}=(0.20 \div 0.22) E_{F}^{h o}
+\]</span></p>
+<p>for the critical temperature of the unitary Fermi gas in a harmonic trap (Burovski et al., 2006b; Haussmann and Zwerger (2008); Hu et al.&nbsp;(2008).</p>
+</section>
+<section id="momentum-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="momentum-distribution">17.3 Momentum distribution</h3>
+<p>The momentum distribution of ultracold Fermi gases is another important quantity carrying a wealth of information on the role played by interactions. A simple approach for trapped systems is based on the local density approximation (Viverit et al., 2004). The result is given by the spatial integral of the particle distribution function <span class="math inline">\(n_{\mathbf{k}}(\mathbf{r})\)</span> of the uniform gas</p>
+<p><span class="math display">\[
+n(\mathbf{k})=\int \frac{d \mathbf{r}}{(2 \pi)^{3}} n_{\mathbf{k}}(\mathbf{r})
+\]</span></p>
+<p>where the <span class="math inline">\(\mathbf{r}\)</span>-dependence enters through the local value of the density <span class="math inline">\(n(\mathbf{r})\)</span> which fixes, at a given temperature, the value of the particle distribution function <span class="math inline">\(n_{\mathbf{k}}(\mathbf{r})\)</span>. For example, in the case of the mean-field description developed in Section (16.8) at zero temperature, through the use of the Bogoliubov-de Gennes equations, the particle distribution function takes the form (16.59). Two limiting cases can be derived analytically: one corresponds to the noninteracting gas, where <span class="math inline">\(n_{\mathbf{k}}(\mathbf{r})=\Theta\left[1-k / k_{F}(\mathbf{r})\right]\)</span> depends on the local Fermi wave vector <span class="math inline">\(k_{F}(\mathbf{r})=\left[3 \pi^{2} n(\mathbf{r})\right]^{2 / 3}\)</span> and the integral (17.19) yields the result (17.8) for the momentum distribution <span class="math inline">\(n(\mathbf{k})\)</span>. The other corresponds to the deep BEC regime, where result (16.60) holds and the atomic momentum distribution is unaffected by the trapping potential, being given by the expression <span class="math inline">\(n(\mathbf{k})=\left(a^{3} N / 2 \pi^{2}\right) /\left(1+k^{2} a^{2}\right)^{2}\)</span> of a free gas of molecules. A general feature emerging in both cases is the broadening of the momentum distribution with respect to the uniform ideal Fermi gas model caused, in the first case by the confinement and, in the second case, by interaction effects.</p>
+<p>The momentum distribution has been measured along the crossover in a series of studies (Regal et al., 2005; Chen et al., 2006; Tarruell et al., 2007). The accessible quantity in experiments is the column-integrated distribution <span class="math inline">\(n_{\text {col }}\left(k_{\perp}\right)=\int_{-\infty}^{\infty} d k_{z} n(\mathbf{k})\)</span>, where <span class="math inline">\(k_{\perp}=\sqrt{k_{x}^{2}+k_{y}^{2}}\)</span>. These experiments are based on the technique of time-of-flight expansion followed by absorption imaging. A crucial requirement is that the gas must expand freely without any interatomic force. To this purpose the scattering length is set to zero by a fast magnetic-field ramp immediately before the expansion. The measured column-integrated distributions along the crossover from Regal et al.&nbsp;(2005)</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/17_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 17.3 Column-integrated momentum distributions of a trapped Fermi gas. The circles correspond to the experimental results from Regal et al.&nbsp;(2005) and the lines to the meanfield results based on eqn (17.19) for the same values of the interaction parameter <span class="math inline">\(1 / k_{F}^{0} a\)</span>. From top to bottom these are: <span class="math inline">\(1 / k_{F}^{0} a=-71,1 / k_{F}^{0} a=0\)</span>, and <span class="math inline">\(1 / k_{F}^{0} a=0.59\)</span>. From Giorgini et al.&nbsp;(2008).</figcaption>
+</figure>
+</div>
+<p>are shown in Figure 17.3, together with the mean-field calculations of <span class="math inline">\(n_{\text {col }}\)</span> based on eqn (17.19) for the same values of the interaction strength <span class="math inline">\(1 / k_{F}^{0} a\)</span>, the value of <span class="math inline">\(a\)</span> being the scattering length before the magnetic-field ramp. There is an overall qualitative agreement between the theoretical predictions and the experimental results, although a quantitative comparison between theory and experiment should take into account the time dependence of the scattering length associated with the dynamics of the magnetic-field ramp (Chiofalo et al., 2006).</p>
+<p>In the next chapter we will discuss how the behaviour of the momentum distribution of a harmonically trapped Fermi gas at high momenta can be used to extract the contact, a key parameter characterizing the thermodynamic behaviour of interacting Fermi gases.</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

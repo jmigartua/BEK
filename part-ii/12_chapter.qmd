@@ -1,0 +1,696 @@
+---
+bibliography: 12_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 12
+
+## Dynamics of a Trapped Condensate
+
+The study of elementary excitations is a subject of primary importance in the physics of quantum many-body systems. In superfluid helium it was the subject of pioneering theoretical work by Landau, Bogoliubov, and Feynman. After the experimental realization of Bose-Einstein condensation in trapped atomic gases, the study of collective excitations has also become a popular subject of research in ultracold gases. From the theoretical side new challenging features emerge because of the nonuniform nature of these systems (Sections 12.1-12.5). From the experimental side the measurement of the collective frequencies can be carried out with high precision, therefore providing a unique opportunity for detailed comparison with theory. We will also consider the case of the large-amplitude oscillations (Section 12.6), where interesting phenomena are predicted in the presence of degeneracy between the frequencies of the collective oscillation and the second harmonics of lower-frequency modes. The importance of this nonlinear coupling can be tuned by changing the deformation of the trap. Another important problem is the expansion of the condensate after the sudden switching off of the confining trap (Section 12.7). This problem is particularly relevant because most measurements on Bose-Einstein condensates are actually taken after expansion. We will then focus on the behaviour of the dynamic structure factor of trapped BoseEinstein condensates (Section 12.8). We will show how this quantity can be measured and what the key features exhibited by trapped Bose-Einstein condensates are. In particular, the dynamic structure factor permits us to obtain information not only on the collective properties of the system, but also on the particle momentum distribution, a quantity of major interest in the presence of BEC . In the last section we will discuss the role played by single-particle excitations which are predicted to be mainly concentrated in the surface region and contribute in a crucial way to the density of states and consequently to the thermodynamic behaviour of the trapped BEC .
+
+### 12.1 Collective oscillations
+
+The theory of elementary excitations for nonuniform Bose condensates at zero temperature has been reviewed in Chapter 5, to which we refer for the development of the formalism. The collective oscillations are described by the linearized solutions of the time-dependent Gross-Pitaevskii equation
+
+$$
+i \hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t)=\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r}, t)+g|\Psi(\mathbf{r}, t)|^{2}\right) \Psi(\mathbf{r}, t),
+$$
+
+and hence correspond to the classical oscillations of the order parameter in the limit of small amplitudes. By writing the order parameter in the form $\Psi(\mathbf{r}, t)= \Psi_{0}(\mathbf{r}, t) \exp (-i \mu t / \hbar)=\exp (-i \mu t / \hbar)\left(\Psi_{0}(\mathbf{r})+u_{i}(\mathbf{r}) \exp (-i \omega t)+v_{i}^{*}(\mathbf{r}) \exp (i \omega t)\right)$ one derives the coupled equations (5.69), namely
+
+$$
+\begin{aligned}
+\hbar \omega_{i} u_{i}(\mathbf{r}) & =\left(-\frac{\hbar^{2}}{2 m} \nabla^{2}+V_{e x t}-\mu+2 g n_{0}(\mathbf{r})\right) u_{i}(\mathbf{r})+g\left(\Psi_{0}(\mathbf{r})\right)^{2} v_{i}(\mathbf{r}), \\
+-\hbar \omega_{i} v_{i}(\mathbf{r}) & =\left(-\frac{\hbar^{2}}{2 m} \nabla^{2}+V_{e x t}-\mu+2 g n_{0}(\mathbf{r})\right) v_{i}(\mathbf{r})+g\left(\Psi_{0}^{*}(\mathbf{r})\right)^{2} u_{i}(\mathbf{r})
+\end{aligned}
+$$
+
+for the Bogoliubov quasi-particle amplitudes $u_{i}$ and $v_{i}$. In these equations $n_{0}= \left|\Psi_{0}(\mathbf{r})\right|^{2}$ is the ground state solution of the stationary Gross-Pitaevskii equation (11.1). The solutions of eqn (12.2) provide the frequencies $\omega_{i}$ of the elementary excitations of the system. In this chapter the trapping potential will be assumed to have the harmonic form
+
+$$
+V_{e x t}(\mathbf{r})=\frac{1}{2} m \omega_{x}^{2} x^{2}+\frac{1}{2} m \omega_{y}^{2} y^{2}+\frac{1}{2} m \omega_{z}^{2} z^{2} .
+$$
+
+In contrast to a uniform system, where the solutions of (12.2) give rise to the famous Bogoliubov dispersion law (4.31), in the presence of nonuniform confinement momentum is not a good quantum number and consequently the elementary excitations should be classified taking into account the new symmetries of the problem. For spherical trapping angular momentum $\ell$ and its third component $m$ are the natural quantum numbers. In most experimental situations the trapping is, however, only axisymmetric. In this case $m$ is still a good number, but different values of $\ell$ are coupled by the external potential.
+
+In Figure 12.1 we show the results for the collective frequencies with $m=0$ and $m=2$ obtained by solving numerically the Bogoliubov equations (12.2) for the lowest modes of even multipolarity for a gas of rubidium atoms confined in a disc-shaped trap $\left(\omega_{\perp}<\omega_{z}\right)$ (Edwards et al., 1996; see also Esry, 1997 and You et al., 1997)). In the limit of spherical trapping these modes coincide with the lowest monopole ( $\ell=0$ ) and quadrupole ( $\ell=2$ ) excitations, respectively. The interesting feature emerging from both the experimental (Jin et al., 1996) and theoretical results is the deviation from the prediction of the noninteracting model which, for these modes, would be $\omega=2 \omega_{\perp}$. The deviations become more and more visible as $N$ increases. In the large $N$ limit the theoretical curves approach an asymptotic value that will be discussed in the following section.
+
+Among the various oscillations exhibited by these trapped gases, special attention should be devoted to the dipole mode. This oscillation corresponds to the motion of the centre of mass of the system, which, due to the harmonic confinement, oscillates with the frequency of the harmonic trap (this frequency can of course be different in the three directions). Two-body interactions cannot affect this mode because the motion of the centre of mass is exactly decoupled from the internal degrees of freedom of
+
+![Figure 12.1 Frequency (in units of $\omega_{\perp}$ ) of the lowest collective modes of even parity, $m=0$ and $m=2$, for $N$ rubidium atoms in the JILA trap $(\lambda=\sqrt{8})$. Points are the experimental results of Jin et al. (1996). Solid lines are the predictions of the mean field eqns (12.2). Dashed lines are the asymptotic results in the Thomas-Fermi limit (Stringari, 1996b). Here one has $a / a_{\perp}=3.37 \times 10^{-3}$.](figures/12_chapter_figure_01.jpg){#fig-12-01 fig-cap-location="margin"}
+
+the system. This is best understood by considering the time-dependent equation (12.1) and looking for solutions of the form
+
+$$
+\Psi_{0}(\mathbf{r}, t)=e^{-i \phi(t) / \hbar} e^{i z \beta(t) / \hbar} \Psi_{0}(x, y, z-\alpha(t))
+$$
+
+where $\Psi_{0}(\mathbf{r})$ is the equilibrium solution and, for simplicity, we have considered an oscillation along the $z$-axis. By a proper change of the variable $z \rightarrow z-\alpha$, one finds that (12.4) is an exact solution of the time-dependent Gross-Pitaevskii equation, provided $\beta=m \dot{\alpha}$ and $\alpha m \omega_{z}^{2}=-\dot{\beta}$. The solution then corresponds to a harmonic oscillation of frequency $\omega_{z}$, holding also for large amplitudes. The occurrence of this mode characterizes any system confined by a harmonic potential, at zero as well as finite temperatures, and is independent of interactions and quantum statistics. This remarkable property was originally proven by Kohn (1961) in the context of the cyclotron frequency of electrons in metals and is known as Kohn theorem. The fact that the dipole frequency is not affected by two-body interactions provides a direct test on the numerical accuracy of the various methods used to solve the equations of motion. On the other hand, its experimental measurement turns out to be a very useful procedure
+for checking the harmonicity of the trap and for determining with high accuracy the value of the trapping frequencies.
+
+### 12.2 Repulsive forces and the Thomas-Fermi limit
+
+When the number of atoms in the trap increases the eigenfrequencies of the Bogoliubov eqns (12.2), for a fixed choice of the quantum numbers, approach an asymptotic value, which is achieved when the Thomas-Fermi condition $N a / a_{h o} \gg 1$ is satisfied. In this limit one can neglect the quantum pressure term and the motion is properly described by the hydrodynamic theory of superfluids. In Section 5.2 we have derived the corresponding equations, which take the form
+
+$$
+\frac{\partial n}{\partial t}+\operatorname{div}(\mathbf{v} n)=0
+$$
+
+and
+
+$$
+m \frac{\partial}{\partial t} \mathbf{v}+\nabla\left(\frac{1}{2} m \mathbf{v}^{2}+V_{e x t}+\mu(n)\right)=0
+$$
+
+where $\mu(n)=g n$. In these equations the density and the velocity field are related to the order parameter $\Psi(\mathbf{r}, t)=|\Psi(\mathbf{r}, t)| e^{i S(\mathbf{r}, t)}$ through the relationships
+
+$$
+n(\mathbf{r}, t)=|\Psi(\mathbf{r}, t)|^{2}
+$$
+
+and
+
+$$
+\mathbf{v}(\mathbf{r}, t)=\frac{\hbar}{m} \nabla S(\mathbf{r}, t)
+$$
+
+It can immediately be seen that the stationary solution of eqn (12.6) coincides with the Thomas-Fermi density profile (11.7). Conversely, the time-dependent equations, after linearization, take the simplified form
+
+$$
+\frac{\partial^{2}}{\partial t^{2}} \delta n=\nabla \cdot\left[n(\mathbf{r}) \nabla\left(\frac{\partial \mu}{\partial n} \delta n\right)\right]=\nabla \cdot\left[c^{2}(\mathbf{r}) \nabla \delta n\right]
+$$
+
+where $\delta n(\mathbf{r}, t)=n-n(\mathbf{r})$ is the change of the density profile with respect to the equilibrium configuration $n(\mathbf{r})$ and $m c^{2}(\mathbf{r})=g n(\mathbf{r})=\left(\mu_{T F}-V_{e x t}(\mathbf{r})\right)$. In deriving the second equality of (12.9) we have made explicit use of the linear dependence of the chemical potential on the density of the BEC gas. The quantity $c(\mathbf{r})$ has the clear meaning of a local sound velocity. The validity of eqns (12.6) and (12.9) is based on the assumption that the spatial variations of the density are smooth not only in the ground state, but also during the oscillation. In a uniform system ( $V_{\text {ext }} \equiv 0$ ) this is equivalent to requiring that the collective frequencies are much smaller than the chemical potential or, equivalently, that the wavelength is much larger than the healing length (5.20). In the uniform case the solutions of (12.9) are sound waves propagating with the Bogoliubov velocity $c=\sqrt{g n / m}$. Sound waves can also propagate in nonuniform media,
+provided we look for solutions varying rapidly with respect to the size of the system, so that one can assume a locally uniform sound velocity. In conclusion, the conditions required to have sound waves in trapped condensates are that $q L \gg 1$ and $q \xi \ll 1$ are satisfied, where $L$ is the size of the condensate, $q$ is the wave vector of the sound wave, and $\xi$ is the healing length. Furthermore, if the system is highly deformed and cigar-shaped, one can simultaneously satisfy the conditions $q Z \gg 1$ and $q R_{\perp} \ll 1$, characterizing the propagation of one-dimensional waves along $z$. Here $Z$ and $R_{\perp}$ are the radii of the condensate in the axial and radial directions, respectively. In this case one can show that the sound velocity in the central region of the trap is given by $\sqrt{\mu / 2 m}$, instead of the usual Bogoliubov value $\sqrt{\mu / m}$ (Zaremba, 1998). The reduction of the sound velocity with respect to the central value follows from the fact that in this 'one-dimensional' geometry, the sound velocity is fixed by the density averaged over the radial direction, which is of course smaller than its central value (see also Section 24.1).
+
+Experimentally sound waves in Bose-Einstein condensed gases can be generated by focusing a laser pulse in the centre of a cigar-type trap. A wave packet forms in this way, propagating outwards, which can be imaged at different times so that the value of the sound velocity can be directly measured. In Figure 12.2 we show the observed values of $c$ at different densities. The agreement with the theoretical prediction $\sqrt{\mu / 2 m}=\sqrt{g n(0) / 2 m}$, where $n(0)$ is the value of the density in the centre of the trap, is reasonably good, especially at high density.
+
+In addition to the propagation of wave packets, characterized by wavelengths much shorter than the size of the system, one can look for solutions of eqn (12.9)
+
+![Figure 12.2 Speed of sound $c$ versus condensate peak density $n(0)$ for waves propagating along the axial direction in the cigar-shaped condensate at MIT. The experimental points are compared with the theoretical prediction $c=\sqrt{g n(0) / 2 m}$ (solid line). From Andrews et al. (1997a). Source: Reprinted with permission from Physical Review Letters, 79, 553; (C) 1997, American Physical Society.](figures/12_chapter_figure_02.jpg){#fig-12-02 fig-cap-location="margin"}
+
+corresponding to a motion involving the whole condensate. These solutions have frequencies of the order of the oscillation frequencies and correspond to the lowfrequency modes discussed in the previous section. They can be worked out in an analytic way starting from the linear hydrodynamic eqn (12.9). For a spherical trap the solutions are defined in the interval $0<r<R$ and have the form $\delta n(\mathbf{r})=P_{\ell}^{\left(2 n_{r}\right)}(r / R) r^{\ell} Y_{\ell m}(\theta, \phi)$, where $P_{\ell}^{(2 n)}$ are polynomials of degree $2 n$, containing only even powers. The quantum number $n_{r}$ provides the number of nodes of the radial wave function. By inserting the above ansatz for $\delta n(\mathbf{r})$ into eqn (12.9) one obtains the result (Stringari, 1996b)
+
+$$
+\omega\left(n_{r}, \ell\right)=\omega_{h o}\left(2 n_{r}^{2}+2 n_{r} \ell+3 n_{r}+\ell\right)^{1 / 2}
+$$
+
+for the dispersion law of the discretized normal modes. This result should be compared with the prediction of the ideal gas model in a harmonic potential:
+
+$$
+\omega\left(n_{r}, \ell\right)=\omega_{\mathrm{ho}}\left(2 n_{r}+l\right)
+$$
+
+with $2 n_{r}+l=n_{x}+n_{y}+n_{z}$ (see eqn (10.4)). Of particular interest is the case of the so-called surface excitations ( $n_{r}=0$ ) for which eqn (12.10) predicts the dispersion law $\omega=\sqrt{\ell} \omega_{h o}$. The frequency of these modes is systematically smaller than the result $\ell \omega_{h o}$ holding in the ideal gas model. Notice that in the dipole case ( $n_{r}=0, \ell=1$ ) the prediction (12.10) coincides with the oscillator frequency, in agreement with the general considerations about the centre-of-mass motion discussed in the previous section.
+
+For the compressional modes ( $n_{r} \neq 0$ ), the lowest solution of (12.9) is the monopole oscillation, also called the breathing mode, characterized by the quantum numbers $n_{r}=1$ and $\ell=0$. The formula (12.10) gives the result $\sqrt{5} \omega_{h o}$ which is higher than the prediction $2 \omega_{h o}$ of the noninteracting model.
+
+For a fixed value of $N$ the accuracy of prediction (12.10) is expected to become lower and lower as $n_{r}$ and $\ell$ increase. In fact, for large $n_{r}$ and $\ell$ the oscillations of the density have shorter wavelength and neglecting the quantum pressure term in the GrossPitaevskii equation is no longer justified. In analogy with the case of uniform Bose gases, the condition for the applicability of the hydrodynamic theory of superfluids is expected to be $\hbar \omega<\mu$. However, more severe restrictions are imposed when one considers single-particle excitations localized near the boundary of the condensate (see Section 12.9).
+
+Result (12.10) reveals that, in the Thomas-Fermi limit $N a / a_{h o} \gg 1$, the dispersion relation of the normal modes of the condensate has changed significantly from the noninteracting behaviour (12.11). However, at first sight it is surprising that in this limit the dispersion does not depend on the value of the interaction parameter $a$. This differs from the uniform case where the dispersion law, in the corresponding phonon regime, is given by $\omega=c q$ and depends explicitly on the interaction through the velocity of sound. The behaviour exhibited in the harmonic trap is well understood if one notes that the discretized values of $q$ are fixed by the boundary and vary as $\hbar / R$, where $R$ is the size of the system. While in the box this size is fixed, in the
+case of harmonic confinement it increases with $N$ due to the repulsive effect of twobody interactions (see eqn (11.14)): $R \sim\left(N a / a_{h o}\right)^{1 / 5}\left(\hbar / m \omega_{h o}\right)^{1 / 2}$. On the other hand, the value of the sound velocity, calculated at the centre of the trap, is given by $c= \sqrt{\mu / m}=\left(N a / a_{h o}\right)^{1 / 5}\left(\hbar \omega_{h o} / m\right)^{1 / 2}$ and also increases with $N$. When one takes the product $c q$ both the interaction parameter and the number of atoms in the trap cancel out, so that the frequency turns out to be proportional to the bare oscillator frequency $\omega_{\text {ho }}$. A similar argument holds for the surface excitations. In fact, in the presence of an external force the dispersion relation of the surface modes obeys the classical law $\omega^{2}=q F / m$, where the force $F$ should be evaluated at the surface of the system. In our case, using the linear ramp expansion for the external potential (see Section 11.5), we have $F=m \omega_{h o}^{2} R$, where $R$ is the radius of the condensate. Since the product $q R$ gives (in units of $\hbar$ ) the angular momentum carried by the wave, one recovers the dispersion law $\sqrt{\ell} \omega_{h o}$ of the surface excitations.
+
+The results for the elementary excitations in the presence of a spherical trap can be generalized to include anisotropic configurations. Let us consider the case of a harmonic oscillator potential with axial symmetry along the $z$ axis. In this case the differential equation (12.9) takes the form
+
+$$
+m \frac{\partial^{2}}{\partial t^{2}} \delta n=\boldsymbol{\nabla} \cdot\left\{\left[\mu_{0}-\frac{m}{2}\left(\omega_{\perp}^{2} r_{\perp}^{2}+\omega_{z}^{2} z^{2}\right)\right] \boldsymbol{\nabla} \delta n\right\}
+$$
+
+where we have used $m c^{2}(\mathbf{r})=\mu_{0}-V_{\text {ext }}(\mathbf{r})$.
+Because of the axial symmetry of the trap the third component $m$ of the angular momentum is still a good quantum number. However, the dispersion law now depends on $m$. Explicit results are available in some particular cases. For example, quadrupole solutions of the form $\delta n=r^{2} Y_{2 m}(\theta, \phi)$ still satisfy the hydrodynamic eqn (12.12) for $m= \pm 2$ and $m= \pm 1$. The resulting dispersion laws are:
+
+$$
+\omega^{2}(\ell=2, m= \pm 2)=2 \omega_{\perp}^{2}
+$$
+
+and
+
+$$
+\omega^{2}(\ell=2, m= \pm 1)=\omega_{\perp}^{2}+\omega_{z}^{2}
+$$
+
+Conversely, the $\ell=2, m=0$ mode is coupled to the monopole $\ell=0$ excitation and the dispersion law of the two decoupled modes is given by
+
+$$
+\omega^{2}(m=0)=2 \omega_{\perp}^{2}+\frac{3}{2} \omega_{z}^{2} \mp \frac{1}{2} \sqrt{9 \omega_{z}^{4}-16 \omega_{z}^{2} \omega_{\perp}^{2}+16 \omega_{\perp}^{4}} .
+$$
+
+When $\omega_{z}=\omega_{\perp} \equiv \omega_{h o}$ one recovers the solutions for the quadrupole ( $\sqrt{2} \omega_{h o}$ ) and monopole ( $\sqrt{5} \omega_{h o}$ ) excitations in the spherical trap. The above results can be generalized to a triaxially deformed potential of the form $V_{e x t}=(1 / 2 m)\left(\omega_{x}^{2} y^{2}+\omega_{y}^{2} y^{2}+\right. \left.\omega_{z}^{2} z^{2}\right)$. In this case the six modes described by eqns (12.13)-(12.15) are coupled
+with each other. The decoupled oscillations consist of three solutions of the form $\delta n=a x^{2}+b y^{2}+c z^{2}$ whose eigenfrequencies obey the equation
+
+$$
+\omega^{6}-3 \omega^{4}\left(\omega_{x}^{2}+\omega_{y}^{2}+\omega_{z}^{2}\right)+8 \omega^{2}\left(\omega_{x}^{2} \omega_{y}^{2}+\omega_{y}^{2} \omega_{z}^{2}+\omega_{z}^{2} \omega_{x}^{2}\right)-20 \omega_{z}^{2} \omega_{y}^{2} \omega_{z}^{2}=0,
+$$
+
+and three solutions of the form $\delta n=\alpha x y, \beta y z$, and $\gamma x z$ with frequencies $\omega^{2}=\omega_{x}^{2}+\omega_{y}^{2}$, $\omega_{y}^{2}+\omega_{z}^{2}$, and $\omega_{x}^{2}+\omega_{z}^{2}$, respectively. In the case of deformed condensates the latter solutions correspond to the so-called scissors mode, i.e. to the oscillating rotation of the atomic cloud in the $x y, y z$, and $x z$ planes, respectively. The scissors mode characterizes the rotational properties of the condensate and will be discussed in more detail in Chapter 14.
+
+From Figure 12.1 one can see that the JILA experiments for the $m=0$ and $m=2$ modes do not fully fall into the Thomas-Fermi regime described by eqns (12.13)-(12.15). Conversely, the experimental results obtained on sodium vapours at MIT in 1998 (Stamper-Kurn et al., 1998c), see Figure 12.3, represent a beautiful example of excitations belonging to the Thomas-Fermi regime. In this experiment the magnetic trap has an axisymmetric cigar shape with $\omega_{z} \ll \omega_{\perp}$. Furthermore, the number of atoms is very high, so that the condition $N a / a_{h o} \gg 1$ is well satisfied and the energies of the collective oscillations along the axial direction are much smaller than the chemical potential. This explains the excellent agreement between the observed frequency $\omega / \omega_{z}=1.569(4)$ for the lowest axial $m=0$ mode of even parity and the theoretical prediction $\omega / \omega_{z}=\sqrt{5 / 2}=1.581$ given by the lowest solution of eqn (12.15) in the limit $\omega_{z} \ll \omega_{\perp}$.
+
+In the same limit $\omega_{z} \ll \omega_{\perp}$ the highest solution approaches the value $2 \omega_{\perp}$. The coincidence of this result with the ideal gas prediction for the same mode is not accidental. Actually, one can prove on a very general basis that the radial $m=0$ oscillation of a very elongated condensate has frequency $2 \omega_{\perp}$, and is independent of the interaction
+
+![Figure 12.3 Collective oscillation of a Bose-Einstein condensate. In situ repeated phasecontrast images of a 'pure' condensate are shown. Both the centre of mass and the shape oscillations are visible. The field view in the vertical direction is about $620 \mu \mathrm{~m}$. The time step is 5 ms per frame. From Stamper-Kurn and Ketterle (1998).](figures/12_chapter_figure_03.jpg){#fig-12-03 fig-cap-location="margin"}
+
+as well as of the amplitude of the oscillation (Pitaevskii, 1996; Kagan et al., 1996). To prove this interesting behaviour let us derive the time-dependent equation for the average radial square radius $\left\langle r_{\perp}^{2}\right\rangle=1 / N \int d \mathbf{r} r_{\perp}^{2} n(\mathbf{r}, t)$. From the equation of continuity one immediately finds the result
+
+$$
+\frac{d}{d t}\left\langle r_{\perp}^{2}\right\rangle=\frac{2}{N} \int d \mathbf{r} \mathbf{r}_{\perp} \cdot \mathbf{j}(\mathbf{r}, t)
+$$
+
+where $\mathbf{j}(\mathbf{r}, t)$ is the current density (5.10). By taking the time derivative of (12.17) and using equations (5.13) and (5.14) for the current density one obtains, after some straightforward algebra, the following equation:
+
+$$
+\frac{d^{2}}{d t^{2}}\left\langle r_{\perp}^{2}\right\rangle=-4 \omega_{\perp}^{2}\left\langle r_{\perp}^{2}\right\rangle+\frac{4}{m} \frac{E}{N}-\frac{2}{m^{2}}\left\langle p_{z}^{2}\right\rangle-2 \omega_{z}^{2}\left\langle r_{z}^{2}\right\rangle,
+$$
+
+where $E$ is the total energy of the system (see eqn (5.8)) which is conserved in time, and $\left\langle p_{z}^{2}\right\rangle / 2 m$ and $m \omega_{z}^{2}\left\langle z^{2}\right\rangle$ are, respectively, the axial contribution to the kinetic and oscillator energies. Result (12.18) is exact within the Gross-Pitaevskii scheme. It is not restricted to the Thomas-Fermi regime, nor to the linear limit. In a highly elongated trap ( $\omega_{z} \ll \omega_{\perp}$ ) the radial motion couples weakly with the axial degrees of freedom so that one can neglect the time variation of the terms $\left\langle p_{z}^{2}\right\rangle$ and $\left\langle r_{z}^{2}\right\rangle$ in eqn (12.18). The equation for $\left\langle r_{\perp}^{2}\right\rangle$ is hence also harmonic for large-amplitude oscillations and is characterized by the frequency $\omega=2 \omega_{\perp}$. This behaviour has been checked with high accuracy in the experiment of Chevy et al. (2002), see Figure 12.4, which has further pointed out that this radial oscillation is very weakly damped.
+
+![Figure 12.4 Variation of the radial square radius $A(t)=R_{x}^{2}(t)+R_{y}^{2}(t)$ after a strong excitation of the transverse breathing mode in a cigar-shaped condensate. The line is a sinusoidal fit of the data. The figure shows that this oscillation has a very small damping. From Chevy et al. (2002). Reprinted with permission from Physical Review Letters, 88, 250402; © 2002, American Physical Society.](figures/12_chapter_figure_04.jpg){#fig-12-04 fig-cap-location="margin"}
+
+For highly deformed traps it is also possible to obtain simple analytic results for the excitations with higher quantum numbers. The resulting expressions will be discussed in Sections 23.1 and 24.1 for pancake and cigar configurations, respectively.
+
+Let us finally remark that the results for the discretized frequencies derived in this section were derived in the presence of harmonic trapping. They differ significantly from the ones derived in the presence of a box potential, where the equilibrium density is uniform inside the trap. For example, in the presence of a cylindrical box potential, the same hydrodynamic equation (12.9) gives the analytic solutions $\delta n \propto \sin (q z)$ ( $\cos (q z)$ ) for odd (even) oscillations propagating along the symmetry axis of the trap. The corresponding collective frequencies are $\omega=c q$ where $c$ is the sound velocity of uniform matter, the value of $q$ being fixed by imposing the boundary condition that the velocity $v_{z} \propto \partial_{z} \delta n$ should vanish at the border. This gives the value $q=(n-1 / 2) \pi / L$ and $q=n \pi / L$ for the odd and even mode oscillations, respectively, with $n=1,2 \ldots$ and $2 L$ the length of the cylinder. The lowest mode ( $n=1$ ) with odd parity has recently been measured by Navon and Hadzibabic (2015), who found good agreement with the theoretical prediction for samples satisfying the Thomas-Fermi condition $\xi \ll L$.
+
+### 12.3 Sum rule approach: from repulsive to attractive forces
+
+A useful insight into the behaviour of the collective excitations can be obtained using the formalism of a linear response function and of sum rules developed in Chapter 7. A major advantage of this method is that the moments $m_{p}=\int(\hbar \omega)^{p} S(\omega) d \omega$ of the dynamic structure factor
+
+$$
+\left.S_{F}(\omega)=\sum_{n}|\langle 0| F| n\right\rangle\left.\right|^{2} \delta\left(\omega-\omega_{n 0}\right)
+$$
+
+associated with a given excitation operator $F$ can often be evaluated using algebraic techniques, avoiding the full solution of the equations of motion. For example, the energy-weighted moment takes the simple form (in this section we consider Hermitian operators)
+
+$$
+m_{1}=\frac{1}{2}\langle 0|[F,[H, F]]|0\rangle
+$$
+
+Furthermore, if the operator $F$ depends only on the spatial coordinates, only the kinetic energy term in the Hamiltonian contributes to $m_{1}$, whose calculation becomes straigthtforward. Choosing for $F$ the dipole operator ( $F=\sum_{i} z_{i}$ ) one finds the model independent result $m_{1}=N \hbar^{2} / 2 m$, analogue of the Thomas-ReichKuhn sum rule of atomic physics. Simple results are also obtained for the monopole ( $F=\sum_{i} r_{i}^{2}$ ) and quadrupole ( $F=\sum_{i}\left(3 z_{i}^{2}-r_{i}^{2}\right)$ ) operators, for which we find the results $m_{1}=2 N \hbar^{2}\left\langle r^{2}\right\rangle / m$ and $m_{1}=4 N \hbar^{2}\left\langle x^{2}+y^{2}+4 z^{2}\right\rangle / m$, respectively.
+
+In a similar way one may also obtain compact results for the cubic energy-weighted moment, which can be written in the form
+
+$$
+m_{3}=\frac{1}{2}\langle 0|[[F, H],[H,[H, F]]]|0\rangle .
+$$
+
+Unlike $m_{1}$ and $m_{3}$, the inverse energy-weighted moment $m_{-1}$ cannot easily be calculated in terms of commutators. Formally, one can always write $m_{-1}=\langle 0|[F, X]|0\rangle / 2$, where the operator $X$ is defined by the commutation rule $[H, X]=F$. However, except in special cases, this equation cannot be solved algebraically. The sum rule $m_{-1}$ is however related to the static response $\chi$ (compressibility sum rule, see eqn (7.24)) which in some cases can be evaluated directly.
+
+Let us consider the monopole $F=\sum_{i} r_{i}^{2}$ excitation (breathing mode). In this case the polarizability $\chi_{M}$ is fixed by the linear change $\delta\left\langle r^{2}\right\rangle=\lambda \chi_{M}$ of the mean square radius induced by the static perturbation $-\lambda F$. Adding this field to the Hamiltonian is equivalent to renormalizing the trapping harmonic potential and for isotropic confinement one can simply write
+
+$$
+\chi_{M}=-\frac{2 N}{m} \frac{\partial\left\langle r^{2}\right\rangle}{\partial \omega_{\mathrm{ho}}^{2}}
+$$
+
+where $\omega_{\text {ho }}$ is the frequency of the harmonic oscillator. Using the scaling properties of the Gross-Pitaevskii equation (11.10), one can exactly express the derivative $\partial\left\langle r^{2}\right\rangle / \partial \omega_{h o}^{2}$ in terms of the square radius $\left\langle r^{2}\right\rangle$, and its derivative with respect to $N$. A straightforward calculation yields (Zambelli and Stringari, 2002)
+
+$$
+\chi_{M}=\frac{N}{m \omega_{h o}^{2}}\left[\left\langle r^{2}\right\rangle-\frac{N}{2} \frac{\partial}{\partial N}\left\langle r^{2}\right\rangle\right]
+$$
+
+Using the moments $m_{1}$ and $m_{-1}$ one can define an average excitation energy through the ratio
+
+$$
+(\hbar \omega)^{2}=\frac{m_{1}}{m_{-1}}=-2 \frac{\left\langle r^{2}\right\rangle}{\partial\left\langle r^{2}\right\rangle / \partial \omega_{h o}^{2}}
+$$
+
+yielding the useful result
+
+$$
+\omega_{M}^{2}=4 \omega_{\mathrm{ho}}^{2} \frac{\left\langle r^{2}\right\rangle}{\left\langle r^{2}\right\rangle-(N / 2) \partial\left\langle r^{2}\right\rangle / \partial N}
+$$
+
+for the frequency of the breathing mode. In the noninteracting case, the square radius is independent of $N$ and one recovers the result $\omega_{M}=2 \omega_{h o}$. Conversely, in the Thomas-Fermi limit, where $N a / a_{h o}$ is large and positive, the square radius behaves like $N^{2 / 5}$ and eqn (12.25) provides the result $\omega_{M}=\sqrt{5} \omega_{h o}$, already derived in the previous section starting from the hydrodynamic equations. It is worth noticing that result (12.25) can also be used to investigate condensates interacting with attractive forces. In this case the square radius decreases with $N$ and the frequency of the breathing mode becomes smaller and smaller. For negative $a$ and close to the critical size $N_{c r}$ characterizing the onset of instability, the monopole frequency tends to zero because the compressibility of the system becomes larger and larger (Figure 12.5). The comparison with the numerical solutions of the Bogoliubov equations (12.2) (circles) shows that the sum rule estimate (12.25), which in general provides an upper bound to the lowest monopole energy, gives an excellent approximation to the collective frequency
+
+![Figure 12.5 Frequencies of the monopole and quadrupole excitations of a condensate in a spherical trap as a function of the parameter $N a / a_{h o}$, for positive and negative values of $a$. The solid line for the monopole mode is obtained from the ratio $\left(m_{1} / m_{-1}\right)^{1 / 2}$, as in eqn (12.25). For the quadrupole mode it corresponds to the ratio $\left(m_{3} / m_{1}\right)^{1 / 2}$, as in eqn (12.27). Solid and empty circles are the eigenenergies of the linearized time-dependent GP eqns (12.2).](figures/12_chapter_figure_05.jpg){#fig-12-05 fig-cap-location="margin"}
+
+for both positive and negative values of $a$. According to the discussions of Chapter 7, this agreement reveals that the strength distribution of the monopole operator $F$ is almost close to a $\delta$ function located at the energy of the lowest compressional mode. This behaviour is also proven by the calculation of the ratio $(\hbar \omega)^{2}=m_{3} / m_{1}$ for which, assuming isotropic trapping, one finds the result (Stringari, 1996b)
+
+$$
+\left(\hbar \omega_{M}\right)^{2}=\frac{2 E_{k i n}+6 E_{h o}+6 E_{i n t}}{N m\left\langle r^{2}\right\rangle}=\omega_{h o}^{2}\left(5-\frac{E_{k i n}}{E_{h o}}\right),
+$$
+
+where, in the second equality, we have used the virial identity (11.24) to express the mean-field interaction energy $E_{\text {int }}$ in terms of the mean-field kinetic energy $E_{\text {kin }}$. The numerical calculation of the monopole frequency, based on eqn (12.26), yields results practically indistinguishable from the ratio $m_{1} / m_{-1}$ of eqn (12.25) except near the critical point $N=N_{c r}$.
+
+Unlike for the monopole, the quadrupole frequency increases with $N$ when $a<0$, due to the increase of the kinetic energy of the condensate. This behaviour is well understood by calculating the quadrupole frequency through the ratio $m_{3} / m_{1}$, where $m_{1}$ and $m_{3}$ are, respectively, the energy- and cubic energy-weighted moments for the quadrupole operator $F=\sum_{i=1}^{N}\left(3 z_{i}^{2}-r_{i}^{2}\right)$. By explicitly working out the commutators of the two sum rules one finds the useful result (Stringari, 1996b)
+
+$$
+\omega_{Q}^{2}=2 \omega_{h o}^{2}\left(1+\frac{E_{k i n}}{E_{h o}}\right) .
+$$
+
+In the noninteracting gas one has $E_{\text {kin }}=E_{\mathrm{ho}}$ and (12.27) gives the harmonic oscillator result $\omega_{Q}=2 \omega_{h o}$. In the Thomas-Fermi limit $N a / a_{h o} \gg 1$, the kinetic energy term is negligible and one finds the value $\omega_{Q}=\sqrt{2} \omega_{h o}$, while for negative $a$ the kinetic energy term is larger than $E_{h o}$ and one finds an enhancement of the quadrupole frequency. The numerical results are reported in Figure 12.5, where one can also see that in the quadrupole case the sum rule estimate is very close to the exact result obtained by numerically solving the Bogoliubov equations.
+
+It is finally worth pointing out that the sum rule method also permits us to evaluate in a straightforward way the frequency associated with the centre-of-mass oscillation. In fact, the commutator $\left[H, \sum_{k} z_{k}\right]=-(i \hbar / m) \sum_{k} p_{k}^{z}$ is proportional to the $z$-component of the total momentum of the system, a quantity which commutes both with the kinetic energy operator and with the two-body potential due to translational invariance. The sum rule $m_{3}$ is hence determined by the harmonic oscillator potential and exactly yields, for the ratio $\sqrt{m_{3} / m_{1}}$, the oscillator energy $\hbar \omega_{z}$.
+
+### 12.4 Finite-size corrections to the Thomas-Fermi limit
+
+The sum rule approach can be usefully employed to determine the first correction to the hydrodynamic results discussed in Section 12.2 due to finite-size effects. Using the expansion (11.42) for $E_{h o}$ the asymptotic behaviour of the monopole frequency (12.26), based on the ratio $m_{3} / m_{1}$, becomes (Zambelli and Stringari, 2002)
+
+$$
+\omega_{M}=\sqrt{5} \omega_{h o}\left(1-\frac{7}{30} \frac{E_{k i n}}{N \mu}\right)
+$$
+
+where the perturbative correction $E_{k i n} / N \mu$ is given by (see eqn (11.39))
+
+$$
+\frac{E_{k i n}}{N \mu}=5\left(\frac{a_{h o}}{R}\right)^{4} \ln \frac{R}{1.3 a_{h o}} \simeq N^{-4 / 5} \ln N .
+$$
+
+Equation (12.29) shows that, as expected, the first correction to the hydrodynamic value $5 \omega_{h o}^{2}$ is negative. Starting from eqn (12.25) and relating the value of $\left\langle r^{2}\right\rangle$ to $E_{h o}$, one can also expand the ratio $m_{1} / m_{-1}$ for large $N$. Within logarithmic accuracy, the corresponding expansion coincides with eqn (12.28).
+
+The same procedure, applied to the quadrupole frequency (12.27), yields the expansion,
+
+$$
+\omega_{Q}=\sqrt{2} \hbar \omega_{h o}\left(1+\frac{7}{6} \frac{E_{k i n}}{N \mu}\right)
+$$
+
+Equations (12.28) and (12.30) show that the finite-size corrections to the monopole and quadrupole oscillations have opposite sign, in accordance with the results of Figure 12.5.
+
+### 12.5 Beyond-mean-field corrections
+
+In the preceding sections we have investigated the collective oscillations of a BoseEinstein condensate in the framework of mean-field GP theory. This approach
+corresponds to the first approximation of Bogoliubov theory for uniform gases. A natural problem concerns the inclusion of higher-order corrections, accounting for the changes in the equation of state due to the occurrence of quantum correlations (see eqn (11.45) and Section 4.2).
+
+In order to calculate the consequences of beyond-mean-field effects on the frequency of the collective oscillations one can still use the linearized hydrodynamic equation
+
+$$
+m \frac{\partial^{2} \delta n}{\partial t^{2}}-\nabla \cdot\left(n \nabla\left(\frac{\partial \mu}{\partial n} \delta n\right)\right)=0,
+$$
+
+for the density variations $\delta n(\mathbf{r}, t)=n(\mathbf{r}, t)-n(\mathbf{r})$ with respect to equilibrium, by just replacing the expression $g n$ for the chemical potential with the new value (11.45). Using the expansions (11.47) and (11.45) for the ground state density and for the chemical potential, eqn (12.31) takes the form
+
+$$
+m \omega^{2} \delta n+\boldsymbol{\nabla} \cdot\left(g n_{T F}^{0} \boldsymbol{\nabla} \delta n\right)=-\frac{1}{2} \boldsymbol{\nabla}^{2}\left(\alpha g\left(n_{T F}^{0}\right)^{3 / 2} \delta n\right),
+$$
+
+holding at first order in the perturbation $\alpha=(32 / 3 \sqrt{\pi}) a^{3 / 2}$. Equation (12.32) provides the appropriate generalization of the hydrodynamic equation (12.9) derived starting from the GP equation, which is recovered by setting the right-hand side of (12.32) equal to zero. Once the solutions of the hydrodynamic equations derived in the GP regime are known, eqn (12.32) can easily be solved by treating its right-hand side as a small perturbation. One finds that the corresponding frequency shifts obey the general equation
+
+$$
+\frac{\delta \omega}{\omega}=-\frac{\alpha g}{4 m \omega^{2}} \frac{\int d^{3} \mathbf{r}\left(\nabla^{2} \delta n^{*}\right) \delta n\left(n_{T F}^{0}\right)^{3 / 2}}{\int d^{3} \mathbf{r} \delta n^{*} \delta n},
+$$
+
+where $\delta n$ and $\omega$ are the solutions of the hydrodynamic equations in the GP regime. The integrals of (12.33) extend to the region where the Thomas-Fermi density is positive.
+
+Let us first remark that the surface modes, satisfying the condition $\nabla^{2} \delta n=0$, are not affected by the change of the equation of state. The lowest compression mode in a spherical trap is the monopole (breathing) oscillation, characterized by the zerothorder dispersion $\omega=\sqrt{5} \omega_{0}$ and by density oscillations of the form $\delta n \sim\left(r^{2}-3 / 5 R^{2}\right)$. In this case eqn (12.33) yields the result
+
+$$
+\frac{\delta \omega_{M}}{\omega_{M}}=\frac{63 \sqrt{\pi}}{128} \sqrt{a^{3} n(0)},
+$$
+
+showing that the fractional shift of the monopole frequency is proportional to the square root of the gas parameter (11.49) evaluated in the centre of the trap. The relative frequency shift (12.34) exhibits the same dependence on the gas parameter as the quantum depletion of the condensate (see eqn (11.51)). Using, for example, $N=10^{6}$ and $a / a_{h o}=610^{-3}$, one predicts a relative shift of about $1 \%$. Larger values of $\delta \omega$ can be obtained when working near a Feshbach resonance. The above results
+were obtained by Pitaevskii and Stringari (1998) and Braaten and Pearson (1999), who also derived the frequency shifts in the presence of deformed traps. It is finally interesting to compare the above shifts with the finite-size corrections discussed in the preceding section. For sufficiently large $N$ one finds that beyond-mean-field effects provide the leading correction to the frequency shift of the compressional modes.
+
+### 12.6 Large-amplitude oscillations
+
+So far we have discussed the behaviour of the normal modes of the condensate. These correspond to the linearized solutions of the time-dependent Gross-Pitaevskii equation (12.1). It is also interesting to investigate the behaviour of the large-amplitude oscillations. From the theoretical viewpoint one can again attack the problem by starting from the time-dependent Gross-Pitaevskii equation. Indeed, the GP eqn (12.1) for the order parameter of the condensate can be applied to the nonlinear regime, and it is important to check the validity of its predictions through a direct comparison with experiments.
+
+When the number of atoms in the trap is large, the time-dependent GP equation (12.1) reduces to the hydrodynamic equations (12.5) and (12.6). The applicability of these equations is not restricted to the linear regime and can be used to investigate nonlinear phenomena in a simplified way. In general, the frequencies of the trapping potential (12.3) can depend on time, namely $\omega_{i}=\omega_{i}(t)$. Their static values, $\omega_{0 i}=\omega_{i}(0)$, fix the initial equilibrium configuration of the system, corresponding to the ThomasFermi density (11.7). One can easily prove that the hydrodynamic equations admit a class of solutions where the density has the form (Castin and Dum 1996; Kagan et al., 1996; Dalfovo et al., 1997c)
+
+$$
+n(\mathbf{r}, t)=n_{0}(t)\left(1-\frac{x^{2}}{R_{x}^{2}(t)}-\frac{y^{2}}{R_{y}^{2}(t)}-\frac{z^{2}}{R_{z}^{2}(t)}\right)
+$$
+
+within the region where $n(\mathbf{r}, t)$ is positive and $n(\mathbf{r}, t)=0$ elsewhere. The velocity field $\mathbf{v}=(\hbar / m) \nabla S$ is instead parameterized as
+
+$$
+\mathbf{v}(\mathbf{r}, t)=\frac{1}{2} \nabla\left[\alpha_{x}(t) x^{2}+\alpha_{y}(t) y^{2}+\alpha_{z}(t) z^{2}\right]
+$$
+
+corresponding to a quadratic ansatz for the phase $S$. The ansatz (12.35) corresponds to scaling solutions in which the parabolic shape of the density is preserved. The classical radii $R_{i}$, where the density (12.35) vanishes, scale in time as
+
+$$
+R_{i}(t)=R_{i} b_{i}(t)=\sqrt{\frac{2 \mu}{m \omega_{i}^{2}}} b_{i}(t),
+$$
+
+where $R_{i}$ are the stationary values of the Thomas-Fermi radii and $b_{i}=1$ at equilibrium. By inserting eqns (12.35) and (12.36) into the hydrodynamic equations (12.5) and (12.6), one gets six coupled differential equations for the time-dependent coefficients $b_{i}(t)$ and $\alpha_{i}(t)$. The parameter $n_{0}(t)$ is simply determined by the normalization
+condition obeyed by the density. These equations can be also generalized to include terms $x y, y z$, and $x z$ in the density (12.35) and in the phase which characterizes the velocity field (12.36). This generalization is crucial in the study of rotating condensates.
+
+The equation of continuity provides the relationship
+
+$$
+\alpha_{i}=\frac{\dot{b}_{i}}{b_{i}}
+$$
+
+between the coefficients $b_{i}$ and $\alpha_{i}$ while, using equation (12.6) for the velocity field, one finally finds the following equation for the scaling parameters $b_{i}$ :
+
+$$
+\ddot{b}_{i}+\omega_{i}^{2}(t) b_{i}-\frac{\omega_{0 i}^{2}}{b_{i} b_{x} b_{y} b_{z}}=0
+$$
+
+These are three coupled differential equations which fix the time evolution of the classical radii (12.37) of the order parameter. The second term in (12.39) comes from the confining potential, while the third one originates from the atom-atom interaction.
+
+In the small-amplitude limit, eqns (12.39) yields the hydrodynamic frequencies of the normal modes already discussed in Section 12.2. In particular, for axially symmetric traps, expression (12.35) includes the lowest $m=0$ and $m=2$ modes. When the amplitude of the oscillations grows, there may be a shift of the frequencies as well as a coupling between the different modes.
+
+An effect which deserves to be mentioned is the large enhancement of nonlinear effects for special values of the asymmetry parameter $\lambda$. For certain values of this parameter, it may occur that different modes have the same frequency. In the nonlinear regime, one finds strong mode coupling via harmonic generation when the frequency of a mode becomes equal to one of the second harmonics of other modes. The conditions for this degeneracy can be found numerically by solving eqns (12.39). In the limit of small amplitudes one can also expand the solutions finding analytical results. In particular, one gets a quadratic shift in the form (Dalfovo et al., 1997b)
+
+$$
+\omega(A)=\omega(0)\left[1+\delta(\lambda) A^{2}\right]
+$$
+
+where $A$ is a parameter related to the amplitude of the oscillation while $\delta(\lambda)$ is an analytic coefficient depending on the anisotropy of the trapping potential and on the mode considered. Let us consider, for example, the $m=2$ mode where $\omega(0)=\sqrt{2} \omega_{\perp}$. In this mode the radii along $x$ and $y$ oscillate with opposite phase: $b_{x}=1+A \cos \omega t$ and $b_{y}=1-A \cos \omega t$. The frequency of the collective oscillation is given by eqn (12.40) with
+
+$$
+\delta(\lambda)=\frac{\left(16-5 \lambda^{2}\right)}{4\left(16-7 \lambda^{2}\right)}
+$$
+
+The divergence at $\lambda=\sqrt{16 / 7}$ is due to the degeneracy between the frequencies of the high-lying $m=0$ mode and the second harmonic of the $m=2$ mode. In this case, it is difficult to drive the system in a pure mode and, even for relatively small amplitudes, the motion can exhibit a chaotic behaviour. The coefficient $\delta(\lambda)$ can also be calculated for other modes. For the low-lying $m=0$ mode, for instance, similar divergences are found when $\lambda=(\sqrt{125} \pm \sqrt{29}) / \sqrt{72}$ (i.e., $\lambda \approx 0.683$ and $\lambda \approx 1.952$ ).
+
+They occur because the frequency of the high-lying mode becomes equal to the second harmonics of the low-lying mode. Evidence of the mode couplings has been obtained in the experiment of Hechenblaikner et al. (2000).
+
+### 12.7 Expansion of the condensate
+
+In the previous section we have derived the nonlinear equations (12.39) which provide the time evolution of the radii $R_{i}(t)=R_{i}(0) b_{i}(t)$ of the density profiles in the ThomasFermi approximation. These equations can also be usefully employed to simulate the expansion starting from a gas in equilibrium in the trap, by dropping at a certain time, $t=0$, the term $\omega_{i}^{2} b_{i}$ associated with the confining potential. Let us consider the simplest case of an axially symmetric trap and define $b_{\perp} \equiv b_{x}=b_{y}$. By introducing the dimensionless time $\tau=\omega_{\perp} t$, with $\omega_{\perp} \equiv \omega_{x}=\omega_{y}$, the equation of motion (12.39), after switching off the trap, takes the form
+
+$$
+\frac{d^{2}}{d \tau^{2}} b_{\perp}=\frac{1}{b_{\perp}^{3} b_{z}}
+$$
+
+and
+
+$$
+\frac{d^{2}}{d \tau^{2}} b_{z}=\frac{\lambda^{2}}{b_{\perp}^{2} b_{z}^{2}}
+$$
+
+where $\lambda=\omega_{z} / \omega_{\perp}$. By solving these equations, one can look, for instance, at the time evolution of the aspect ratio $R_{\perp} / Z=\lambda b_{\perp} / b_{z}$. When $\tau$ is large, both $b_{\perp}$ and $b_{z}$ increase linearly with $\tau$. As a consequence, the parameters $\alpha_{\perp}$ and $\alpha_{z}$ behave as $1 / t$ and the velocity field (12.36) approaches the classical behaviour $\mathbf{v}=\mathbf{r} / t$. This result, which also holds beyond the Thomas-Fermi approximation, can be shown by looking at the asymptotic (large $t$ ) solution of the equation for the phase (5.15) in the absence of the trapping potential. For large times both the quantum pressure and the interaction term are negligible and the time dependence of the phase is given by $S(\mathbf{r}) \rightarrow m r^{2} / 2 \hbar t$. This permits us to write the release energy in the general form
+
+$$
+E_{r e l}=\left(\frac{m}{2} \int d \mathbf{r} v^{2}(\mathbf{r}, t) n(\mathbf{r}, t)\right)_{t \rightarrow \infty}=\left(\frac{m}{2 t^{2}} \int d \mathbf{r} r^{2} n(\mathbf{r}, t)\right)_{t \rightarrow \infty}
+$$
+
+In Figure 12.6 we show the time evolution of the aspect ratio $R_{\perp} / Z$ in two cases where accurate experimental data are available. Both traps are cigar-shaped and the number of atoms is large enough to apply the Thomas-Fermi approximation. The agreement between theory (solid lines) and experiments (points) is remarkable.
+
+It is worth mentioning that the two equations (12.43) can be solved analytically for $\lambda \ll 1$, leading to the useful expressions (Castin and Dum, 1996)
+
+$$
+\begin{aligned}
+b_{\perp}(\tau) & =\sqrt{1+\tau^{2}} \\
+b_{z}(\tau) & =1+\lambda^{2}\left(\tau \arctan \tau-\ln \sqrt{1+\tau^{2}}\right)
+\end{aligned}
+$$
+
+Results (12.45) and (12.46) show explicitly that for elongated condensates the expansion is very different in the two directions. While the size of the gas in the direction of
+stronger confinement increases fast as a consequence of the repulsive effect associated with the gradient of the density, in the direction of weaker confinement the expansion is slow, being suppressed by the factor $\lambda^{2}$ (see eqn (12.46)). This means that even for relatively long times the increase of the size of the condensate in the $z$ th direction remains small. Results (12.45) and (12.46) provide an excellent approximation in many cases of experimental interest and predict the asymptotic result $\lim _{\tau \rightarrow \infty}\left(R_{\perp} / Z\right)=2 /(\pi \lambda)$ for the aspect ratio. In the two configurations of Figure 12.6, this asymptotic limit is, respectively, 6.5 and 9.7 , but is far from being attained in experiments.
+
+The above formalism also allows one to calculate the time evolution of the various contributions to the release energy (11.25). In terms of the scaling parameters $b_{i}$, the release energy takes the form
+
+$$
+\frac{E_{\mathrm{rel}}}{N}=\frac{2 \mu_{0}}{7}\left(\frac{1}{2} \sum_{i} \frac{\dot{b}_{i}^{2}}{\omega_{i}^{2}}+\frac{1}{b_{x} b_{y} b_{z}}\right),
+$$
+
+![Figure 12.6 Aspect ratio, $R_{\perp} / Z$, of an expanding condensate as a function of time. The experimental points in (a) correspond to ${ }^{87} \mathrm{Rb}$ atoms initially confined in a trap with $\lambda=0.099$ (Ernst et al., 1998). The points in (b) are measurements on sodium atoms, initially in a trap with $\lambda=0.065$ (Stamper-Kurn and Ketterle, 1998). The solid lines are obtained by solving eqns (12.42) and (12.43), which are equivalent to the time-dependent GP equation in the Thomas-Fermi limit. The dashed lines correspond to the $\lambda \ll 1$ limit of the same equations, that is to eqns (12.45) and (12.46), and are almost indistinguishable from the solid lines. The dot-dash lines are the predictions for noninteracting atoms.](figures/12_chapter_figure_06.jpg){#fig-12-06 fig-cap-location="margin"}
+
+where the first term corresponds to the kinetic energy, while the second one corresponds to the interaction term. The release energy is conserved during the expansion. At $t=0$, when $b_{i}=1$ and $\dot{b}_{i}=0$, it coincides with the mean-field energy. During the expansion the mean-field energy is converted into kinetic energy and soon becomes negligible because of the diluteness of the system. The expansion then proceeds at constant speed in each direction.
+
+Finally, it is insightful to compare the above results, derived within the framework of hydrodynamic theory, with the predictions of the noninteracting model discussed in Section 10.5. In the ideal gas the asymptotic form of the density profile, after expansion, is entirely fixed by the initial momentum distribution of the gas. The asymptotic anisotropy of the aspect ratio consequently reflects the anisotropy (10.43) of the momentum distribution and is given by $\lambda^{-1 / 2}$. In contrast, in the hydrodynamic approach any information on the initial momentum distribution is lost since this approach neglects the quantum kinetic pressure term. In the hydrodynamic picture the asymptotic behaviour of the density profile reflects the anisotropy of the gradient of the pressure term produced by the mean-field interaction. The aspect ratio obtained from the dispersion of a free atomic wave packet is represented in Figure 12.6 by the two dot-dash lines. The comparison with experiments shows that the noninteracting model fails to reproduce the experimental data, which are instead well described by the hydrodynamic theory, thereby revealing the crucial role played by the mean-field interaction during the expansion.
+
+### 12.8 Dynamic structure factor
+
+As extensively discussed in Chapter 7, the dynamic structure factor provides an important characterization of the dynamic behaviour of quantum many-body systems. This physical quantity is measurable through inelastic scattering experiments in which the probe particle is weakly coupled to the many-body system so that the scattering may be described within the Born approximation. In Chapter 8 we have already discussed the relevance of neutron scattering experiments in superfluid helium. In the case of dilute gases the dynamic structure factor can be measured via inelastic light scattering.
+
+The dynamic structure factor provides information on both the spectrum of collective excitations, including the propagation of sound, which can be investigated at low momentum transfer, and the momentum distribution, which instead characterizes the behaviour at high momentum transfer, where the response is dominated by the single-particle motion.
+
+Let us recall that the dynamic structure factor is defined by the expression (see eq. (7.31))
+
+$$
+\left.S(\mathbf{q}, \omega)=Q^{-1} \sum_{m n} e^{-\beta E_{m}}\left|\langle n| \delta \rho_{\mathbf{q}}^{\dagger}\right| m\right\rangle\left.\right|^{2} \delta\left(\hbar \omega-\hbar \omega_{m n}\right),
+$$
+
+where $\hbar \mathbf{q}$ and $\hbar \omega$ are the momentum and energy transferred by the probe to the sample and $\delta \rho_{\mathbf{q}}=\rho_{\mathbf{q}}-\left\langle\rho_{\mathbf{q}}\right\rangle_{e q}$ is the fluctuation of the Fourier component
+
+$$
+\rho_{\mathbf{q}}=\sum_{k=1}^{N} e^{-i \mathbf{q} \cdot \mathbf{r}_{k}}
+$$
+
+of the density operator. An important quantity, directly related to the dynamic structure factor, is the imaginary part of the response function which, according to the general formalism developed in Chapter 7, can be written as
+
+$$
+\chi^{\prime \prime}(\mathbf{q}, \omega)=\pi(S(\mathbf{q}, \omega)-S(-\mathbf{q},-\omega)) .
+$$
+
+In a trapped gas the quantity $\chi^{\prime \prime}$ can be measured using two-photon optical Bragg spectroscopy. The scheme of the experiment is illustrated in Figure 12.7. Two laser beams are impinged upon the condensate. The difference in the wave vectors of the beams defines the momentum transfer $\hbar \mathbf{q}$, while the frequency difference defines the energy transfer $\hbar \omega$. Both the values of $\mathbf{q}$ and $\omega$ can be tuned by changing the angle between the two beams and varying the frequency difference of the two laser beams. The atoms exposed to these beams can undergo a stimulated light-scattering event by absorbing a photon from one of the beams and emitting into the other. After exposure to these laser beams, the response of the system can by measured by time-of-flight techniques by determining the number of optically excited atoms or the net momentum transfer to the gas. Because atoms can scatter by absorbing a photon from either of the laser beams, the response of the system measures the difference (12.50) rather than the dynamic structure factor itself. This is an important difference with respect to other scattering experiments (like neutron scattering from helium) where, by detecting the scattered probe, one measures directly the dynamic structure factor. The dynamic structure factor and the imaginary part of $\chi$ have the same behaviour at $T=0$, since in this case $S(\mathbf{q}, \omega)$ is zero for negative $\omega$. However, they differ at finite
+
+![Figure 12.7 Schematic representation of a Bragg scattering experiment. Atoms exposed to two detuned laser beams can undergo a stimulated light-scattering event by absorbing a photon with wave vector $\mathbf{k}_{1}$ from one of the beams and emitting a photon with wave vector $\mathbf{k}_{2}$ into the other. The reaction imparts energy $\hbar \omega$ and momentum $\hbar \mathbf{q}$ along the axis of the trapped condensate.](figures/12_chapter_figure_07.jpg){#fig-12-07 fig-cap-location="margin"}
+
+temperatures if $k_{B} T$ is higher than the excitation energy $\omega$. The relationship between $\chi^{\prime \prime}(\mathbf{q}, \omega)$ and $S(\mathbf{q}, \omega)$ is given by
+
+$$
+\chi^{\prime \prime}(\mathbf{q}, \omega)=\pi\left(1-e^{-\hbar \omega / k_{B} T}\right) S(\mathbf{q}, \omega)
+$$
+
+Actually the difference (12.50) significantly suppresses the thermal effects exhibited by the dynamic structure factor so that, by measuring $\chi^{\prime \prime}$, one has a useful access to the low-temperature value of $S(\mathbf{q}, \omega)$ (see Section 7.5).
+
+In the following we will address two important questions:
+i) How are the physical quantities measured in two-photon Bragg scattering experiments related to the imaginary part of the response function and hence to the dynamic structure factor?
+ii) What are the main features exhibited by the dynamic structure factor of a trapped Bose gas and in particular what is the interplay between the collective and singleparticle phenomena?
+
+The first question is relevant not only for Bose-Einstein condensed gases, but also for Fermi gases. Let us start our discussion by showing that the effect of two intersecting beams is to create a periodic potential varying in space and time like $\cos (\mathbf{q} \cdot \mathbf{r}-\omega t)$. In fact, the electric field of the two beams, which separately are supposed to have the same intensity, can be written in the form
+
+$$
+E(\mathbf{r}, t)=\frac{E_{0}}{2}\left(\cos \left[\left(\mathbf{K}+\frac{\mathbf{q}}{2}\right) \cdot \mathbf{r}-\left(\Omega+\frac{\omega}{2}\right) t\right]+\cos \left[\left(\mathbf{K}-\frac{\mathbf{q}}{2}\right) \cdot \mathbf{r}-\left(\Omega-\frac{\omega}{2}\right) t\right]\right)
+$$
+
+where $\Omega \pm \omega / 2$ and $\mathbf{K} \pm \mathbf{q} / 2$ are, respectively, the frequency and wave vector of the two lasers. In practice, the frequency difference $\omega$ is always much smaller than $\Omega$, while the difference $\mathbf{q}$ between the two wave vectors can vary between 0 and $2 \mathbf{K}$, depending on the angle between the two beams. Atoms exposed to this intensity modulation experience a potential which can be written in the form (see Section 9.5)
+
+$$
+U(\mathbf{r}, t)=-\frac{1}{2} \alpha(\Omega) E^{2}(\mathbf{r}, t),
+$$
+
+where $\alpha(\Omega)$ is the atomic electric polarizability, which can be safely evaluated at the frequency $\Omega$, neglecting the small detuning $\pm \omega / 2$. Equation (12.53) is valid for a weak laser field, where linear approximation holds, and in the absence of dissipation, so that $\alpha(\Omega)$ is real. A simple trigonometric transformation gives $E^{2}=E_{0}^{2} \cos ^{2}(\mathbf{K} \cdot \mathbf{r}- \Omega t) \cos ^{2} \frac{1}{2}(\mathbf{q} \cdot \mathbf{r}-\omega t)$ and, since the light frequency $\Omega$ is very large with respect to the typical frequencies characterizing the atomic motion in the gas, one can replace $\cos ^{2}(\mathbf{K} \cdot \mathbf{r}-\Omega t)$ with its average value $1 / 2$. The potential can finally be presented in the form
+
+$$
+U(\mathbf{r}, t)=-\alpha(\Omega) \frac{E_{0}^{2}}{4} \cos (\mathbf{q} \cdot \mathbf{r}-\omega t)
+$$
+
+Notice that, due to the detuning between the two laser beams, the potential felt by the atoms exhibits a time dependence which can induce transitions of energy $\hbar \omega$. In practice, in order to obtain a visible effect, one has to work close to the line of the electronic transitions, where the polarizability is large and can be written in the form $\alpha(\Omega) \propto 1 /\left(\Omega_{0}-\Omega\right)$, where $\Omega_{0}$ is the resonance frequency. At the same time the detuning $\left|\Omega_{0}-\Omega\right|$ should be large compared to the line width, so that $\alpha(\Omega)$ is real. By taking the sum over all the atoms we finally obtain the expression
+
+$$
+H_{\text {Bragg }}=\frac{V}{2}\left(\delta \rho_{\mathbf{q}}^{\dagger} e^{-i \omega t}+\delta \rho_{\mathbf{q}} e^{i \omega t}\right)
+$$
+
+for the Hamiltonian giving the interaction with the laser field, where $\delta \rho_{\mathbf{q}}=\rho_{\mathbf{q}}-\left\langle\rho_{q}\right\rangle$ is the fluctuation of the density operator (12.49) and $V=-\alpha E_{0}^{2} / 4$ is the strength of the perturbation. This strength can be also written as $V=2 \hbar \Omega_{R}$, where $\Omega_{R}$ is the so-called two-photon Rabi frequency. Equations (12.53)-(12.55) reveal the 'classical' nature of the interaction between atoms and the electromagnetic field, which is here treated as a purely classical field. This explains why these experiments directly measure the response function rather than the dynamic structure factor.
+
+The Bragg pulse starts at some initial time $t=0$ and has a finite duration, as a function of which one can calculate the relevant physical observables. By assuming that the pulse is switched on instantaneously and using the Fourier representation of the step function, the perturbation can be written as
+
+$$
+H_{\text {Bragg }}=\frac{V}{2} \delta \rho_{\mathbf{q}}^{\dagger} \frac{i}{2 \pi} \int d \omega^{\prime} \frac{1}{\left(\omega^{\prime}-\omega+i \eta\right)} e^{-i \omega^{\prime} t}+H . c .
+$$
+
+both for $t<0$, where $H_{\text {Bragg }}=0$ (the poles of the integrand lie in the lower part of the complex plane) and $t>0$, where (12.56) reduces to (12.55).
+
+The energy transfer from the laser beams to the condensate can be easily calculated using the formalism of the linear response function. We can write $d E / d t= (1 / i \hbar)\left\langle\left[H, H_{\text {tot }}\right]\right\rangle=(1 / i \hbar)\left\langle\left[H, H_{\text {Bragg }}\right]\right\rangle$, where $E=\langle H\rangle$ is the expectation value of the Hamiltonian of the system and $H_{t o t}=H+H_{\text {Bragg }}$. Since the Bragg Hamiltonian depends on the local density, only the kinetic energy term in $H$ contributes to the above commutator which becomes $\left[H, H_{\text {Bragg }}\right]=\hbar(V / 2)\left(\mathbf{q} \cdot \mathbf{j}_{\mathbf{q}}^{\dagger} e^{-i \omega t}-\mathbf{q} \cdot \mathbf{j}_{\mathbf{q}} e^{i \omega t}\right)$, where $\mathbf{j}_{\mathbf{q}}$ is the current operator (7.47). Recalling that, as a consequence of the equation of continuity (7.45) one has $\left\langle\mathbf{q} \cdot \mathbf{j}_{\mathbf{q}}\right\rangle=i d\left\langle\rho_{\mathbf{q}}\right\rangle / d t$, the energy rate takes the form
+
+$$
+\frac{d E}{d t}=-\frac{V}{2}\left(\frac{d}{d t}\left\langle\delta \rho_{\mathbf{q}}\right\rangle\right) e^{i \omega t}+c . c .,
+$$
+
+where the density fluctuation $\left\langle\rho_{\mathbf{q}}\right\rangle$ can be calculated by applying linear perturbation theory to the field (12.56). By carrying out the integration in the complex plane over the frequencies of the Bragg field (12.56), we obtain, for $t>0$, the result
+
+$$
+\left\langle\delta \rho_{\mathbf{q}}\right\rangle=-\frac{V}{2 \pi} e^{-i \omega t} \int d \omega^{\prime} \chi^{\prime \prime}\left(\mathbf{q}, \omega^{\prime}\right) \frac{e^{i\left(\omega-\omega^{\prime}\right) t}-1}{\omega-\omega^{\prime}}
+$$
+
+for the density fluctuations induced by the Bragg potential. In deriving (12.58) we have assumed that the fluctuation $\left\langle\delta \rho_{\mathbf{q}}\right\rangle$ produced by the $e^{-i \omega^{\prime} t}$ component of the perturbation (12.56) oscillates like $e^{-i \omega^{\prime} t}$ and we have neglected the term oscillating like $e^{i \omega^{\prime} t}$. The latter term vanishes exactly in a uniform body and is in general exponentially small if the value of $q$ is much larger than the inverse of the size of the system. By inserting eqn (12.58) into eqn (12.57) and making use of the general property $\int d \omega^{\prime} \chi^{\prime \prime}\left(\mathbf{q}, \omega^{\prime}\right)=0$, one can rewrite the energy rate in the useful form
+
+$$
+\frac{d E}{d t}=\frac{2}{\pi}\left(\frac{V}{2}\right)^{2} \int d \omega^{\prime} \omega^{\prime} \chi^{\prime \prime}\left(\mathbf{q}, \omega^{\prime}\right) \frac{\sin \left(\left(\omega-\omega^{\prime}\right) t\right)}{\omega-\omega^{\prime}}
+$$
+
+holding for $t>0$. Result (12.59) is well suited to exploring the limiting cases of large and small $t$. In the first case ( $\omega t \gg 1$ ) one recovers the golden rule result
+
+$$
+\frac{d E}{d t}=2\left(\frac{V}{2}\right)^{2} \omega \chi^{\prime \prime}(\mathbf{q}, \omega),
+$$
+
+where we have used the identity $\lim _{k \rightarrow \infty} \sin (k x) / x=\pi \delta(x)$. In the opposite limit ( $t \rightarrow 0$ ) one instead finds the result
+
+$$
+\frac{d E}{d t}=\left(\frac{V}{2}\right)^{2} \frac{2 t}{\pi} \int d \omega^{\prime} \omega^{\prime} \chi^{\prime \prime}\left(\mathbf{q}, \omega^{\prime}\right)=\left(\frac{V}{2}\right)^{2} 2 t \frac{q^{2}}{m} N
+$$
+
+where we have used the model-independent $f$-sum rule (7.48) which, in terms of the imaginary part of the response function, takes the form $\int d \omega \omega \chi^{\prime \prime}(\mathbf{q}, \omega)=N q^{2} / m$.
+
+Experimentally, the determination of the energy rate is not always easily accessible. The total momentum transferred by the laser to the condensate is instead easier to detect, by following the motion of the centre of mass of the condensate after the Bragg pulse. At very high momentum transfer both the energy and momentum transfers can be measured by counting the number of atoms scattered by the Bragg pulse carrying energy $\hbar^{2} q^{2} / 2 m$ and momentum $\hbar q$. The momentum transfer can also be calculated using perturbation theory. However, in this case one cannot ignore the force produced by the harmonic oscillator, which, for large times, affects the amount of momentum accumulated by the condensate. To calculate the momentum rate one starts from the equation $d P_{z} / d t=(1 / i \hbar)\left\langle\left[\hat{P}_{z}, H_{\text {tot }}\right]\right\rangle$, where $\hat{P}_{z}=\sum_{k=1}^{N} p_{k}^{z}$ and $P_{z}=\left\langle\hat{P}_{z}\right\rangle$. The commutator entering the above equation is easily calculated and one finds $\left[\hat{P}_{z}, H_{t o t}\right]= -i \hbar m \omega_{z}^{2} \sum_{k} z_{k}+(V / 2) \hbar q\left(\delta \rho_{\mathbf{q}}^{\dagger} e^{-i \omega t}-\delta \rho_{\mathbf{q}} e^{+i \omega t}\right)$, where the first term arises from the oscillator potential, while the second arises from the Bragg perturbation (12.55). By using result (12.58) for the density fluctuation one then derives the following equation for the momentum rate at positive times
+
+$$
+\frac{d P_{z}}{d t}=-m \omega_{z}^{2} Z+\frac{2}{\pi}\left(\frac{V}{2}\right)^{2} q \int d \omega^{\prime} \chi^{\prime \prime}\left(\mathbf{q}, \omega^{\prime}\right) \frac{\sin \left(\left(\omega-\omega^{\prime}\right) t\right)}{\omega-\omega^{\prime}}
+$$
+
+where $Z=\left\langle\sum_{k} z_{k}\right\rangle$ is the centre-of-mass coordinate. A closed equation for $P_{z}$ is easily obtained by taking the time derivative of (12.62) and using the exact equation $d Z / d t=$
+$P_{z} / m$. Only if the duration of the Bragg pulse is short compared to the oscillator period $2 \pi / \omega_{z}$ will the term proportional to $Z$ in eqn (12.62) be negligible. Furthermore, if the duration of the pulse is at the same time large compared to the inverse of the frequency of the applied field, then the equations for the momentum and energy rate become perfectly equivalent and reduce to
+
+$$
+\frac{1}{q} \frac{d P_{z}}{d t}=\frac{1}{\omega} \frac{d E}{d t}=2\left(\frac{V}{2}\right)^{2} \chi^{\prime \prime}(\mathbf{q}, \omega)
+$$
+
+Although restrictive, the conditions $\omega t \gg 1$ and $\omega_{z} t \ll 1$, needed to use the golden rule (12.63) for the momentum rate, can simultaneously be satisfied. Even in the phonon regime, where the excitation energy $\hbar \omega$ should be smaller than the chemical potential $\mu$, the conditions are compatible in large samples where $\mu \gg \hbar \omega_{h o}$ (ThomasFermi regime). For momenta much larger than the inverse of the healing length (or, equivalently, when $\hbar \omega \gg \mu$ ) these conditions can be satisfied much more easily. Actually, in this case the energy of the scattered atoms is much larger than the average energy of the atoms in the condensate, so that the rate (12.63) can more easily be measured by just counting the number $N_{\text {Bragg }}$ of scattered atoms carrying momentum $\hbar \mathbf{q}$. In this case one can directly use the equation
+
+$$
+\frac{d}{d t} N_{\text {Bragg }}=\frac{2}{\hbar}\left(\frac{V}{2}\right)^{2} \chi^{\prime \prime}(\mathbf{q}, \omega)
+$$
+
+to extract the response function.
+It is worth noticing that all the results derived above depend on the combination (12.50) $\left.\chi^{\prime \prime}(\mathbf{q}, \omega)\right)=\pi(S(\mathbf{q}, \omega)-S(\mathbf{q},-\omega)$. Since this combination does not depend significantly on temperature, provided one is well below $T_{c}$, in the following we will restrict our discussion to $T=0$. Using procedures similar to the ones described above, the dynamic structure factor of trapped condensates has been measured both in the phonon regime (Stamper-Kurn et al., 1999) and in the so-called large- $q$ impulse regime (Stenger et al., 1999). In the first case the experimental value was extracted by analysing the momentum rate, while in the second case it was found by directly measuring the total number of scattered atoms and using relation (12.64). In these experiments the region where the two lasers intersect covers the whole volume of the trapped gas so that the measurements provide information on the global value of the dynamic structure factor.
+
+The physical information that one extracts from the dynamic structure factor is very different at low and high momentum transfer. Let us start the discussion by recalling that, for large samples and for certain regimes of momentum transfer, one can evaluate the dynamic structure factor of the whole system at zero temperature by employing a local approximation, i.e. by treating the system as if it were locally uniform. By using the Bogoliubov expression
+
+$$
+S(\mathbf{q}, \omega)=N \frac{\hbar^{2} q^{2}}{2 m \epsilon(\mathbf{q})} \delta(\hbar \omega-\epsilon(\mathbf{q}))
+$$
+
+for the dynamic structure factor of a uniform interacting gas at $T=0$, one can derive a local density approximation (LDA) in the form
+
+$$
+S_{L D A}(\mathbf{q}, \omega)=\int d \mathbf{r} n(\mathbf{r}) \frac{\hbar^{2} q^{2}}{2 m \epsilon(\mathbf{r}, \mathbf{q})} \delta(\hbar \omega-\epsilon(\mathbf{r}, \mathbf{q}))
+$$
+
+where $n(\mathbf{r})$ is the ground state density and
+
+$$
+\epsilon(\mathbf{r}, \mathbf{q})=\sqrt{\frac{\hbar^{2} q^{2}}{2 m}\left(\frac{\hbar^{2} q^{2}}{2 m}+g n(\mathbf{r})\right)}
+$$
+
+is the Bogoliubov dispersion law calculated at the corresponding density. Equation (12.66) holds at zero temperature and is expected to accurately describe the dynamic structure factor for momenta larger than $\hbar / R$ where $R$ is the radius of the condensate, since in this case the effects of discretization in the excitation spectrum can be safely ignored. However, the momentum transfer $\hbar q$ should not be too large because the LDA approximation ignores the Doppler effect associated with the spreading of the momentum distribution of the condensate, and this is expected to become the leading effect in the dynamic structure factor at very large $q$. By inserting the Thomas-Fermi profile (11.7) into eqn (12.66) we obtain the simple analytic formula
+
+$$
+S_{L D A}(\mathbf{q}, \omega)=\frac{15}{8} \frac{\hbar\left(\omega^{2}-\omega_{r}^{2}\right)}{\omega_{r} \mu^{2}} \sqrt{1-\frac{\hbar\left(\omega^{2}-\omega_{r}^{2}\right)}{2 \omega_{r} \mu}},
+$$
+
+where
+
+$$
+\omega_{r}=\frac{\hbar q^{2}}{2 m}
+$$
+
+is the recoil energy and $\mu$ is the Thomas-Fermi value (11.8) of the chemical potential. Unlike in the case of a uniform gas the dynamic structure factor is no longer a $\delta$ function, its value being different from zero in the interval $\omega_{r}<\omega<\omega_{r} \sqrt{1+2 \mu / \hbar \omega_{r}}$. The value $\omega=\omega_{r}$ corresponds to the excitation energy in the region near the border, where the gas is extremely dilute and hence noninteracting. The value $\omega=\omega_{r} \sqrt{1+2 \mu / \hbar \omega_{r}}$ is the excitation energy of a Bogoliubov gas evaluated at the central density. Notice that the LDA expression (12.68) for $S(\mathbf{q}, \omega)$ does not depend on the direction of the vector $\mathbf{q}$, even in the presence of a deformed trap.
+
+Starting from eqn (12.68) one can easily calculate the peak energy of the dynamic structure factor. For small $q$ (phonon regime) one finds the result $\omega_{\text {peak }}=\sqrt{2 / 3} c q$, where $c$ is the sound velocity of uniform matter calculated at the central density. For large $q$ one instead gets the result
+
+$$
+\hbar \omega_{p e a k}=\hbar \omega_{r}+\frac{2}{3} \mu
+$$
+
+which corresponds to the average of the Bogoilubov energy (12.67) evaluated at large $q: \epsilon(\mathbf{q}, \mathbf{r}) \rightarrow \hbar^{2} q^{2} / 2 m+g n(\mathbf{r})$. Analogously, one can evaluate the width of the dynamic
+structure factor. Using the root mean square definition $\hbar \Delta=\sqrt{m_{2} / m_{0}-\left(m_{1} / m_{0}\right)^{2}}$, with $m_{k}=\hbar^{k+1} \int d \omega \omega^{k} S(\mathbf{q}, \omega)$ and using expression (12.68) for the dynamic structure factor, one obtains, at large $q$, the result
+
+$$
+\Delta_{L D A}=\sqrt{\frac{8}{147}} \mu / \hbar,
+$$
+
+which turns out to be independent of $q$.
+In Figure 12.8 we show the behaviour of the peak energy, evaluated from eqn (12.68), together with the experimental results of Steinhauer et al. (2002). These measurements provide a nice check of the Bogoliubov dispersion law in a wide range of values of $q \xi$ and confirm the validity of the LDA approximation.
+
+Actually, when the momentum transfer $q$ becomes large the response of the system is sensitive to the momentum distribution which produces a Doppler broadening, an effect ignored by the LDA expression (12.66). The limit where the response of the system is dominated by the Doppler broadening is called the impulse approximation (IA). In this case the dynamic structure factor takes the form
+
+$$
+S_{I A}(\mathbf{q}, \omega)=\int d \mathbf{p} \delta\left(\hbar \omega-\frac{(\mathbf{p}+\hbar \mathbf{q})^{2}}{2 m}+\frac{p^{2}}{2 m}\right) n(\mathbf{p}),
+$$
+
+where $n(\mathbf{p})=\left\langle\hat{\Psi}^{\dagger}(\mathbf{p}) \hat{\Psi}(\mathbf{p})\right\rangle$ is the momentum distribution of the system. The expression (12.72) for the dynamic structure factor can be also rewritten in the form
+
+$$
+S_{I A}(\mathbf{q}, \omega)=\frac{m}{\hbar q} \int d p_{x} d p_{y} n\left(p_{x}, p_{y}, Y\right),
+$$
+
+![Figure 12.8 Excitation spectrum of a trapped Bose-Einstein condensate of rubidium atoms measured with Bragg scattering (Steinhauer et al., 2002). The solid line is the peak energy calculated in the LDA (see eqn (12.68)). The value $\mu / 2 \pi=1.9 \mathrm{kHz}$ was used.](figures/12_chapter_figure_08.jpg){#fig-12-08 fig-cap-location="margin"}
+
+where we have assumed that the vector $\mathbf{q}$ is oriented along the $z$ axis and $Y=\left(\omega-\omega_{r}\right) m / q$ is the relevant scaling variable of the problem. The integral $\int d p_{y} d p_{z} n\left(p_{x}, p_{y}, p_{z}\right)$ is also called the longitudinal momentum distribution. In the IA the peak of $S(\mathbf{q}, \omega)$ coincides with the recoil energy $\omega_{r}$, while the curve is broadened due to the Doppler effect in the momentum distribution. A useful estimate of the broadening can be obtained using the Thomas-Fermi result (11.18) for the momentum distribution of a Bose-Einstein condensate and carrying out a Gaussian expansion in the dynamic structure factor (12.73) near the peak $\omega_{r}$. The result is (Zambelli et al., 2000)
+
+$$
+S_{I A}(\mathbf{q}, \omega) \simeq S_{I A}\left(\mathbf{q}, \omega_{r}\right) \exp \left[-\frac{\left(\omega-\omega_{r}\right)^{2}}{2 \Delta_{I A}^{2}}\right]
+$$
+
+where for $\Delta_{I A}$ one finds, after some straightforward algebra, the result
+
+$$
+\Delta_{I A}=\sqrt{\frac{8}{3}} \frac{\hbar q}{m R_{z}} .
+$$
+
+Notice that, in contrast to the LDA width (12.71), the width (12.75) increases linearly with the momentum transfer $q$. Result (12.74) can be used to test the validity of the IA. Figure 12.9 clearly shows that the IA prediction (12.75) is much more adequate than (12.71) for describing the experimental results for the width of the dynamic structure factor at large momentum transfer.
+
+![Figure 12.9 Dynamic structure factor of a trapped condensate at $T=0$. The numerical predictions of the eikonal approximation (Zambelli et al., 2000) (solid line), IA (dashed line), and LDA (dotted line) are compared with the experimental data of Stenger et al. (1999). Reprinted with permission from Physical Review Letters, 88, 120407; © 2002, American Physical Society.](figures/12_chapter_figure_09.jpg){#fig-12-09 fig-cap-location="margin"}
+
+The above discussion has shown that there are two important limits where the dynamic structure factor of a trapped Bose gas can be investigated in a simple way. A first limit is the local density approximation where the system behaves at each point like a uniform Bogoliubov gas at the corresponding density. This approximation accounts for the mean-field effects, which are responsible for the propagation of phonons at small $q$ and for the shift of the peak at high $q$. Due to the nonuniformity of the medium the dynamic structure factor predicted by the LDA exhibits a width whose value is directly related to the interaction strength and, for large $q$ approaches a constant value, fixed by the chemical potential. A second limit is provided by the impulse approximation, in which the scattering is described in terms of the single-particle motion and of the corresponding Doppler effect associated with the broadening of the momentum distribution. In this approximation the peak energy is given by the recoil energy, while the width of the dynamic structure increases linearly with $q$.
+
+Both the LDA and the IA approximations have been derived in the framework of the Bogoliubov scheme which in principle should describe the correct response for all ranges of momenta. In order to describe the transition between the LDA and IA regimes and to better understand the corresponding conditions of applicability it is useful to evaluate the high-energy solutions by explicitly solving the Bogoliubov equations (12.2) on a more general basis. This can be done in a semi-analytic way by using the formalism of the eikonal expansion. In the following we will only consider the case of large $q$, where the relevant excitation energies $\hbar \omega$ are much larger than the chemical potential $\mu$. For smaller values of $q$ (but still large compared to the inverse size of the condensate) the LDA is expected to be the accurate theory. Due to the high value of the energy one can neglect the function $v(\mathbf{r})$ in the first equation (12.2) and look for a solution of the form $u(\mathbf{r})=\exp \left[i \mathbf{p}_{f} \cdot \mathbf{r} / \hbar\right] \tilde{u}(\mathbf{r})$, where $\mathbf{p}_{f}$ is the momentum of the excitation carrying energy $\hbar \omega_{f}=p_{f}^{2} / 2 m$ and $\tilde{u}(\mathbf{r})$ is a slowly varying function. Retaining only terms with a first spatial derivative of $\tilde{u}(\mathbf{r})$ (eikonal approximation), the solution of (12.2) takes the form
+
+$$
+u(\mathbf{r}) \simeq \exp \left[i \frac{\mathbf{p}_{f} \cdot \mathbf{r}}{\hbar}\right] \exp \left[-i \frac{m}{\hbar p_{f}} \int_{0}^{z} d z^{\prime} V_{\mathrm{eff}}\left(x, y, z^{\prime}\right)\right]
+$$
+
+where the effective potential $V_{\text {eff }}(\mathbf{r})$, calculated in the Thomas Fermi limit, is equal to $g n(\mathbf{r})$ inside and to $V_{\text {ext }}(\mathbf{r})-\mu$ outside the condensate. At high $q$ the main contribution to the dynamic structure factor (12.48) arises from the excited states with $\mathbf{p}_{f} \sim \hbar \mathbf{q}$. This has been taken into account in the eikonal correction $\tilde{u}(\mathbf{r})$ (second factor of eqn (12.76)), where $\mathbf{p}_{f}$ was chosen along the $z$-axis, i.e. the axis fixed by $\mathbf{q}$. Notice that in the eikonal approximation the free-particle solution $e^{i \mathbf{p}_{f} \cdot \mathbf{r} / \hbar}$ is modified by the interactions only through a change of the phase. The importance of such a correction in the behaviour of the dynamic structure factor depends on the maximum phase deviation of $u(\mathbf{r})$ from a pure plane wave. The deviation is determined by the so-called Born parameter
+
+$$
+b=\frac{\mu}{\hbar \omega_{r}} q R_{z}
+$$
+
+where $\omega_{\mathrm{r}}=\hbar q^{2} / 2 m$ and $R_{z}$ is the Thomas-Fermi radius (11.13) in the direction of the momentum transfer. From the second eqn (12.2) one can obtain the amplitude $v$, whose inclusion in the equation for $u$ will however result in a higher-order correction.
+
+Using result (5.90) for calculating the matrix elements of the density operator, we can now evaluate the dynamic structure factor. If the Born parameter (12.77) is small, the eikonal correction can be neglected and one recovers the IA result (12.72). Conversely, if $b$ is large one finds a very different behaviour. In this case the eikonal phase exhibits large fluctuations which significantly change the behaviour of the dynamic structure factor. In the limit $b \gg 1$ one recovers the LDA result (12.66), in the limit of large $q$, where $\epsilon(\mathbf{q}, \mathbf{r}) \simeq \hbar^{2} q^{2} / 2 m+g n(\mathbf{r})$. Thus the eikonal approach provides the proper description of the dynamic structure factor in all the regimes of momentum transfer ranging from the LDA to the IA, provided $\hbar \omega_{r} \gg \mu$. It is interesting to notice that the Born parameter (12.77) also fixes the ratio between the widths (12.71) and (12.75) of the dynamic structure factor calculated in the IA and LDA limits, respectively. In fact, one has
+
+$$
+\frac{\Delta_{L D A}}{\Delta_{I A}}=\frac{b}{14}
+$$
+
+so that the comparison between the two widths provides an equivalent criterion for the applicability of the two opposite approximations. The transition between the LDA and the IA takes place when the ratio (12.78) is close to unity. Using the relation $\mu=\hbar^{2} / 2 m \xi^{2}$, where $\xi$ is the healing length calculated at the centre of the trap, this corresponds to the value $\hbar q=\hbar R_{z} / 14 \xi^{2}$ for the momentum transfer. Notice that this value is much larger than $\hbar / \xi$, since in the Thomas-Fermi limit one has $R_{z} \gg \xi$. As a consequence, the transition always takes place in the regime of momenta where the Bogoliubov spectrum is dominated by single-particle excitations.
+
+Figure 12.9 shows that the eikonal approach provides a rather good prediction and explains the deviation of the observed signal from the LDA as well as from the IA. The width of the dynamic structure factor is in general well reproduced by the quadrature expression $\sqrt{\Delta_{\text {LDA }}^{2}+\Delta_{\text {IA }}^{2}}$ accounting for both the mean-field and Doppler effects.
+
+Let us finally mention that the measurement of the momentum distribution, following the procedures described above, permits us to obtain an important experimental check of the Bogoliubov theory presented in Chapter 4. Let us suppose that at some time we generate in the system a number of $N_{e x t}$ excitations carrying momentum $\hbar \mathbf{q}$. According to eqn (4.43) the momentum distribution of the gas will be modified by the appearance of the new term
+
+$$
+\delta n(\mathbf{p})=N_{e x t}\left[u_{\hbar q}^{2} \delta(\mathbf{p}-\hbar \mathbf{q})+v_{\hbar q}^{2} \delta(\mathbf{p}+\hbar \mathbf{q})\right]
+$$
+
+Result (12.79) reflects the peculiarity of the Bogoliubov transformations (4.23) which predict that, for each elementary excitation carrying momentum $\hbar \mathbf{q}$, there are $u^{2}$ atoms moving with the same momentum $\hbar \mathbf{q}$ and $v^{2}$ atoms moving with opposite momentum $-\hbar \mathbf{q}$. This effect is particularly important in the phonon regime, where the amplitudes $u$ and $v$ exhibit the divergent infrared behaviour $v^{2} \rightarrow u^{2} \rightarrow m c / 2 \hbar q$ (see eqn (4.28)). According to the theory developed in this section the dynamic structure
+factor, measured at high momentum transfer $\mathbf{Q}$ (IA regime), will exhibit two new characteristic peaks located at the energies $\hbar^{2}(\mathbf{Q} \pm \mathbf{q})^{2} / 2 m$, due to the presence of the terms (12.79) in the momentum distribution (Brunello et al., 2000). By measuring the intensity of these two peaks it is then possible to gain access to the Bogoliubov amplitudes $u^{2}$ and $v^{2}$. This effect has been investigated experimentally by Vogels et al. (2002).
+
+### 12.9 Collective versus single-particle excitations
+
+In the previous sections we have discussed the collective excitations of a trapped BoseEinstein condensate, pointing out the crucial role played by two-body interactions. We may ask whether these collective modes are relevant for the statistical properties of these many-body systems. One knows, for instance, that the thermodynamic behaviour of superfluid ${ }^{4} \mathrm{He}$ is dominated by the thermal excitation of phonons and rotons up to the critical temperature (see Chapter 9). For the trapped gas the situation is very different. First, the system is very dilute and one expects the effects of collectivity to be less relevant except at very low temperatures. Second, the harmonic confinement leaves space for excitations of a single-particle nature which are localized near the surface, as we will discuss soon.
+
+The simplest way to understand the role of these single-particle excitations is to look at the spectrum obtained by solving numerically the Bogoliubov equation (12.2). In Figure 12.10 we show the eigenstates evaluated for a condensate of $10^{4}$ atoms of ${ }^{87} \mathrm{Rb}$ in a spherical trap (Dalfovo et al. 1997a). Each state, having energy $\varepsilon$ and angular momentum $\ell$, is represented by a thick solid bar. For a given angular momentum, the number of radial nodes, i.e., the quantum number $n_{r}$, increases with energy.
+
+By looking at the eigenstates at high energy and multipolarity in the spectrum of the figure, one notes that the splitting between odd and even states is approximately $\hbar \omega_{\text {ho }}$ and the spectrum resembles the one of a three-dimensional harmonic oscillator. Actually, the states with the same value of ( $2 n_{r}+\ell$ ) would be degenerate in the harmonic oscillator case, while here they have slightly different energies, the states with lowest angular momentum being shifted upwards as a result of the mean field produced by the condensate in the central region of the trap. The single-particle picture is obtained by neglecting the coupling between the positive ( $u$ ) and negative $(v)$ frequency components of the order parameter in the Bogoliubov equations (12.2). This corresponds to setting $v=0$ in the first eqn (12.2), which then reduces to the eigenvalue problem $\left(H_{\mathrm{sp}}-\mu\right) u=\hbar \omega u$, for the single-particle (sp) Hamiltonian
+
+$$
+H_{\mathrm{sp}}=-\frac{\hbar^{2}}{2 m} \nabla^{2}+V_{e x t}(\mathbf{r})+2 g n_{0}(\mathbf{r})
+$$
+
+In this case, the eigenfunctions $u(\mathbf{r})$ satisfy the normalization condition $\int d \mathbf{r} u_{i}^{*}(\mathbf{r}) u_{j}(\mathbf{r})=\delta_{i j}$.
+
+Once the condensate density $n_{0}$ and the chemical potential $\mu$ are calculated from the stationary GP equation (11.1), the single-particle excitation spectrum of the Hamiltonian (12.80) can be easily calculated. The eigenstates are shown as dashed horizontal
+
+![Figure 12.10 Excitation spectrum of 10000 atoms of ${ }^{87} \mathrm{Rb}$ in a spherical trap with $a_{h o}= 0.791 \mu \mathrm{~m}$. The eigenenergies of the linearized time-dependent GP eqn (12.2) are represented by thick solid bars. Dotted bars correspond to the single-particle spectrum of the Hamiltonian (12.80). The thin horizontal line is the chemical potential $\mu=8.41$, in units of $\hbar \omega_{h o}$. From Dalfovo et al. (1997a).](figures/12_chapter_figure_10.jpg){#fig-12-10 fig-cap-location="margin"}
+
+bars in Figure 12.10. One sees that the general structure of the spectrum is very similar to the one obtained with the Bogoliubov equations (12.2), apart from the states with low energy and multipolarity. The lowest levels, with energy well below $\mu$ and small angular momentum, are in fact the collective modes discussed in the previous sections. The single-particle spectrum fails to describe these states. It is worth noticing, however, that even below $\mu$ there are many states, with relatively high $\ell$, which are well approximated by the single-particle Hamiltonian (12.80). These excitations are mainly located near the surface of the condensate, where $H_{\mathrm{sp}}$ has a minimum. The existence of such a minimum is evident in the large $N$ limit, where one can use the Thomas-Fermi approximation for the condensate density. In this case, one has
+
+$$
+H_{\mathrm{sp}}-\mu=-\frac{\hbar^{2}}{2 m} \nabla^{2}+\frac{1}{2} m \omega_{h o}^{2}\left|r^{2}-R^{2}\right|,
+$$
+
+where $R$ is the Thomas-Fermi radius of the condensate and we have taken, for simplicity, a spherical trap. For finite values of $N$ the minimum of the single-particle potential is rounded (see Figure 12.11).
+
+The fact that the Bogoliubov-type spectrum exhibits states of single-particle nature localized near the surface represents an important difference with respect to the
+
+![Figure 12.11 Single-particle potential $V_{s p}-\mu=V_{e x t}+2 g n_{0}-\mu$ as a function of the radial coordinate for a typical trapping configuration. The potential exhibits a minimum near the surface (see eqn (12.81)).](figures/12_chapter_figure_11.jpg){#fig-12-11 fig-cap-location="margin"}
+
+uniform Bose gas, where no single-particle states are present at energies lower than the chemical potential. The transition between the collective and single-particle character can be understood in terms of length scales. In fact, an excitation inside the condensate can no longer be phonon-like when its wavelength is of the order of, or shorter than, the healing length. This happens for states with a large number of radial nodes and energy larger than $\mu$. Conversely, for states localized mainly at the surface, the appropriate length scale is the surface thickness $d$ (see eqn (11.29)). In this case, excitations cannot be collective if their wavelength is smaller than $d$. This happens when their angular momentum is larger than $\ell \sim R / d \sim N^{4 / 15}$. This critical value of $\ell$ corresponds to an energy of the order of $\mu\left(a_{h o} / R\right)^{4 / 3}$, so that the transition from the collective to the single-particle behaviour occurs at energies smaller than $\mu$ in states with high multipolarity. These states can be viewed as atoms rotating in the outer part of the condensate. In order to discuss the relevance of single-particle excitations in the statistical behaviour of these trapped Bose gases it is useful to evaluate the density of elementary excitations. For a finite system one can easily count the number of available states, with energy $\varepsilon^{\prime}$ and angular momentum $\ell$, each one multiplied by its degeneracy $(2 \ell+1)$, up to a given energy $\varepsilon$ :
+
+$$
+N(\varepsilon)=\sum_{\varepsilon^{\prime}<\varepsilon}(2 \ell+1) .
+$$
+
+The density of elementary excitations is the derivative of (12.82). In Figure 12.12 we show the quantity $N(\varepsilon)$ obtained by summing the levels of the two spectra of Figure 12.10. The agreement between the results of the Bogoliubov equations (solid circles) and of the single-particle theory (open circles) is remarkable even at low energy, indicating that the effects of collectivity are not relevant in the sum (12.82). Indeed, the number of states which are badly reproduced by the single-particle Hamiltonian
+
+![Figure 12.12 Number of states $N(\epsilon)$ versus energy. Solid circles are obtained by counting the Bogoliubov-type states in the spectrum shown in Figure 12.10 (thick solid bars). Open circles correspond to counting the single-particle states in the same figure (dotted bars). Both calculations are compared with the predictions of the semiclassical approximation (12.83) (solid line), as well as with those of the noninteracting harmonic oscillator (dashed line) and of the hydrodynamic approach (dot-dash line). The chemical potential is 8.41 in this scale. From Dalfovo et al. (1997a).](figures/12_chapter_figure_12.jpg){#fig-12-12 fig-cap-location="margin"}
+
+is small and their degeneracy factor ( $2 \ell+1$ ) is also small, so that their contribution to the sum (12.82) is negligible. The effects of two-body forces on the density of states are nevertheless sizeable, as emerges from the comparison with the prediction of the noninteracting model (dashed line). In the figure we also report the density of states calculated using the semiclassical expression
+
+$$
+N_{s c}(\epsilon)=\int d \epsilon^{\prime} \int \frac{d \mathbf{r} d \mathbf{p}}{(2 \pi \hbar)^{3}} \delta\left(\epsilon^{\prime}-\epsilon_{s p}(\mathbf{r}, \mathbf{p})\right)
+$$
+
+where $\epsilon_{s p}(\mathbf{r}, \mathbf{p})=p^{2} / 2 m+V_{\text {ext }}(\mathbf{r})+2 g n_{0}(\mathbf{r})-\mu$ is the semiclassical energy corresponding to the single-particle Hamiltonian (see eqn (12.80)). It is finally worth pointing out that the hydrodynamic dispersion law (12.10), which successfully describes the low-energy excitations of the system, fails to describe the excitation spectrum at high energy (dot-dash line).
+
+The relevance of the single-particle excitations in determining the density of states has important consequences on the thermodynamic properties, as we will discuss in Chapter 13.

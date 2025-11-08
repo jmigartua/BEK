@@ -1,0 +1,13 @@
+---
+title: "References"
+bibliography: book-references.bib
+csl: csl/apa.csl
+nocite: |
+  @*
+page-layout: article
+---
+
+## References
+
+::: {#refs}
+:::

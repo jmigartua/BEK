@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">3</a></li>
+  <li><a href="#the-ideal-bose-gas" id="toc-the-ideal-bose-gas" class="nav-link" data-scroll-target="#the-ideal-bose-gas">The Ideal Bose Gas</a>
+  <ul>
+  <li><a href="#the-ideal-bose-gas-in-the-grand-canonical-ensemble" id="toc-the-ideal-bose-gas-in-the-grand-canonical-ensemble" class="nav-link" data-scroll-target="#the-ideal-bose-gas-in-the-grand-canonical-ensemble">3.1 The ideal Bose gas in the grand canonical ensemble</a></li>
+  <li><a href="#the-ideal-bose-gas-in-the-box" id="toc-the-ideal-bose-gas-in-the-box" class="nav-link" data-scroll-target="#the-ideal-bose-gas-in-the-box">3.2 The ideal Bose gas in the box</a></li>
+  <li><a href="#fluctuations-and-two-body-density" id="toc-fluctuations-and-two-body-density" class="nav-link" data-scroll-target="#fluctuations-and-two-body-density">3.3 Fluctuations and two-body density</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">3</h2>
+</section>
+<section id="the-ideal-bose-gas" class="level2">
+<h2 class="anchored" data-anchor-id="the-ideal-bose-gas">The Ideal Bose Gas</h2>
+<p>The quantum statistical description of the noninteracting Bose gas is a popular subject described in many text books of statistical mechanics. The ideal Bose gas provides the simplest example of realization of Bose-Einstein condensation and some of its predictions correctly describe important properties of actual systems. London (1938) first had the intuition that important features of superfluid helium could be interpreted using the basic concepts of the ideal Bose gas. More recently the value of the critical temperature predicted by the ideal Bose gas has provided experimentalists with valuable guidance for reaching the BEC regime in the investigation of dilute atomic gases confined in harmonic traps.</p>
+<section id="the-ideal-bose-gas-in-the-grand-canonical-ensemble" class="level3">
+<h3 class="anchored" data-anchor-id="the-ideal-bose-gas-in-the-grand-canonical-ensemble">3.1 The ideal Bose gas in the grand canonical ensemble</h3>
+<p>In the following we will provide the quantum statistical description of the ideal Bose gas in the context of the grand canonical ensemble where the formalism becomes particularly simple. Let us recall that, in the grand canonical ensemble the probability to realize a configuration with <span class="math inline">\(N^{\prime}\)</span> particles in a state <span class="math inline">\(k\)</span> with energy <span class="math inline">\(E_{k}\)</span> is calculated as</p>
+<p><span class="math display">\[
+P_{N^{\prime}}\left(E_{k}\right)=e^{\beta\left(\mu N^{\prime}-E_{k}\right)}
+\]</span></p>
+<p>where <span class="math inline">\(\beta=1 / k_{B} T\)</span> and <span class="math inline">\(\mu\)</span> is the chemical potential of the reservoir with which the system is in thermal equilibrium. A major issue of statistical mechanics is the calculation of the grand canonical partition function</p>
+<p><span class="math display">\[
+Z(\beta, \mu)=\sum_{N^{\prime}=0}^{\infty} \sum_{k} P_{N^{\prime}}\left(E_{k}\right)=\sum_{N^{\prime}=0}^{\infty} e^{\beta \mu N^{\prime}} Q_{N^{\prime}}(\beta),
+\]</span></p>
+<p>where <span class="math inline">\(Q_{N^{\prime}}=\sum_{k} e^{-\beta E_{k}}\)</span> is the canonical partition function calculated for a system of <span class="math inline">\(N^{\prime}\)</span> particles and the sum <span class="math inline">\(\sum_{k}\)</span> includes a complete set of eigenstates of the Hamiltonian with energy <span class="math inline">\(E_{k}\)</span>. The natural variables in the grand canonical ensemble are the temperature and the chemical potential, as well as the parameters needed to characterize the external constraints of mechanical nature. These latter parameters, which can be the volume of the sample or the oscillator frequency in the case of harmonic trapping, enter the grand partition function only through the eigenvalues <span class="math inline">\(E_{k}\)</span> of the Hamiltonian and have not been explicitly indicated in eqn (3.2). From the knowledge of the grand canonical partition function one can straightforwardly evaluate the thermodynamic behaviour of the system through the identification</p>
+<p><span class="math display">\[
+\Omega=-k_{B} T \ln Z
+\]</span></p>
+<p>for the grand canonical potential <span class="math inline">\(\Omega=E-T S-\mu N\)</span>, where</p>
+<p><span class="math display">\[
+S=-\frac{\partial \Omega}{\partial T}
+\]</span></p>
+<p>is the entropy of the system. The total number of particles</p>
+<p><span class="math display">\[
+N=-\frac{\partial \Omega}{\partial \mu}
+\]</span></p>
+<p>and the energy</p>
+<p><span class="math display">\[
+E=\Omega-T \frac{\partial \Omega}{\partial T}-\mu \frac{\partial \Omega}{\partial \mu}
+\]</span></p>
+<p>coincide, respectively, with the grand canonical averages <span class="math inline">\(\sum_{N^{\prime}=0}^{\infty} \sum_{k} N^{\prime} P_{N^{\prime}}\left(E_{k}\right)\)</span> and <span class="math inline">\(\sum_{N^{\prime}=0}^{\infty} \sum_{k} E_{k} P_{N^{\prime}}\left(E_{k}\right)\)</span>, calculated starting from (3.1).</p>
+<p>If the system is uniform and occupies a volume <span class="math inline">\(V\)</span>, then the grand potential function <span class="math inline">\(\Omega\)</span> reduces to</p>
+<p><span class="math display">\[
+\Omega=-P V
+\]</span></p>
+<p>where <span class="math inline">\(P\)</span> is the pressure acting on the system, and hence directly provides the equation of state.</p>
+<p>Let us now consider a system described by the independent particle Hamiltonian</p>
+<p><span class="math display">\[
+\hat{H}=\sum_{i} \hat{H}_{i}^{(1)}
+\]</span></p>
+<p>In this case the eigenstates <span class="math inline">\(k\)</span> are defined by specifying the set <span class="math inline">\(\left\{n_{i}\right\}\)</span> of the microscopic occupation numbers <span class="math inline">\(n_{i}\)</span> of the single-particle states, obtained by solving the Schrödinger equation</p>
+<p><span class="math display">\[
+\hat{H}^{(1)} \varphi_{i}(\mathbf{r})=\epsilon_{i} \varphi_{i}(\mathbf{r})
+\]</span></p>
+<p>In fact, using the formalism of second quantization, the state</p>
+<p><span class="math display">\[
+|k\rangle \propto\left(a_{0}^{\dagger}\right)^{n_{0}}\left(a_{1}^{\dagger}\right)^{n_{1}} \ldots|v a c\rangle
+\]</span></p>
+<p>specifies in a complete way the many-body eigenstate of the Hamiltonian (3.8). Here <span class="math inline">\(a_{i}^{\dagger}\left(a_{i}\right)\)</span> are the particle creation (annihilation) operators relative to the <span class="math inline">\(i\)</span>-th singleparticle state. They obey the commutation rule <span class="math inline">\(\left[a_{i}, a_{j}^{\dagger}\right]=\delta_{i j}\)</span> for bosons and the anticommutation rule <span class="math inline">\(\left\{a_{i}, a_{j}^{\dagger}\right\}=\delta_{i j}\)</span> for fermions, while the state <span class="math inline">\(|v a c\rangle\)</span> is the vacuum of particles ( <span class="math inline">\(a_{i}|v a c\rangle=0\)</span> ).</p>
+<p>For the independent particle Hamiltonian (3.8) the grand canonical function (3.2) can be worked out exactly. In fact, in this case <span class="math inline">\(N^{\prime}=\sum_{i} n_{i}\)</span> and <span class="math inline">\(E_{k}=\sum_{i} \epsilon_{i} n_{i}\)</span>, where <span class="math inline">\(\epsilon_{i}\)</span> are the single-particle eigenenergies determined by the solution of (3.9), and the grand partition function (3.2) can be written as</p>
+<p><span class="math display">\[
+Z=\sum_{n_{0}}\left(e^{\beta\left(\mu-\epsilon_{0}\right)}\right)^{n_{0}} \sum_{n_{1}}\left(e^{\beta\left(\mu-\epsilon_{1}\right)}\right)^{n_{1}} \ldots
+\]</span></p>
+<p>where, in Bose statistics, the sum <span class="math inline">\(\sum_{n}\)</span> extends over the values <span class="math inline">\(n=0,1,2, \ldots\)</span>, while in the Fermi case it is limited to the values <span class="math inline">\(n=0,1\)</span>. Notice that the sums in (3.11) have no restriction imposed by the total number of particles because the grand canonical sum (3.2) includes all the possible values of <span class="math inline">\(N^{\prime}\)</span>.</p>
+<p>In the ideal Bose gas the sum (3.11) yields the following result for the grand canonical potential (3.3):</p>
+<p><span class="math display">\[
+\Omega=k_{B} T \sum_{i} \ln \left(1-e^{\beta\left(\mu-\epsilon_{i}\right)}\right) .
+\]</span></p>
+<p>Using (3.5) one can easily evaluate the total number of particles</p>
+<p><span class="math display">\[
+N=\sum_{i} \frac{1}{\exp \left[\beta\left(\epsilon_{i}-\mu\right)\right]-1}=\sum_{i} \bar{n}_{i},
+\]</span></p>
+<p>which can be written as the sum of the average occupation numbers</p>
+<p><span class="math display">\[
+\bar{n}_{i}=-\frac{\partial}{\partial \beta \epsilon_{i}} \ln Z=\frac{1}{\exp \left[\beta\left(\epsilon_{i}-\mu\right)\right]-1}
+\]</span></p>
+<p>of each single-particle state. One can now easily evaluate all the other thermodynamic functions. For example, the energy and the entropy are given by</p>
+<p><span class="math display">\[
+E=\sum_{i} \frac{\epsilon_{i}}{\exp \left[\beta\left(\epsilon_{i}-\mu\right)\right]-1}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{S}{k_{B}} &amp; =\sum_{i}\left[\left(1+\bar{n}_{i}\right) \ln \left(1+\bar{n}_{i}\right)-\bar{n}_{i} \ln \bar{n}_{i}\right] \\
+&amp; =\sum_{i}\left[\frac{\beta\left(\epsilon_{i}-\mu\right)}{\exp \left[\beta\left(\epsilon_{i}-\mu\right)\right]-1}-\ln \left(1-e^{\beta\left(\mu-\epsilon_{i}\right)}\right)\right]
+\end{aligned}
+\]</span></p>
+<p>respectively. Result (3.14) provides the important physical constraint <span class="math inline">\(\mu&lt;\epsilon_{0}\)</span> for the chemical potential of the ideal Bose gas where <span class="math inline">\(\epsilon_{0}\)</span> is the lowest eigenvalue of the single-particle Hamiltonian <span class="math inline">\(H^{(1)}\)</span>. The violation of this inequality would result in a negative value for the occupation number of the states with energy smaller than <span class="math inline">\(\mu\)</span>. When <span class="math inline">\(\mu \rightarrow \epsilon_{0}\)</span> the occupation number</p>
+<p><span class="math display">\[
+N_{0} \equiv \bar{n}_{0}=\frac{1}{\exp \left[\beta\left(\epsilon_{0}-\mu\right)\right]-1}
+\]</span></p>
+<p>of the lowest energy state becomes larger and larger. This is actually the mechanism at the origin of Bose-Einstein condensation. Let us write the total number of particles as</p>
+<p><span class="math display">\[
+N=N_{0}+N_{T},
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+N_{T}(T, \mu)=\sum_{i \neq 0} \bar{n}_{i}(T, \mu)
+\]</span></p>
+<p>is the number of particles out of the condensate, also called the thermal component of the gas. The value of <span class="math inline">\(N_{T}\)</span>, being proportional to the density of states, increases with the size of the system (see eqn (3.23) below). For a fixed value of <span class="math inline">\(T\)</span>, the function <span class="math inline">\(N_{T}\)</span> has a smooth behaviour as a function of <span class="math inline">\(\mu\)</span> and reaches its maximum <span class="math inline">\(N_{c}\)</span> at <span class="math inline">\(\mu=\epsilon_{0}\)</span> (see Figure 3.1). The behaviour of <span class="math inline">\(N_{0}\)</span> is very different. In fact <span class="math inline">\(N_{0}\)</span> is always of order 1, except when <span class="math inline">\(\mu\)</span> is close to <span class="math inline">\(\epsilon_{0}\)</span> where <span class="math inline">\(N_{0}\)</span> diverges. If the value of <span class="math inline">\(N_{c}=N_{T}\left(T, \mu=\epsilon_{0}\right)\)</span> is larger than <span class="math inline">\(N\)</span>, then eqn (3.18) is satisfied for values of <span class="math inline">\(\mu\)</span> smaller than <span class="math inline">\(\epsilon_{0}\)</span> and <span class="math inline">\(N_{0}\)</span> is negligible with respect to <span class="math inline">\(N\)</span>. Since the function <span class="math inline">\(N_{c}(T)\)</span> is an increasing function</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/03_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 3.1 Ideal gas model. The number of particles out of the condensate ( <span class="math inline">\(N_{T}\)</span>, solid line) and in the condensate ( <span class="math inline">\(N_{0}\)</span>, dashed line) as a function of the chemical potential, for a fixed value of <span class="math inline">\(T\)</span>. The actual value of <span class="math inline">\(\mu\)</span> is fixed by the normalization condition <span class="math inline">\(N=N_{0}+N_{T}\)</span>. If <span class="math inline">\(N&gt;N_{c}\)</span> the solution is given by <span class="math inline">\(\mu \sim \epsilon_{0}\)</span> and the system exhibits Bose-Einstein condensation <span class="math inline">\(\left(N_{0} / N \neq 0\right)\)</span> in the thermodynamic limit.</figcaption>
+</figure>
+</div>
+<p>of <span class="math inline">\(T\)</span>, this scenario takes place for temperatures higher than the critical temperature <span class="math inline">\(T_{c}\)</span> defined by the relation</p>
+<p><span class="math display">\[
+N_{T}\left(T_{c}, \mu=\epsilon_{0}\right)=N .
+\]</span></p>
+<p>If instead <span class="math inline">\(N_{c}(T)\)</span> is smaller than <span class="math inline">\(N\)</span> (or, equivalently, <span class="math inline">\(T&lt;T_{c}\)</span> ), then the contribution of the condensate is crucial in order to satisfy the normalization condition (3.18) and the value of <span class="math inline">\(\mu\)</span> will approach <span class="math inline">\(\epsilon_{0}\)</span> in the thermodynamic (large <span class="math inline">\(N\)</span> ) limit. The temperature <span class="math inline">\(T_{c}\)</span> then defines the critical temperature below which the phenomenon of Bose-Einstein condensation, i.e.&nbsp;the macroscopic occupation of a single-particle state, takes place.</p>
+</section>
+<section id="the-ideal-bose-gas-in-the-box" class="level3">
+<h3 class="anchored" data-anchor-id="the-ideal-bose-gas-in-the-box">3.2 The ideal Bose gas in the box</h3>
+<p>Let us apply the formalism described above to the problem of an ideal Bose gas confined in a box of volume <span class="math inline">\(V\)</span>. In this case the single-particle Hamiltonian has the simple form</p>
+<p><span class="math display">\[
+H^{(1)}=\frac{p^{2}}{2 m},
+\]</span></p>
+<p>whose solutions, using cyclic boundary conditions <span class="math inline">\(\varphi(x, y, z)=\varphi(x+L, y, z)\)</span> etc., with <span class="math inline">\(L=V^{1 / 3}\)</span>, are plane waves</p>
+<p><span class="math display">\[
+\varphi_{\mathbf{p}}=\frac{1}{\sqrt{V}} e^{i \mathbf{p} \cdot \mathbf{r} / \hbar}
+\]</span></p>
+<p>with energy <span class="math inline">\(\epsilon=p^{2} / 2 m\)</span> and momentum <span class="math inline">\(\mathbf{p}=2 \pi \hbar \mathbf{n} / L\)</span> where <span class="math inline">\(\mathbf{n}\)</span> is a vector whose components <span class="math inline">\(n_{x}, n_{y}, n_{z}\)</span> are 0 or <span class="math inline">\(\pm\)</span> integers. The lowest eigenvalue has zero energy ( <span class="math inline">\(\epsilon_{0}=0\)</span> ) so that the chemical potential must be always negative. By making the replacement <span class="math inline">\(\sum_{\mathbf{p}} \rightarrow V /\left(2 \pi h^{3}\right) \int d \mathbf{p}\)</span> to evaluate the sum over the states with <span class="math inline">\(\mathbf{p} \neq 0\)</span> and using the transformation <span class="math inline">\(p^{2}=2 m k_{B} T x\)</span>, the number of atoms out of the condensate (thermal depletion of the condensate) can be written in the form</p>
+<p><span class="math display">\[
+N_{T}=\sum_{\mathbf{p} \neq 0} \frac{1}{\exp \left[\beta\left(p^{2} / 2 m-\mu\right)\right]-1}=\frac{V}{\lambda_{T}^{3}} g_{3 / 2}\left(\mathrm{e}^{\beta \mu}\right),
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\lambda_{T}=\sqrt{\frac{2 \pi \hbar^{2}}{m k_{B} T}}
+\]</span></p>
+<p>is the thermal wave length and</p>
+<p><span class="math display">\[
+g_{3 / 2}(z)=\frac{2}{\sqrt{\pi}} \int_{0}^{\infty} d x x^{1 / 2} \frac{1}{z^{-1} e^{x}-1}
+\]</span></p>
+<p>is a special case of the more general class of Bose functions</p>
+<p><span class="math display">\[
+g_{p}(z)=\frac{1}{\Gamma(p)} \int_{0}^{\infty} d x x^{p-1} \frac{1}{z^{-1} e^{x}-1}=\sum_{\ell=1}^{\infty} \frac{z^{\ell}}{\ell^{p}}
+\]</span></p>
+<p>Here <span class="math inline">\(z=\exp (\beta \mu)\)</span> is the so-called fugacity and <span class="math inline">\(\Gamma(p)\)</span> is the factorial function <span class="math inline">\((p-1)!\)</span>. The functions <span class="math inline">\(g_{p}(z)\)</span> satisfy the recurrence relations</p>
+<p><span class="math display">\[
+g_{p}(z)=z \frac{d g_{p+1}(z)}{d z}
+\]</span></p>
+<p>Notice that the replacement of the sum with an integral in the derivation of <span class="math inline">\((3.23)-(3.25)\)</span> is justified only if the thermal energy <span class="math inline">\(k_{B} T\)</span> is much larger than the energy spacing between single-particle levels, i.e.&nbsp;if <span class="math inline">\(k_{B} T \gg h^{2} / 2 m V^{2 / 3}\)</span>. Notice also that the above results have been derived in three dimensions and that the behaviour of the corresponding functions is very different in lower dimensions.</p>
+<p>The criterion for BEC discussed in the previous section yields the following result for the critical temperature (3.20) for Bose-Einstein condensation:</p>
+<p><span class="math display">\[
+k_{B} T_{c}=\frac{2 \pi \hbar^{2}}{m}\left(\frac{n}{g_{3 / 2}(1)}\right)^{2 / 3}
+\]</span></p>
+<p>with <span class="math inline">\(g_{3 / 2}(1)=2.612\)</span>. Equation (3.28) shows that the critical temperature of an ideal gas confined in a three-dimensional box is fully determined by the density <span class="math inline">\(n=N / V\)</span> and by the mass of the constituents. For temperatures <span class="math inline">\(T&gt;T_{c}\)</span> the value of the chemical potential is obtained by setting <span class="math inline">\(N_{T}=N\)</span> in eqn (3.23), which becomes</p>
+<p><span class="math display">\[
+g_{3 / 2}(z)=\lambda_{T}^{3} n
+\]</span></p>
+<p>For temperatures below <span class="math inline">\(T_{c}\)</span> eqn (3.18) is instead solved by setting <span class="math inline">\(\mu=0\)</span> in <span class="math inline">\(N_{T}\)</span>. In this case, using result (3.28), eqn (3.23) yields</p>
+<p><span class="math display">\[
+N_{T}=\left(\frac{m k_{B} T}{2 \pi \hbar^{2}}\right)^{3 / 2} g_{3 / 2}(1) V=\left(\frac{T}{T_{c}}\right)^{3 / 2} N
+\]</span></p>
+<p>and the number of particles in the condensate</p>
+<p><span class="math display">\[
+N_{0}(T)=N\left[1-\left(\frac{T}{T_{c}}\right)^{3 / 2}\right]
+\]</span></p>
+<p>becomes macroscopic (Figure 3.2). Analogously, for a fixed value of <span class="math inline">\(T\)</span> one can define a critical volume</p>
+<p><span class="math display">\[
+v_{c}=\frac{\lambda_{T}^{3}}{g_{3 / 2}(1)}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/03_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 3.2 Condensate fraction <span class="math inline">\(N_{0} / N\)</span> versus temperature for a uniform ideal Bose gas. The condensate fraction is different from zero below <span class="math inline">\(T_{c}\)</span> where the system exhibits Bose-Einstein condensation.</figcaption>
+</figure>
+</div>
+<p>It is then immediate to see that Bose-Einstein condensation takes place if the specific volume <span class="math inline">\(v=1 / n\)</span> is smaller than <span class="math inline">\(v_{c}\)</span>. Result (3.30) reflects the saturation property of the Bose-Einstein condensed gas. In fact, it shows that, for a given temperature, the number <span class="math inline">\(N_{T}\)</span> of thermal atoms does not depend on the total number <span class="math inline">\(N\)</span>, but only on the volume of the box. Adding more atoms to the system will consequently result in an increase of <span class="math inline">\(N_{0}\)</span>, but not of <span class="math inline">\(N_{T}\)</span>. The saturation property of a Bose-Einstein condensed gas confined in a box has recently been confirmed in experiments by Schmidutz et al.&nbsp;(2014).</p>
+<p>Equation (3.30) shows that at low temperatures the number of particles <span class="math inline">\(N_{T}\)</span> out of the condensate tends to zero. This result is consistent with the fact that in the ideal gas model (3.9) the ground state is obtained by putting all the particles in the lowest single-particle state ( <span class="math inline">\(N_{0}=N\)</span> ). However, one should not confuse the microscopic criterion</p>
+<p><span class="math display">\[
+k_{B} T \ll\left(\epsilon_{1}-\epsilon_{0}\right)=\frac{h^{2}}{2 m V^{2 / 3}}
+\]</span></p>
+<p>for the system being in the ground state with the condition <span class="math inline">\(N_{T} \ll N\)</span> which requires the weaker condition <span class="math inline">\(T \ll T_{c}\)</span>. Here <span class="math inline">\(\epsilon_{1}\)</span> is the energy of the first single-particle excited state. For large samples the condition <span class="math inline">\(h^{2} /\left(2 m V^{2 / 3}\right) \ll k_{B} T \ll k_{B} T_{c}\)</span> can actually be well satisfied, so that in this case Bose-Einstein condensation ( <span class="math inline">\(N_{0}\)</span> of the order of <span class="math inline">\(N\)</span> ) also takes place for these macroscopic values of <span class="math inline">\(T\)</span>. The use of macroscopic values of <span class="math inline">\(T\)</span> is actually crucial in order to treat the thermal component as a continuum of excitations and to replace the sum over the single-particle states with an integral in the evaluation of the thermodynamic functions. Another question concerns the exact value of <span class="math inline">\(\mu\)</span> which was set equal to <span class="math inline">\(\epsilon_{0}\)</span> in the derivation of result (3.23) for <span class="math inline">\(N_{T}\)</span>. The actual value of <span class="math inline">\(\mu\)</span> can be evaluated from the relation</p>
+<p><span class="math display">\[
+\epsilon_{0}-\mu=k_{B} T \ln \left(1+\frac{1}{N_{0}}\right) \simeq \frac{k_{B} T}{N_{0}}
+\]</span></p>
+<p>following from eqn (3.17) and showing that <span class="math inline">\(\mu \rightarrow \epsilon_{0}\)</span> only in the thermodynamic limit where <span class="math inline">\(N_{0} \rightarrow \infty\)</span>. Replacing <span class="math inline">\(\mu\)</span> with <span class="math inline">\(\epsilon_{0}\)</span> in the evaluation of <span class="math inline">\(N_{T}\)</span> is then justified only if <span class="math inline">\(\left(\epsilon_{1}-\epsilon_{0}\right) \gg\left(\epsilon_{0}-\mu\right) \sim k_{B} T / N_{0}\)</span>, i.e.&nbsp;if the condition <span class="math inline">\(N_{0} \gg k_{B} T V^{2 / 3} 2 m / h^{2}\)</span> is satisfied.</p>
+<p>All the thermodynamic functions can now be easily evaluated. The energy (3.15) takes the value</p>
+<p><span class="math display">\[
+E=\frac{3}{2} k_{B} T \frac{V}{\lambda_{T}^{3}} g_{5 / 2}(1)
+\]</span></p>
+<p>for <span class="math inline">\(T&lt;T_{c}\)</span>, and</p>
+<p><span class="math display">\[
+E=\frac{3}{2} k_{B} T \frac{V}{\lambda_{T}^{3}} g_{5 / 2}(z)
+\]</span></p>
+<p>for <span class="math inline">\(T&gt;T_{c}\)</span>, where the function <span class="math inline">\(g_{5 / 2}(z)\)</span> is given by</p>
+<p><span class="math display">\[
+g_{5 / 2}(z)=\frac{4}{3 \sqrt{\pi}} \int_{0}^{\infty} d x x^{3 / 2} \frac{1}{z^{-1} e^{x}-1}
+\]</span></p>
+<p>and corresponds to the <span class="math inline">\(p=5 / 2\)</span> Bose function (3.26). At <span class="math inline">\(z=1\)</span> one has <span class="math inline">\(g_{5 / 2}(1)=1.342\)</span>. Simple results are also obtained for the specific heat <span class="math inline">\(C_{V}=\partial E / \partial T\)</span> for which one finds the result</p>
+<p><span class="math display">\[
+\frac{C_{V}}{k_{B} N}=\frac{15}{4} \frac{v}{\lambda_{T}^{3}} g_{5 / 2}(1)
+\]</span></p>
+<p>for <span class="math inline">\(T&lt;T_{c}\)</span> and</p>
+<p><span class="math display">\[
+\frac{C_{V}}{k_{B} N}=\frac{15}{4} \frac{v}{\lambda_{T}^{3}} g_{5 / 2}(z)-\frac{9}{4} \frac{g_{3 / 2}(z)}{g_{1 / 2}(z)}
+\]</span></p>
+<p>for <span class="math inline">\(T&gt;T_{c}\)</span>. The specific heat has a typical cusp at <span class="math inline">\(T_{c}\)</span> but is a continuous function at the transition (see Figure 3.3). The Bose function <span class="math inline">\(g_{1 / 2}(z)\)</span> in fact diverges as <span class="math inline">\(z \rightarrow 1\)</span>. The continuity of the specific heat is not, however, a general rule of the ideal Bose gas. For example, in the case of harmonic trapping the specific heat predicted by the ideal Bose gas model exhibits a discontinuity at <span class="math inline">\(T=T_{c}\)</span> (see Chapter 10).</p>
+<p>Using the thermodynamic relation</p>
+<p><span class="math display">\[
+P=\frac{2}{3} \frac{E}{V},
+\]</span></p>
+<p>holding for ideal gases in three dimensions, and results (3.35) and (3.36) for the energy of the gas, one can also easily calculate the equation of state <span class="math inline">\(P(V)\)</span>. It is worth noticing</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/03_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 3.3 Specific heat of the uniform ideal Bose gas versus temperature. For large <span class="math inline">\(T\)</span> the curve approaches the classical value <span class="math inline">\(3 / 2\)</span>. The curve exhibits a cusp at <span class="math inline">\(T=T_{c}\)</span>.</figcaption>
+</figure>
+</div>
+<p>that in the Bose-Einstein condensed phase ( <span class="math inline">\(T&lt;T_{c}\)</span> ) the energy increases linearly with the volume (see eqn (3.35)) so that the pressure of the gas, which takes the form</p>
+<p><span class="math display">\[
+P=\frac{k_{B} T}{\lambda_{T}^{3}} g_{5 / 2}(1),
+\]</span></p>
+<p>does not depend on the volume. This implies that in the BEC phase the isothermal compressibility <span class="math inline">\(\kappa_{T}=(\partial n / \partial P)_{T} / n\)</span>, with <span class="math inline">\(n=N / V\)</span> the density of the gas, is infinite. This pathological feature is changed by the inclusion of two-body interactions (see Chapter 4). The adiabatic compressibility is instead finite also below <span class="math inline">\(T_{c}\)</span> and diverges only as <span class="math inline">\(T \rightarrow 0\)</span> :</p>
+<p><span class="math display">\[
+\kappa_{S}=\frac{1}{n}\left(\frac{\partial n}{\partial P}\right)_{S}=\frac{3}{5 g_{5 / 2}(1)} \frac{\lambda_{T}^{3}}{k_{B} T} .
+\]</span></p>
+<p>In Figure 3.4 we show the equation of state of the ideal Bose gas. The transition line below which the gas exhibits BEC is fixed by the law <span class="math inline">\(P v^{5 / 3}=\left(2 \pi \hbar^{2} m\right) g_{5 / 2}(1) / \left(g_{3 / 2}(1)\right)^{5 / 3}\)</span> and is also shown in the figure.</p>
+<p>In the noninteracting Bose gas we can also easily calculate the off-diagonal onebody density (2.1), a key quantity for understanding the nature of long-range order. One finds</p>
+<p><span class="math display">\[
+n^{(1)}\left(\mathbf{r}_{1}, \mathbf{r}_{2}\right)=\sum_{i} \bar{n}_{i} \varphi_{i}^{*}\left(\mathbf{r}_{1}\right) \varphi_{i}\left(\mathbf{r}_{2}\right)
+\]</span></p>
+<p>where <span class="math inline">\(\varphi_{i}\)</span> are the solutions of the Schrödinger equation (3.9) and <span class="math inline">\(\bar{n}_{i}\)</span> are the average occupation numbers (3.14) calculated using the grand canonical ensemble. By comparison with (2.12) we see that the eigenfrequencies and eigenvalues of the one-body</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/03_chapter_figure_04.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 3.4 Pressure of the ideal Bose gas as a function of <span class="math inline">\(v=V / N\)</span> for two different temperatures. Below <span class="math inline">\(v_{c}\)</span> the pressure is constant. The transition line (dashed curve) is also shown (see text).</figcaption>
+</figure>
+</div>
+<p>density matrix coincide with the solutions of the Schrödinger equation and with the corresponding average occupation numbers. The same property also holds for the ideal Fermi gas and is the consequence of the noninteracting nature of the system. By separating in eqn (3.43) the contribution of the condensate ( <span class="math inline">\(i=0\)</span> ) from that of the thermal component <span class="math inline">\((i \neq 0)\)</span> and using the plane wave solutions (3.22) for <span class="math inline">\(\varphi_{i}\)</span> we finally obtain the result ( <span class="math inline">\(\mathbf{s}=\mathbf{r}_{1}-\mathbf{r}_{2}\)</span> )</p>
+<p><span class="math display">\[
+n^{(1)}(s)=n_{0}+\frac{1}{(2 \pi \hbar)^{3}} \int d \mathbf{p} \frac{e^{i \mathbf{p} \cdot \mathbf{s} / \hbar}}{e^{\beta p^{2} / 2 m}-1}
+\]</span></p>
+<p>for <span class="math inline">\(T&lt;T_{c}\)</span>, where <span class="math inline">\(n_{0}=N_{0} / V\)</span> is the condensate fraction, and</p>
+<p><span class="math display">\[
+n^{(1)}(s)=\frac{1}{(2 \pi \hbar)^{3}} \int d \mathbf{p} \frac{e^{i \mathbf{p} \cdot \mathbf{s} / \hbar}}{e^{\beta\left(p^{2} / 2 m-\mu\right)}-1}
+\]</span></p>
+<p>for <span class="math inline">\(T&gt;T_{c}\)</span>. Recalling the relationships between the one-body density matrix and the momentum distribution <span class="math inline">\(n(\mathbf{p})\)</span> discussed in section 2.1, one can immediately identify the momentum distribution of the ideal Bose gas. In the Bose-Einstein condensed phase ( <span class="math inline">\(T&lt;T_{c}\)</span> ) one finds the result</p>
+<p><span class="math display">\[
+n(\mathbf{p})=N_{0} \delta(\mathbf{p})+\frac{V}{(2 \pi \hbar)^{3}} \frac{1}{e^{\beta p^{2} / 2 m}-1},
+\]</span></p>
+<p>while for <span class="math inline">\(T&gt;T_{c}\)</span> one obtains</p>
+<p><span class="math display">\[
+n(\mathbf{p})=\frac{V}{(2 \pi \hbar)^{3}} \frac{1}{e^{\beta\left(p^{2} / 2 m-\mu\right)}-1}
+\]</span></p>
+<p>The occurrence of the <span class="math inline">\(\delta\)</span> function in the momentum distribution for <span class="math inline">\(T&lt;T_{c}\)</span> is the clear signature of Bose-Einstein condensation.</p>
+<p>It is interesting to discuss the behaviour of the one-body density matrix <span class="math inline">\(n^{(1)}(s)\)</span> at large distances. This is fixed by the low <span class="math inline">\(\mathbf{p}\)</span> behaviour of the momentum distribution. For <span class="math inline">\(T&lt;T_{c}\)</span> one can use the low- <span class="math inline">\(p\)</span> expansion</p>
+<p><span class="math display">\[
+\frac{1}{\exp \left[\beta p^{2} / 2 m\right]-1} \approx \frac{2 m k_{B} T}{p^{2}},
+\]</span></p>
+<p>so that eqn (3.44) is characterized by the <span class="math inline">\(1 / s\)</span> behaviour</p>
+<p><span class="math display">\[
+n^{(1)}(s) \rightarrow n_{0}+\frac{1}{(2 \pi)^{3} \lambda_{T}^{2}} \frac{1}{s}
+\]</span></p>
+<p>at large <span class="math inline">\(s\)</span>, where <span class="math inline">\(\lambda_{T}\)</span> is the thermal wavelength (3.24). It is worth noticing that the <span class="math inline">\(1 / p^{2}\)</span> infrared divergency exhibited by the momentum distribution is not peculiar of the ideal Bose gas. In Chapter 16 we will show that this behaviour is a general consequence of Bose-Einstein condensation at finite temperature, holding also for interacting systems.</p>
+<p>In order to discuss the behaviour of the one-body density above <span class="math inline">\(T_{c}\)</span> it is convenient to calculate the Fourier transform (2.8) of the momentum distribution by carrying out the integration <span class="math inline">\(V n^{(1)}(s)=(4 \pi / s) \int_{0}^{\infty} n(p) p \sin (p s / \hbar) d p=(2 \pi / s) \operatorname{lm} \int_{-\infty}^{+\infty} n(p) p e^{i p s / \hbar}\)</span> in the complex plane. By moving the contour of integration into the upper half-plane, the integral takes the large <span class="math inline">\(s\)</span> leading contribution from the first pole at <span class="math inline">\(p=i p_{c}\)</span> where <span class="math inline">\(p_{c}=\sqrt{2 m|\mu|}\)</span>. Near the singularity one has</p>
+<p><span class="math display">\[
+n(p) \approx \frac{V}{(2 \pi \hbar)^{3}} \frac{2 m k_{B} T}{p^{2}+p_{c}^{2}},
+\]</span></p>
+<p>and the integral yields the Yukawa-type asymptotic law</p>
+<p><span class="math display">\[
+n^{(1)}(s) \propto \frac{e^{-p_{c} s / \hbar}}{s},
+\]</span></p>
+<p>holding for <span class="math inline">\(s \gg \hbar / p_{c}\)</span>. The above results explicitly show that for <span class="math inline">\(T&gt;T_{c}\)</span> the one-body density goes to zero within a microscopic distance, fixed by the chemical potential, and that only below <span class="math inline">\(T_{c}\)</span>, due to Bose-Einstein condensation ( <span class="math inline">\(n_{0} \neq 0\)</span> ), does it remain different from zero at macroscopic distances.</p>
+<p>Results (3.44) and (3.45) have been derived imposing cyclic boundary conditions to the solution of the Schrödinger equation. Another choice is to assume that the wavefunctions <span class="math inline">\(\varphi\)</span> vanish at the border of the box (Dirichlet boundary condition). This corresponds to choosing a box with walls of infinite height. The thermodynamic behaviour of a macroscopic system (large <span class="math inline">\(N, V\)</span> ) should not depend on the choice of the boundary conditions, which are expected to modify only the properties at microscopic distances from the boundary. However, the ideal Bose gas is an exception because the shape of the wave function of the condensate is crucially sensitive to the nature of</p>
+<p>26 The Ideal Bose Gas</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/03_chapter_figure_05.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 3.5 Density profile <span class="math inline">\(n_{0}(z)=\int d x d y n_{0}(\mathbf{r})\)</span> of a noninteracting condensate confined in a box potential, using periodic (full line) and Dirichlet (dashed line) boundary conditions (see text). The dotted line takes into account the effects of two-body interactions (see Section 11.1).</figcaption>
+</figure>
+</div>
+<p>the boundary. The ground state wave function of the free-particle Hamiltonian <span class="math inline">\(p^{2} / 2 m\)</span>, obeying the Dirichlet boundary conditions (namely <span class="math inline">\(\varphi=0\)</span> at the boundary), is in fact given by</p>
+<p><span class="math display">\[
+\varphi_{0}=\sqrt{\frac{8}{V}} \sin \left(\frac{\pi x}{L}\right) \sin \left(\frac{\pi y}{L}\right) \sin \left(\frac{\pi z}{L}\right),
+\]</span></p>
+<p>with <span class="math inline">\(x, y, z\)</span> defined in the interval <span class="math inline">\([0, L]\)</span>. Equation (3.52) shows that the condensate contribution <span class="math inline">\(N_{0}\left|\varphi_{0}\right|^{2}\)</span> to the density of the gas exhibits a nonuniform behaviour over macroscopic lengths of the order of the size of the system. This differs dramatically from the uniform behaviour obtained by imposing cyclic boundary conditions (see Figure 3.5). The sensitivity of the ideal gas Bose gas model to the choice of the boundary conditions reflects its infinite compressibility in the BEC phase. As we will see in Section 11.1 the inclusion of two-body interactions restores the uniformity of the condensate, up to microscopic distances from the boundary.</p>
+</section>
+<section id="fluctuations-and-two-body-density" class="level3">
+<h3 class="anchored" data-anchor-id="fluctuations-and-two-body-density">3.3 Fluctuations and two-body density</h3>
+<p>In the preceding section we discussed the behaviour of the one-body density (2.1) predicted by the ideal Bose gas model. An interesting feature of the ideal Bose gas is that the one-body density <span class="math inline">\(n^{(1)}\left(\mathbf{r}_{1}, \mathbf{r}_{2}\right)\)</span> also determines the behaviour of the two-body density</p>
+<p><span class="math display">\[
+n^{(2)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\left\langle\hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}(\mathbf{r})\right\rangle .
+\]</span></p>
+<p>This can be shown by expanding the field operator in terms of the single-particle operators <span class="math inline">\(\hat{a}_{i}\)</span> (see eqn 2.20) and evaluating the expectation value of the corresponding products of the particle operators:</p>
+<p><span class="math display">\[
+n^{(2)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\sum_{m, n, k, l} \varphi_{m}^{*}(\mathbf{r}) \varphi_{n}^{*}\left(\mathbf{r}^{\prime}\right) \varphi_{k}^{*}\left(\mathbf{r}^{\prime}\right) \varphi_{l}^{*}(\mathbf{r})\left\langle\hat{a}_{m}^{\dagger} \hat{a}_{n}^{\dagger} \hat{a}_{k} \hat{a}_{l}\right\rangle .
+\]</span></p>
+<p>Let us first consider the ideal Bose gas above <span class="math inline">\(T_{c}\)</span>. In this case the average valuse can be safely calculated using the grand canonical ensemble where the different eigenstates <span class="math inline">\(\varphi_{i}(\mathbf{r})\)</span> are statistically populated in an independent way. Only the terms <span class="math inline">\(k=m, l=n\)</span> and <span class="math inline">\(k=n, l=m\)</span> give a non-vanishing contribution to (3.54), and from expression (3.11) for the grand canonical partition function one finds the simple relation</p>
+<p><span class="math display">\[
+\left\langle\hat{n}_{i} \hat{n}_{k}\right\rangle-\bar{n}_{i} \bar{n}_{k}=\frac{\partial^{2}}{\partial\left(\beta \epsilon_{i}\right) \partial\left(\beta \epsilon_{k}\right)} \log Z=\delta_{i k} \bar{n}_{i}\left(\bar{n}_{i}+1\right)
+\]</span></p>
+<p>where <span class="math inline">\(\hat{n}_{i}=\hat{a}_{i}^{\dagger} \hat{a}_{i}\)</span> and <span class="math inline">\(\bar{n}_{i}=\left\langle\hat{n}_{i}\right\rangle\)</span> is the average occupation number (3.14). It is then possible to show that the two-body correlation function takes the form (see, for example, Naraschewski and Glauber, 1999):</p>
+<p><span class="math display">\[
+n^{(2)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=n(\mathbf{r}) n\left(\mathbf{r}^{\prime}\right)+\left|n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)\right|^{2},
+\]</span></p>
+<p>where the second term is a quantum-statistical exchange term and we have used result (3.43) for the off-diagonal one-body density. It manifests a tendency of bosons to cluster together (bunching effect). In the case of fermions this term would have a negative sign, reflecting the consequence of the Pauli exclusion principle. For <span class="math inline">\(\mathbf{r}^{\prime} \rightarrow \mathbf{r}\)</span> it gives rise to a factor-2 increase in the value of the pair correlation function with respect to the uncorrelated result <span class="math inline">\(n^{2}(\mathbf{r})\)</span>.</p>
+<p>Below the critical temperature one should proceed more carefully, because the grand canonical ensemble does not provide a correct description of the fluctuations of atoms in the condensate as a consequence of the infinite compressibility of the ideal gas. In this case the fluctuations of atoms in the condensate should not be calculated using eqn (3.55), and one should instead use the result</p>
+<p><span class="math display">\[
+\left\langle\hat{a}_{0}^{\dagger} \hat{a}_{0}^{\dagger} \hat{a}_{0} \hat{a}_{0}\right\rangle-\left\langle\hat{a}_{0}^{\dagger} \hat{a}_{0}\right\rangle\left\langle\hat{a}_{0}^{\dagger} \hat{a}_{0}\right\rangle=O(N),
+\]</span></p>
+<p>consistently with the Bogoliubov prescription discussed in Section 2.2. Below <span class="math inline">\(T_{c}\)</span> the two-body density then takes the different form (see for example, Naraschewski and Glauber, 1998)</p>
+<p><span class="math display">\[
+n^{(2)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=n(\mathbf{r}) n\left(\mathbf{r}^{\prime}\right)+\left|n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)\right|^{2}-n_{0}(\mathbf{r}) n_{0}\left(\mathbf{r}^{\prime}\right),
+\]</span></p>
+<p>where <span class="math inline">\(n_{0}(\mathbf{r})\)</span> is the density of atoms in the condensate. Equations (3.56-3.58) hold in uniform as well as in nonuniform Bose gases. At <span class="math inline">\(T=0\)</span>, where <span class="math inline">\(n(\mathbf{r})=n_{0}(\mathbf{r})\)</span>, eqn (3.58) reduces to <span class="math inline">\(n^{(2)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\left|n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)\right|^{2}\)</span>, revealing perfect second-order coherence.</p>
+<p>In particular, when <span class="math inline">\(\mathbf{r}^{\prime} \rightarrow \mathbf{r}\)</span> one finds <span class="math inline">\(n^{2}(\mathbf{r}, \mathbf{r})=n^{2}(\mathbf{r})\)</span>, which is a factor 2 less than the corresponding value above <span class="math inline">\(T_{c}\)</span>.</p>
+<p>The occurrence of bunching in bosonic gases at finite temperatures was experimentally observed by Schellekens et al.&nbsp;(2005) who repeated, in atomic gases, the most celebrated Hanbury-Brown and Twiss (1956) experiment with photons, by measuring the two-body correlations of atoms in an expanding cloud above and below the BoseEinstein condensation threshold. A similar experiment, carried out on a fermionic sample, has pointed out the opposite, anti-bunching effect (Jeltes et al., 2007).</p>
+<p>Result (3.55) can be used to calculate explicitly the fluctuations of the total number <span class="math inline">\(N_{T}=\sum_{i \neq 0} \bar{n}_{i}\)</span> of atoms out of the condensate, for which one finds the result</p>
+<p><span class="math display">\[
+\Delta\left(N_{T}^{2}\right)=\sum_{i \neq 0} \bar{n}_{i}\left(\bar{n}_{i}+1\right)
+\]</span></p>
+<p>In the case of the box potential, for <span class="math inline">\(T&gt;T_{c}\)</span>, one can safely replace the sum <span class="math inline">\(\sum_{\mathbf{p}}\)</span> with the integral <span class="math inline">\(\left(V /(2 \pi \hbar)^{3}\right) \int d \mathbf{p}\)</span>, and eqn (3.59) turns out to be proportional to the volume <span class="math inline">\(V\)</span> of the box. For <span class="math inline">\(T \leq T_{c}\)</span>, i.e.&nbsp;in the presence of Bose-Einstein condensation, the situation is different. In this case the occupation number of the single-particle states is given by <span class="math inline">\(\bar{n}_{\mathbf{p}}=\left(\exp \left(\beta p^{2} / 2 m\right)-1\right)^{-1}\)</span> and, at small <span class="math inline">\(p\)</span>, the quantity <span class="math inline">\(\bar{n}_{\mathbf{p}}\left(\bar{n}_{\mathbf{p}}+1\right)\)</span> diverges like <span class="math inline">\(1 / p^{4}\)</span>. As a consequence, one cannot evaluate the sum (3.59) through the usual replacement <span class="math inline">\(\sum_{\mathbf{p}} \rightarrow\left(V /(2 \pi \hbar)^{3}\right) \int d \mathbf{p}\)</span>. The main contribution to the sum (3.59) is due to the small momenta of order <span class="math inline">\(\hbar / L \sim \hbar / V^{1 / 3}\)</span>. This implies that the fluctuations of the thermal component follow the peculiar law</p>
+<p><span class="math display">\[
+\Delta\left(N_{T}^{2}\right) \propto \frac{m^{2}\left(k_{B} T\right)^{2} V^{4 / 3}}{\hbar^{4}}
+\]</span></p>
+<p>and are hence larger than the values usually found for extensive quantities. Nevertheless, the relative fluctuations <span class="math inline">\(\Delta\left(N_{T}^{2}\right) / N_{T}^{2}\)</span> still tend to zero in the thermodynamic limit, since <span class="math inline">\(N_{T}\)</span> increases linearly with the volume. The peculiar dependence (3.60) exhibited by <span class="math inline">\(\Delta\left(N_{T}^{2}\right)\)</span> is a non-trivial consequence of Bose-Einstein condensation, and is also preserved if one works in the canonical ensemble where both results (3.14) for the average occupation number of the single-particle states and (3.60) for the fluctuations of the thermal component can be exactly derived (Ziff et al., 1977).</p>
+<p>As already pointed out, the fluctuations of the number of atoms in the condensate cannot be calculated in the grand canonical ensemble, where eqn (3.55) would predict the unphysical and pathological result <span class="math inline">\(\Delta\left(N_{0}^{2}\right)=N_{0}\left(N_{0}+1\right)\)</span>. The value of <span class="math inline">\(\Delta\left(N_{0}^{2}\right)\)</span> can instead be safely calculated in the canonical ensemble, where the total number <span class="math inline">\(N=N_{0}+N_{T}\)</span> does not fluctuate. One consequently obtains the simple result <span class="math inline">\(\Delta\left(N_{0}^{2}\right)=\Delta\left(N_{T}^{2}\right)\)</span>. Thus in this case the fluctuations of the condensate are governed by the same law (3.60) which hold for the thermal component. In particular they vanish when <span class="math inline">\(T \rightarrow 0\)</span>.</p>
+<p>The above results have been derived for the ideal Bose gas. The effects of two-body interactions have been discussed by Giorgini et al.&nbsp;(1998) who have shown that the fluctuations also follow the same law (3.60) in the presence of interactions.</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

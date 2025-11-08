@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">21</a></li>
+  <li><a href="#quantum-mixtures-and-spinor-gases" id="toc-quantum-mixtures-and-spinor-gases" class="nav-link" data-scroll-target="#quantum-mixtures-and-spinor-gases">Quantum Mixtures and Spinor Gases</a>
+  <ul>
+  <li><a href="#mixtures-of-bose-einstein-condensates" id="toc-mixtures-of-bose-einstein-condensates" class="nav-link" data-scroll-target="#mixtures-of-bose-einstein-condensates">21.1 Mixtures of Bose-Einstein condensates</a></li>
+  <li><a href="#spinor-bose-einstein-condensates" id="toc-spinor-bose-einstein-condensates" class="nav-link" data-scroll-target="#spinor-bose-einstein-condensates">21.2 Spinor Bose-Einstein condensates</a></li>
+  <li><a href="#coherently-coupled-bose-einstein-condensates" id="toc-coherently-coupled-bose-einstein-condensates" class="nav-link" data-scroll-target="#coherently-coupled-bose-einstein-condensates">21.3 Coherently coupled Bose-Einstein condensates</a></li>
+  <li><a href="#synthetic-gauge-fields-and-spin-orbit-coupling" id="toc-synthetic-gauge-fields-and-spin-orbit-coupling" class="nav-link" data-scroll-target="#synthetic-gauge-fields-and-spin-orbit-coupling">21.4 Synthetic gauge fields and spin-orbit coupling</a></li>
+  <li><a href="#fermi-bose-mixtures" id="toc-fermi-bose-mixtures" class="nav-link" data-scroll-target="#fermi-bose-mixtures">21.5 Fermi-Bose mixtures</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">21</h2>
+</section>
+<section id="quantum-mixtures-and-spinor-gases" class="level2">
+<h2 class="anchored" data-anchor-id="quantum-mixtures-and-spinor-gases">Quantum Mixtures and Spinor Gases</h2>
+<p>The experimental possibility of achieving quantum degeneracy with mixtures of atomic gases occupying different hyperfine states or with mixtures of different atomic species has opened rich opportunities for novel experimental and theoretical studies. Before the new achievements of ultracold atomic physics, the investigation of mixtures of quantum fluids was in fact limited to <span class="math inline">\({ }^{3} \mathrm{He}-{ }^{4} \mathrm{He}\)</span> mixtures, where the diluteness (maximum <span class="math inline">\(\sim 6 \%\)</span> ) of <span class="math inline">\({ }^{3} \mathrm{He}\)</span> atoms, required to avoid phase separation between the two fluids, makes the observation of superfluidity in the fermionic component unachievable. Mixtures of atomic gases are much more flexible, due to the large variety of available atomic species, characterized by different hyperfine states, the possibility of generating coherently coupled configurations, and tuning the interaction between the different components of the mixture. Bose-Einstein condensed mixtures were first realized experimentally using atoms occupying different hyperfine states (Myatt et al., 1997). Quantum degenerate mixtures of different atoms were also obtained (Modugno et al., 2002). In Chapter 16 we showed that superfluidity in Fermi atomic gases can actually be realized by working with a mixture of ultracold atomic gases occupying two different hyperfine states interacting in a resonant regime and giving rise to the formation of pairs. In this chapter we mainly focus on Bose-Bose and Bose-Fermi mixtures, with special attention to the effects of superfluidity. Mixtures with more than two hyperfine components have also been the object of important theoretical and experimental investigations. In Section 21.1 we consider mixtures of two interacting Bose-Einstein condensates, while in Section 21.2 we briefly discuss some major features of <span class="math inline">\(S=1\)</span> spinor BECs. When the mixture is made of atoms occupying different hyperfine states, it is possible to generate coherently coupled configurations either via radio frequency transitions, giving rise to typical Rabi oscillations (Section 21.3), or via Raman transitions, generating artificial gauge fields and spin-orbit coupling (Section 21.4). Finally, in Section 21.5 we discuss some properties of interacting Bose-Fermi mixtures.</p>
+<section id="mixtures-of-bose-einstein-condensates" class="level3">
+<h3 class="anchored" data-anchor-id="mixtures-of-bose-einstein-condensates">21.1 Mixtures of Bose-Einstein condensates</h3>
+<p>For a weakly interacting mixture of two Bose-Einstein condensed gas configurations, the theoretical description can be derived through a natural generalization of the Gross-Pitaevskii equation, each condensate being described by its own wave function. In general, the trapping potentials of the two gases are different, which opens interesting possibilities for novel geometrical configurations. First theoretical work on binary mixtures was provided by Ho and Shenoy (1996). Considerations like those developed in Section 5.1 yield the following expression for the energy of the mixture of two Bose-Einstein condensates:</p>
+<p><span class="math display">\[
+\begin{gathered}
+E=\int d \mathbf{r}\left[\frac{\hbar^{2}}{2 m_{1}}\left|\nabla \Psi_{1}\right|^{2}+\frac{\hbar^{2}}{2 m_{2}}\left|\nabla \Psi_{2}\right|^{2}+V_{1, e x t}\left|\Psi_{1}\right|^{2}+V_{2, e x t}\left|\Psi_{2}\right|^{2}\right. \\
+\left.+\frac{1}{2} g_{11}\left|\Psi_{1}\right|^{4}+\frac{1}{2} g_{22}\left|\Psi_{2}\right|^{4}+g_{12}\left|\Psi_{1}\right|^{2}\left|\Psi_{2}\right|^{2}\right]
+\end{gathered}
+\]</span></p>
+<p>where <span class="math inline">\(\Psi_{1}\)</span> and <span class="math inline">\(\Psi_{2}\)</span> are the order parameters of the two components of the mixture, with the corresponding masses <span class="math inline">\(m_{1}\)</span> and <span class="math inline">\(m_{2}\)</span>, which are subject to the external potentials <span class="math inline">\(V_{1, \text { ext }}(\mathbf{r})\)</span> and <span class="math inline">\(V_{2, \text { ext }}(\mathbf{r})\)</span>. The coupling constants <span class="math inline">\(g_{11}=4 \pi \hbar^{2} a_{11} / m_{1}\)</span> and <span class="math inline">\(g_{22}=4 \pi \hbar^{2} a_{22} / m_{2}\)</span> are fixed by the scattering lengths <span class="math inline">\(a_{11}\)</span> and <span class="math inline">\(a_{22}\)</span> relative to pairs of atoms occupying states 1 and 2 , respectively, while <span class="math inline">\(g_{12}=2 \pi \hbar^{2} a_{12} / m_{r}\)</span>, with <span class="math inline">\(1 / m_{r}=1 / m_{1}+1 / m_{2}\)</span>, is determined by the scattering length <span class="math inline">\(a_{12}\)</span> where an atom in state 1 scatters from an atom in state 2 . We will always assume <span class="math inline">\(g_{11}\)</span> and <span class="math inline">\(g_{22}\)</span> to be positive in order to ensure stability. Choice (21.1) for the energy functional ignores the possible coupling between the velocity fields of the two fluids, which leads to physical phenomena such as the Andreev-Bashkin effect (Andreev and Bashkin, 1975). However, this effect is expected to be small in weakly interacting gases.</p>
+<p>The coupled Gross-Pitaevskii can be derived from the variational principle <span class="math inline">\(i \hbar \partial \Psi_{i} / \partial t=\delta E / \delta \Psi_{i}^{*}\)</span> with <span class="math inline">\(i=1,2\)</span>. One finds</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial}{\partial t} \Psi_{1}=\left(-\frac{\hbar^{2} \nabla^{2}}{2 m_{1}}+V_{1, e x t}(\mathbf{r})+g_{11}\left|\Psi_{1}\right|^{2}+g_{12}\left|\Psi_{2}\right|^{2}\right) \Psi_{1}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial}{\partial t} \Psi_{2}=\left(-\frac{\hbar^{2} \nabla^{2}}{2 m_{2}}+V_{2, e x t}(\mathbf{r})+g_{22}\left|\Psi_{2}\right|^{2}+g_{12}\left|\Psi_{1}\right|^{2}\right) \Psi_{2}
+\]</span></p>
+<p>Let us first consider the equilibrium regime in the simplest case of atoms confined in a box. The ground state can either be a uniform mixture of the two components or a phase-separated configuration. It is not difficult to establish the condition for the miscibility. In the uniform configuration the energy takes the form</p>
+<p><span class="math display">\[
+E_{u n i f}=\frac{g_{11}}{2} \frac{N_{1}^{2}}{V}+\frac{g_{22}}{2} \frac{N_{2}^{2}}{V}+g_{12} \frac{N_{1} N_{2}}{V}
+\]</span></p>
+<p>while in the phase-separated configuration one finds the result</p>
+<p><span class="math display">\[
+E_{\text {separ }}=\frac{g_{11}}{2} \frac{N_{1}^{2}}{V_{1}}+\frac{g_{22}}{2} \frac{N_{2}^{2}}{V_{2}},
+\]</span></p>
+<p>where <span class="math inline">\(V_{1}\)</span> and <span class="math inline">\(V_{2}\)</span> are the volumes occupied by the two separated phases ( <span class="math inline">\(V_{1}+V_{2}=V\)</span> ). Mechanical equilibrium between the two phases is ensured by the condition <span class="math inline">\(\partial E_{\text {separ }} / \partial V_{1}=\partial E_{\text {separ }} / \partial V_{2}\)</span>, which implies the relationship <span class="math inline">\(g_{11}\left(N_{1} / V_{1}\right)^{2}=g_{22}\left(N_{2} / V_{2}\right)^{2}\)</span> and hence</p>
+<p><span class="math display">\[
+E_{\text {separ }}=\frac{g_{11}}{2} \frac{N_{1}^{2}}{V}+\frac{g_{22}}{2} \frac{N_{2}^{2}}{V}+\sqrt{g_{1} g_{2}} \frac{N_{1} N_{2}}{V} .
+\]</span></p>
+<p>Comparison with eqn (21.4) shows that the stability condition required to avoid phase separation ( <span class="math inline">\(E_{\text {separ }}&gt;E_{\text {unif }}\)</span> ) is given by <span class="math inline">\(g_{12}&lt;\sqrt{g_{1} g_{2}}\)</span> (Colson and Fetter, 1978). On the other hand, the uniform phase described by eqn (21.4) is dynamically stable against local density fluctuations, i.e.&nbsp;<span class="math inline">\(\left(\partial^{2} E / \partial N_{1}^{2}\right)\left(\partial^{2} E / \partial N_{2}^{2}\right)&gt;\left(\partial^{2} E /\left(\partial N_{1} \partial N_{2}\right)\right)^{2}\)</span>, under the more severe condition</p>
+<p><span class="math display">\[
+\left|g_{12}\right|&lt;\sqrt{g_{11} g_{22}}
+\]</span></p>
+<p>involving the modulus of <span class="math inline">\(g_{12}\)</span>. For trapped configurations, a useful description of the equilibrium profiles <span class="math inline">\(n_{1}(\mathbf{r})= \left|\Psi_{1}\right|^{2}\)</span> and <span class="math inline">\(n_{2}(\mathbf{r})=\left|\Psi_{2}\right|^{2}\)</span>, with <span class="math inline">\(\Psi_{1}(\mathbf{r}, t)=e^{-i \mu_{1} t / \hbar} \Psi_{1}(\mathbf{r})\)</span> and <span class="math inline">\(\Psi_{2}(\mathbf{r}, t)=e^{-i \mu_{2} t / \hbar} \Psi_{2}(\mathbf{r})\)</span>, respectively, is provided by the Thomas-Fermi approximation, which consists of neglecting the quantum pressure terms in the Gross-Pitaevskii equations (21.2)-(21.3). Under the miscibility condition (21.7) one finds</p>
+<p><span class="math display">\[
+\mu_{1}-V_{1, e x t}(\mathbf{r})-g_{11} n_{1}(\mathbf{r})-g_{12} n_{2}(\mathbf{r})=0
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\mu_{2}-V_{2, e x t}(\mathbf{r})-g_{22} n_{2}(\mathbf{r})-g_{12} n_{1}(\mathbf{r})=0,
+\]</span></p>
+<p>where, in analogy with the Thomas-Fermi approximation applied to a singlecomponent Gross-Pitaevskii equation (see Section 11.2), the equations hold provided <span class="math inline">\(n_{1}(\mathbf{r})\)</span> and <span class="math inline">\(n_{2}(\mathbf{r})\)</span> are positive, otherwise their value should be set equal to zero. In the region where both the solutions <span class="math inline">\(n_{1}\)</span> and <span class="math inline">\(n_{2}\)</span> differ from zero the densities take the form</p>
+<p><span class="math display">\[
+n_{1}(\mathbf{r})=\frac{1}{g_{11}(1-\Delta)}\left(\mu_{1}-\frac{g_{12}}{g_{22}} \mu_{2}-V_{1, \text { eff }}(\mathbf{r})\right)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+n_{2}(\mathbf{r})=\frac{1}{g_{22}(1-\Delta)}\left(\mu_{2}-\frac{g_{12}}{g_{11}} \mu_{1}-V_{2, \text { eff }}(\mathbf{r})\right),
+\]</span></p>
+<p>where <span class="math inline">\(\Delta=g_{12}^{2} /\left(g_{11} g_{22}\right)&lt;1\)</span> and the effective external potentials felt by the two components are</p>
+<p><span class="math display">\[
+V_{1, e f f}(\mathbf{r})=V_{1, e x t}(\mathbf{r})-\frac{g_{12}}{g_{22}} V_{2, e x t}(\mathbf{r}),
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+V_{2, e f f}(\mathbf{r})=V_{2, e x t}(\mathbf{r})-\frac{g_{12}}{g_{11}} V_{1, e x t}(\mathbf{r}) .
+\]</span></p>
+<p>The above equations show that the Thomas-Fermi radii <span class="math inline">\(R_{T F 1}\)</span> and <span class="math inline">\(R_{T F 2}\)</span> of the two components are, in general, different. Let us suppose, for example, that <span class="math inline">\(R_{T F 1}&lt;R_{T F 2}\)</span>. For intermediate values of the spatial coordinate the density of the first component is vanishing, while the one of the second component is given by the usual Thomas-Fermi solution <span class="math inline">\(n_{2}(\mathbf{r})=\left(\mu_{2}-V_{2, \text { ext }}(\mathbf{r})\right) / g_{22}\)</span> (see eqn (21.9)). An interesting feature exhibited by eqns (21.10)-(21.11) is that, by properly choosing the trapping potential and the value of the coupling constants, it is possible to realize situations where the effective potential acting on one of the two components vanishes due to an exact compensation between the external potential and the interaction with the other component. For example, if <span class="math inline">\(V_{1, \text { ext }}=V_{2, \text { ext }}\)</span> and <span class="math inline">\(g_{12}=g_{11}\)</span> then <span class="math inline">\(V_{2, \text { eff }}=0\)</span> (see eqn (21.13)). This peculiar situation, which also allows for the realization of uniform configurations in the presence of external trapping, is not unique of Bose-Bose mixtures, but can also be realized with Bose-Fermi mixtures (see Section 21.5), by suitably tuning the values of the interspecies scattering lengths. One should, however, notice that, when the values of the three coupling constants <span class="math inline">\(g_{11}, g_{12}\)</span>, and <span class="math inline">\(g_{22}\)</span> are very similar, the Thomas-Fermi (TF) results (21.10) and (21.11) are no longer applicable. Let us assume, for example, <span class="math inline">\(V_{1, \text { ext }}=V_{2, \text { ext }} \equiv V_{\text {ext }}\)</span> and <span class="math inline">\(g_{11} \sim g_{12} \sim g_{22} \sim g\)</span>. While the total density <span class="math inline">\(n=n_{1}+n_{2}\)</span> is still given by the Thomas-Fermi expression <span class="math inline">\(n \sim(1 / g)\left(\mu-V_{\text {ext }}\right)\)</span>, the determination of the density profiles <span class="math inline">\(n_{1}\)</span> and <span class="math inline">\(n_{2}\)</span> cannot be inferred from the TF equations, but requires the explicit solution of the coupled Gross-Pitaevskii equations, accounting for quantum pressure effects. This is the case, for example, of the <span class="math inline">\(\left|F=1, m_{F}=-1\right\rangle\)</span> and <span class="math inline">\(\left|F=2, m_{F}=1\right\rangle\)</span> states (hereafter called <span class="math inline">\(|1\rangle\)</span> and <span class="math inline">\(|2\rangle\)</span> ) of <span class="math inline">\({ }^{87} \mathrm{Rb}\)</span> employed in the experiment by Hall et al.&nbsp;(1998a), where the three coupling constant parameters are very similar. Furthermore, one should recall that in this case the trapping potentials have the same shape because the corresponding Lande factors are equal in modulus but have opposite sign (see Section 9.3). In Figure 21.1 we show the measured density profile of the two hyperfine states <span class="math inline">\(|1\rangle\)</span> and <span class="math inline">\(|2\rangle\)</span>, corresponding to <span class="math inline">\(N_{1} \sim N_{2}\)</span>. The figure clearly shows that the two components are separated in space. The crater corresponds to the region occupied by the <span class="math inline">\(|2\rangle\)</span> atoms. This behaviour is consistent with the fact that the scattering length <span class="math inline">\(a_{11}\)</span> is larger than <span class="math inline">\(a_{22}\)</span>, and that consequently the atoms <span class="math inline">\(|1\rangle\)</span> like to stay at the periphery.</p>
+<p>The collective oscillations of interacting mixtures of Bose-Einstein condensates also exhibit interesting features. The frequency of the Bogoliubov modes in uniform configurations can be calculated by solving the coupled Gross-Pitaevskii equations (21.2)-(21.3) using the ansatz</p>
+<p><span class="math display">\[
+\Psi_{i}(\mathbf{r}, t)=e^{-i \mu_{i} t / \hbar}\left(\Psi_{i, 0}(\mathbf{r})+u_{i} e^{i(\mathbf{k} \cdot \mathbf{r}-\omega t)}+v_{i}^{*} e^{-i(\mathbf{k} \cdot \mathbf{r}-\omega t)}\right)
+\]</span></p>
+<p>with <span class="math inline">\(i=1,2\)</span>. By linearizing the equations of motion around equilibrium, in the case of equal masses <span class="math inline">\(m_{1}=m_{2} \equiv m\)</span> we obtain the result (Pethick and Smith, 2008)</p>
+<p><span class="math display">\[
+\hbar \omega_{d(s)}=\sqrt{\frac{\hbar^{2} k^{2}}{2 m}\left(\frac{\hbar^{2} k^{2}}{2 m}+2 m c_{d(s)}^{2}\right)}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/21_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 21.1 Measured density profile of a <span class="math inline">\({ }^{87} \mathrm{Rb}\)</span> mixture of the two hyperfine states (a) <span class="math inline">\(|1\rangle\)</span> and (b) <span class="math inline">\(|2\rangle\)</span>. The crater corresponds to a region occupied by the <span class="math inline">\(|2\rangle\)</span> atoms. In (c), by introducing a nonzero relative gravitational sag, one observes a shift of the centre of the crater. From Hall et al.&nbsp;(1998a). Reprinted with permission from Physical Review Letters, 81, 1539; © 1998, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>with the density ( <span class="math inline">\(d\)</span> ) and spin ( <span class="math inline">\(s\)</span> ) sound velocities given by</p>
+<p><span class="math display">\[
+c_{d(s)}^{2}=\frac{g_{11} n_{1}+g_{22} n_{2} \pm \sqrt{\left(g_{11} n_{1}-g_{22} n_{2}\right)^{2}+4 n_{1} n_{2} g_{12}^{2}}}{2 m} .
+\]</span></p>
+<p>The sign <span class="math inline">\(+(-)\)</span> in the above equations corresponds to ‘density’ (‘spin’) oscillations, where the two fluids move in phase (out of phase). In the case of equal coupling constants ( <span class="math inline">\(g_{11}=g_{22}=g_{12}\)</span> ) and equal densities ( <span class="math inline">\(n_{1}=n_{2}\)</span> ) the spin velocity vanishes and the dispersion takes the quadratic form <span class="math inline">\(\omega=\hbar k^{2} / 2 m\)</span> (Colson and Fetter, 1978).</p>
+<p>An interesting question concerns the stability of the system in the presence of uniform currents. While for a single Bose gas the condition of stability reduces to the famous Landau criterion (6.4), yielding the velocity of sound for the critical velocity, in the presence of two fluids the situation is richer. By considering a mixture where the fluids move with different velocities <span class="math inline">\(\mathbf{v}_{1}\)</span> and <span class="math inline">\(\mathbf{v}_{2}\)</span>, one in fact finds that novel conditions are required in order to ensure stability. The problem is easily solved for two uniform fluids with the same densities ( <span class="math inline">\(n_{1}=n_{2}=n / 2\)</span> ), the same masses, and symmetric values for the coupling constants ( <span class="math inline">\(g_{11}=g_{22} \equiv g\)</span> ). In this case the sound velocity, providing the leading term in the Bogoliubov dispersion relations at small wave vectors <span class="math inline">\(\mathbf{k}\)</span>, takes the simple expression (see, for example, Suzuki et al., 2010)</p>
+<p><span class="math display">\[
+c=\sqrt{c_{0}^{2}+\frac{1}{4} v^{2} \pm \sqrt{c_{0}^{2} v^{2}+c_{0}^{4} g_{12}^{2} / g^{2}}} \pm V
+\]</span></p>
+<p>where <span class="math inline">\(c_{0}^{2}=g n / 2 m, \mathbf{v}=\mathbf{v}_{1}-\mathbf{v}_{2}\)</span> is the relative velocity between the two fluids and <span class="math inline">\(V\)</span> is the modulus of the centre-of-mass velocity <span class="math inline">\(\mathbf{V}=\left(\mathbf{v}_{1}+\mathbf{v}_{2}\right) / 2\)</span>. In deriving eqn (21.17) we have also assumed that the vectors <span class="math inline">\(\mathbf{v}_{1}, \mathbf{v}_{2}\)</span>, and <span class="math inline">\(\mathbf{k}\)</span> are directed along the same axis. The term <span class="math inline">\(\pm V\)</span> provides the Doppler effect responsible for the instability associated with the Landau criterion if <span class="math inline">\(c\)</span> becomes negative (energetic instability). The relative velocity <span class="math inline">\(v\)</span> has instead a deeper consequence on the propagation of sound. In fact, one can easily see that in the interval <span class="math inline">\(c_{s}&lt;|v| / 2&lt;c_{d}\)</span>, where <span class="math inline">\(c_{s}=\sqrt{\left(g-g_{12}\right) n / 2 m}\)</span> and <span class="math inline">\(c_{d}=\sqrt{\left(g+g_{12}\right) n / 2 m}\)</span> in the considered symmetric case, the solution (21.17) takes an imaginary value corresponding to the emergence of dynamic instability. For values of <span class="math inline">\(v\)</span> larger than <span class="math inline">\(c_{d}\)</span> the sound velocity is real. However, in this case the system develops a dynamical instability for larger values of <span class="math inline">\(k\)</span>, beyond the phonon regime. In the case of symmetric mixtures of <span class="math inline">\({ }^{87} \mathrm{Rb}\)</span>, with atomic gases occupying the hyperfine states <span class="math inline">\(\left|F=1, m_{F}=-1\right\rangle\)</span> and <span class="math inline">\(\left|F=2, m_{F}=1\right\rangle\)</span> and equal population, the dynamic instability takes place for very small values of <span class="math inline">\(v\)</span> as a consequence of the smallness of the spin sound velocity <span class="math inline">\(c_{s}\)</span>. The critical velocity becomes larger in the case of imbalanced populations. The occurrence of such an instability was shown experimentally by Hamner et al.&nbsp;(2011), who pointed out the emergence of a rapid growth of large-amplitude modulations in the form of trains of dark-bright solitons.</p>
+<p>Collective oscillations involving mixtures of Bose-Einstein condensed gases can also be studied in the presence of harmonic trapping by generalizing the hydrodynamic formalism developed in Section 12.2 to the case of a spin mixture. In the simplest case of symmetric configurations ( <span class="math inline">\(N_{1}=N_{2}\)</span> and <span class="math inline">\(g_{11}=g_{22} \equiv g&gt;\left|g_{12}\right|\)</span> ) the equation for the density oscillations keeps the same form (12.9) as for a single Bose-Einstein condensate with <span class="math inline">\(c^{2}=\left(g+g_{12}\right) n / 2\)</span>. The equation for the spin density fluctuations <span class="math inline">\(\delta s(\mathbf{r})=\delta n_{\uparrow}(\mathbf{r})-\delta n_{\downarrow}(\mathbf{r})\)</span> is instead modified and takes the form</p>
+<p><span class="math display">\[
+m \frac{\partial^{2}}{\partial t^{2}} \delta s(\mathbf{r})=\frac{g-g_{12}}{2} \nabla \cdot[n(\mathbf{r}) \nabla \delta s(\mathbf{r})]
+\]</span></p>
+<p>Since the equilibrium density profile has the form <span class="math inline">\(n(\mathbf{r})=2\left(\mu-V_{\text {ext }}(\mathbf{r})\right) /\left(g+g_{12}\right)\)</span>, all the discretized frequencies are simply renormalized by the factor <span class="math inline">\(\sqrt{\left(g-g_{12}\right) /\left(g+g_{12}\right)}\)</span> with respect to the values predicted for a single Bose-Einstein condensate (see Section 12.2). For example, the frequency of the most relevant spin dipole (SD) oscillation, where the two spin clouds move rigidly with opposite phase, takes the expression</p>
+<p><span class="math display">\[
+\omega_{S D}=\sqrt{\frac{g-g_{12}}{g+g_{12}}} \omega_{h o}
+\]</span></p>
+<p>The SD oscillation is the analogue of the famous giant dipole resonance of nuclear physics, where neutrons and protons oscillate with opposite phase (Bohr and Mottelson, 1969).</p>
+<p>For <span class="math inline">\(g_{12}=g, N_{1}=N_{2}\)</span> and equal external potentials, the hydrodynamic picture breaks down and one should solve the full Gross-Pitaevskii equations. The problem was discussed by Sinatra et al.&nbsp;(1999) who derived the following equation for the spin oscillations:</p>
+<p><span class="math display">\[
+\left(-\frac{\hbar^{2}}{2 m} \nabla^{2}+V_{e x t}(\mathbf{r})+g n(\mathbf{r})-\mu\right) \delta \Psi=\hbar \omega \delta \Psi,
+\]</span></p>
+<p>where <span class="math inline">\(\delta \Phi\)</span> is the relative change of the order parameter occurring during the oscillation. In the Thomas-Fermi limit the effective potential entering the above equation is very flat in the interior region and grows rapidly like <span class="math inline">\(V_{\text {ext }}-\mu\)</span> outside. The lowest-energy solutions are consequently well approximated by free particles with wave vectors of the order of <span class="math inline">\(q \sim 1 / R\)</span>, corresponding to excitation frequencies <span class="math inline">\(\hbar \omega_{h o}^{2} / \mu \ll \omega_{h o}\)</span>. Due to the softness of these oscillations, even small effects, like the displacement between the centres of the two potentials, or small differences between the coupling constants, can have dramatic consequences on the relative motion of these binary mixtures. Furthermore, these oscillations are highly sensitive to nonlinear effects.</p>
+</section>
+<section id="spinor-bose-einstein-condensates" class="level3">
+<h3 class="anchored" data-anchor-id="spinor-bose-einstein-condensates">21.2 Spinor Bose-Einstein condensates</h3>
+<p>In this section we consider atoms occupying single-particle states with angular momentum <span class="math inline">\(F \neq 0\)</span>. In the absence of external magnetic fields the Hamiltonian of the system is invariant with respect to rotations in spin space. Experimentally, these configurations can be realized with optical traps. In Section 21.1 we considered a mixture of <span class="math inline">\({ }^{87} \mathrm{Rb}\)</span> atoms occupying hyperfine states with different values of <span class="math inline">\(F\)</span>. In this case rotational invariance is destroyed.</p>
+<p>The total spin of the atom is the sum of a nuclear ( <span class="math inline">\(I\)</span> ) and of an electronic spin which, for alkali atoms, is <span class="math inline">\(S=1 / 2\)</span>. The orbital angular moment is zero and <span class="math inline">\(F\)</span> is often called the hyperfine spin. For bosons the possible values of <span class="math inline">\(F\)</span> include all the integers from <span class="math inline">\(|I-S|\)</span> to <span class="math inline">\(I+S\)</span>. For simplicity we will consider here only the case <span class="math inline">\(F=1\)</span>. In the case of weakly interacting bosons only collisions with relative orbital angular momentum <span class="math inline">\(l=0\)</span> are important. As a consequence, only scattering states with total angular momentum of even parity are allowed. This means that for two identical atoms with <span class="math inline">\(F=1\)</span>, the possible values of total angular moment taking part in the <span class="math inline">\(s\)</span>-wave scattering are 0 and 2 . The corresponding collisional scattering lengths are labelled with <span class="math inline">\(a_{0}\)</span> and <span class="math inline">\(a_{2}\)</span>, respectively, and their values are known for several atomic species with <span class="math inline">\(F=1:{ }^{7} \mathrm{Li}, a_{0}=23.9, a_{2}=6.8 ;{ }^{23} \mathrm{Na}, a_{0}=50.0, a_{2}=55.0 ;{ }^{41} \mathrm{~K}, a_{0}=68.5, a_{2}=63.5 ;\)</span> and <span class="math inline">\({ }^{87} \mathrm{Rb}, a_{0}=101.8, a_{2}=100.4\)</span>, with the values given in units of the Bohr radius <span class="math inline">\(a_{B}\)</span>.</p>
+<p>In the following we briefly discuss the behaviour of the many-body ground state of <span class="math inline">\(F=1\)</span> spinor condensates in the case of uniform configurations. We will employ a mean-field picture (Ho, 1998; Law et al., 1998; Ohmi and Machida, 1998) where the condensate wave function is written in the form <span class="math inline">\(|\Psi(\sigma)\rangle=\sqrt{n}|\chi(\sigma)\rangle\)</span>, with the spinor component <span class="math inline">\(\chi\)</span> given by</p>
+<p><span class="math display">\[
+|\chi(\sigma)\rangle=\left(\chi_{1}, \chi_{0}, \chi_{-1}\right),
+\]</span></p>
+<p>normalized to unity: <span class="math inline">\(\langle\chi(\sigma) \mid \chi(\sigma)\rangle=\sum_{\sigma} \chi_{\sigma}^{*} \chi_{\sigma}=1\)</span>.</p>
+<p>The mean-field energy describing our spinor condensates generalizes the Bogoliubov expression (4.10) <span class="math inline">\(\left(E=N n g / 2=\left(2 \pi \hbar^{2} a n^{2} / m\right)\right)\)</span> to include the presence of the two scattering lengths introduced above. By properly taking into account the spin structure characterizing the effective two-body interaction potential to be used in the mean-field picture, the energy takes the useful form</p>
+<p><span class="math display">\[
+\left.E=\left.\frac{1}{2} N n\left[c_{0}+c_{2}|\langle\chi| \mathbf{F}| \chi\right\rangle\right|^{2}\right]
+\]</span></p>
+<p>where <span class="math inline">\(c_{0}=\left(g_{0}+2 g_{2}\right) / 3\)</span> and <span class="math inline">\(c_{2}=\left(g_{2}-g_{0}\right) / 3\)</span> with <span class="math inline">\(g_{i}=4 \pi \hbar^{2} a_{i} / m\)</span>, and <span class="math inline">\(\mathbf{F}\)</span> is the hyperfine spin operator.</p>
+<p>If <span class="math inline">\(c_{2}\)</span> is negative (this is the case of <span class="math inline">\({ }^{7} \mathrm{Li},{ }^{41} \mathrm{~K}\)</span>, and <span class="math inline">\({ }^{87} \mathrm{Rb}\)</span> ) the energy functional favours ferromagnetism. Correspondingly, the ground state is <span class="math inline">\(|\chi(\sigma)\rangle=(1,0,0)\)</span> or <span class="math inline">\((0,0,1)\)</span> and <span class="math inline">\(|\langle\chi| \mathbf{F}| \chi\rangle\left.\right|^{2}=1\)</span>. If instead <span class="math inline">\(c_{2}&gt;0\)</span>, which is the case of <span class="math inline">\({ }^{23} \mathrm{Na}\)</span>, the ground state has an antiferromagnetic nature. The corresponding spinor can take the longitudinal <span class="math inline">\((0,1,0)\)</span> or transverse <span class="math inline">\(\left(1,0, e^{i \phi}\right)\)</span> polar form, and <span class="math inline">\(\left.|\langle\chi| \mathbf{F}| \chi\right\rangle\left.\right|^{2}=0\)</span>. In both cases we have chosen the quantization axis along <span class="math inline">\(z\)</span>. Of course, in the absence of an external magnetic field the direction of the <span class="math inline">\(z\)</span>-axis is arbitrary and the spinor is defined up to an arbitrary rotation in spin space.</p>
+<p>In order to describe the behaviour of the spinor BEC in an external magnetic field we should add field-depending terms into the energy. These terms violate the rotational invariance of the Hamiltonian. Taking into account the first two terms in the expansion with respect to a uniform magnetic field <span class="math inline">\(\mathbf{B}\)</span>, directed along the <span class="math inline">\(z\)</span>-direction, we can write the energy of the system as</p>
+<p><span class="math display">\[
+E=\frac{1}{2} N n\left[c_{0}+c_{2}\langle\mathbf{F}\rangle^{2}+p\left\langle F_{z}\right\rangle+q\left\langle F_{z}\right\rangle^{2}\right],
+\]</span></p>
+<p>which generalizes eqn (21.22). The factors <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are different for different atoms and, to some extent, can be tuned at will. The inclusion of the new terms makes the phase diagram very rich and was investigated experimentally by Stenger et al.&nbsp;(1998). Various phase transitions have been predicted and observed as a function of <span class="math inline">\(q\)</span> both for ferromagnetic ( <span class="math inline">\(c_{2}&lt;0\)</span> ) and antiferromanagnetic ( <span class="math inline">\(c_{2}&gt;0\)</span> ) coupling. Actually, for finite <span class="math inline">\(p\)</span> and <span class="math inline">\(q&gt;0\)</span> the ground state can correspond to the longitudinal ferromagnetic states <span class="math inline">\((1,0,0)\)</span> or <span class="math inline">\((0,0,1)\)</span>, or to the longitudinal polar state <span class="math inline">\((0,1,0)\)</span>, depending on the value of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>.</p>
+<p>It is also interesting to discuss the ferromagnetic and antiferromagnetic behaviour of these <span class="math inline">\(S=1\)</span> states in terms of their miscibility and immiscibility. For a homogeneous two-component ( <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> ) system, the mean-field energy can be written in the form <span class="math inline">\((1 / 2) \int d \mathbf{r}\left(g_{a a} n_{a}^{2}+g_{b b} n_{b}^{2}+2 g_{a b} n_{a} n_{b}\right)\)</span> and, as discussed in Section 21.1, the criterion for miscibility (immiscibility) is <span class="math inline">\(g_{a b}&lt;\sqrt{g_{a a} g_{b b}}\left(g_{a b}&gt;\sqrt{g_{a a} g_{b b}}\right)\)</span>. In the case of the <span class="math inline">\(S=1\)</span> spinors the coupling constants <span class="math inline">\(g_{i j}\)</span> characterizing the interaction between the various spin components can easily be calculated starting from eqn (21.22), making explicit use of the <span class="math inline">\(3 \times 3\)</span> matrix structure of the spin operator <span class="math inline">\(\mathbf{F}\)</span>. For a mixture of the <span class="math inline">\(m_{F}= \pm 1\)</span> states one finds <span class="math inline">\(g_{+1,+1}=g_{-1,-1}=c_{0}+c_{2}\)</span> and <span class="math inline">\(g_{+1,-1}=c_{0}\)</span>. For a mixtures of the <span class="math inline">\(m_{F}=+1\)</span> and <span class="math inline">\(m_{F}=0\)</span> states one instead finds <span class="math inline">\(g_{+1,+1}=g_{+1,0}=c_{0}+c_{2}\)</span> and <span class="math inline">\(g_{0,0}=c_{0}\)</span>. For an antiferromagnetic interaction ( <span class="math inline">\(c_{2}&gt;0\)</span> ) one then finds that the states <span class="math inline">\(m_{F}= \pm 1\)</span> are miscible while the states <span class="math inline">\(m_{F}=+1\)</span> (or <span class="math inline">\(m_{F}=-1\)</span> ) and <span class="math inline">\(m_{F}=0\)</span> are immiscible. The opposite happens for a ferromagnetic interaction. The miscibility properties of the various spinor states were first investigated experimentally in the works by Stenger et al.&nbsp;(1998) and Miesner et al.&nbsp;(1999), confirming the antiferromagnetic nature of the <span class="math inline">\(S=1\)</span> spinor condensates in <span class="math inline">\({ }^{23} \mathrm{Na}\)</span>.</p>
+<p>For a recent exhaustive review of spinor condensates, including discussion of their dynamic and thermodynamic properties, see Stamper-Kurn and Ueda (2013).</p>
+</section>
+<section id="coherently-coupled-bose-einstein-condensates" class="level3">
+<h3 class="anchored" data-anchor-id="coherently-coupled-bose-einstein-condensates">21.3 Coherently coupled Bose-Einstein condensates</h3>
+<p>Equations (21.2)-(21.3) conserve the numbers of atoms of each component. However, the application of an oscillating radiofrequency (rf) field tuned close to the hyperfine splitting <span class="math inline">\(V_{h f}\)</span> can result in the possibility of transfer of atoms from one state to the other. This process can be described by adding a term proportional to <span class="math inline">\(\Psi_{2}\)</span> to the equation for <span class="math inline">\(\Psi_{1}\)</span>, and vice versa. In the rotating wave approximation we find</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial}{\partial t} \Psi_{1}=\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r})+g_{11}\left|\Psi_{1}\right|^{2}+g_{12}\left|\Psi_{2}\right|^{2}\right) \Psi_{1}-\frac{\hbar \Omega(t)}{2} e^{i \omega_{r f} t} \Psi_{2}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial}{\partial t} \Psi_{2}=\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{\mathrm{ext}}(\mathbf{r})+V_{h f}+g_{22}\left|\Psi_{2}\right|^{2}+g_{12}\left|\Psi_{1}\right|^{2}\right) \Psi_{2}-\frac{\hbar \Omega^{\star}(t)}{2} e^{-i \omega_{r f} t} \Psi_{1}
+\]</span></p>
+<p>where <span class="math inline">\(\omega_{r f}\)</span> is the frequency of the rf wave and the Rabi energy <span class="math inline">\(\hbar \Omega(t)\)</span> plays the role of the coupling constant for the transition. Notice that the phase of <span class="math inline">\(\Omega\)</span> defining the phase of the rf field is arbitrary. In the following, <span class="math inline">\(\Omega\)</span> will be assumed real and positive. For simplicity, we have assumed that the external potential felt by the two spin components is the same, apart from the hyperfine splitting <span class="math inline">\(V_{h f}\)</span> fixed by the magnetic field.</p>
+<p>Notice that the physical meaning of the amplitude <span class="math inline">\(\Omega\)</span> is different for different types of transitions. If the transfer can be obtained via one-photon transitions, <span class="math inline">\(\Omega\)</span> is proportional to the field amplitude. However, in other cases the transition requires two units of angular momentum and can only be activated with two-photon transitions. In this case the amplitude <span class="math inline">\(\Omega\)</span> is quadratic in the rf field.</p>
+<p>Starting from a configuration where initially all the atoms are in <span class="math inline">\(|1\rangle\)</span> (and hence <span class="math inline">\(\Psi_{0}=\sqrt{n_{0}}\)</span> ), an rf pulse of short duration will bring some atoms into state <span class="math inline">\(|2\rangle\)</span> without changing their space distribution. In this case, one can write the solutions of the Gross-Pitaevskii equations in the form</p>
+<p><span class="math display">\[
+\Psi_{1}(\mathbf{r}, t)=A_{1}(t) \sqrt{n_{0}(\mathbf{r})}, \quad \Psi_{2}(\mathbf{r}, t)=A_{2}(t) \sqrt{n_{0}(\mathbf{r})}
+\]</span></p>
+<p>By further assuming <span class="math inline">\(g_{11} \sim g_{22} \sim g_{12}\)</span>, the equations for the amplitudes <span class="math inline">\(A\)</span> become</p>
+<p><span class="math display">\[
+i \hbar \dot{A}_{1}=\mu_{1} A_{1}-\hbar \frac{\Omega}{2} e^{i \omega_{r f} t} A_{2}, \quad i \hbar \dot{A}_{2}=\mu_{2} A_{2}-\hbar \frac{\Omega}{2} e^{-i \omega_{r f} t} A_{1},
+\]</span></p>
+<p>where <span class="math inline">\(\mu_{1}\)</span> and <span class="math inline">\(\mu_{2}=\mu_{1}+V_{h f}\)</span> are the chemical potentials of the two components. For brief pulses of duration <span class="math inline">\(t\)</span> such that <span class="math inline">\(t \ll 1 / \delta\)</span>, where <span class="math inline">\(\delta=\omega_{r f}-V_{h f} / \hbar \ll V_{h f} / \hbar\)</span>, the solution takes the form</p>
+<p><span class="math display">\[
+A_{1}=e^{-i \mu_{1} t / \hbar}\left(C_{1} e^{-i \Omega t / 2}+C_{2} e^{+i \Omega t / 2}\right), \quad A_{2}=e^{-i \mu_{2} t / \hbar}\left(-C_{1} e^{-i \Omega t / 2}+C_{2} e^{i \Omega t / 2}\right)
+\]</span></p>
+<p>where <span class="math inline">\(C_{1}\)</span> and <span class="math inline">\(C_{2}\)</span> are fixed by the initial conditions ( <span class="math inline">\(C_{1}=C_{2}=1 / 2\)</span> in our case). Then, after the time <span class="math inline">\(\tau=\pi / 2 \Omega\)</span> (’ <span class="math inline">\(\pi / 2\)</span> pulse’), one gets <span class="math inline">\(\left|A_{1}\right|^{2}=\left|A_{2}\right|^{2}=1 / 2\)</span> and the atoms will be equally distributed between the two hyperfine states. A pulse of double duration (’ <span class="math inline">\(\pi\)</span> pulse’) will instead completely convert the system from state <span class="math inline">\(|1\rangle\)</span> into <span class="math inline">\(|2\rangle\)</span>. However, if the <span class="math inline">\(\pi\)</span> pulse is split into two <span class="math inline">\(\pi / 2\)</span> pulses with an intermediate time delay <span class="math inline">\(t_{0}\)</span>, the wave functions of the condensates, after the first pulse, will evolve according to the laws <span class="math inline">\(A_{1} \sim e^{-i \mu_{1} t / \hbar}\)</span> and <span class="math inline">\(A_{2} \sim e^{-i \mu_{2} t / \hbar}\)</span>. As a consequence, after the time <span class="math inline">\(t_{0}\)</span> the relative phase between the two condensates has varied by the amount <span class="math inline">\(\left(\mu_{1}-\mu_{2}\right) t_{0} / \hbar\)</span>. On the other hand, in the same time interval the phase of the coupling field has also evolved by the amount <span class="math inline">\(\omega_{r f} t_{0}\)</span>. One can see that the fraction of atoms which after the second <span class="math inline">\(\pi / 2\)</span> pulse will be converted to state <span class="math inline">\(|2\rangle\)</span>, is given by</p>
+<p><span class="math display">\[
+N_{2}=\frac{N}{2}\left\{1+\cos \left[\left(\omega_{r f}-\frac{\mu_{2}-\mu_{1}}{\hbar}\right) t_{0}\right]\right\} .
+\]</span></p>
+<p>Since the difference between the two chemical potentials coincides with the hyperfine splitting ( <span class="math inline">\(\mu_{2}-\mu_{1}=V_{h f}\)</span> ), the frequency of the oscillation is given by the detuning <span class="math inline">\(\delta=\omega_{r f}-V_{h f} / \hbar\)</span>. In Figure 21.2 we show the measured population transfer as a function of the separation time <span class="math inline">\(t_{0}\)</span> between two <span class="math inline">\(\pi / 2\)</span> pulses (Hall et al., 1998b). The oscillation in the final occupation number in the <span class="math inline">\(|2\rangle\)</span> state is in good agreement with the prediction (21.29). This experiment provides an important check of the general law <span class="math inline">\(\Psi_{0}(t) \sim e^{-i \mu t / \hbar} \Psi_{0}(0)\)</span> governing the time evolution of the order parameter of Bose-Einstein condensates.</p>
+<p>If all the atoms are converted into the second state with a <span class="math inline">\(\pi\)</span> pulse, other interesting phenomena may occur on a longer time scale which are the consequence of interaction effects. Let us suppose that initially the system is in equilibrium in state <span class="math inline">\(|1\rangle\)</span>. After the <span class="math inline">\(\pi\)</span> pulse the system will no longer be in equilibrium, unless the scattering length <span class="math inline">\(a_{22}\)</span> is exactly equal to <span class="math inline">\(a_{11}\)</span>, and consequently will start oscillating with the typical frequencies of the collective modes. Since the trapping potential is not isotropic the resulting oscillation will be a superposition of the two <span class="math inline">\(m=0\)</span> modes (12.15). This is actually what is observed experimentally (see Figure 21.3, where the measured axial and radial sizes are shown as a function of the time interval after the application of the <span class="math inline">\(\pi\)</span> pulse). The data show that the amplitude of the oscillation is rather small, revealing that, as expected, <span class="math inline">\(a_{22}\)</span> is not very different from <span class="math inline">\(a_{11}\)</span>. The oscillations can be calculated theoretically by solving the time-dependent equations of motion and by treating the value of the scattering length <span class="math inline">\(a_{22}\)</span> as a fitting parameter. The experimental points are well reproduced by the value <span class="math inline">\(a_{11} / a_{22}=1.062(12)\)</span>. This result provides a precise determination of the small differences between the two scattering lengths.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/21_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 21.2 Population transfer from <span class="math inline">\(|1\rangle\)</span> to <span class="math inline">\(|2\rangle\)</span> resulting from twin <span class="math inline">\(\pi / 2\)</span> pulse coupling, as a function of the delay between the two pulses. The first pulse prepares the condensate in an equal superposition of the two states. The second pulse induces further population transfer, which is sensitive to the relative phase that has evolved during the pulse separation time. From Cornell et al.&nbsp;(1998). Reprinted with permission from Journal of Low Temperature Physics, 113, 151; © 1998, Springer.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/21_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 21.3 Oscillation in the width of the cloud in both the (a) axial and (b) radial directions due to the instantaneous change in scattering length in the experiment of Matthews et al.&nbsp;(1998). Time is measured in units of <span class="math inline">\(\omega_{r} \equiv \omega_{\perp}=9.4 \mathrm{~ms}\)</span>. The solid lines are the time-dependent widths calculated using eqns (12.42) and (12.43) (see text).</figcaption>
+</figure>
+</div>
+<p>It is also interesting to discuss the solutions of the Gross-Pitaevskii equations (21.24)-(21.25) in the presence of stationary rf coupling between the two hyperfine states. To this purpose it is convenient to introduce a unitary transformation yielding <span class="math inline">\(\Psi_{1} \rightarrow e^{-i \omega_{r f} t / 2} \Psi_{1}\)</span> and <span class="math inline">\(\Psi_{2} \rightarrow e^{+i \omega_{r f} t / 2} \Psi_{2}\)</span>, corresponding to a rotation in spin space around the third spin axis by the angle <span class="math inline">\(\omega_{r f} t\)</span>. The new Hamiltonian in the rotated frame becomes time independent and, setting the rf frequency equal to the hyperfine splitting ( <span class="math inline">\(\hbar \omega_{r f}=V_{h f}\)</span> ), the Gross-Pitaevskii equations take the form</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial}{\partial t} \Psi_{1}=\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r})+g_{11}\left|\Psi_{1}\right|^{2}+g_{12}\left|\Psi_{2}\right|^{2}\right) \Psi_{1}-\frac{\hbar \Omega}{2} \Psi_{2}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial}{\partial t} \Psi_{2}=\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r})+g_{22}\left|\Psi_{2}\right|^{2}+g_{12}\left|\Psi_{1}\right|^{2}\right) \Psi_{2}-\frac{\hbar \Omega}{2} \Psi_{1}
+\]</span></p>
+<p>These equations can also be derived starting from the energy functional (21.1) containing the additional rf term</p>
+<p><span class="math display">\[
+E_{r f}=-\frac{\hbar \Omega}{2} \int d \mathbf{r}\left(\Psi_{1}^{*} \Psi_{2}+\Psi_{2}^{*} \Psi_{1}\right)=-\hbar \Omega \int d \mathbf{r}\left|\Psi_{1}\right|\left|\Psi_{2}\right| \cos \left(\phi_{2}-\phi_{1}\right)
+\]</span></p>
+<p>which depends explicitly on the relative phase ( <span class="math inline">\(\phi_{2}-\phi_{1}\)</span> ) between the two order parameters. The blocking of the relative phases implies that the relative number <span class="math inline">\(N_{1}-N_{2}\)</span> of atoms in the two spin states is not conserved and obeys the following equation:</p>
+<p><span class="math display">\[
+\frac{d\left(N_{1}-N_{2}\right)}{d t}=\Omega \int\left|\Psi_{1}\right|\left|\Psi_{2}\right| \sin \left(\phi_{2}-\phi_{1}\right) d \mathbf{r}
+\]</span></p>
+<p>The ground state of the mixture corresponds to the condition <span class="math inline">\(\phi_{1}=\phi_{2}\)</span> for the two phases and, if <span class="math inline">\(g_{11}=g_{22} \equiv g\)</span>, to <span class="math inline">\(N_{1}=N_{2}\)</span> and equal values <span class="math inline">\(n_{1}(\mathbf{r})=n_{2}(\mathbf{r})\)</span> for the densities. The fact that the energy depends explicitly on the relative phase has a crucial consequence on the dynamic properties of the system. The existence of gapless excitations in uniform matter is ensured by a spontaneous breaking of gauge symmetry. This is the case for the in-phase mode where the two phases of the order parameter are equal, but is violated for the spin modes where the relative phase is locked energetically by the Rabi term. Actually, the explicit solution of the linearized time-dependent Gross-Pitaevskii equations in uniform matter yields the following expressions for the dispersion of the two Bogoliubov modes (see, for example, Abad and Recati, 2013):</p>
+<p><span class="math display">\[
+\omega_{d}=\sqrt{\frac{\hbar k^{2}}{2 m}\left[\frac{\left(g+g_{12}\right) n}{\hbar}+\frac{\hbar k^{2}}{2 m}\right]}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\omega_{s}=\sqrt{\left(\frac{\hbar k^{2}}{2 m}+\Omega\right)\left[\frac{\left(g-g_{12}\right) n}{\hbar}+\Omega+\frac{\hbar k^{2}}{2 m}\right]}
+\]</span></p>
+<p>The sound velocity of density waves, derivable from eqn (21.33), coincides with result (21.16), calculated in the absence of Rabi coupling after setting <span class="math inline">\(n_{1}=n_{2}\)</span> and <span class="math inline">\(g_{11}=g_{22}\)</span>, while in the spin channel the dispersion is affected by the Rabi coupling and turns out to be gapped at <span class="math inline">\(k=0\)</span>. Equation (21.34) also shows that the Rabi coupling favours the stability of the mixture, which can be even ensured for values of <span class="math inline">\(g_{12}&gt;g\)</span>, provided the condition <span class="math inline">\(\hbar \Omega&gt;\left(g_{12}-g\right) n\)</span> is satisfied.</p>
+<p>To better understand the physical meaning of the mode (21.34) let us consider a uniform oscillation with <span class="math inline">\(k=0\)</span>. Then,</p>
+<p><span class="math display">\[
+\omega_{s}=\sqrt{\left[\frac{\left(g-g_{12}\right) n}{\hbar}+\Omega\right]}
+\]</span></p>
+<p>This equation differs only in notation from the Josephson equation (15.50). This permits us to identify <span class="math inline">\(\Omega\)</span> as <span class="math inline">\(\delta_{J} / \hbar\)</span> and <span class="math inline">\(\left(g-g_{12}\right) n\)</span> as <span class="math inline">\(N E_{C} / 2\)</span>. Accordingly, the dimensionless parameter <span class="math inline">\(\Lambda\)</span> introduced in eqn 15.52 can be identified as <span class="math inline">\(\Lambda=\left(g-g_{12}\right) n / \hbar \Omega\)</span>. Actually, eqn (21.35) describes the internal Josephson effect, already mentioned at the end of Section 15.3. Of course, one can reduce the energy of the mixture to the form (15.48) by direct calculation.</p>
+<p>The dependence of the energy (21.32) on the relative phase <span class="math inline">\(\phi_{2}-\phi_{1}\)</span> is at the origin of other interesting features, associated with the occurrence of vortical configurations. Due to the rf coupling, vortices in these spinor configurations can actually exist in pairs (one for each spin component) and the plane separating the two vortex lines gives rise to a domain wall across which the relative phase of the two condensates changes by <span class="math inline">\(2 \pi\)</span>. The properties of these vortical solutions, also called vortex molecules, were discussed by Son and Stephanov (2002), who predicted the phenomenon of vortex confinement, in analogy with the quark confinement in the theory of strong interactions (quantum chromodynamics). A simple description of the domain wall can be obtained by looking at the solutions of the coupled Gross-Pitaevskii equations (21.30)-(21.31) in the limit of large length scales, where the densities <span class="math inline">\(n_{1}\)</span> and <span class="math inline">\(n_{2}\)</span> can be regarded as uniform and the only important degrees of freedom are the phases <span class="math inline">\(\phi_{1}\)</span> and <span class="math inline">\(\phi_{2}\)</span>. In this limit the energy of the system, apart from a constant term, is a functional of the two phases given by (we assume here <span class="math inline">\(n_{1}=n_{2} \equiv n / 2\)</span> )</p>
+<p><span class="math display">\[
+E\left[\phi_{1}, \phi_{2}\right]=\frac{n}{2} \int d \mathbf{r}\left\{\frac{\hbar^{2}}{2 m}\left[\left(\frac{d \phi_{1}}{d z}\right)^{2}+\left(\frac{d \phi_{2}}{d z}\right)^{2}\right]-\hbar \Omega \cos \left(\phi_{1}-\phi_{2}\right)\right\}
+\]</span></p>
+<p>yielding the following differential sine-Gordon like equation</p>
+<p><span class="math display">\[
+\frac{\hbar^{2}}{m} \frac{d^{2} \phi_{1}}{d z^{2}}=-\frac{\hbar^{2}}{m} \frac{d^{2} \phi_{2}}{d z^{2}}=-\hbar \Omega \sin \left(\phi_{2}-\phi_{1}\right)
+\]</span></p>
+<p>One should solve this equation with the boundary condition that both <span class="math inline">\(\phi_{1}\)</span> and <span class="math inline">\(\phi_{2}\)</span> approach a constant value as <span class="math inline">\(z \rightarrow \pm \infty\)</span>. The trivial solution <span class="math inline">\(\phi_{2}=\phi_{1}=\)</span> const corresponds to the lowest-energy solution of the Gross-Pitaevskii equations which is free of defects.</p>
+<p>A nontrivial solution, corresponding to an infinite domain wall located at <span class="math inline">\(z=0\)</span>, is given by</p>
+<p><span class="math display">\[
+\phi_{2}=-\phi_{1}=2 \arctan \left[\exp \left(\frac{z}{\xi_{p h}}\right)\right]
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\xi_{p h}=\sqrt{\frac{\hbar}{2 m \Omega}}
+\]</span></p>
+<p>is a typical length characterizing the width of the domain wall. When one moves from <span class="math inline">\(z=-\infty\)</span> to <span class="math inline">\(+\infty\)</span> the relative phase <span class="math inline">\(\phi_{2}-\phi_{1}\)</span> changes from <span class="math inline">\(-\pi\)</span> to <span class="math inline">\(\pi\)</span> in a space interval of size <span class="math inline">\(\xi_{p h}\)</span>. The tension of the wall, i.e.&nbsp;the energy per unit area, is obtained by substituting eqn (21.38) into (21.36). One finds (Son and Stephanov, 2002)</p>
+<p><span class="math display">\[
+\sigma=2^{3 / 2} \frac{\hbar^{3 / 2} n}{m^{1 / 2}} \Omega^{1 / 2}
+\]</span></p>
+<p>The presence of a domain wall attached to a vortex line has important consequences for the circulation properties of the vortex line. Let us suppose that the wave function <span class="math inline">\(\Psi_{1}\)</span> contains a vortex line with a single unit of quantum circulation, corresponding to a change of its phase by <span class="math inline">\(2 \pi\)</span> along a closed contour containing the vortex line and crossing the wall. Let us now consider the evolution of the phase of the two condensates along the same contour. Far from the wall one has <span class="math inline">\(\phi_{2}=\phi_{1}\)</span> and both phases acquire a factor <span class="math inline">\(\pi\)</span> on the path outside the wall. According to eqn (21.38) the phases of the wave functions <span class="math inline">\(\phi_{1}\)</span> and <span class="math inline">\(\phi_{2}\)</span> exhibit a jump equal to <span class="math inline">\(\pi\)</span> and <span class="math inline">\(-\pi\)</span>, respectively, across the wall, and consequently the circulation of the wave function <span class="math inline">\(\Psi_{2}\)</span> around the same closed contour will be exactly zero. In other words, in the presence of the domain wall, the vortex line corresponds to a finite circulation for only one condensate. For this reason the above configuration is often called half-vortex.</p>
+<p>In a finite system, the domain wall can connect two parallel vortex lines, relative to the two condensates, respectively, and is responsible for their relative attraction. Numerical results for the structure of these vortex molecules, based on the full solution of the Gross-Pitaevskii equations, were obtained by Kasamatsu et al.&nbsp;(2004). Experimentally, vortex molecules could be created by a proper rotation of the confining trap, in analogy with the creation of vortices for single Bose-Einstein condensates (see Section 14.6).</p>
+</section>
+<section id="synthetic-gauge-fields-and-spin-orbit-coupling" class="level3">
+<h3 class="anchored" data-anchor-id="synthetic-gauge-fields-and-spin-orbit-coupling">21.4 Synthetic gauge fields and spin-orbit coupling</h3>
+<p>In charged systems (electrons) the orbital coupling with external magnetic fields is at the origin of many important phenomena caused by the Lorentz force, where the gauge fields play a very important role. In atomic gases this possibility is ruled out because of their neutrality. However, an effective gauge field can also be produced in neutral systems by rotating the confining trap, and this method has proven very efficient for the creation of quantized vortices (see Chapter 14). The use of optically dressed states, either employing Raman transitions between different hyperfine states or shaking a periodic optical lattice (Zenesini et al., 2007; Struck et al., 2011 and 2012; Aidelsburger et al., 2011 and 2013; Miyake et al., 2013), offers alternative possibilities, giving rise to effective gauge fields as well as to novel spin-orbit-coupled configurations.</p>
+<p>In the following we will consider a simple realization of spin-orbit coupling obtained employing Raman transitions. This example is very instructive and has already been implemented experimentally (Lin et al., 2009).</p>
+<p>In the previous section we discussed some important consequences associated with the coherent coupling between different hyperfine states induced by rf transitions. The coupling between these states can also be produced via Raman transitions, through the additional transfer of a large amount of momentum from the laser fields to the atoms involved in the transition. A simple scheme of this Raman process is presented in Figure 21.4, where it is shown that, through a proper choice of the nonlinear Zeeman field separating different hyperfine states and a suitable choice of the frequency difference <span class="math inline">\(\Delta \omega_{L}\)</span> between the two laser fields, it is possible to produce efficient transitions involving only two hyperfine states. This condition is realized when the detuning is very close to the hyperfine splitting between the two states and differs significantly from the splittings between other hyperfine states, as a consequence of the nonlinearity of the Zeeman effect. It gives rise to a typical spin- <span class="math inline">\(1 / 2\)</span> configuration which can be represented by the single-particle spinor Hamiltonian</p>
+<p><span class="math display">\[
+h_{0}=\frac{\mathbf{p}^{2}}{2 m}+\frac{\hbar \Omega}{2} \sigma_{x} \cos \left(2 k_{0} x-\Delta \omega_{L} t\right)+\frac{\hbar \Omega}{2} \sigma_{y} \sin \left(2 k_{0} x-\Delta \omega_{L} t\right)-\frac{\hbar \omega_{Z}}{2} \sigma_{z},
+\]</span></p>
+<p>where <span class="math inline">\(\omega_{Z}\)</span> is the Zeeman shift between the two spin states in the absence of Raman coupling, <span class="math inline">\(k_{0}\)</span> is the modulus of the wave vector difference (here chosen along</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/21_chapter_figure_04.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 21.4 Level diagram. Two Raman lasers with orthogonal linear polarizations couple the two states <span class="math inline">\(|\uparrow\rangle=\left|m_{F}=0\right\rangle\)</span> and <span class="math inline">\(|\downarrow\rangle=\left|m_{F}=-1\right\rangle\)</span> of the <span class="math inline">\(F=1\)</span> hyperfine manifold of <span class="math inline">\({ }^{87} \mathrm{Rb}\)</span>, which differ in energy by a Zeeman splitting <span class="math inline">\(\hbar \omega_{Z}\)</span>. The lasers have frequency difference <span class="math inline">\(\Delta \omega_{L}=\omega_{Z}+\delta\)</span>, where <span class="math inline">\(\delta\)</span> is a small detuning from the Raman resonance. The state <span class="math inline">\(\left|m_{F}=1\right\rangle\)</span> can be neglected since it has a much larger detuning, due to the quadratic Zeeman shift <span class="math inline">\(\hbar \omega_{q}\)</span>.</figcaption>
+</figure>
+</div>
+<p>the <span class="math inline">\(x\)</span>-direction) between the two laser fields characterized by orthogonal linear polarization, while <span class="math inline">\(\sigma_{k}\)</span>, with <span class="math inline">\(k=x, y, z\)</span>, are the usual <span class="math inline">\(2 \times 2\)</span> Pauli matrices. The Hamiltonian (21.41) is not translationally invariant, but exhibits a peculiar screwlike symmetry, being invariant with respect to helicoidal translations of the form <span class="math inline">\(e^{i d\left(p_{x}-\hbar k_{0} \sigma_{z}\right) / \hbar}\)</span>, consisting of a combination of a rigid translation by the distance <span class="math inline">\(d\)</span> and a spin rotation by the angle <span class="math inline">\(-2 d k_{0}\)</span> around the <span class="math inline">\(z\)</span>-axis.</p>
+<p>Let us now apply to the wave function the unitary transformation <span class="math inline">\(e^{i \Theta \sigma_{z} / 2}\)</span>, corresponding to a position and time-dependent rotation in spin space by the angle <span class="math inline">\(\Theta=2 k_{0} x-\Delta \omega_{L} t\)</span>. In the rotating wave approximation, the single-particle Hamiltonian (21.41) is transformed into the translationally invariant and timeindependent form</p>
+<p><span class="math display">\[
+h_{0}^{S O}=\frac{1}{2 m}\left[\left(p_{x}-\hbar k_{0} \sigma_{z}\right)^{2}+p_{\perp}^{2}\right]+\frac{\hbar \Omega}{2} \sigma_{x}+\frac{\hbar \delta}{2} \sigma_{z}
+\]</span></p>
+<p>where the spin-orbit nature acquired by the Hamiltonian results from the non commutativity between the kinetic energy and the position-dependent rotation, while the renormalization of the effective magnetic field <span class="math inline">\(\delta=\Delta \omega_{L}-\omega_{Z}\)</span> results from the additional time dependence exhibited by the wave function in the spin-rotated frame. The same unitary transformation, for <span class="math inline">\(k_{0}=0\)</span>, coincides with the transformation bringing the time-dependent eqns (21.24)-(21.25) into the time-independent eqns <span class="math inline">\((21.30)-(21.31)\)</span>. The new Hamiltonian (21.42) is characterized by equal contributions of the Rashba (Bychkov and Rashba, 1984) and Dresselhaus (Dresselhaus, 1955) couplings, currently used in solid-state physics. It is worth noticing that the canonical momentum <span class="math inline">\(p_{x}=-i \hbar \partial_{x}\)</span> entering the new Hamiltonian does not coincide with the physical momentum of particles because of the presence of the spin term <span class="math inline">\(\hbar k_{0} \sigma_{z}\)</span>. For example, the velocity of the spin-up and spin-down particles along <span class="math inline">\(x\)</span> is given by <span class="math inline">\(\left(v_{x}\right)_{ \pm}=\left(p_{x} \mp \hbar k_{0}\right) / m\)</span>. It is also useful to remark that the unitary transformation <span class="math inline">\(e^{i \Theta \sigma_{z} / 2}\)</span>, used to derive the spin-orbit Hamiltonian (21.42) starting from eqn (21.41), does not affect the density <span class="math inline">\(n(\mathbf{r})\)</span>, nor the <span class="math inline">\(z\)</span>-component <span class="math inline">\(s(\mathbf{r}) \equiv n_{\uparrow}(\mathbf{r})-n_{\downarrow}(\mathbf{r})\)</span> of the spin density. These densities can consequently be safely calculated using the Hamiltonian (21.42).</p>
+<p>It is now instructive to discuss the symmetry properties of the spin-orbit Hamiltonian (21.42). (a) Differently from the Hamiltonian (21.41) defined in the laboratory frame, <span class="math inline">\(h_{0}^{S O}\)</span> is translationally invariant. This means that the emergence of density modulations in the ground state (stripes-see discussion below) is the result of a spontaneous breaking of translational symmetry. (b) The spin-orbit Hamiltonian <span class="math inline">\(h_{0}^{S O}\)</span> breaks both time reversal and parity symmetry. As we will show later, this is the origin of the breaking of the usual symmetry <span class="math inline">\(\omega(\mathbf{k})=\omega(-\mathbf{k})\)</span> characterizing the excitation spectrum of most many body systems. (c) The spin-orbit Hamiltonian <span class="math inline">\(h_{0}^{S O}\)</span> breaks Galilean invariance. This is best understood by calculating how the spin-orbit Hamiltonian (21.42) is transformed by the unitary Galilean transformation <span class="math inline">\(G=e^{i m v x / \hbar}\)</span> which provides a displacement <span class="math inline">\(m v\)</span> of the wave function in momentum space along the <span class="math inline">\(x\)</span>-direction.</p>
+<p>Only the <span class="math inline">\(x\)</span>-component of the kinetic energy term is modified by the transformation, and takes the form</p>
+<p><span class="math display">\[
+\frac{1}{2 m} G^{-1}\left(p_{x}-k_{0} \sigma_{z}\right)^{2} G=\frac{1}{2 m}\left(p_{x}-k_{0} \sigma_{z}+m v\right)^{2},
+\]</span></p>
+<p>so that the spin-orbit Hamiltonian <span class="math inline">\(\left(h_{S O}\right)^{\prime}=G^{-1} h_{S O} G\)</span>, in the new frame, is given by</p>
+<p><span class="math display">\[
+\left(h_{S O}\right)^{\prime}=h_{S O}+\frac{1}{2} m v^{2}+m v\left(p_{x}-k_{0} \sigma_{z}\right) .
+\]</span></p>
+<p>The operator ( <span class="math inline">\(p_{x}-k_{0} \sigma_{z}\)</span> ), which represents the physical momentum, is not a constant of motion because of the presence of the Raman coupling <span class="math inline">\(\Omega \sigma_{x}\)</span>, which does not commute with it. As a consequence, the two Hamiltonians <span class="math inline">\(h_{S O}\)</span> and <span class="math inline">\(\left(h_{S O}\right)^{\prime}\)</span> are physically different, yielding a violation of Galilean invariance.</p>
+<p>The absence of Galilean invariance has deep consequences on the Landau criterion of superfluidity (see Section 6.1). It has been shown that in these systems the usual Landau criterion for stability, which applies to the motion of an impurity in the medium, cannot be used to determine the stability of configurations carrying a supercurrent, the corresponding critical velocities being dramatically different (Zhu et al., 2012; Zheng et al., 2013). Ozawa et al.&nbsp;(2013) have furthermore shown that, as a consequence of the lack of Galilean invariance, supercurrents can become dynamically unstable even in a uniform system.</p>
+<p>In terms of the canonical momentum <span class="math inline">\(\mathbf{p}\)</span>, the single-particle eigenvalues of (21.42) are given by</p>
+<p><span class="math display">\[
+\epsilon_{ \pm}(\mathbf{p})=\frac{p_{x}^{2}+p_{\perp}^{2}}{2 m}+E_{r} \pm \hbar \sqrt{\left(\frac{k_{0} p_{x}}{m}-\frac{\delta}{2}\right)^{2}+\frac{\Omega^{2}}{4}},
+\]</span></p>
+<p><span class="math inline">\(E_{r}=\left(\hbar k_{0}\right)^{2} / 2 m\)</span> being the recoil energy, and exhibit a typical double-branch structure, reflecting the spinor nature of the configuration. The dispersion of the lower branch, as a function of <span class="math inline">\(p_{x}\)</span>, is characterized by the occurrence of a double minimum for small values of <span class="math inline">\(\Omega\)</span> and <span class="math inline">\(\delta\)</span>. For large values of <span class="math inline">\(\Omega\)</span> (much larger than the recoil energy <span class="math inline">\(E_{r}\)</span> ) the lower branch instead exhibits a single-minimum structure of the form</p>
+<p><span class="math display">\[
+\epsilon=\frac{1}{2 m} p_{\perp}^{2}+\frac{1}{2 m}\left(p_{x}+\hbar k_{0} \delta / \Omega\right)^{2}+\text { constant } .
+\]</span></p>
+<p>As shown by the explicit form of the single-particle Hamiltonian (21.42) and by the corresponding dispersion (21.45), the Raman coupling discussed above is well suited to generating effective gauge potentials and spin-orbit-coupled configurations. This procedure has been implemented experimentally (Lin et al., 2009) to generate an effective Lorentz force, causing the appearance of quantized vortices in Bose-Einstein condensates (see Figure 21.5). The Lorentz force is in practice realized by introducing a space dependence in the Zeeman splitting and hence in the resulting detuning <span class="math inline">\(\delta\)</span>. By making the choice <span class="math inline">\(\delta=\alpha y\)</span> the dispersion (21.46) exhibits a typical gauge field <span class="math inline">\(A_{x}=-\left(\alpha \hbar k_{0} / \Omega\right) y\)</span>, responsible for an effective uniform magnetic field <span class="math inline">\(B=\alpha \hbar k_{0} / \Omega\)</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/21_chapter_figure_05.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 21.5 Appearance of vortices in a spin-orbit-coupled BEC at different detuning gradients. Data was taken for <span class="math inline">\(N=1.4 \times 10^{5}\)</span> atoms at hold time <span class="math inline">\(t_{h}=0.57 \mathrm{~s}\)</span>. (a)-(f): Images of the <span class="math inline">\(\left|m_{F}=0\right\rangle\)</span> component of the dressed state after a 25.1 ms TOF with detuning gradient <span class="math inline">\(\delta^{\prime}\)</span> from 0 to <span class="math inline">\(0.43 \mathrm{kHz} \mu \mathrm{m}^{-1}\)</span> at Raman coupling <span class="math inline">\(\hbar \Omega_{R}=8.20 E_{L}\)</span>. From Lin et al.&nbsp;(2009). Reprinted with permission from Nature, 462, 628; © Macmillan Publishers Ltd.</figcaption>
+</figure>
+</div>
+<p>oriented along the <span class="math inline">\(z\)</span>-direction. By engineering more complex laser configurations it is possible to design even richer situations, giving rise to non-abelian gauge fields, like the Rashba coupling, responsible for novel topological features (for recent reviews see Dalibard et al.&nbsp;(2011), Galitski and Spielman (2013), and Zhai (2014)).</p>
+<p>In the following we will investigate some consequences of the spin-orbit Hamiltonian (21.42) on the many-body quantum phases of a Bose-Einstein condensate in the simplest case of vanishing detuning <span class="math inline">\(\delta\)</span>. In this case, the single-particle dispersion (21.46), for <span class="math inline">\(\hbar \Omega&lt;4 E_{r}\)</span>, exhibits two symmetric minima at momenta <span class="math inline">\(p_{x}= \pm \hbar k_{1}\)</span> with <span class="math inline">\(k_{1}=k_{0} \sqrt{1-\left(\hbar \Omega / 4 E_{r}\right)^{2}}\)</span>, both capable of hosting a Bose-Einstein condensate. For larger values of <span class="math inline">\(\Omega\left(\hbar \Omega&gt;4 E_{r}\right)\)</span>, the dispersion instead exhibits a single minimum at <span class="math inline">\(p_{x}=0\)</span>. The effective mass <span class="math inline">\(1 / m^{*}=d^{2} \epsilon / d p_{x}^{2}\)</span> of particles moving along the <span class="math inline">\(x\)</span>-direction exhibits a nontrivial <span class="math inline">\(\Omega\)</span> dependence. Near the minimum, i.e.&nbsp;setting <span class="math inline">\(p_{x}=\hbar k_{1}\)</span>, one finds (Zheng et al., 2013)</p>
+<p><span class="math display">\[
+\frac{m}{m^{*}}=1-\left(\frac{\hbar \Omega}{4 E_{r}}\right)^{2} \text { for } \hbar \Omega&lt;4 E_{r}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{m}{m^{*}}=1-\frac{4 E_{r}}{\hbar \Omega} \text { for } \hbar \Omega&gt;4 E_{r} .
+\]</span></p>
+<p>The effective mass exhibits a divergent behaviour at <span class="math inline">\(\hbar \Omega=4 E_{r}\)</span> when the double-well structure disappears and the dispersion takes a <span class="math inline">\(p_{x}^{4}\)</span> law near the minimum. As we will show below the double-well structure exhibited by the single-particle dispersion is at the origin of new interesting features exhibited by the solution of the many-body problem.</p>
+<p>In uniform matter one can use the ansatz (Li et al., 2012)</p>
+<p><span class="math display">\[
+\Psi(\mathbf{r})=\sqrt{\bar{n}}\left[C_{+}\binom{\cos \theta}{-\sin \theta} e^{i k_{1} x}+C_{-}\binom{\sin \theta}{-\cos \theta} e^{-i k_{1} x}\right]
+\]</span></p>
+<p>for the ground state wave function of the condensate, with <span class="math inline">\(\bar{n}\)</span> the average density of the gas, <span class="math inline">\(\left|C_{+}\right|^{2}+\left|C_{-}\right|^{2}=1\)</span>, and <span class="math inline">\(k_{1}\)</span> representing the canonical momentum where Bose-Einstein condensation takes place. The determination of the various parameters entering eqn (21.49) is based on an energy minimization procedure where, in addition to the single-particle energy term provided by the Hamiltonian (21.42), one has to take into account the mean-field interaction term</p>
+<p><span class="math display">\[
+E_{\mathrm{int}}=\frac{1}{4} \int d \mathbf{r}\left[\left(g+g_{\uparrow \downarrow}\right) n(\mathbf{r})^{2}+\left(g-g_{\uparrow \downarrow}\right) s(\mathbf{r})^{2}\right]
+\]</span></p>
+<p>where <span class="math inline">\(n(\mathbf{r})=n_{\uparrow}(\mathbf{r})+n_{\downarrow}(\mathbf{r})\)</span> and <span class="math inline">\(s(\mathbf{r})=n_{\uparrow}(\mathbf{r})-n_{\downarrow}(\mathbf{r})\)</span> correspond to the total and spin densities, respectively, and, for simplicity, we have assumed equal intraspecies interactions <span class="math inline">\(g_{\uparrow \uparrow}=g_{\downarrow \downarrow} \equiv g\)</span>, with <span class="math inline">\(g_{\alpha \beta}(\alpha, \beta=\uparrow, \downarrow)\)</span> being the coupling constants in the different spin channels. The variational approach can also easily be formulated in the general case, where the three coupling constants are different (Li et al., 2012; Zheng et al., 2013).</p>
+<p>Minimization of the total energy with respect to <span class="math inline">\(k_{1}\)</span>, for a fixed value of <span class="math inline">\(\Omega\)</span>, yields the general relationship <span class="math inline">\(2 \theta=\arccos \left(k_{1} / k_{0}\right)\)</span>, fixed by the single-particle Hamiltonian (21.42) as the interaction term (21.50) does not depend on <span class="math inline">\(k_{1}\)</span>. The quantum phases predicted by mean-field theory depend on the value of the relevant parameters <span class="math inline">\(k_{0}\)</span>, <span class="math inline">\(\Omega\)</span>, the interaction parameters <span class="math inline">\(g\)</span> and <span class="math inline">\(g_{\uparrow \downarrow}\)</span>, and the average density of the gas <span class="math inline">\(\bar{n}\)</span>. The ansatz (21.49) is able to account for three distinct BEC phases.</p>
+<p>Stripe Phase (I). For small values of the Raman coupling <span class="math inline">\(\Omega\)</span>, and <span class="math inline">\(g&gt;g_{\uparrow \downarrow}\)</span>, the ground state corresponds to a linear combination of the two plane waves <span class="math inline">\(e^{ \pm i k_{1} x}\)</span> with equal weight <span class="math inline">\(\left(\left|C_{+}\right|=\left|C_{-}\right|=1 / \sqrt{2}\right)\)</span>, corresponding to the vanishing of the spin-density polarization ( <span class="math inline">\(n_{\uparrow}(\mathbf{r})=n_{\downarrow}(\mathbf{r})\)</span> ), and to density modulations of the form</p>
+<p><span class="math display">\[
+n(\mathbf{r})=\bar{n}\left[1+\frac{\hbar \Omega}{4 E_{r}} \cos \left(2 k_{1} x+\phi\right)\right],
+\]</span></p>
+<p>where, for simplicity, we have assumed that the mean-field energies <span class="math inline">\(g \bar{n}\)</span> and <span class="math inline">\(g_{\uparrow \downarrow} \bar{n}\)</span> are much smaller than the recoil energy <span class="math inline">\(E_{r}\)</span>. The position of the fringes is fixed by the value of the phase <span class="math inline">\(\phi\)</span>, while their periodicity is determined by the wave vector <span class="math inline">\(k_{1}=k_{0} \sqrt{1-\left(\hbar \Omega / 4 E_{r}\right)^{2}}\)</span> and differs from the one of the laser potential, fixed by <span class="math inline">\(2 k_{0}\)</span> (see eqn (21.41)). The periodicity of stripes has a strongly different nature with respect to the modulations exhibited in the presence of usual optical lattices. It is actually the result of a spontaneous breaking mechanism of translational invariance, and for this reason the stripe phase in these spin-orbit-coupled Bose-Einstein condensed gases shares important analogies with the phenomenon of supersolidity. It also shares interesting analogies with the spatial structure of smectic liquid crystals. The contrast in <span class="math inline">\(n(\mathbf{r})\)</span> vanishes as <span class="math inline">\(\Omega \rightarrow 0\)</span>, as a consequence of the orthogonality of the two spin states entering eqn (21.49) (in this limit <span class="math inline">\(\theta \rightarrow 0\)</span> and <span class="math inline">\(k_{1} \rightarrow k_{0}\)</span> ). It is also worth mentioning that the ansatz (21.49) for the stripe phase provides only a first approximation, which ignores higher-order harmonics caused by the nonlinear interaction terms in the Hamiltonian. Plane-Wave Phase (II). For larger values of the Raman coupling the system enters a new phase, the so-called plane-wave phase (also called phase-separated configuration), where Bose-Einstein condensation takes place in a single plane-wave state with momentum <span class="math inline">\(\mathbf{p}_{1}^{x}=\hbar k_{1} \hat{\mathbf{e}}_{x}\)</span> (or <span class="math inline">\(\mathbf{p}_{1}^{x}=-\hbar k_{1} \hat{\mathbf{e}}_{x}\)</span> ) lying on the <span class="math inline">\(x\)</span>-axis. In this phase, the density is uniform and the spin polarization is given by <span class="math inline">\(\left\langle\sigma_{z}\right\rangle / N=k_{1} / k_{0}\)</span>.</p>
+<p>Single-Minimum Phase (III). At even larger values of <span class="math inline">\(\Omega\)</span> the system enters the socalled single-minimum phase, where the condensate has zero momentum ( <span class="math inline">\(k_{1}=0\)</span> ), the density is uniform, and the average spin polarization <span class="math inline">\(\left\langle\sigma_{z}\right\rangle\)</span> vanishes.</p>
+<p>A typical phase diagram (Raman coupling vs density) is shown in (Figure 21.6). The critical values of the Raman coupling <span class="math inline">\(\Omega\)</span> characterizing the phase transitions are obtained by imposing that the chemical potential and the pressure are equal in the two phases at equilibrium. The transition between the stripe and the plane-wave phases is of first-order nature and is characterized by different values of the densities of the two phases at equilibrium. The density differences are, however, extremely small and</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/21_chapter_figure_06.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 21.6 Phase diagram of a spin-orbit-coupled BEC. The white solid lines identify the phase transitions (I-II), (II-III) and (I-III). The diagram corresponds to a configuration with <span class="math inline">\(\gamma=\left(g-g_{\uparrow \downarrow}\right) /\left(g+g_{\uparrow \downarrow}\right)=0.0012\)</span>, consistent with the value of Lin et al.&nbsp;(2011). From Li et al.&nbsp;(2012).</figcaption>
+</figure>
+</div>
+<p>are not visible in the figure. The transition between phases II and III is instead of second-order nature.</p>
+<p>For small values of the coupling constants ( <span class="math inline">\(g \bar{n}, g_{\uparrow \downarrow} \bar{n} \ll E_{r}\)</span> ), or, equivalently, for small densities, the critical value of the Raman coupling <span class="math inline">\(\Omega\)</span> characterizing the (I-II) phase transition is given by the density-independent (but interaction-dependent) expression (Ho and Zhang, 2011)</p>
+<p><span class="math display">\[
+\hbar \Omega^{(\mathrm{I}-\mathrm{II})}=4 E_{r} \sqrt{\frac{2 \gamma}{1+2 \gamma}},
+\]</span></p>
+<p>with <span class="math inline">\(\gamma=\left(g-g_{\uparrow \downarrow}\right) /\left(g+g_{\uparrow \downarrow}\right)\)</span>. The transition between phases II and III instead takes place at the higher value</p>
+<p><span class="math display">\[
+\hbar \Omega^{(\mathrm{II}-\mathrm{III})}=4 E_{r} .
+\]</span></p>
+<p>At higher densities, for <span class="math inline">\(\bar{n}=E_{r} / g \gamma\)</span>, the three phases match in a tricritical point, above which only the stripe and the single-minimum phases are predicted to occur.</p>
+<p>The emergence of a double minimum in the single-particle spectrum and the <span class="math inline">\(\Omega\)</span> dependence of <span class="math inline">\(k_{1}\)</span> was experimentally observed by Lin et al.&nbsp;(2011) by measuring the velocity of the expanding cloud after release of the trap (see Figure 21.7), the double</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/21_chapter_figure_07.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 21.7 Measured values of the canonical momentum versus <span class="math inline">\(\Omega\)</span> at <span class="math inline">\(\delta=0\)</span>. The data points correspond to the minima of the dispersion <span class="math inline">\(\varepsilon_{-}(\mathbf{q})\)</span> given in (21.45). The momentum and the Raman coupling are expressed in units of <span class="math inline">\(k_{L}=k_{0}\)</span> and of the recoil energy <span class="math inline">\(E_{L}=\left(\hbar k_{L}\right)^{2} / 2 m\)</span>, respectively. From Lin et al.&nbsp;(2011). Reprinted by permission from Nature, 471, 83; © 2011 Macmillan Publishers Ltd.</figcaption>
+</figure>
+</div>
+<p>minimum structure vanishing at the predicted value (21.53) of the Raman coupling, giving the second-order transition between the plane-wave and the single-minimum phases.</p>
+<p>As concerns the phase transition between the stripe and the plane-wave phases, Lin et al.&nbsp;(2011) were also able to identify a transition, at lower values of <span class="math inline">\(\Omega\)</span>, between a phase-separated and a spatially uniform spin-mixed configuration at the predicted value (21.52) for the Raman coupling. However, in this experiment it was not possible to observe the density fringes, since their contrast, fixed by the value of <span class="math inline">\(\Omega\)</span> (see eqn (21.51)), as well as the space periodicity <span class="math inline">\(\pi / k_{1}\)</span>, is too small. So a direct experimental proof of the existence of stripes is still missing in these spin-orbit-coupled gases.</p>
+<p>Spin-orbit coupling also significantly affects the dynamic behaviour of BoseEinstein condensates. We have already shown in Section 21.3 that the inclusion of a coherent coupling of rf nature between two condensates produces a gap in the spin excitation. In the case of Raman transitions one also predicts the emergence of a gapped branch, but spin-orbit coupling is also found to deeply affect the value of the sound velocity near the transition between the plane-wave and single-minimum phases, and to cause the emergence of a rotonic structure in the excitation spectrum when one approaches the phase transition to the stripe phase. The dispersion of the elementary excitations can be derived using the standard Bogoliubov procedure applied to the spinor Bose-Einstein condensate (Martone et al., 2012). The dispersion has recently been measured using Bragg spectroscopy techniques (Ji et al., 2015; Khamehchi et al., 2014), confirming the predicted occurrence of a characteristic rotonic structure in the excitation spectrum and of the quenching of the sound velocity (see Figure 21.8). The excitation spectrum shown in the figure violates the symmetry property <span class="math inline">\(\omega(\mathbf{k})=\omega(-\mathbf{k})\)</span>. This is the consequence of the violation of parity and time reversal symmetry caused by the spin-orbit Hamiltonian (21.42). A similar rotonic structure has also been observed in a periodically shaken optical lattice exhibiting a double minimum dispersion (Ha et al., 2015).</p>
+<p>A useful approach to describing the low-frequency and long-wavelength excitations (phonons) is provided by hydrodynamic theory. This theory can be conveniently derived by rewriting the Gross-Pitaevskii equations in terms of the phase and the square root of the condensate density of the two separate spin components, in analogy with the procedure followed for a single BEC component (see Section 5.1). Due to the gap caused by the Raman coupling, the relative phase of the two spin components is locked and the relevant hydrodynamic equations reduce to the equation of continuity for the total density and for the phase changes <span class="math inline">\(\delta \phi \equiv \delta \phi_{1}=\delta \phi_{2}\)</span>. Assuming for simplicity that <span class="math inline">\(g_{\uparrow \downarrow}=g\)</span>, these two equations reduce to the simple form</p>
+<p><span class="math display">\[
+\frac{\partial}{\partial t} \delta n+\frac{\hbar}{m} \nabla_{\perp} \cdot\left(n \nabla_{\perp} \delta \phi\right)+\frac{\hbar}{m^{*}} \nabla_{x}\left(n \nabla_{x} \delta \phi\right)=0
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\hbar \frac{\partial}{\partial t} \delta \phi+\delta \mu=0
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/21_chapter_figure_08.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 21.8 Measured excitation spectrum of a spin-orbit-coupled BEC in the plane-wave phase. The rotonic structure, characterized by the minimum in the excitation spectrum at finite momenta, is clearly visible. The continuous line corresponds to the theory of Martone et al.&nbsp;(2012). From Ji et al.&nbsp;(2015). Reprinted with permission from Physical Review Letters, 114, 105301; © 2015, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>with <span class="math inline">\(m^{*}\)</span> given by eqns (21.47)-(21.48) and <span class="math inline">\(\delta \mu=g \delta n\)</span>. Due to the assumption <span class="math inline">\(g_{\uparrow \downarrow}=g\)</span>, the above hydrodynamic picture can only describe the propagation of sound in the plane-wave and single-minimum phases. The equation of continuity (21.54) is affected by spin-orbit coupling as a consequence of the spin-dependent term appearing in the kinetic energy term of the Hamiltonian (21.42). In the hydrodynamic formalism this effect is accounted for by the effective mass term. Equations (21.54)-(21.55) can be combined to yield the equation</p>
+<p><span class="math display">\[
+\frac{\partial^{2}}{\partial t^{2}} \delta n=g\left[\nabla_{\perp} \cdot\left(n \nabla_{\perp} \delta n\right)+\frac{m}{m *} \nabla_{x}\left(n \nabla_{x} \delta n\right)\right]
+\]</span></p>
+<p>for the density, which predicts the result <span class="math inline">\(c^{2}=g n / m^{*}\)</span> for the sound velocity in uniform matter. Near the transition between the plane-wave and the single-minimum phases, the quenching of the sound velocity is sizeable due to the large increase of the effective mass.</p>
+<p>Equation (21.56) is also applicable to the case of a trapped gas. In the presence of harmonic trapping <span class="math inline">\(V_{h o}=m\left(\omega_{x}^{2} x^{2}+\omega_{y}^{2} y^{2}+\omega_{z}^{2}\right) / 2\)</span> the equilibrium density profile is given by an inverted parabola and the solutions of the hydrodynamic equations coincide with those holding for usual BECs (see Section 12.2), with the simple replacement of the trapping frequency <span class="math inline">\(\omega_{x}\)</span> with <span class="math inline">\(\omega_{x} \sqrt{m / m *}\)</span>. The quenching of the dipole frequency has been experimentally observed by Zhang et al.&nbsp;(2012).</p>
+<p>Let us conclude this section by briefly discussing the behaviour of the elementary excitations in the stripe phase. Due to the spontaneous breaking of both gauge (BEC) and translational invariance (crystal) symmetries, which are a typical feature of supersolids, one expects the occurrence of two gapless Goldstone modes propagating along the <span class="math inline">\(x\)</span>-axis. Furthermore, these excitations are predicted to exhibit a typical band structure (Li et al., 2013). Remarkably, the calculation also shows the occurrence of two gapless modes in the direction parallel to the stripes.</p>
+</section>
+<section id="fermi-bose-mixtures" class="level3">
+<h3 class="anchored" data-anchor-id="fermi-bose-mixtures">21.5 Fermi-Bose mixtures</h3>
+<p>The problem of quantum degenerate mixtures consisting of a spin-polarized Fermi gas and a Bose gas has been the object of considerable experimental and theoretical work. The first realization of such mixtures was obtained by Schreck et al.&nbsp;(2001) with a gas of <span class="math inline">\({ }^{6} \mathrm{Li}\)</span> and <span class="math inline">\({ }^{7} \mathrm{Li}\)</span> atoms. Particularly interesting are the mixtures where the interactions between the fermions and the bosons are tunable by means of a Feshbach resonance. This is the case, for example, for the <span class="math inline">\({ }^{40} \mathrm{~K}-{ }^{87} \mathrm{Rb}\)</span> system which has been extensively investigated by the groups of Florence (Modugno et al., 2002; Ferlaino et al., 2006; Zaccanti et al., 2006; Modugno, 2008) and Hamburg (Ospelkaus et al., 2006a; Ospelkaus et al., 2006b). Both the observation of an induced collapse of the mixture for large negative values of <span class="math inline">\(a_{B F}\)</span> and of phase separation for large positive values of <span class="math inline">\(a_{B F}\)</span> have been reported. Experiments on superfluid <span class="math inline">\({ }^{6} \mathrm{Li}-{ }^{7} \mathrm{Li}\)</span> mixtures with tunable interspecies interactions have also become available (Ferrier-Barbut et al.&nbsp;2014).</p>
+<p>From the theoretical point of view, many of the experimental findings can be understood using a mean-field approach. The conditions of stability of a Bose-Fermi mixture in uniform systems at <span class="math inline">\(T=0\)</span> have been investigated by Viverit et al.&nbsp;(2000). As with the case of the Bose-Bose mixtures discussed in Section 21.1, different scenarios can apply, depending on the modulus and sign of <span class="math inline">\(a_{B F}\)</span>. If we consider a Bose gas interacting with a spin-polarized ideal Fermi gas, the mean-field energy functional for a uniform configuration takes the simple form</p>
+<p><span class="math display">\[
+E=\int d \mathbf{r}\left[\frac{1}{2} g_{B B} n_{B}^{2}+\frac{3}{5} \epsilon_{F}\left(n_{F}\right) n_{F}+g_{B F} n_{B} n_{F}\right]
+\]</span></p>
+<p>where <span class="math inline">\(\epsilon_{F}=\left(\hbar^{2} / 2 m_{F}\right)\left(6 \pi^{2}\right)^{2 / 3} n_{F}^{2 / 3}\)</span> is the Fermi energy, <span class="math inline">\(g_{B F}=2 \pi \hbar^{2} a_{B F} / m_{r}\)</span>, with <span class="math inline">\(m_{r}=m_{F} m_{B} /\left(m_{F}+m_{B}\right)\)</span>, is the interspecies coupling constant, with <span class="math inline">\(m_{B}\)</span> and <span class="math inline">\(m_{F}\)</span> the masses of bosons and fermions, respectively, and <span class="math inline">\(g_{B B}\)</span> is assumed to be positive to ensure the stability of the configurations where only bosons are present. Unlike in the case of Bose-Bose mixtures, the conditions of stability of a Bose-Fermi mixture depend explicitly on the actual value of the densities. For example, the condition <span class="math inline">\(\left(\partial^{2} E / \partial N_{B}^{2}\right)\left(\partial^{2} E / \partial N_{F}^{2}\right)&gt;\left(\partial^{2} E /\left(\partial N_{B} \partial N_{F}\right)\right)^{2}\)</span> for a uniform system to be stable against the creation of small density fluctuations requires that the fermionic density should satisfy the condition</p>
+<p><span class="math display">\[
+n_{F}^{1 / 3}\left|a_{B F}\right| \leq\left(\frac{4 \pi}{3}\right)^{1 / 3} \frac{a_{B B}}{\left|a_{B F}\right|} \frac{m_{B} / m_{F}}{\left(1+m_{B} / m_{F}\right)^{2}} .
+\]</span></p>
+<p>Condition (21.58), which replaces eqn (21.7) holding in the case of Bose-Bose mixtures, is actually relevant for negative values of the scattering length <span class="math inline">\(a_{B F}\)</span> and should be satisfied in order to avoid collapse. If instead <span class="math inline">\(a_{B F}&gt;0\)</span>, the uniform mixture can become unstable against phase separation into a mixed phase and a purely fermionic one, before the condition (21.58) is reached. In this case, the corresponding critical value for the fermionic density depends on the value of the bosonic density, and the critical value of <span class="math inline">\(n_{F}\)</span> only coincides with (21.58) for vanishingly small values of <span class="math inline">\(n_{B}\)</span> (Viverit et al., 2000).</p>
+<p>In the presence of harmonic trapping the conditions for collapse and for phase separation change. The density profiles of the two components have been investigated by Mølmer (1998) using the same mean-field energy functional described above in the local density approximation in the presence of the trapping potential. The results are consistent with the scenario of a collapsed state if <span class="math inline">\(a_{B F}\)</span> is large and negative and of a phase separated state (a core region containing a mixture of bosons and fermions surrounded by a shell of fermions) in the opposite regime of large and positive <span class="math inline">\(a_{B F}\)</span>. These two scenarios are in agreement with the features observed in <span class="math inline">\({ }^{40} \mathrm{~K}-{ }^{87} \mathrm{Rb}\)</span> mixtures (Ospelkaus et al., 2006c; Zaccanti et al., 2006; Modugno, 2008). An interesting consequence of the Bose-Fermi interaction is given by the possibility of providing uniform Fermi density profiles inside the trap, despite the presence of the external nonuniform potential. This effect, which we have discussed for the case of Bose-Bose mixtures (see Section 21.1), is easily understood by calculating the Fermi density in the local density approximation, starting from the energy functional (21.57), with the additional presence of the external potential. One easily finds the following equations for the Bose and Fermi densities:</p>
+<p><span class="math display">\[
+\mu_{B}-V_{B, e x t}(\mathbf{r})-g_{B B} n_{B}(\mathbf{r})-g_{B F} n_{F}(\mathbf{r})=0
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\mu_{F}-V_{F, e x t}(\mathbf{r})-\epsilon_{F}\left(n_{F}(\mathbf{r})\right)-g_{B F} n_{B}(\mathbf{r})=0
+\]</span></p>
+<p>where <span class="math inline">\(V_{B}\)</span> and <span class="math inline">\(V_{F}\)</span> are, respectively, the external potentials felt by bosons and fermions, respectively, and <span class="math inline">\(\mu_{B}\)</span> and <span class="math inline">\(\mu_{F}\)</span> are the corresponding chemical potentials. These equations have the same form as eqns (21.8)-(21.9) derived for a mixture of two bosonic species. From the above equations one finds that, if <span class="math inline">\(g_{B F} V_{B}=g_{B B} V_{F}\)</span>, the effect of the external potential acting on the fermions is exactly cancelled by the interaction with bosons, and the fermionic density profile will consequently be uniform in the region of co-existence with the bosons (Mølmer, 1998). If instead <span class="math inline">\(g_{B F} V_{B}&gt;g_{B B} V_{F}\)</span>, the fermions feel an antitrapping potential in the core region and their density will increase as one moves out from the centre.</p>
+<p>Collective oscillations in harmonically trapped Bose-Fermi mixtures have also been the object of theoretical investigations. In particular, the monopole (Maruyama, Yabu, and Suzuki, 2005) and the dipole mode (Maruyama and Bertsch, 2006) have been studied at zero temperature using a dynamic approach based on the solution of a coupled system of time-dependent equations: the Gross-Pitaevskii equation for the bosons and the collisionless Vlasov equation for the fermions. These studies point out the existence of a characteristic damping in the motion of the fermionic component affecting both types of oscillations.</p>
+<p>An important aspect of Bose-Fermi mixtures concerns the boson-induced interactions experienced by the otherwise noninteracting fermionic atoms. The physical origin of the induced interactions is the polarization of the bosonic medium, which acts as an effective potential between the fermions. The density-density response function of the bosons is the relevant quantity to describe this effect, and the induced interaction is thus frequency and wave vector dependent. At low frequencies and long wavelengths the induced interaction is always attractive, irrespective of the sign of <span class="math inline">\(a_{B F}\)</span>, is independent of the density of bosons, and reproduces the mechanism of instability discussed after eqn (21.58) (Bijlsma, Heringa, and Stoof, 2000; Viverit, Pethick, and Smith, 2000). The physical picture is similar to the effective attraction between <span class="math inline">\({ }^{3} \mathrm{He}\)</span> atoms in solution in superfluid <span class="math inline">\({ }^{4} \mathrm{He}\)</span> (Edwards et al., 1965) and to the famous phonon-induced attraction between electrons in ordinary superconductors (see, for example, de Gennes, 1989).</p>
+<p>A major challenge in the study of Bose-Fermi mixtures is the realization of an interacting mixture where both the bosonic and the fermionic components are superfluid. These novel configurations were experimentally realized by Ferrier-Barbut et al.&nbsp;(2014), who investigated in particular the behaviour of the collective oscillations associated with the relative flow in order to check the conditions for having frictionless superfluid motion. In the presence of a superfluid fermionic component, the energy functional of the mixture is in general more complicated with respect to expression (21.57). However, in the limit of a unitary Fermi gas, due to dimensional arguments, the functional keeps the same form, except for a dimensionless renormalization of the Fermi contribution to the energy, accounted for by the Bertsch parameter <span class="math inline">\(\xi_{B}\)</span> (see Chapter 16). As a consequence, the discussion on the equilibrium conditions presented above in the presence of the ideal Fermi gas remains valid. The dynamic behaviour of the interacting superfluid mixtures is instead deeply modified, the low energy dynamics of these systems being governed by the superfluid hydrodynamic equations which predict undamped oscillations associated with their relative motion. Key questions concern the determination of the critical velocity for the emergence of the counter-flow instability (Delehaye et al., 2015), in analogy with the similar behaviour exhibited in BoseBose superfluid mixtures (see Section 21.1). Another important question concerns the propagation of second sound at finite temperatures in these superfluid mixtures.</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

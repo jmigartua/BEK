@@ -1,0 +1,571 @@
+---
+bibliography: 14_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 14
+
+## Superfluidity and Rotation of a Trapped Bose Gas
+
+In Chapter 12 we illustrated the dynamic behaviour of trapped Bose-Einstein condensed gases, with special emphasis on the collective excitations. The comparison with experiments has revealed the high accuracy of Gross-Pitaevskii theory which, in the Thomas-Fermi limit, takes the simple form of the hydrodynamic equations of superfluids. Though the propagation of sound and the occurrence of collective oscillations are important consequences of the superfluid nature of such systems, the emergence of these phenomena cannot be considered a direct proof of superfluidity. In fact, the propagation of sound is not a unique peculiarity of the superfluid phase. For example, strongly interacting Fermi gases also exhibit a typical hydrodynamic behaviour above the critical temperature (see Chapter 19).
+
+This chapter is devoted to discussing important superfluid properties exhibited by dilute Bose gases confined in external traps. A first key issue concerns the absence of viscosity and the applicability of Landau's criterion for superfluidity (Section 14.1). The absence of viscosity significantly changes the rotational properties of the gas, as we will discuss in the following sections. Sections 14.2 and 14.3 focus on the changes in the moment of inertia caused by the irrotationality of the superfluid motion at small angular velocities and on their consequences on the scissors mode. The expansion of a rotating superfluid cloud is discussed in Section 14.4, while the stability of the rotating configurations is the object of Section 14.5. At high angular velocities rotational effects are characterized by the appearance of quantized vortices and vortex lattice structures (Section 14.6). The stable existence of these vortices is actually a direct proof of superfluidity. Measurable consequences of the presence of vortices on the collective oscillations of the trapped gas are discussed in Section 14.7, while the stability and precession of vortex lines are the topics of Section 14.8. Finally, in Section 14.9, we discuss the nature of the superfluid flow in toroidal traps.
+
+### 14.1 Critical velocity of a superfluid
+
+Superfluidity in uniform systems is associated with the existence of a critical velocity, fixed by the spectrum of elementary excitations. Below the critical velocity $v_{c}=\min \epsilon(\mathbf{p}) / p$ a moving heavy impurity or a moving boundary cannot create excitations without violating energy and momentum conservation (Landau criterion, see Section 6.1). The existence of a critical velocity is deeply connected with the presence
+of interactions, which make the compressibility of the system finite, as well as with the irrotationality constraint which rules out the existence of low-energy excitations of transverse nature. With careful choices of the geometry of the confining potential and of the external perturbation such critical effects can also be explored in trapped Bose gases. Critical velocities in Bose-Einstein condensates were first studied experimentally by moving a focused laser beam through the condensate (Raman et al., 1999; Onofrio et al., 2000). If the velocity of the 'moving impurity' exceeds a critical value strong dissipative effects are observed through final temperature measurements (Figure 14.1). The nature of the excitations created in such experiments cannot however be easily identified.
+
+The practical implementation of Landau's criterion is not simple. For example, it is well known that in the case of superfluid helium the application of this criterion to the phonon-roton branch of the excitations (see Figure 8.2) gives too large values of $v_{c}$. This contradiction was explained by Feynman (1954) who suggested that the dissipation in the fluid could be related to creation of vortex rings whose dispersion is given by eqn (5.35). The critical velocity associated with the creation of a ring of radius $R_{0}$ is $v_{c}=\frac{\hbar}{m R_{0}} \ln \frac{1.59 R_{0}}{\xi}$ and consequently can in principle be arbitrary small. The actual critical velocity is finite because the probability of the creation of a vortex ring of large radius can be very small or precluded by the geometry of the problem. This means that the critical velocity depends on the actual conditions of the experiment.
+
+A general problem concerns the flow of the superfluid around an obstacle. The latter can be a laser beam moving with respect to the fluid, or a potential barrier generating
+
+![Figure 14.1 Evidence for critical velocity in a trapped condensate. The energy transfer rate, obtained from temperature measurements, is shown as a function of the stirring velocity of a moving focused laser beam. If the velocity of the moving 'impurity' is small no dissipative effects are observed. From Onofrio et al. (2000). Reprinted with permission from Physical Review Letters, 85, 2228; © 2000, American Physical Society.](figures/14_chapter_figure_01.jpg){#fig-14-01 fig-cap-location="margin"}
+
+a constriction in a toroidal trap (see Section 14.10). If the obstacle is macroscopic, i.e. if its size is larger than the healing length, the critical velocity can be calculated using the hydrodynamic equations (6.17) and (6.19), which are the Euler equations of the potential motion of a fluid without dissipation. An important property of a stationary flow is that the velocity near the obstacle is larger than that at large distances. Furthermore, the local sound velocity is smaller than that at larger distances because of the smaller value of the density. It then follows that the critical velocity, fixed by the condition that the velocity of the fluid will reach the local sound velocity at some point near the obstacle, can be significantly smaller than the value of the sound velocity far from the obstacle. For larger velocities the region near the obstacle will be characterized by a supersonic flow. The Euler equations cannot describe in a continuous way the transition between the subsonic and the supersonic region (see, for example, Landau and Lifshitz, 1987a, Section 122). In the case of a normal fluid the supersonic region is characterized by a jump of the density, causing the creation of shock waves and dissipative effects. In a superfluid, instead, quantized vortex lines (Frisch, Pomeau, and Rica, 1992) or solitons will be created. The quantitative description of these objects requires the explicit inclusion of quantum effects, like the quantum pressure. In a dilute BEC it can be performed using the GP equation. The first experiments revealing the creation of solitons produced by fast-moving potential barriers applied to an elongated condensate were carried out by Engels and Atherton (2007).
+
+The critical velocity caused by the presence of a macroscopic obstacle can easily be calculated in one dimension (Hakim, 1997; Leboeuf and Pavloff, 2001). Let us consider a Bose-Einstein condensate moving in a stationary way along the $z$-direction through a potential barrier $V_{\text {ext }}(z)$, satisfying the conditions for the applicability of the local density approximation. For a stationary motion the current $j=n(z) v(z)=n_{\infty} v_{\infty}$ does not depend on $z$ and is hence fixed by the asymptotic values of the density $n_{\infty}$ and of the velocity $v_{\infty}$ at large distances, where $V_{e x t} \rightarrow 0$. The Bernoulli equation, which fixes the constancy of the chemical potential in the presence of flow, then takes the form
+
+$$
+m \frac{v^{2}}{2}+\mu(n)+V_{e x t}(z)=\frac{m v_{\infty}^{2}}{2}+m c_{\infty}^{2}
+$$
+
+By definition, the condition of criticality $v_{\infty}=v_{c r}$ for the flow corresponds to a point inside the barrier where the condition $v(z)=c(z)$ is satisfied. It is not difficult to show that this condition will be achieved at the point $z=z_{\text {max }}$, where the external potential has a maximum $V_{\text {max }}$. Taking into account that the current is $z$-independent and that for a BEC gas $n(z)=m c^{2}(z) / g$, we find that the sound velocity at $z_{\text {max }}$ is given by $c^{3}\left(z_{\text {max }}\right)=g n_{\infty} v_{c r} / m=v_{c r} c_{\infty}^{2}$. Substitution of this relation into (14.1) gives a simple algebraic equation for $v_{c r}$ (Watanabe et al., 2009):
+
+$$
+\frac{3}{2} m\left(v_{c r} c_{\infty}^{2}\right)^{2 / 3}-\frac{m v_{c r}^{2}}{2}=m c_{\infty}^{2}-V_{\max }
+$$
+
+In more complicated geometries the problem can only be solved numerically. The emission of vortex pairs by the flow around a hard disc in a uniform two-dimensional Bose-Einstein condensate was investigated theoretically by
+
+Frisch et al. (1992). These authors solved numerically the two-dimensional-GP equation with the boundary condition $\Psi=0$ on the boundary of the disc. They discovered that when the velocity of the flow exceeds the critical value $v_{c} \approx 0.4 c$ the emission of vortex pairs begins, resulting in a drag force on the disc. The creation of vortex pairs caused by a moving obstacle was investigated experimentally in three dimensions by Neely et al. (2010). The condensate had the 'pancake' shape and was pierced by a laser beam of radius $10 \mu \mathrm{~m}$ serving as a repulsive obstacle of macroscopic size as compared to the healing length. The flow was created by translating the trap at a constant velocity. The authors observed the emission of vortex dipoles at $v>v_{c} \sim 0.1 c$, where $c$ is the sound velocity in the centre of the trap. The experiment was successfully simulated by the numerical solution of the three-dimensional GP equation.
+
+As already pointed out in Section 6.1, in Galilean invariant systems the Landau criterion for superfluidity is directly related to the stability of persistent currents. Persistent currents in a trapped superfluid gas can be generated by creating vortices. A particularly convenient geometry is provided by toroidal configurations (Ryu et al., 2007) whose key properties will be discussed in Section 14.9. These configurations are well suited to investigating, in particular, the dissipation of energy of the superfluid flow through thin capillaries. It was suggested by Anderson (1966) that the dissipation of a superfluid through a thin capillary is connected with the occurrence of 'phase slips'. The slip occurs when a vortex line crosses the cross-section of the capillary. Then the phase of the order parameter undergoes a jump $\Delta S=2 \pi$. This picture was confirmed in a series of important experiments carried out in superfluid Helium (Avenel and Varoquaux, 1985; Simmonds et al., 2000). Some key features of phase slips in dilute Bose-Einstein condensed gases will be discussed in Section 14.9 in the context of toroidal configurations.
+
+The following sections are devoted to discussing superfluid phenomena exhibited by rotating Bose-Einstein condensed gases. These include, among others, the quenching of the moment of inertia due to irrotationality and the occurrence of quantized vortices. For more systematic discussions on rotating Bose-Einstein condensates, see the review article by Fetter (2009). Other superfluid phenomena, like Josephson-type effects, will be discussed in the next Chapter.
+
+### 14.2 Moment of inertia
+
+The moment of inertia $\Theta$ relative to the $z$-axis can be defined as the response of the system to a rotational field $H_{\text {pert }}=-\Omega L_{z}$ according to the relationship
+
+$$
+\left\langle L_{z}\right\rangle=\Omega \Theta
+$$
+
+where $L_{z}=\sum_{i}\left(x_{i} p_{i}^{y}-y_{i} p_{i}^{x}\right)$ is the third component of angular momentum and the average is taken on the stationary configuration in the presence of the perturbation. For a classical system the moment of inertia takes the rigid value
+
+$$
+\Theta_{\text {rig }}=N m\left\langle r_{\perp}^{2}\right\rangle,
+$$
+
+and can be simply evaluated in terms of the radial square radius $\left\langle r_{\perp}^{2}\right\rangle \equiv\left\langle x^{2}+y^{2}\right\rangle$. In contrast, the quantum determination of $\Theta$ is much less trivial. In the limit of small
+angular velocities $\Omega$ one can employ the formalism of linear response (Chapter 7). In this case the moment of inertia can be expressed as
+
+$$
+\Theta=2 Q^{-1} \sum_{n, m} e^{-\beta E_{m}} \frac{\left.\left|\langle n| L_{z}\right| m\right\rangle\left.\right|^{2}}{E_{n}-E_{m}}
+$$
+
+where $|n\rangle$ and $E_{n}$ are eigenstates and eigenvalues of the unperturbed Hamiltonian and $Q$ is the partition function.
+
+A natural way to evaluate the moment of inertia is to rotate the confining trap with angular velocity $\Omega$ and to look for the consequent stationary solutions in the rotating frame. The corresponding expectation value $\left\langle L_{z}\right\rangle$ then permits us to evaluate the moment of inertia through definition (14.3). A similar procedure can also be implemented experimentally to generate the rotation of the system: one rotates the trap and waits for the system to be in thermal equilibrium in the rotating frame. In order to ensure thermalization the trap should not be perfectly symmetric in the plane of rotation, otherwise no angular momentum can be transferred to the system. The rotating apparatus exhibits an important resemblance to the rotating bucket experiment of liquid helium (Chapter 8). In the case of helium the possibility of transferring angular momentum is ensured by the microscopic roughness of the container. Conversely, the roughness of the rotating potential which traps atomic gases has a more 'macroscopic' nature and is realized experimentally by adding a small deformation to the confining potential.
+
+The equations of motion in the frame rotating with the trap are easily obtained by adding the term $-\Omega L_{z}$ to the Hamiltonian, where $\Omega$ is the angular velocity of the rotating trap. In the case of a dilute Bose gas at zero temperature the Gross-Pitaevskii equation takes the form
+
+$$
+i \hbar \frac{\partial}{\partial t} \Psi=\left(-\frac{\hbar^{2}}{2 m} \nabla^{2}+V_{e x t}+g\left|\Psi_{0}\right|^{2}+i \hbar \Omega \mathbf{r} \times \nabla\right) \Psi
+$$
+
+Since in this equation $\mathbf{r}$ is the coordinate in the rotating frame, the trapping potential $V_{\text {ext }}$ no longer depends on time. Actually, only in this frame, does it make sense to look for stationary solutions in the presence of a deformed rotating trap. In the laboratory frame such solutions correspond to a steady rotation of the condensate with angular velocity $\Omega$. In the Thomas-Fermi limit, the Gross-Pitaevskii equation reduces to the hydrodynamic equations of superfluids (see Section 5.2) which, in the rotating frame, take the form
+
+$$
+\frac{\partial n}{\partial t}+\nabla \cdot(n(\mathbf{v}-\mathbf{\Omega} \times \mathbf{r}))=0
+$$
+
+and
+
+$$
+\frac{\partial \mathbf{v}}{\partial t}+\nabla\left(\frac{v^{2}}{2}+\frac{V_{e x t}}{m}+\frac{g}{m} n-\mathbf{v} \cdot(\boldsymbol{\Omega} \times \mathbf{r})\right)=0
+$$
+
+The above equations show that the rotation affects both the equation of continuity and the Euler equation. Here $\mathbf{v}=(\hbar / m) \nabla S$, where $S$ is the phase of the order
+parameter, is the superfluid velocity in the laboratory frame, expressed in terms of the coordinates of the rotating frame. It obeys the usual irrotationality constraint. In the presence of harmonic trapping $V_{e x t}(\mathbf{r})=(m / 2)\left(\omega_{x}^{2} x^{2}+\omega_{y}^{2} y^{2}+\omega_{z}^{2} z^{2}\right)$, an interesting class of stationary solutions of the hydrodynamic equations is obtained by making the irrotational ansatz
+
+$$
+\mathbf{v}=\alpha \nabla(x y) .
+$$
+
+The equilibrium density, derivable from eqn (14.8) by setting $\partial \mathbf{v} / \partial t=0$, still has the form of an inverted parabola, while the equation of continuity permits us to derive the useful relationship
+
+$$
+\alpha=-\delta \Omega,
+$$
+
+where
+
+$$
+\delta=\frac{\left\langle y^{2}-x^{2}\right\rangle}{\left\langle y^{2}+x^{2}\right\rangle}
+$$
+
+is the deformation of the atomic cloud in the $x-y$ plane. By calculating the angular momentum corresponding to the velocity field (14.9) one finds that the moment of inertia is given by the irrotational form
+
+$$
+\Theta=\delta^{2} \Theta_{r i g} .
+$$
+
+Notice that the above results do not assume small angular velocity and that in general the value of $\delta$ will depend on $\Omega$ (see Section 14.5). In this section we restrict the discussion to the linear regime of small angular velocities, where the deformation parameter (14.11) can be evaluated at rest and coincides with the deformation of the trap:
+
+$$
+\epsilon=\frac{\omega_{x}^{2}-\omega_{y}^{2}}{\omega_{x}^{2}+\omega_{y}^{2}} .
+$$
+
+Equations (14.11) and (14.12) have been obtained by solving the equations of motion in the Thomas-Fermi limit. The same result also holds in the noninteracting limit where, however, the relationship between the deformation parameter $\delta$ and the oscillator frequencies has the different form $\delta=\left(\omega_{x}-\omega_{y}\right) /\left(\omega_{x}+\omega_{y}\right)$. This dependence originates from the different scaling exhibited by the condensate density in terms of the trapping frequencies (see eqn (10.43)). Equations (14.11) and (14.12) reveal the crucial effect played by superfluidity which, as a consequence of the irrotationality constraint, implies a reduced capability for the system to carry angular momentum.
+
+The above results were derived at zero temperature where the whole system is superfluid. Above the critical temperature for BEC the system becomes normal and it is consequently important to discuss the temperature dependence of the moment of inertia. This can be calculated in an exact way in the noninteracting model, where a
+fully analytical solution is available in the presence of harmonic trapping. In this case the calculation of $\Theta$ can be obtained through the algebraic solution of the equation
+
+$$
+[\hat{H}, \hat{X}]=\hat{L}_{z}
+$$
+
+for the operator $\hat{X}$, the knowledge of which permits us to write the moment of inertia in the form $\Theta=\left\langle\left[\hat{L}_{z}, \hat{X}\right]\right\rangle$. Using the harmonic oscillator Hamiltonian for $H$ one finds the analytic solution $X=-(i / \hbar) \sum_{i}\left[\left(\omega_{x}^{2}+\omega_{y}^{2}\right) x_{i} y_{i}+2 p_{i}^{x} p_{i}^{y} / m\right] /\left(\omega_{x}^{2}-\omega_{y}^{2}\right)$ and the moment of inertia takes the form
+
+$$
+\Theta=\frac{m N}{\omega_{x}^{2}-\omega_{y}^{2}}\left[\left(\left\langle y^{2}\right\rangle-\left\langle x^{2}\right\rangle\right)\left(\omega_{x}^{2}+\omega_{y}^{2}\right)+2\left(\omega_{y}^{2}\left\langle y^{2}\right\rangle-\omega_{x}^{2}\left\langle x^{2}\right\rangle\right)\right]
+$$
+
+where we have used the virial identities $\left\langle p_{x}^{2}\right\rangle=m^{2} \omega_{x}^{2}\left\langle x^{2}\right\rangle$ and $\left\langle p_{y}^{2}\right\rangle=m^{2} \omega_{y}^{2}\left\langle y^{2}\right\rangle$. Equation (14.15) is meaningful only if $\omega_{x} \neq \omega_{y}$. However, it admits a well-defined limit when $\omega_{x} \rightarrow \omega_{y}$. In the calculation of the square radii $\left\langle x^{2}\right\rangle$ and $\left\langle y^{2}\right\rangle$ it is useful to separate the contribution arising from the condensate, which in the noninteracting model scales like $\omega_{x}^{-1}$ and $\omega_{y}^{-1}$, from that of the thermal component. The latter is easily evaluated in the semiclassical approximation $k_{B} T \gg \hbar \omega_{x}, \omega_{y}, \omega_{z}$, where $\left\langle x^{2}\right\rangle_{T}$ and $\left\langle y^{2}\right\rangle_{T}$ scale like $\omega_{x}^{-2}$ and $\omega_{y}^{-2}$, respectively. One finally finds the result (Stringari, 1996a)
+
+$$
+\frac{\Theta}{\Theta_{r i g}}=\frac{\delta^{2}\left\langle r_{\perp}^{2}\right\rangle_{0} N_{0}+\left\langle r_{\perp}^{2}\right\rangle_{T}\left(N-N_{0}\right)}{\left\langle r_{\perp}^{2}\right\rangle_{0} N_{0}+\left\langle r_{\perp}^{2}\right\rangle_{T}\left(N-N_{0}\right)}
+$$
+
+for the ratio between the moment of inertia and its rigid value (14.4), where the averages $\left\rangle_{0}\right.$ and $\left\rangle_{T}\right.$ refer to the condensate and thermal components, respectively. Result (14.16) explicitly shows that above $T_{c}$, where $N_{0} / N=0$, the moment of inertia takes the rigid value, while at $T=0$ it reduces to the irrotational form (14.12). It is worth discussing the behaviour of the moment of inertia in the thermodynamic limit $N \rightarrow \infty$, where $N \omega_{\text {ho }}^{3}$ is kept constant. In this limit, the ratio $\left\langle r_{\perp}^{2}\right\rangle_{0} /\left\langle r_{\perp}^{2}\right\rangle_{T}$ tends to zero and one finds $\Theta / \Theta_{\text {rig }} \rightarrow 1$ everywhere except at $T \simeq 0$, where $N_{0} \simeq N$. This behaviour is not surprising. In fact, if the radius of the condensate is much smaller than the one of the thermal component then there is no distinction between $\Theta$ and $\Theta_{\text {rig }}$ since in both cases the leading contribution is given by the thermal component. For finite values of $N$ the ratio $\Theta / \Theta_{\text {rig }}$ tends smoothly to zero as the temperature decreases. An example is shown in Figure 14.2 for a spherical trap and two different values of $N$.
+
+Result (14.16) is also expected to be valid in the presence of interactions to the extent that the relevant excitations which contribute to thermodynamics are well described by the single-particle picture (see Section 13.2) and the condensate can be identified with the superfluid component. This is a good approximation for a weakly interacting gas except at very low temperatures and close to the critical temperature, where the superfluid component must be distinguished from the condensate. Actually, under this approximation, eqn (14.16) exactly reduces to the superfluid formula
+
+$$
+\Theta=m \int d \mathbf{r}_{\perp} r_{\perp}^{2}\left(n-n_{s}\right)
+$$
+
+![Figure 14.2 Moment of inertia $\Theta$ divided by the rigid value $\Theta_{\text {rig }}$ as a function of $T / T_{c}$. The solid line corresponds to the interacting gas in the thermodynamic limit with $\eta=0.4$. The dotted and dashed lines are the predictions for $5 \times 10^{7}$ and $5 \times 10^{4}$ noninteracting particles, respectively, in a spherical trap.](figures/14_chapter_figure_02.jpg){#fig-14-02 fig-cap-location="margin"}
+
+for the moment of inertia, here written for a cylindrically symmetric configuration, where $n_{s}(\mathbf{r})$ is the superfluid density.
+
+Interactions can affect the ratio (14.16) by changing the temperature dependence of the condensate density. The change is particularly significant at large $N$. In fact, unlike in the noninteracting case, the ratio $\left\langle r_{\perp}^{2}\right\rangle_{0} /\left\langle r_{\perp}^{2}\right\rangle_{T}$ does not vanish in the thermodynamic limit and is fixed by the value of the scaling parameter $\eta$ (see Section 13.1). As a consequence, interactions have the important effect of reducing the value of the moment of inertia with respect to the rigid value in the whole range of temperatures below $T_{c}$. This behaviour is explicitly shown by the solid line in Figure 14.2.
+
+### 14.3 Scissors mode
+
+In trapped gases the direct measurement of the moment of inertia through definition (14.3) is difficult because the detection of angular momentum is not easy in these dilute samples. In a deformed trap, however, angular momentum is coupled with the quadrupole degrees of freedom and consequently, by measuring the shape oscillations of the rotating configuration, one can obtain useful information on the angular momentum and hence on the moment of inertia. This is well illustrated by the exact commutation rule between the Hamiltonian and the angular momentum operators:
+
+$$
+\left[H, L_{z}\right]=i \hbar m\left(\omega_{y}^{2}-\omega_{x}^{2}\right) \sum_{i} x_{i} y_{i} .
+$$
+
+An instructive example of such a coupling is provided by the so-called scissors mode, an oscillation of the gas caused by the sudden rotation of a deformed trap. As a consequence of the rotation the gas will no longer be in equilibrium and will start oscillating around the new equilibrium position. If the angle of rotation $\phi_{0}$ of the trap is small compared to the deformation (14.13), the rotation of the harmonic potential will produce the perturbation $\delta V_{\text {ext }}=\left(\omega_{x}^{2}-\omega_{y}^{2}\right) \phi_{0} x y$, which naturally excites the quadrupole mode. The behaviour of the resulting oscillation depends in a crucial way on whether the system is normal or superfluid. In fact, while the restoring force associated with the motion is in both cases quadratic in the deformation parameter (14.13), the mass parameter, being proportional to the moment of inertia, behaves quite differently in the two cases. The final result is that a nonsuperfluid gas, characterized by the rigid value for the moment of inertia, will exhibit an oscillation with vanishing frequency as $\epsilon \rightarrow 0$. In contrast, no low-frequency mode can occur in a superfluid. By solving the hydrodynamic equations in the laboratory frame with the ansatz $\delta n \propto x y$ and $\mathbf{v} \propto \nabla(x y)$, one easily finds that the small-amplitude oscillation of the condensate corresponds to a rotation whose angle oscillates around the new equilibrium value with frequency (Guéry-Odelin and Stringari, 1999)
+
+$$
+\omega_{H D}=\sqrt{\omega_{x}^{2}+\omega_{y}^{2}}
+$$
+
+The experiments on the scissors mode carried out for $T \ll T_{c}$ (Maragò et al., 2000) have confirmed with high precision the predictions of theory (see Figure 14.3). Unlike the superfluid, the normal gas in the collisionless regime instead exhibits two frequencies occurring at $\omega_{ \pm}=\left|\omega_{x} \pm \omega_{y}\right|$. In particular, the low-frequency solution $\left|\omega_{x}-\omega_{y}\right|$ is characterized by crucial rotational components in the velocity field which are absent
+
+![Figure 14.3 The time evolution of the scissors-mode oscillation for a Bose-Einstein condensed gas. The measured oscillating frequency agrees very well with the predicted value obtained from eqn (14.19). From Maragò et al. (2000). Reprinted with permission from Physical Review Letters, 84, 2056; © 2000, American Physical Society.](figures/14_chapter_figure_03.jpg){#fig-14-03 fig-cap-location="margin"}
+
+![Figure 14.4 The time evolution of the scissors-mode oscillation for a thermal cloud above $T_{c}$. In this case the oscillation of the scissors mode, in the absence of collisions, is characterized by the two frequencies $\left|\omega_{x} \pm \omega_{y}\right|$. The agreement between theory and experiment is very good. From Maragò et al. (2000). Reprinted with permission from Physical Review Letters, 84, 2056; (C) 2000, American Physical Society.](figures/14_chapter_figure_04.jpg){#fig-14-04 fig-cap-location="margin"}
+
+in the superfluid motion. Also, in this case the agreement between theory and the experiments carried out above $T_{c}$ is very good (see Figure 14.4).
+
+### 14.4 Expanding a rotating condensate
+
+Another important consequence of irrotationality concerns the expansion of a rotating gas. In Section 12.7 we have shown that after releasing the trap the gas expands fast in the tight direction and soon reaches a symmetric shape ( $\delta=0$ ) in the $x-y$ plane. At larger times the expansion continues, producing a change of sign in the value of the deformation. If a deformed gas is initially rotating with angular velocity $\Omega_{0}$ the expansion proceeds in a different way. In fact, in this case the deformation of the gas cannot reach the value $\delta=0$ because this would result in a violation of angular momentum conservation. Due to the irrotationality constraint of the superfluid motion no angular momentum can indeed be carried by a symmetric ( $\delta=0$ ) configuration. Actually, the angular velocity $\Omega$ will increase rapidly as $\delta \rightarrow 0$, but because of energy conservation there will necessarily be a maximum value of $\Omega$, and hence a minimum value of $|\delta|$, that cannot be overcome. These values are easily estimated if one assumes that the rotational energy of the gas, at the time $t_{c r}$ of highest angular velocity, is of the order of the initial energy $E_{0}$ of the sample. By using the conservation laws $\Omega_{0} \Theta_{0}= \Omega_{c r} \Theta_{c r}$ and $E_{0} \simeq \Omega_{c r}^{2} \Theta_{c r} / 2$ one finds $\Theta_{c r} \simeq \Omega_{0}^{2} \Theta_{0}^{2} / E_{0}$ and $\Omega_{c r} \simeq E_{0} /\left(\Omega_{0} \Theta_{0}\right)$, where $\Omega_{0}$ and $\Omega_{c r}$ are, respectively, the values of the angular velocity at $t=0$ and $t=t_{c r}$. Since the moment of inertia of a superfluid behaves like the square of the deformation parameter (see eqn (14.12)), the minimum deformation turns out to be linear in the initial angular velocity $\Omega_{0}$, while the critical frequency $\Omega_{c r}$ behaves as the inverse
+
+![Figure 14.5 The aspect ratio of a condensate in time of flight. Initially rotating condensates (upper and middle curves) exhibit a strong backbending effect and never become circular. After release from a noninteracting trap, the aspect ratio instead decreases steadily (lower curve). The curves correspond to the theory of Edwards et al. (2002). Experimental points are from Hechenblaikner et al. (2002). Reprinted with permission from Physical Review Letters, 88, 070406; © 2002, American Physical Society.](figures/14_chapter_figure_05.jpg){#fig-14-05 fig-cap-location="margin"}
+
+of $\Omega_{0}$. These qualitative arguments are confirmed by the numerical solution of the equations of motion which is easily available using the Thomas-Fermi approximation (Edwards et al., 2002). This peculiar behaviour exhibited by the expansion of a rotating superfluid has been confirmed experimentally with good accuracy by Hechenblaikner et al. (2002) (see Figure 14.5).
+
+### 14.5 Rotation at higher angular velocities
+
+In Section 14.2 we have discussed the stationary solution of the hydrodynamic eqns (14.6)-(14.8) in the linear regime of small angular velocities. It is interesting to discuss how the system behaves at higher $\Omega$, where nonlinear effects play a crucial role in the solution of the hydrodynamic equations. As already pointed out, in the presence of a rotating trap one can obtain stationary solutions using the ansatz $\mathbf{v}=\alpha \boldsymbol{\nabla}(x y)$ of eqn (14.9). The value of $\alpha$ is directly related to the deformation of the condensate and to the angular velocity by the relation $\alpha=-\delta \Omega$ (see eqn (14.10)). By substituting (14.9) into eqn (14.8) one immediately finds that the equilibrium density is given by the parabolic shape
+
+$$
+n(\mathbf{r})=\frac{1}{g}\left[\tilde{\mu}-\frac{m}{2}\left(\tilde{\omega}_{x} x^{2}+\tilde{\omega}_{y} y^{2}+\tilde{\omega}_{z} z^{2}\right)\right]
+$$
+
+also in the presence of the rotation. This equation defines the density in the region where $n \geq 0$. Elsewhere one has $n=0$. The new distribution is characterized by the renormalized oscillator frequencies
+
+$$
+\begin{aligned}
+& \tilde{\omega}_{x}^{2}=\omega_{x}^{2}+\alpha^{2}-2 \alpha \Omega, \\
+& \tilde{\omega}_{y}^{2}=\omega_{y}^{2}+\alpha^{2}+2 \alpha \Omega .
+\end{aligned}
+$$
+
+The rotation of the trap, providing a value of $\alpha$ different from zero, has the consequence of modifying the shape of the density profile, through the change of the effective frequencies. In particular, the deformation of the atomic cloud takes the form
+
+$$
+\delta=\frac{\tilde{\omega}_{x}^{2}-\tilde{\omega}_{y}^{2}}{\tilde{\omega}_{x}^{2}-\tilde{\omega}_{y}^{2}},
+$$
+
+which approaches the static value $\delta=\epsilon$ when $\Omega$ and $\alpha \rightarrow 0$. By using the relationship $\alpha=\delta \Omega$ one then finds the following third-order equation for $\alpha$ (Recati et al., 2001):
+
+$$
+\alpha^{3}+\alpha\left(\omega_{\perp}^{2}-2 \Omega^{2}\right)+\Omega \epsilon \omega_{\perp}^{2}=0
+$$
+
+where we have defined $\omega_{\perp}^{2}=\left(\omega_{x}^{2}+\omega_{y}^{2}\right) / 2$. Depending on the value of $\Omega$ and of the deformation $\epsilon$ of the trap one can find different regimes, but only the solutions satisfying the conditions of normalizability $\tilde{\omega}_{x}^{2}>0, \tilde{\omega}_{y}^{2}>0$ should be retained.
+
+For an axisymmetric trap ( $\epsilon=0$ ) the solutions have a very simple structure. For $\Omega<\omega_{\perp} / \sqrt{2}$ only the solution $\alpha=0$ is available, corresponding to a nonrotating fluid. For $\Omega>\omega_{\perp} / \sqrt{2}$ the equation exhibits a new class of solutions $\alpha= \pm \sqrt{2 \Omega^{2}-\omega_{\perp}^{2}}$, corresponding to a spontaneous breaking of the axial rotational symmetry ( $\delta \neq 0$ ). This is the analogue of the bifurcation from the axisymmetric Maclaurin to the triaxial Jacobi ellipsoids for rotating classical fluids. As a consequence of this behaviour, the system can take a deformed shape even if the rotating trap is symmetric or almost symmetric in the $x-y$ plane. The physical origin of this effect can be simply understood in terms of the energetic instability of the quadrupole mode $m=+2$, whose energy, in the laboratory frame, is given by $\hbar \omega_{m=+2}=\hbar \sqrt{2} \omega_{\perp}$ (see eqn (12.13)). In the rotating frame the energy of this mode, which carries two units of angular momentum, is $\hbar\left(\sqrt{2} \omega_{\perp}-2 \Omega\right)$ and becomes negative for $\Omega>\omega_{\perp} / \sqrt{2}$.
+
+If $\epsilon \neq 0$ the solutions are no longer symmetric under the change $\alpha \rightarrow-\alpha$. Even small values of $\epsilon$ change the solutions of eqn (14.24) in a significant way. For $\epsilon \neq 0$ eqn (14.24) predicts the occurrence of two branches (see Figure 14.6). The first one (normal branch) starts at $\Omega=0$ and ends at $\Omega=\omega_{y}$ (we assume here $\epsilon \geq 0$, i.e. $\omega_{y}<\omega_{x}$ ). The deformation of the cloud in this branch has the same sign as the one of the trap and approaches the value $\delta=\epsilon$ for $\Omega \rightarrow 0$. The second branch, hereafter called overcritical, starts at infinity, exhibits a backbending, and ends at $\Omega=\omega_{x}$. The deformation of the atomic cloud in the overcritical branch is opposite to the one of the trap $(\delta<0)$. It is worth noticing that if $\epsilon \geq 0.2$ the backbending of the overcritical branch takes place for $\Omega$ larger than $\omega_{y}$. As a consequence, in this case there is a window of angular velocities where eqn (14.24) has no solutions satisfying the conditions $\tilde{\omega}_{x}^{2}>0, \tilde{\omega}_{y}^{2}>0$.
+
+![Figure 14.6 Stationary solutions of eqn (14.24) as a function of the angular velocity $\Omega$ of the trap for $\epsilon=0.02$. The dashed lines are the stationary solutions of the noninteracting Bose gas. The dotted straight lines correspond to $\Omega=\omega_{y}$ and $\Omega=\omega_{x}$.](figures/14_chapter_figure_06.jpg){#fig-14-06 fig-cap-location="margin"}
+
+The solutions of (14.24) differ in a significant way from the predictions of the ideal Bose gas (dashed line in Figure 14.6). Actually, the breaking of axial rotational symmetry is the result of two-body interactions and is absent in the noninteracting case. Another important difference is that the ideal Bose gas has no stationary solution in the interval $\omega_{y}<\Omega<\omega_{x}$.
+
+An important question to discuss is the stability of the above solutions. In fact, at large angular velocities they do not correspond to the ground state of the system. For example, quantized vortices become energetically favourable at some critical value of $\Omega$ (see next section). In general one should distinguish between energetic and dynamic instability. The former corresponds to the absence of thermodynamic equilibrium and its signature, at zero temperature, is given by the occurrence of excitations with negative energy. The latter is instead associated with the decay of the initial configuration and is revealed by the existence of excitations with a complex frequency.
+
+Let us first discuss the stability with respect to the motion of the centre of mass. In the presence of harmonic trapping the equations of motion, in the rotating frame, take the classical form
+
+$$
+\begin{aligned}
+& \ddot{x}=-\left(\omega_{x}^{2}-\Omega^{2}\right) x-2 \Omega \dot{y}, \\
+& \ddot{y}=-\left(\omega_{y}^{2}-\Omega^{2}\right) x+2 \Omega \dot{x}, \\
+& \ddot{z}=-\omega_{z}^{2} z,
+\end{aligned}
+$$
+
+where $x, y$, and $z$ are the coordinates of the centre of mass. The effect of the rotation couples the motion in the $x$ and $y$ directions due to the Coriolis force. It can now be found that the solutions of these equations obey the dispersion law
+
+$$
+\omega^{2}=\frac{1}{2}\left[\omega_{x}^{2}+\omega_{y}^{2}+2 \Omega^{2} \pm \sqrt{\left(\omega_{x}^{2}-\omega_{y}^{2}\right)^{2}+8 \Omega^{2}\left(\omega_{x}^{2}+\omega_{y}^{2}\right)}\right]
+$$
+
+and are dynamically stable ( $\omega^{2}>0$ ) for both $\Omega<\omega_{y}$ and $\Omega>\omega_{x}$. In contrast, in the window $\omega_{y}<\Omega<\omega_{x}$ the motion of the centre of mass is dynamically unstable, its position growing exponentially in time. The conditions of stability for the other excitations require careful investigation. It turns out that the normal branch is dynamically stable against quadrupole oscillations (Recati et al., 2001), but at some point it exhibits a dynamic instability against the appearance of oscillations of higher multipolarity (Sinha and Castin, 2001). Concerning the overcritical branch, one instead finds that the part of the branch with $d \alpha / d \Omega>0$ is dynamically unstable while the
+
+![Figure 14.7 The measured value of $|\tilde{\alpha}|=\left|\alpha / \omega_{\perp}\right|$ as a function of the stirring frequency $\tilde{\Omega}=\Omega / \omega_{\perp}$ is shown in (a). The results of the ascending ramp are shown by solid circles and the ones of the descending ramp by empty circles. The solid lines are the theoretical curves calculated with $\epsilon=0.022$. The normal (I) and overcritical (II) branches are shown. The dashed and dotted lines are solutions of (14.24) at $\epsilon=0$. In (b) the measure of the angular momentum per particle in units of $\hbar$ reveals the presence of vortices for the ascending ramp above $\tilde{\Omega}=0.75$. From Madison et al. (2001). Reprinted with permission from Physical Review Letters, 86, 4443; © 2001, American Physical Society.](figures/14_chapter_figure_07.jpg){#fig-14-07 fig-cap-location="margin"}
+
+remaining part is always stable except in a very narrow interval of angular velocities corresponding, in traps with $\epsilon \sim 0$ and $\omega_{z} \ll \omega_{\perp}$, to an accidental degeneracy between the $m=-2$ quadrupole mode with frequency $\sqrt{2} \omega_{\perp}+2 \Omega$ and the low $m=0$ oscillation with frequency $\sqrt{5 / 2} \omega_{z}$. Quite remarkably, in the window $\omega_{y}<\Omega<\omega_{x}$ the quadrupole oscillation is dynamically stable if $\epsilon$ is sufficiently small. Thus one has the counter-intuitive situation that in this window the repulsive interactions not only generate a stationary solution which was absent in the ideal case, but also ensure full stability to the internal oscillations of the condensate.
+
+In the experiment of Madison et al. (2001) the normal branch was realized by ramping up adiabatically the angular velocity to $\Omega \sim 0.75 \omega_{\perp}$. For larger angular velocities this branch exhibits dynamic instability, resulting in the nucleation of vortices (see Figure 14.7). In the same experiment the overcritical branch has also been explored starting from high angular velocities. In this case one can follow the branch down to a critical value below which the system jumps into the normal branch. Also, the stability of the internal shape of the condensate in the interval $\omega_{y}<\Omega<\omega_{x}$ has been verified directly, while the motion of the centre of mass has been explicitly shown to be unstable in the same interval (Rosenbusch et al., 2002).
+
+### 14.6 Quantized vortices
+
+The discussion of quantized vortices in trapped atomic gases is of great importance because their study provides a unique test of the theory of interacting inhomogeneous Bose gases at distances of the order or smaller than the healing length. In fact, almost all the quantities discussed so far test the Gross-Pitaevskii theory at a more macroscopic level, where the relevant distances are larger than the healing length.
+
+The theory of vortices in a trapped Bose gas consists of a natural generalization of the formalism developed in Section 5.3 in which one takes into account the new geometry of the problem. This has important consequences on the structure of vortices, on their stability and dynamical behaviour. Let us consider the simplest case of an axially symmetric trap and look for vortical solutions of the GP equation in the form
+
+$$
+\Psi_{0}(\mathbf{r})=\Psi_{v}\left(r_{\perp}, z\right) \exp (i \varphi)
+$$
+
+where $\varphi$ is the angle around the $z$-axis, and $\Psi_{v}\left(r_{\perp}, z\right)=\sqrt{n\left(r_{\perp}, z\right)}$ is a real function. The velocity field associated with the vortical configuration has the same structure as for the uniform case, namely
+
+$$
+v=\frac{\hbar}{m r_{\perp}}
+$$
+
+and is characterized by one quantum of circulation according to the law
+
+$$
+\oint \mathbf{v} \cdot d \mathbf{l}=\frac{2 \pi \hbar}{m}
+$$
+
+The angular momentum per particle
+
+$$
+\ell_{z} \equiv \frac{L_{z}}{N}=\frac{m}{N} \int d \mathbf{r}(\mathbf{r} \times \mathbf{v})_{z} n(\mathbf{r})
+$$
+
+is exactly equal to $\hbar$. Notice, however, that if the vortex is displaced from the centre then the angular momentum takes a lower value (see Section 14.8). In this case the axial symmetry of the problem is lost and the order parameter cannot be written in the simple form (14.29).
+
+The equation for the modulus of the order parameter takes the form
+
+$$
+\left[-\frac{\hbar^{2} \nabla^{2}}{2 m}+\frac{\hbar^{2}}{2 m r_{\perp}^{2}}+\frac{m}{2}\left(\omega_{\perp}^{2} r_{\perp}^{2}+\omega_{z}^{2} z^{2}\right)+g \Psi_{v}^{2}\left(r_{\perp}, z\right)\right] \Psi_{v}\left(r_{\perp}, z\right)=\mu \Psi_{v}\left(r_{\perp}, z\right) .
+$$
+
+Due to the presence of the centrifugal term, the solution of this equation must vanish on the $z$-axis. An example is shown in Figure 14.8 where the solid line represents the condensate wave function, $\Psi_{v}(x, 0,0)$. In the inset, we give the contour plot for the density in the $x-z$ plane, $n(x, 0, z)=\left|\Psi_{v}(x, 0, z)\right|^{2}$.
+
+![Figure 14.8 Condensate with a quantized vortex along the $z$-axis. The order parameter $\Psi_{v}(x, 0,0)$ is plotted in the case of $10^{4}$ rubidium atoms confined in a spherical trap with $a_{h o}=0.79 \mu \mathrm{~m}$. The solid line is the solution of the stationary GP eqn (14.33). The dotdash line is the solution of the GP equation in the absence of the vortex. The dashed line is the noninteracting vortex solution $\Psi_{v} \propto r_{\perp} \exp \left[-(m / 2 \hbar)\left(\omega_{\perp} r_{\perp}^{2}+\omega_{z} z^{2}\right)\right]$. All of the wave functions in the figure are normalized to 1 . The inset shows the contour plot for the density in the $x-z$ plane.](figures/14_chapter_figure_08.jpg){#fig-14-08 fig-cap-location="margin"}
+
+The structure of the core of the vortex is fixed by the balance between the kinetic energy and the two-body interaction term. For a uniform Bose gas, the size of the core is of the order of the healing length $\xi=(8 \pi n a)^{-1 / 2}$, where $n$ is the density of the system. For the trapped gas, an estimate of the core size can be obtained using for $n$ the central value of the density in the absence of vortices. The ratio between $\xi$ and the radius $R$ of the condensate takes the form $\xi / R=\left(a_{h o} / R\right)^{2}$ (see eqn (11.15)). For the condensate in the figure, the radius is about 4.1 in units of $a_{\text {ho }}$ and the ratio $\xi / R$ is then $\sim 0.06$. The actual core size also depends, obviously, on the position on the $z$-axis and becomes larger when the vortex line reaches the outer part of the condensate, where the density decreases.
+
+The solution of the Gross-Pitaevskii eqn (14.33) can be used to calculate the energy of the vortex. We will write the energy in the presence of the vortex in the form $E=E_{0}+E_{v}$, where $E_{0}$ is the ground state energy. The quantity $E_{v}$ plays a crucial role in determining the criterion of stability for a vortex line in a frame rotating with angular velocity $\Omega$. In fact, in such a frame the Hamiltonian takes the form $H=H_{0}-\Omega L_{z}$ (see eqn (5.33)) and consequently a vortex with one quantum of circulation will become energetically stable for angular velocities larger that the critical value
+
+$$
+\Omega_{c r}=\frac{E_{v}}{N \hbar}
+$$
+
+For angular velocities smaller than $\Omega_{c r}$ the ground state without the vortex is instead energetically favourable with respect to the vortical state.
+
+The value of the critical angular velocity was derived in Section 5.3 for a uniform gas. Using a local density approximation it is also possible to extend those results to the case of harmonic trapping. In the large- $N$ limit, where the size of the condensate is much larger than the healing length, the density profile is very smooth, so that for each value of $z$ one can solve the Gross-Pitaevskii equation in the $x-y$ plane and integrate over $z$ at the end.
+
+For $r_{\perp} \ll R_{\perp}(z)$, where $R_{\perp}(z)=R_{\perp} \sqrt{1-z^{2} / Z^{2}}$ is the condensate size in the radial plane at position $z$, one can treat the system as a uniform gas and use the solution
+
+$$
+\Psi_{v}=\sqrt{n(0, z)} f\left(\frac{r_{\perp}}{\xi_{z}}\right)
+$$
+
+where
+
+$$
+n_{0}\left(r_{\perp}, z\right)=n_{0}\left(1-\frac{z^{2}}{Z^{2}}-\frac{r_{\perp}^{2}}{R_{\perp}^{2}}\right)
+$$
+
+is the Thomas-Fermi density profile of the trapped gas in the absence of the vortex and $f(x)$ is the universal function characterizing the vortex solution of the GrossPitaevskii equation in uniform media (see Section 5.3 and Figure 5.2). The function $f(x)$ approaches unity for large $x$. The radial distance $r_{\perp}$ enters eqn (14.35) in units of the healing length $\xi_{z}=(8 \pi a n(0, z))^{-1 / 2}$ calculated at the position $z$.
+
+For $r_{\perp} \gg \xi_{z}$ the solution should instead coincide with the unperturbed ground state wave function
+
+$$
+\Psi_{v}=\sqrt{n_{0}\left(r_{\perp}, z\right)}
+$$
+
+The functions (14.35)-(14.37) clearly match in the region $\xi_{z} \ll r_{\perp} \ll R_{\perp}(z)$ so that the solution of the Gross-Pitaevskii equation is determined everywhere. Of course this procedure requires that $R_{\perp}(z) \gg \xi_{z}$, a condition which is less and less satisfied as $z \rightarrow Z$. The above solution can be used to calculate the energy of the vortex, yielding the result (Lundh et al., 1997)
+
+$$
+E_{v}=\frac{4 \pi}{3} n_{0} Z \frac{\hbar^{2}}{m} \ln \frac{0.67 R_{\perp}}{\xi}
+$$
+
+which holds beyond logarithmic accuracy and generalizes the result (5.32) derived for uniform gases in cylindrical geometry. Here $n_{0}$ is the central density in the absence of vortices and $\xi$ is the corresponding value of the healing length. It is worth noticing that the factor in front of the logarithm in eqn (14.38) can be straightforwardly derived from result (5.32) obtained in the cylindrical geometry, by replacing the quantity $L n$ with the $z$-integral of the condensate density along the symmetry axis (here $L$ is the height of the cylinder). In fact, using the Thomas Fermi profile (14.36), one finds $\int n d z=(4 / 3) Z n_{0}$. Of course this procedure, which can be extended to calculate the energy of a vortex displaced from the symmetry axis (see Section 14.8) provides the energy only within logarithmic accuracy. The Thomas-Fermi estimate (14.38) turns out to be in good agreement with the numerical calculations for large values of $N$. By using the Thomas-Fermi relationship $n_{0}=(15 / 8 \pi) N /\left(Z R_{\perp}^{2}\right)$ one obtains the result
+
+$$
+\Omega_{c r}=\frac{5}{2} \frac{\hbar}{m R_{\perp}^{2}} \ln \frac{0.67 R_{\perp}}{\xi}
+$$
+
+for the critical angular velocity (Lundh et al., 1997). Typical values of $\Omega_{c r}$ correspond to a fraction of the radial trapping frequency.
+
+Quantized vortices in trapped Bose gas have become experimentally available using different approaches. A first procedure consists of creating the vortical configuration with optical methods in the two-component condensates discussed in Section 21.1 (Matthews et al., 1999). This technique is based on a coherent process involving the spatial and temporal control of interconversion between the two components. In this way one can create a vortex in one of the two components, the second one filling the core and hence providing a sort of pinning of the vortex. This technique is particularly useful for investigating the precession of the vortex (see Section 14.8).
+
+A second method, which shares a closer resemblance with the rotating bucket experiment of superfluid helium, makes use of a suitable rotating modulation of the trap to stir the condensate (Madison et al., 2000). Above a critical angular velocity one observes the formation of the vortex which is imaged after expansion. In fact, in situ measurements cannot provide any evidence of the vortex core, whose size (typically less than one micron) is too small. After expansion the size of the vortex is instead
+
+![Figure 14.9 Absorption images of a Bose-Einstein condensate containing up to thirteen vortices in the École Normale Supérieure (ENS) experiment. Source: Courtesy of Frederic Chevy (2001).](figures/14_chapter_figure_09.jpg){#fig-14-09 fig-cap-location="margin"}
+
+enlarged and becomes visible. A typical picture is shown in Figure 14.9, where one can see that, at sufficiently high angular velocities, arrays with more vortices are also formed. The profiles measured after expansion can be compared with the theoretical predictions obtained solving the time-dependent Gross-Pitaevskii equation during the expansion. The comparison (see Figure 14.10) reveals a general agreement, although the experimental results indicate a partial filling of the core which is not predicted by theory. The discrepancy can be due to several effects. In particular, it is likely that the vortex line exhibits a bent structure which results in a reduced visibility of the signal.
+
+![Figure 14.10 Density profile of a single vortex after expansion. The experimental points are from Madison et al. (2000). The solid line is the theoretical calculation of Dalfovo and Modugno (2000).](figures/14_chapter_figure_10.jpg){#fig-14-10 fig-cap-location="margin"}
+
+The critical angular frequency observed in the experiments of Madison et al. (2000) turns out to be a factor of two larger than the theoretical prediction given by eqn (14.39) based on the condition of energetic stability. This indicates that for such values of $\Omega$ the nucleation of vortices is inhibited by the occurrence of a barrier. A possible mechanism of nucleation of vortices is actually suggested by the discussion of Section 14.5, where we have shown that, above the angular velocity $\Omega=\omega_{\perp} / \sqrt{2}$, the system spontaneously generates a deformation of quadrupole shape. This mechanism is expected to drastically suppress the barrier, thereby favouring the formation of vortices. In general, one predicts that if the rotating potential contains a deformation of multipolarity $\ell$ the instability of the system against the formation of surface deformations takes place for angular velocities larger than $\omega_{\ell} / \ell$ (Dalfovo and Stringari, 2001). There is important experimental evidence in favour of this mechanism of nucleation of vortices. First, the observed critical angular velocity is rather close to the value $\omega_{\perp} / \sqrt{2}$ associated with the quadrupole instability. Second, the nucleation process is associated with the occurrence of sizeable quadrupole deformations before the system reaches the equilibrium configuration containing the vortex lines (see Figure 14.11). Finally, by adding an octupole deformation to the rotating potential the nucleation is observed at smaller angular velocities, consistently with the value $\omega_{\perp} / \sqrt{3}$ predicted by the condition of surface instability.
+
+The above mechanism can explain the nucleation of vortices if the stirring anisotropy is turned on rapidly at a fixed value of $\Omega$. If instead the angular velocity or the anisotropy of the trap are turned on adiabatically then different scenarios take place (Madison et al., 2001). For example, if one makes an adiabatic ramping of $\Omega$ the system will follow the normal branch discussed in Section 14.5 to well above the value $\omega_{\perp} / \sqrt{2}$ until a dynamic instability occurs (see Figure 14.7). The threshold mechanisms discussed above imply a significant hysteresis when the rotation frequency is first speeded up to produce vortices and then slowed down again, since one expects
+
+![Figure 14.11 Measurement of the time dependence of $\tilde{\alpha}$ (see Figure 14.7) when the stirring anisotropy is turned on rapidly. Five images taken at intervals of 150 ms show the transverse profile of the elliptic state and reveal the nucleation of vortices. The size of each image is $300 \mu \mathrm{~m}$. From Madison et al. (2001). Reprinted with permission from Physical Review Letters, 86, 4443; © 2001, American Physical Society.](figures/14_chapter_figure_11.jpg){#fig-14-11 fig-cap-location="margin"}
+
+different mechanisms for the two processes: the nucleation of the vortex at relatively high rotation frequency and the destabilization of the vortex at lower frequency (see Section 14.8).
+
+At higher angular velocities more vortices can be formed, giving rise to a regular vortex lattice (see Figure 14.12). This lattice typically has a triangular shape, similar to what happens in superconductors (Abrikosov, 1957). In this regime the angular momentum acquired by the system approaches the classical rigid-body value and the rotation is similar to the one of a rigid body, characterized by the law $\nabla \times \mathbf{v}=2 \boldsymbol{\Omega}$. Using result (14.31) for the quantization rule and averaging the vorticity over several vortex lines one finds $\nabla \times \mathbf{v}=(\pi \hbar / m) n_{v} \hat{\mathbf{z}}$, where $n_{v}$ is the number of vortices per unit area, related to the angular velocity $\Omega$ by the relation
+
+$$
+n_{v}=\frac{m}{\pi \hbar} \Omega
+$$
+
+Result (14.40) shows, in particular, that the distance between vortices (proportional to $1 / \sqrt{n_{v}}$ ) depends on the angular velocity but not on the density of the gas. Thus the vortices form a regular lattice even if the average density is not uniform as happens in the presence of harmonic trapping. This feature is confirmed by experiments and can be used to check the quantization rule (14.31) by directly measuring the vortex density (14.40) as a function of the angular velocity $\Omega$ (Raman et al., 2001). Alternatively, the quantization of the circulation can be checked by measuring the angular
+
+![Figure 14.12 Vortex lattices in the MIT experiment. From Ketterle (2001).](figures/14_chapter_figure_12.jpg){#fig-14-12 fig-cap-location="margin"}
+
+momentum (14.32) of a single vortex line through the precession of the quadrupole oscillation (see eqn (14.52)).
+
+At large angular velocities the vortex lattice is responsible for a bulge effect associated with the increase of the radial size of the cloud and consequently with a modification of the aspect ratio. In fact, in the presence of an average rigid rotation, the effective potential felt by the atoms is given by $V_{h o}-(m / 2) \Omega^{2} r_{\perp}^{2}$. The new Thomas-Fermi radii then satisfy the relationship
+
+$$
+\frac{R_{z}^{2}}{R_{\perp}^{2}}=\frac{\omega_{\perp}^{2}-\Omega^{2}}{\omega_{z}^{2}},
+$$
+
+showing that at equilibrium the angular velocity can not overcome the radial trapping frequency. This formula can be used to directly determine the value of $\Omega$ by just measuring the in situ aspect ratio of the atomic cloud. This is particularly useful when, after stirring the condensate, one no longer has an external control of its angular velocity $\Omega$.
+
+When the angular velocity $\Omega$ becomes too close to the centrifugal limit $\omega_{\perp}$ the three-dimensional Thomas-Fermi picture is no longer valid and eventually the system becomes two-dimensional. New, important phenomena take place in two dimensions, especially when one approaches the lowest Landau level (LLL) and the quantum Hall regimes. Some of these features will be discussed in Section 23.3.
+
+Let us finally recall that vortices with double vorticity can be created using topological imprinting techniques (Shin et al., 2004). They have, however, been shown to exhibit dynamic instability.
+
+### 14.7 Vortices, angular momentum, and collective oscillations
+
+In this section we discuss the effects of the vortex on the macroscopic oscillations of the system, i.e. on those oscillations which can easily be driven by a suitable modulation
+of the confining trap. In the absence of vortices these oscillations were discussed in Sections 12.1 and 12.2. A key peculiarity of the vortex is that it breaks time-reversal invariance. Therefore, one expects that states with opposite values of the third component $m$ of angular momentum, which were degenerate in the absence of the vortex, will now have different frequencies. A simple way to calculate the corresponding splitting $\omega_{m}-\omega_{-m}$ is provided by the sum rule approach. This method avoids the complications of a complete solution of the Gross-Pitaevskii equation. Furthermore, it emphasizes explicitly the role of the relevant symmetries of the problem.
+
+Let us consider the most important case of the quadrupole oscillations excited by the operators
+
+$$
+\hat{Q}_{ \pm}=\sum_{k}\left(x_{k} \pm i y_{k}\right)^{2}
+$$
+
+carrying $m= \pm 2$ units of angular momentum and satisfying the relationship $\hat{Q}_{+}^{\dagger}=\hat{Q}_{-}$. We know that in the absence of vortices the operators (14.42) excite, in the ThomasFermi limit, two collective quadrupole modes with frequency $\omega_{ \pm}=\sqrt{2} \omega_{\perp}$. Our aim is to discuss how this result is modified by the presence of the vortex which is expected to remove the degeneracy between the two modes. According to the general definitions introduced in Chapter 7, we can define the dynamic structure factor relative to the above quadrupole operators:
+
+$$
+\left.S_{ \pm}(\omega)=Q^{-1} \sum_{m, n} e^{-\beta E_{m}}\left|\langle n| \hat{Q}_{ \pm}\right| m\right\rangle\left.\right|^{2} \delta\left(\hbar \omega-\hbar \omega_{n m}\right)
+$$
+
+where $Q=\sum_{m} \exp \left(-\beta E_{m}\right)$ is the partition function and $\hbar \omega_{n m}=\left(E_{n}-E_{m}\right)$. By introducing the moments
+
+$$
+\left.m_{p}^{ \pm}=\hbar^{p+1} \int_{-\infty}^{+\infty} d \omega S_{ \pm}(\omega) \omega^{p}=Q^{-1} \sum_{m, n} e^{-\beta E_{m}}\left|\langle n| \hat{Q}_{ \pm}\right| m\right\rangle\left.\right|^{2}\left(\hbar \omega_{n m}\right)^{p}
+$$
+
+and using the completeness relation (see Section 7.1) one easily obtains the following exact results for the $m= \pm 2$ sum rules:
+
+$$
+\begin{gathered}
+m_{0}^{+}-m_{0}^{-}=\left\langle\left[Q_{-}, Q_{+}\right]\right\rangle=0, \\
+m_{1}^{+}+m_{1}^{-}=\left\langle\left[Q_{-},\left[H, Q_{+}\right]\right]\right\rangle=8 N \frac{\hbar^{2}}{m}\left\langle r_{\perp}^{2}\right\rangle,
+\end{gathered}
+$$
+
+and
+
+$$
+m_{2}^{+}-m_{2}^{-}=\left\langle\left[\left[Q_{-}, H\right],\left[H, Q_{+}\right]\right]\right\rangle=16 N \frac{\hbar^{3}}{m^{2}} \ell_{z}
+$$
+
+where $\ell_{z}=\left\langle L_{z}\right\rangle / N$ is the average value of the angular momentum per particle. It is worth pointing out that the breaking of time-reversal symmetry shows up explicitly in the difference $m_{2}^{+}-m_{2}^{-}$, which turns out to be proportional to the angular momentum
+of the system. The sum rule approach becomes particularly useful if one assumes that the moments $m_{p}^{ \pm}$are exhausted by two modes with frequency $\omega_{ \pm}$. Then the dynamic structure factor can be written in the form
+
+$$
+S_{ \pm}(\omega)=\frac{1}{1-\exp (-\beta \omega)}\left[\sigma_{ \pm} \delta\left(\omega-\omega_{ \pm}\right)-\sigma_{\mp} \delta\left(\omega+\omega_{\mp}\right)\right]
+$$
+
+which satisfies the detailed balancing principle (7.6). Equation (14.45) implies $\sigma_{+}= \sigma_{-} \equiv \sigma$, while the other two sum rules can be expressed in terms of $\omega_{ \pm}$and $\sigma$ as $m_{1}^{+}+m_{1}^{-}=\hbar \sigma\left(\omega_{+}+\omega_{-}\right)$and $m_{2}^{+}-m_{2}^{-}=\hbar \sigma\left(\omega_{+}^{2}-\omega_{-}^{2}\right)$. One then obtains the nontrivial result
+
+$$
+\omega_{+}-\omega_{-}=2 \frac{\ell_{z}}{m\left\langle r_{\perp}^{2}\right\rangle}
+$$
+
+for the frequency splitting of the two quadrupole modes (Zambelli and Stringari, 1998). In the presence of a single quantized vortex located along the symmetry axis the angular momentum is given by $\ell_{z}=\hbar$, so that the measurement of the frequency splitting can be regarded as a way to check the quantization of angular momentum.
+
+It is worth pointing out that, using the same sum rule approach, no splitting is predicted for the dipole excitation induced by the operators $D_{ \pm}=x \pm i y$. In fact, in this case the operators $\left[H, D_{ \pm}\right]=-i \hbar\left(p_{x} \pm i p_{y}\right) / m$ commute each other with the consequence that $m_{2}^{+}=m_{2}^{-}$and hence also $\omega_{+}=\omega_{-}$in the presence of the vortex. This result is consistent with the fact that the dynamics of the motion of the centre of mass are completely fixed by the external potential and are not sensitive to the internal structure of the many-body wave function. A different result is obtained in the rotating frame, where the Hamiltonian contains the additional term $-\Omega L_{z}$. In this case the commutator $\left[H, D_{ \pm}\right]$contains an additional term: $\left[H, D_{ \pm}\right]=-i \hbar\left(p_{x} \pm i p_{y}\right) / m \mp \hbar \Omega D_{ \pm}$ and the sum rule (14.47) no longer vanishes. The final result for the splitting of the dipole frequencies in the rotating frame is $\omega_{+}-\omega_{-}=-2 \Omega$.
+
+For large angular velocities, when a vortex lattice is formed and one can safely replace the discretized vorticity (5.27) with the average value $\nabla \times \mathbf{v}=2 \boldsymbol{\Omega}$ corresponding to a rigid flow, one can calculate the collective frequencies using the equations of rotational hydrodynamics. These equations differ from those holding for an irrotational fluid (see eqn (12.6) due to an additional term in the equation for the velocity field, depending explicitly on the curl of $\mathbf{v}$ :
+
+$$
+m \frac{\partial \mathbf{v}}{\partial t}+\nabla\left(\frac{1}{2} m v^{2}+V_{e x t}+g n\right)=m \mathbf{v} \times(\nabla \times \mathbf{v}) .
+$$
+
+In the presence of harmonic trapping the solution of the linearized hydrodynamic equations yields the simple dispersion law (Cozzini and Stringari, 2003a)
+
+$$
+\omega_{ \pm}=\sqrt{2 \omega_{\perp}^{2}-\Omega^{2}} \pm \Omega
+$$
+
+for the quadrupole frequencies. The splitting of $2 \Omega$ between the two frequencies is consistent with the sum rule result (14.49) once one employs the rigid value expression $\ell_{z}=m \Omega\left\langle r_{\perp}^{2}\right\rangle$ for the angular momentum. Prediction (14.51) for the $m= \pm 2$
+
+![Figure 14.13 Quadrupole surface wave spectroscopy of condensates formed in a rotating normal cloud. (a) The quadrupole frequency as a function of the condensate aspect ratio $\lambda_{\mathrm{BEC}}=R_{z} / R_{\perp}$ for the $m=+2$ (squares) and $m=-2$ (triangles) surface waves. In (b) the results for the frequency splitting are shown as a function of the angular velocity of the condensate inferred from the measured aspect ratio via eqn (14.41). The solid line corresponds to the theoretical prediction (14.51). From Haljan et al. (2001b). Reprinted with permission from Physical Review Letters, 86, 210403; © 2001, American Physical Society.](figures/14_chapter_figure_13.jpg){#fig-14-13 fig-cap-location="margin"}
+
+quadrupole frequencies has been confirmed experimentally with remarkable accuracy in the experiment by Haljan et al. (2001b), where the two $m= \pm 2$ quadrupole frequencies have been separately measured for different rotating configurations. In this experiment the ratio $\omega_{\perp} / \omega_{z}$ was equal to 1.53 and values of $R_{z} / R_{\perp}$ down to 0.54 were observed corresponding to $\Omega=0.94 \omega_{\perp}$. Figure 14.13 shows the good agreement between theory and experiment both for the splitting (b) and for the two separate quadrupole frequencies (a).
+
+A more direct measurement of the splitting (14.49), and hence of the angular momentum carried by the system, is provided by studying the precession of the quadrupole deformation of a condensate containing one or more vortex lines. Let us suppose that a quadrupole perturbation of the form $V_{\text {pert }}=K \sum_{k}\left(x_{k}^{2}-y_{k}^{2}\right)$ is suddenly applied to the system for a short time interval. The perturbation generates quadrupole oscillations which exhibit precession in the $x-y$ plane if $\omega_{+} \neq \omega_{-}$. The precession is easily calculated, taking into account that in the frame rotating with the angular velocity $d \phi / d t$, where the angle $\phi$ fixes the symmetry axis of the deformed configuration, the two quadrupole frequencies should be equal, i.e. $\omega_{+}-2 d \phi / d t=\omega_{-}+2 d \phi / d t$. This yields the result
+
+$$
+\frac{d \phi}{d t}=\frac{\omega_{+}-\omega_{-}}{4}=\frac{\ell_{z}}{2 m\left\langle r_{\perp}^{2}\right\rangle}
+$$
+
+In Figure 14.14 we show a series of nondestructive images of the quadrupole mode excited using this procedure (Haljan et al., 2001a). The figure explicitly shows the
+
+![Figure 14.14 The use of surface excitations for in situ detection of a vortex in a confined BEC. (a), (b), and (c) are each a series of nondistructive images of the quadrupole mode after excitation. (a) is the case of a vortex-free condensate; the observed precession of the principal axis in (b) and (c) reveals the presence of a vortex. Vortices in (b) and (c) have opposite angular momentum. The precession frequency is measured with a linear fit, as shown in (d). From Haljan et al. (2001a). Reprinted with permission from Physical Review Letters, 86, 2922; © 2001, American Physical Society.](figures/14_chapter_figure_14.jpg){#fig-14-14 fig-cap-location="margin"}
+
+precession due to the presence of the vortex. The above technique provides an efficient tool with which to measure the frequency splitting and hence the angular momentum carried by the vortical configurations. In particular it has been used to explicitly prove the quantization of angular momentum (see Figure 14.15) (Chevy et al., 2000). This experiment shares interesting resemblances with the Vinen experiment discussed in Section 8.4, where, by measuring the lift of degeneracy between the vibrational modes of a thin wire placed at the centre of the rotating fluid, it was possible to prove the quantization of the circulation in superfluid ${ }^{4} \mathrm{He}$ (see Figure 8.11). The same method has been used to measure the moment of inertia of a superfluid Fermi gas, revealing the quenching effect caused by irrotationality (see Section 19.7). It is also interesting to mention that the splitting of the dipole oscillation exhibited in the rotating frame (see discussion in the second paragraph following eqn (14.49)) would
+
+![Figure 14.15 Variation of angular momentum per particle deduced from eqn (14.52) as a function of the stirring frequency $\Omega$ for $\omega_{\perp} / 2 \pi=175 \mathrm{~Hz}$. From Chevy et al. (2000). Reprinted with permission from Physical Review Letters, 85, 2223; © 2000, American Physical Society.](figures/14_chapter_figure_15.jpg){#fig-14-15 fig-cap-location="margin"}
+
+give rise to a precession rate equal to $d \phi / d t=\Omega$, in analogy with the famous precession of the Foucault pendulum, $\Omega$ being related to the Earth angular speed by the relation $\Omega=\Omega_{\text {Earth }} \sin \phi$, where $\phi$ is the latitude.
+
+In addition to the shape oscillations of hydrodynamic nature discussed above, a vortex lattice exhibits another class of excitations originating from its elastic nature. The theory of these oscillations was developed by Tkachenko (1966) for an incompressible superfluid, predicting the dispersion law $\omega_{T}=\sqrt{\hbar \Omega / 4 m}$, where $\Omega$ is the angular velocity of the rotating fluid, related to the number of vortices per unit surface by the relation (14.40). The frequency $\omega_{T}$ is calculated in the rotating reference frame, where the vortex lattice is at rest and the Hamiltonian is given by $H=H_{0}-\Omega L_{z}$. The theory of the Tkachenko modes was later further developed by Baym and Chandler $(1983,1986)$ who generalized the hydrodynamic theory of superfluids taking into account the elasticity of the vortex lattice. The effects of the compressibility on the Tkachenko modes were discussed in detail by Sonin (1987) who derived the relevant dispersion law
+
+$$
+\omega_{T}^{2}=\frac{\hbar \Omega}{4 m} \frac{c^{2} q^{4}}{4 \Omega^{2}+c^{2} q^{2}}
+$$
+
+for the elastic oscillations holding in the Thomas-Fermi regime $m c^{2} \gg \hbar \Omega$, where the healing length $\hbar / 2 m c$, providing the width of the vortex, is much smaller than the distance $\sqrt{\hbar / m \Omega}$ between vortices. Result (14.53) reproduces the original Tkachenko result for large values wave vectors ( $q \gg \Omega / c$ ), while it gives rise to the quadratic dispersion $\sqrt{\hbar / 16 m \Omega} c q^{2}$ in the opposite limit, revealing the crucial role played by the compressibility of the system. The transition between the quadratic and the linear $q$ dependence takes place at values $q \sim \Omega / c$ which, in trapped condensates, can be significantly larger than the inverse of the radial size of the system. This suggests that the effects of compressibility play a crucial role in the Tkachenko modes of a trapped gas. In addition to the Tkachenko oscillation, a gapped branch is predicted to occur
+with dispersion $\omega^{2}=4 \Omega^{2}+c^{2} q^{2}$ (Baym, 2003) approaching the usual phonon branch when $\Omega \rightarrow 0$. Due to the gapped nature of the phonon branch one can easily prove that in the limit of small $q$ the compressibility sum rule (7.52) is exhausted by the Tkachenko mode. The gapped branch instead exhausts the f-sum rule (7.48) in the same $q \rightarrow 0$ limit (Cozzini et al., 2004). The existence of the gap in the phonon branch is a direct consequence of the fact that in the rotating frame the current operator, defined by the commutator (7.45) between the Hamiltonian and the density operator $\rho$, is not a conserved quantity in the $q \rightarrow 0$ limit, due to the presence of the $-\Omega L_{z}$ term in the Hamiltonian.
+
+The behaviour of the Tkachenko oscillations in the presence of harmonic trapping was investigated by Anglin and Crescimanno (2002) and Baym (2003), who calculated the discretized frequencies taking into account the finite and inhomogeneous nature of the system. Fully numerical calculations of the Tkachencko waves in harmonically trapped gases have also been carried out using Gross-Pitaevskii theory (Simula et al., 2002; Baksmaty et al., 2004; Mizushima et al., 2004; Woo et al., 2004) and the sum rule approach (Cozzini et al., 2004). The first experimental excitation of the Tkachenko modes in trapped gases was obtained by Coddington et al. (2003) through selective removal of atoms from the centre of the condensate (see Figure 14.16). In Figure 14.17 we show the comparison between the experimental frequencies and the
+
+![Figure 14.16 Tkachenko mode excited by atom removal. BEC rotation is counterclockwise. Lines are sine fits to the vortex lattice. From Coddington et al. (2003). Reprinted with permission from Physical Review Letters, 91, 100402; © 2003, American Physical Society.](figures/14_chapter_figure_16.jpg){#fig-14-16 fig-cap-location="margin"}
+
+![Figure 14.17 Lowest Tkachenko frequency of a trapped Bose gas in units of $\omega_{0}=\hbar \Omega / 4 m R_{\perp}^{2}$ as a function of the angular velocity $\Omega$. The solid line is the sum rule result, while the dashed line is the prediction of eqn (14.53) with $q=5.45 / R_{\perp}$ (see text). Experimental points are taken from Coddington et al. (2003) and Schweikhard et al. (2004) using the three-dimensional Thomas-Fermi value for $R_{\perp}$. From Cozzini et al. (2004).](figures/14_chapter_figure_17.jpg){#fig-14-17 fig-cap-location="margin"}
+
+theoretical predictions by Cozzini et al. (2004). The dashed line in the figure is the prediction of eqn (14.53) using the estimate $q=5.45 / R_{T F}$ calculated by Anglin and Crescimanno (2002). For a review on the Tkachenko oscillations, see, for example, Sonin (2013).
+
+### 14.8 Stability and precession of the vortex line
+
+In the previous section we investigated precession phenomena which involve the motion of the condensate in the presence of vortices. Another important class of phenomena is given by the precession of the vortex line with respect to the condensate. This motion is directly related to the conditions of stability of the vortical configuration.
+
+In Section 14.6 we discussed the conditions of stability for a vortex line. Stability is ensured if the trap rotates fast enough. For low angular velocities the vortex is unstable against the creation of elementary excitations and its motion will be destabilized in a continuous way in the presence of dissipative phenomena. In the simplest case one expects the destabilization to take the form of a spiral motion of the vortex line towards the periphery. For a first description of these processes it is useful to make some simplifying assumptions. A crucial step is to assume that the vortex line remains parallel to the symmetry axis of the trap. This is expected to be a reasonable assumption in the case of a pancake-like geometry where bending effects in the vortex line are not expected to be very important. Conversely, in the case of cigar-shaped configurations the effects of bending can be important (García-Ripoll and Pérez-García, 2001).
+
+Let us calculate the angular momentum and the energy of a straight vortex line displaced by a distance $d$ from the axis of the trap. By assuming that the healing length is small and that the density profile is not affected by the vortex on a macroscopic scale, the angular momentum is easily calculated. One rewrites the angular momentum (14.32) in cylindrical coordinates ( $r_{\perp}, \varphi, z$ ) with the $z$-axis chosen along the axis of the trap:
+
+$$
+\left\langle L_{z}\right\rangle=m \int d z \int r_{\perp} d r_{\perp} d \varphi r_{\perp} v_{\varphi} n\left(r_{\perp}, z\right)=m \int d z \int r_{\perp} d r_{\perp} n\left(r_{\perp}, z\right) \oint \mathbf{v} \cdot d \mathbf{l}
+$$
+
+The contour of integration is a circle of radius $r_{\perp}$ around of the axis of the trap. The integrand of (14.54) vanishes for $r_{\perp} \leq d$, where $d$ is the distance of the vortex line from the symmetry axis of the trap. Conversely, for $r_{\perp} \geq d$ one has $\oint \mathbf{v} \cdot d \mathbf{l}=2 \pi \hbar / m$. Using the Thomas-Fermi profile for the density distribution we finally obtain
+
+$$
+\left\langle L_{z}\right\rangle=N \hbar\left(1-\frac{d^{2}}{R_{\perp}^{2}}\right)^{5 / 2}
+$$
+
+showing that the angular momentum reduces as $d$ increases. Notice that the resulting dependence of $\left\langle L_{z}\right\rangle$ on the distance $d$ differs from the one derived in Section 6.8 in cylindrical geometry, as a consequence of the harmonic shape of the trapping potential.
+
+The energy can also be calculated in easy way, if one works within logarithmic accuracy. To this purpose it is sufficient to replace the quantity $L n$ entering eqn (5.32) with the integral $\int n d z$ evaluated with the unperturbed density (14.36) calculated at $r_{\perp}=d$. A simple integration yields the result $\int n d z=n_{0} Z(4 / 3)\left(1-d^{2} / R_{\perp}^{2}\right)^{3 / 2}$, showing that the displacement of the vortex results in the simple dependence
+
+$$
+E_{v}(d)=E_{v}(0)\left(1-\frac{d^{2}}{R_{\perp}^{2}}\right)^{3 / 2},
+$$
+
+where $E_{v}(0)$, is the energy (14.38) of the vortex placed on the symmetry axis of the trap. From equation (14.56) it follows that the position of the vortex on the axis of a non-rotating trap corresponds a maximum of energy and hence to an unstable configuration (Dodd et al., 1997; Rokhsar, 1997).
+
+If the trap rotates with angular velocity $\Omega$, the energy in the rotating frame can be obtained combining (14.55) and (14.56) and takes the form (Fetter and Svidzinsky, 2001):
+
+$$
+\frac{E_{v}(d, \Omega)}{N}=\hbar \Omega_{c r}\left(1-\frac{d^{2}}{R_{\perp}^{2}}\right)^{3 / 2}-\hbar \Omega\left(1-\frac{d^{2}}{R_{\perp}^{2}}\right)^{5 / 2},
+$$
+
+where $\Omega_{c r}$ is the critical angular velocity (14.39). This expression has a maximum at $d=0$ if $\Omega<\frac{3}{5} \Omega_{c r}$; conversely, it has a minimum if $\Omega>\frac{3}{5} \Omega_{c r}$. In the interval $\frac{3}{5} \Omega_{c r}<\Omega<\Omega_{c r}$ the vortex is metastable, while for $\Omega>\Omega_{c r}$ the vortex corresponds to the ground state of the system and is consequently stable unless the creation of two or more vortices becomes energetically more preferable. The above discussion
+
+![Figure 14.18 Energy of a vortex as a function of its distance $d$ from the symmetry axis for different values of the angular velocity of the trap.](figures/14_chapter_figure_18.jpg){#fig-14-18 fig-cap-location="margin"}
+
+thus shows in an explicit way that the vortex is stabilized by the rotation of the trap (see Figure 14.18).
+
+If the vortex is placed at distance $d$ from the symmetry axis it will exhibit precession and, in the absence of dissipation, it will follow a circular orbit around the axis. The angular velocity of the precession in the rotating frame can be easily calculated using the general equation $\Omega_{\text {prec }}=\partial E_{v} / \partial L_{z}$. Using result (14.57) one gets
+
+$$
+\Omega_{p r e c}=\frac{\partial E_{v} / \partial d}{\partial L_{z} / \partial d}=\frac{3}{5} \frac{\Omega_{c r}}{1-d^{2} / R_{\perp}^{2}}-\Omega,
+$$
+
+showing that not only the modulus, but also the sign of $\Omega_{\text {prec }}$ depends on the actual value of $\Omega$. This has important consequences at finite temperatures where, as a consequence of dissipative processes, the vortex will move in the direction of minimum energy. If $\Omega_{\text {prec }}>0$ (corresponding to $\partial E_{v} / \partial d<0$ ) the vortex will move towards the periphery of the condensate where it will eventually disappear. In the opposite case $\left(\Omega_{\text {prec }}<0\right)$ the vortex will instead move towards the centre of the trap. It is worth recalling that result (14.58) is based on the assumption of a straight vortex line, which is a safe approximation for disk-shaped condensates. For a systematic discussion of the stability of vortices see Fetter and Svidzinsky, 2001.
+
+When the displacement is small the precession of the vortex can be regarded as a small oscillation of the system around the stationary $d=0$ vortical configuration. This oscillation takes the form of a circularly polarized dipole motion and is also called the anomalous dipole mode. Its precession frequency is given by
+
+$$
+\Omega_{p r e c}=\frac{3}{5} \Omega_{c r}-\Omega .
+$$
+
+![Figure 14.19 (a) Vortex core precession observed with nondestructive images using twocomponent condensates. (b) Corresponding fit to the density profiles. (c) A linear fit to the data indicates a precession frequency of 1.3 Hz . (d) Core radius in units of the healing length. This vortex core should not be confused with the vortex core exhibited by a single-component condensate. From Anderson et al. (2000). Reprinted with permission from Physical Review Letters, 85, 2857; © 2000, American Physical Society.](figures/14_chapter_figure_19.jpg){#fig-14-19 fig-cap-location="margin"}
+
+For $\Omega<\frac{3}{5} \Omega_{c r}$ the energy change (14.57) associated with this mode is negative. According to the general discussions of Section 5.6, this solution is consequently characterized by a negative excitation energy $\hbar \omega_{i}=-\hbar \Omega_{\text {prec }}$, reflecting its energetic instability. Furthermore, following the same procedure developed in Section 6.8, one finds that the angular momentum of this mode is equal to $-\hbar$. Notice that the relationship $\hbar \omega_{i}=-\hbar \Omega_{\text {prec }}$ also holds for the Kelvin modes discussed in Section 6.8. However, in that case the modes have positive energy and the precession frequency is negative, i.e. opposite to the velocity field generated by the vortex line. Direct experimental evidence for the precession of the vortical line has been shown in the experiment of Anderson et al. (2000) (see Figure 14.19) and, more recently, by Freilich et al. (2010). Investigations into the dissipative effects responsible for the spiral motion of the vortex line at finite temperatures have been made by Fedichev and Shlyapnikov (1999).
+
+### 14.9 Quantized vortices and critical velocity in a toroidal trap
+
+In Section 14.8 we discussed the stability of vortex lines and shown that, if the harmonic trap does not rotate, the vortex does not correspond to a configuration of minimum energy and its motion will be destabilized in the presence of dissipative phenomena.
+
+The situation is different if we stabilize the vortex with a pinning potential (Simula et al., 2002). The realization of toroidal traps provides a particularly efficient way to stabilize the rotating flow and to generate permanent currents. Toroidal configurations can be realized using blue-detuned lasers which make a repulsive potential barrier in the middle of a harmonic magnetic trap so that, in the case of cylindrical symmetry, the external potential felt by atoms takes the form
+
+$$
+V_{e x t}=\frac{1}{2} m\left(\omega_{\perp}^{2} \rho^{2}+\omega_{z}^{2} z^{2}\right)+V_{0} e^{-2 \rho^{2} / w_{0}^{2}}
+$$
+
+where $\rho^{2}=x^{2}+y^{2}$ and we have assumed a Gaussian profile for the repulsive laser potential, with $V_{0}$ proportional to the laser intensity. The laser beam repels atoms from the trap centre, creating a BEC density distribution with a hole in the centre if $V_{0}$ is larger than the chemical potential. Hence, this trap geometry can be conveniently changed from simply to multiply connected by increasing the laser power. Similarly, changing the intensity and size of $V_{0}$ changes the radii and shape of the toroidal trap. Traps of this type have been employed to generate persistent currents with quantized circulation which survive for several seconds (Ryu et al., 2007). The effect of the circulation in a toroidal trap can be revealed looking at the density profile after expansion. In fact, in the absence of the current the expansion fills the initial hole generated by the potential (14.60) while, in the presence of the current, the hole will survive after the expansion due to the repulsive role caused by the centrifugal effect (Cozzini et al., 2006). This effect was explicitly observed by Ryu et al. (2007).
+
+The toroidal geometry is particularly suitable to investigate the critical velocity of the superfluid flow through a repulsive barrier (see Section 14.1) and the occurrence of phase slip phenomena. The problem was investigated theoretically by Piazza et al. (2009) by solving numerically the time-dependent Gross Pitaevskii eqn (5.2). Initially the trap was cylindrically symmetric and a persistent current with quantized circulation was excited. Then a standing repulsive barrier was adiabatically raised. It occurs that this violation of cylindrical symmetry in the presence of the current results in the creation of numerous vortices and antivortices in the region of very low density outside the condensate. The process of the phase slip can be directly visualized and is quite nontrivial. There are two different critical barrier heights. At the smaller critical height a single-quantized vortex line moves from the internal region outside the torus and enters the annulus in the vicinity of the barrier, leaving behind a $2 \pi$ phase slip. When the vortex reaches the dense part of the condensate, it begins to circulate with the flow without crossing it completely. This means that the vortex decreases the angular momentum of the condensate only by a fraction of $\hbar$. If the barrier reaches the higher critical height, a single-quantized antivortex enters the annulus from the outward low-density region. Different scenarios exist, depending on the width of the annulus, the barrier height, and the ramping time. Vortices and antivortices can circulate on separate orbits, or can collide and annihilate. When they annihilate (or circulate on nearby orbits) the system undergoes a $2 \pi$ phase slip and the angular momentum decreases by $\hbar$.
+
+Direct measurements of the critical velocity for a condensate in a toroidal trap were performed by Wright et al. (2014). A condensate of $7.6 \times 10^{5}$ of atoms of ${ }^{23} \mathrm{Na}$ was
+
+![Figure 14.20 Measured critical barrier height $U_{c}$ as a function of angular velocity of the rotating potential barrier. The dashed line corresponds to the theoretical prediction of eqn (14.61). From Wright et al. (2014). Reprinted with permission from Physical Review A, 88, 063633; © 2013, American Physical Society.](figures/14_chapter_figure_20.jpg){#fig-14-20 fig-cap-location="margin"}
+
+trapped in a toroidal potential $V_{\text {trap }}=m\left[\omega_{z}^{2} z^{2}+\omega_{\rho}^{2}(\rho-R)^{2}\right] / 2$ derivable from (14.60) in the harmonic approximation. The large radius of the torus was $R=22.6 \mu$, while the Thomas-Fermi width of the condensate in the radial direction was $22 \mu \mathrm{~m}$ and the vertical thickness was about $5 \mu \mathrm{~m}$. The repulsive potential barrier was created by a blue-detuned vertical beam focused to a circular spot of diameter $9 \mu \mathrm{~m}$. The healing length $\xi \approx 0.3 \mu \mathrm{~m}$ was small enough to use the LDA approximation. The barrier 'stirs' the condensate, performing rotational motion along the torus with angular frequency $\Omega$. After the stirring procedure, the authors investigated the appearance of the circulation in the condensate, by observing the persistence of a hole in the density profile after release of the trap. In this way it was possible to measure the critical velocity as a function of the barrier height $V_{\text {max }}$.
+
+In order to compare their results with theory, Wright et al. (2014) reduced the three-dimensional problem to one dimension, performing proper integrations along the $z$ and $\rho$ directions. As a result, they obtained an equation, analogous to eqn (14.2):
+
+$$
+\frac{5}{4} m\left(v_{c r} c_{\infty}^{4}\right)^{2 / 5}-\frac{m v_{c r}^{2}}{4}=2 m c_{\infty}^{2}-V_{\max }
+$$
+
+where $c_{\infty}=\sqrt{g n_{\infty} / 2 m}$ and $n_{\infty}$ is the density far from the constriction. In Figure 14.20 the critical height of the barrier, at which the circulation is created, is shown as a function of the angular velocity $\Omega$ of the barrier and compared with the theoretical prediction (14.61). Theoretical and experimental results agree in a reasonable way.

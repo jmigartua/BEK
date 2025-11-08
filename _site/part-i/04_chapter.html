@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#weakly-interacting-bose-gas" id="toc-weakly-interacting-bose-gas" class="nav-link active" data-scroll-target="#weakly-interacting-bose-gas">Weakly Interacting Bose Gas</a>
+  <ul>
+  <li><a href="#lowest-order-approximation-ground-state-energy-and-equation-of-state" id="toc-lowest-order-approximation-ground-state-energy-and-equation-of-state" class="nav-link" data-scroll-target="#lowest-order-approximation-ground-state-energy-and-equation-of-state">4.1 Lowest-order approximation: ground state energy and equation of state</a></li>
+  <li><a href="#higher-order-approximation-excitation-spectrum-and-quantum-fluctuations" id="toc-higher-order-approximation-excitation-spectrum-and-quantum-fluctuations" class="nav-link" data-scroll-target="#higher-order-approximation-excitation-spectrum-and-quantum-fluctuations">4.2 Higher-order approximation: excitation spectrum and quantum fluctuations</a></li>
+  <li><a href="#weakly-interacting-bose-gas-1" id="toc-weakly-interacting-bose-gas-1" class="nav-link" data-scroll-target="#weakly-interacting-bose-gas-1">36 Weakly Interacting Bose Gas</a>
+  <ul>
+  <li><a href="#particles-and-elementary-excitations" id="toc-particles-and-elementary-excitations" class="nav-link" data-scroll-target="#particles-and-elementary-excitations">4.3 Particles and elementary excitations</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="weakly-interacting-bose-gas" class="level1 page-columns page-full">
+<h1>Weakly Interacting Bose Gas</h1>
+<p>The ideal Bose gas considered in the previous chapter is a very peculiar system. It is sufficient to remember that, in the presence of Bose-Einstein condensation, it has infinite compressibility. Therefore it is not surprising that interactions between particles affect the properties of the gas in a dramatic way, even for very dilute samples. On the other hand, the problem of the almost ideal Bose gas is not trivial since the ground state energy is zero in the absence of interactions and traditional perturbation techniques cannot be applied. This problem was solved by Bogoliubov (1947). The Bogoliubov theory is based on a new perturbation technique and provides the basis of modern approaches to Bose-Einstein condensation in dilute gases. Its description is the main purpose of this chapter.</p>
+<section id="lowest-order-approximation-ground-state-energy-and-equation-of-state" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="lowest-order-approximation-ground-state-energy-and-equation-of-state">4.1 Lowest-order approximation: ground state energy and equation of state</h3>
+<p>Let us discuss some general features of rarefied gases. In these systems the following condition holds (diluteness condition):</p>
+<p><span class="math display">\[
+r_{0} \ll d,
+\]</span></p>
+<p>where <span class="math inline">\(r_{0}\)</span> is the range of the interatomic forces and <span class="math inline">\(d=n^{-1 / 3}\)</span> is the average distance between particles, fixed by the density <span class="math inline">\(n=N / V\)</span> of the gas. This condition allows one to consider only configurations involving pairs of interacting particles, while configurations with three or more particles interacting simultaneously can be safely neglected. A second important consequence is that the distance between two particles is always large enough to justify the use of the asymptotic expression for the wave function of their relative motion, which is fixed by the scattering amplitude. This implies that all the properties of the system can be expressed in terms of this quantity and that the relevant values of momenta should always satisfy the inequality <span class="math inline">\(p r_{0} / \hbar \ll 1\)</span>. At such momenta the scattering amplitude becomes independent of energy as well as of the scattering angle and can be safely replaced with its low energy value which, according to standard scattering theory, is determined by the <span class="math inline">\(s\)</span>-wave scattering length <span class="math inline">\(a\)</span> (see Section 9.2). In conclusion, one expects that a single parameter, the <span class="math inline">\(s\)</span> wave scattering length <span class="math inline">\(a\)</span>, characterizes all the effects of the interaction on the physical properties of the gas.</p>
+<p>In general, the scattering length can be either small or large compared to the average distance between particles. The gas can be considered weakly interacting if the condition</p>
+<p><span class="math display">\[
+|a| \ll d
+\]</span></p>
+<p>is satisfied. This is equivalent to requiring the smallness of the so-called gas parameter <span class="math inline">\(n|a|^{3}\)</span>. A different situation can take place in a dilute gas interacting close to a Feshbach resonance, where the inequality (4.1) is still valid, but the condition (4.2) is not in general satisfied (see Section 9.2). An important example of a gas interacting with a large value of the scattering length, satisfying the opposite condition <span class="math inline">\(|a| \gg d\)</span>, is provided by the unitary Fermi gas (see Section 16.6).</p>
+<p>Let us write the Hamiltonian of the system in terms of the field operators <span class="math inline">\(\hat{\Psi}\)</span> :</p>
+<p><span class="math display">\[
+\hat{H}=\int\left(\frac{\hbar^{2}}{2 m} \nabla \hat{\Psi}^{\dagger}(\mathbf{r}) \nabla \hat{\Psi}(\mathbf{r})\right) d \mathbf{r}+\frac{1}{2} \int \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}^{\dagger}(\mathbf{r}) V\left(\mathbf{r}^{\prime}-\mathbf{r}\right) \hat{\Psi}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}(\mathbf{r}) d \mathbf{r}^{\prime} d \mathbf{r}
+\]</span></p>
+<p>where <span class="math inline">\(V(\mathbf{r})\)</span> is the two-body potential and, for the moment, we have not included external fields. For a uniform gas occupying a volume <span class="math inline">\(V\)</span> the field operators can be conveniently written in the form:</p>
+<p><span class="math display">\[
+\hat{\Psi}(\mathbf{r})=\sum_{\mathbf{p}} \hat{a}_{\mathbf{p}_{i}} \frac{1}{\sqrt{V}} e^{i \mathbf{p} \cdot \mathbf{r} / \hbar}
+\]</span></p>
+<p>where <span class="math inline">\(\hat{a}_{\mathbf{p}}\)</span> is the operator annihilating a particle in the single-particle state with momentum <span class="math inline">\(\mathbf{p}\)</span> and the values of <span class="math inline">\(\mathbf{p}\)</span> satisfy the usual cyclic boundary conditions. Substitution of (4.4) into (4.3) gives the equivalent expression</p>
+<p><span class="math display">\[
+\hat{H}=\sum \frac{p^{2}}{2 m} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}+\frac{1}{2 V} \sum V_{\mathbf{q}} \hat{a}_{\mathbf{p}_{1}+\mathbf{q}}^{\dagger} \hat{a}_{\mathbf{p}_{2}-\mathbf{q}}^{\dagger} \hat{a}_{\mathbf{p}_{1}} \hat{a}_{\mathbf{p}_{2}}
+\]</span></p>
+<p>for the Hamiltonian with <span class="math inline">\(V_{\mathbf{q}}=\int V(\mathbf{r}) \exp [-i \mathbf{q} \cdot \mathbf{r} / \hbar] d \mathbf{r}\)</span>. In real systems the interatomic potential always contains a short-range term, which makes it difficult to obtain the solution of the Schrödinger equation at the microscopic level. In particular, the scattering of slow particles cannot be worked out using perturbation theory. On the other hand, in virtue of the above discussion on the diluteness criterion, we conclude that the actual form of the two-body potential is not important in order to describe the macroscopic properties of the gas, provided the potential gives the correct value of the <span class="math inline">\(s\)</span>-wave scattering length. In order to work out the many-body formalism in the simplest way, it is therefore convenient to replace the microscopic potential <span class="math inline">\(V\)</span> with an effective, soft potential <span class="math inline">\(V_{e f f}\)</span> (see Figure 4.1), to which perturbation theory can be safely applied. Since the physical properties must depend uniquely on the value of the scattering length, this procedure will provide the correct answer to the many-body problem as far as the macroscopic properties of the system are concerned.</p>
+<div id="fig-04-01" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-04-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/04_chapter_figure_01.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-04-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Figure 4.1 Schematic representation of the interatomic potential <span class="math inline">\(V\)</span> (solid line) and the effective potential <span class="math inline">\(V_{e f f} . V\)</span> and <span class="math inline">\(V_{e f f}\)</span> yield the same <span class="math inline">\(s\)</span>-wave scattering <span class="math inline">\(a\)</span>. In order to apply Bogoliubov theory the range of both potentials should be much smaller than the average distance <span class="math inline">\(n^{-1 / 3}\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Since only small momenta are involved in the solution of the many-body problem, we are allowed to consider only the <span class="math inline">\(q=0\)</span> value of the Fourier transform of <span class="math inline">\(V_{e f f}\)</span> :</p>
+<p><span class="math display">\[
+V_{0}=\int V_{e f f}(r) d \mathbf{r}
+\]</span></p>
+<p>and to write the Hamiltonian in the form:</p>
+<p><span class="math display">\[
+\hat{H}=\sum \frac{p^{2}}{2 m} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}+\frac{1}{2 V} V_{0} \sum \hat{a}_{\mathbf{p}_{1}}^{\dagger} \hat{a}_{\mathbf{p}_{2}}^{\dagger} \hat{a}_{\mathbf{p}_{1}} \hat{a}_{\mathbf{p}_{2}} .
+\]</span></p>
+<p>The crucial point of the theory now is to use the Bogoliubov prescription, i.e.&nbsp;to replace the operator <span class="math inline">\(\hat{a}_{0}\)</span> with a <span class="math inline">\(c\)</span>-number:</p>
+<p><span class="math display">\[
+\hat{a}_{0} \equiv \sqrt{N_{0}}
+\]</span></p>
+<p>in the Hamiltonian (4.7). This substitution cannot be made for a realistic potential since it would result in a poor approximation at short distances of the order of <span class="math inline">\(r_{0}\)</span> where the potential is strong and quantum correlations are important. The replacement is instead accurate in the case of a soft potential whose perturbation is small at all distances. In an ideal gas at <span class="math inline">\(T=0\)</span> all the atoms are in the condensate and <span class="math inline">\(N_{0}=N\)</span>. In a dilute gas the occupations numbers for states with <span class="math inline">\(\mathbf{p} \neq 0\)</span> are finite but small. This means that, in the first approximation, we can neglect in the Hamiltonian (4.7) all the terms containing the operators <span class="math inline">\(\hat{a}_{\mathbf{p}}\)</span> and <span class="math inline">\(\hat{a}_{\mathbf{p}}^{\dagger}\)</span> with <span class="math inline">\(\mathbf{p} \neq 0\)</span>. Since in the same approximation one has <span class="math inline">\(N_{0} \sim N\)</span>, one can replace <span class="math inline">\(\hat{a}_{0}\)</span> with <span class="math inline">\(\sqrt{N}\)</span> and the ground state energy takes the form</p>
+<p><span class="math display">\[
+E_{0}=\frac{N^{2} V_{0}}{2 V} .
+\]</span></p>
+<p>To the same order of approximation one can easily express the parameter <span class="math inline">\(V_{0}\)</span> of (4.9) in terms of the scattering length <span class="math inline">\(a\)</span>, using the result <span class="math inline">\(V_{0}=4 \pi \hbar^{2} a / m\)</span> of the Born approximation. The ground state energy (4.9) can then be rewritten as</p>
+<p><span class="math display">\[
+E_{0}=\frac{1}{2} N g n,
+\]</span></p>
+<p>where <span class="math inline">\(n=N / V\)</span> is the density of the gas and we have introduced the relevant interaction coupling constant</p>
+<p><span class="math display">\[
+g=\frac{4 \pi \hbar^{2} a}{m}
+\]</span></p>
+<p>fixed by the <span class="math inline">\(s\)</span>-wave scattering length <span class="math inline">\(a\)</span>. According to the considerations presented in the first part of this chapter, results (4.10) and (4.11), which relate the ground state energy to the <span class="math inline">\(s\)</span>-wave scattering length, are valid for arbitrary interactions including the extreme case of hard-sphere potentials. On the contrary, the relation <span class="math inline">\(V_{0}=4 \pi \hbar^{2} a / m\)</span> between the scattering length and the parameter <span class="math inline">\(V_{0}\)</span> holds only if the first-order Born approximation is applicable.</p>
+<p>Equation (4.10) shows that, contrary to the ideal case, the pressure of a weakly interacting Bose gas does not vanish at zero temperature:</p>
+<p><span class="math display">\[
+P=-\frac{\partial E_{0}}{\partial V}=\frac{g n^{2}}{2}
+\]</span></p>
+<p>Accordingly, the compressibility is also finite:</p>
+<p><span class="math display">\[
+\frac{\partial n}{\partial P}=\frac{1}{g n}
+\]</span></p>
+<p>and tends to infinity when <span class="math inline">\(g \rightarrow 0\)</span>. Using the hydrodynamic relation</p>
+<p><span class="math display">\[
+\frac{1}{m c^{2}}=\frac{\partial n}{\partial P}
+\]</span></p>
+<p>for the compressibility, one obtains the important expression</p>
+<p><span class="math display">\[
+c=\sqrt{\frac{g n}{m}}
+\]</span></p>
+<p>for the sound velocity. In the next section we will prove that this result for <span class="math inline">\(c\)</span> coincides with the value obtained by starting from the dispersion relation of the elementary excitations in the long wavelength limit.</p>
+<p>The condition of thermodynamic stability implies that the quantity <span class="math inline">\(\partial n / \partial P\)</span> must be positive, i.e.&nbsp;<span class="math inline">\(a&gt;0\)</span>. We then arrive at the important conclusion that a dilute uniform Bose-Einstein condensed gas can exist only if the value of the <span class="math inline">\(s\)</span>-wave scattering length is positive. In Section 11.6 we will show that, in the presence of external fields, BoseEinstein condensed gases can also exist, in a metastable configuration, if the scattering length is negative and sufficiently small.</p>
+<p>It is finally important to remark that, unlike the ideal gas, the chemical potential of the interacting gas is not equal to zero, but is given by</p>
+<p><span class="math display">\[
+\mu=\frac{\partial E_{0}}{\partial N}=g n,
+\]</span></p>
+<p>and is always positive at zero temperature. Using result (4.15) for the sound velocity one can also write the chemical potential of a dilute Bose gas as</p>
+<p><span class="math display">\[
+\mu=m c^{2}
+\]</span></p>
+<p>Result (4.17) holds only for a dilute Bose gas. In general the relation between the chemical potential and the <span class="math inline">\(T=0\)</span> sound velocity is given by the formula <span class="math inline">\(m c^{2}=n \partial \mu / \partial n\)</span>.</p>
+</section>
+<section id="higher-order-approximation-excitation-spectrum-and-quantum-fluctuations" class="level3">
+<h3 class="anchored" data-anchor-id="higher-order-approximation-excitation-spectrum-and-quantum-fluctuations">4.2 Higher-order approximation: excitation spectrum and quantum fluctuations</h3>
+<p>Result (4.10) for the ground state energy has been obtained by taking into account in eqn (4.7) only the particle operators <span class="math inline">\(\hat{a}_{\mathbf{p}}\)</span> and <span class="math inline">\(\hat{a}_{\mathbf{p}}^{\dagger}\)</span> with <span class="math inline">\(\mathbf{p}=0\)</span>. Terms containing only one particle operator with <span class="math inline">\(\mathbf{p} \neq 0\)</span> do not enter the Hamiltonian (4.7) because of momentum conservation. By retaining all the quadratic terms in the particle operators with <span class="math inline">\(\mathbf{p} \neq 0\)</span>, one obtains the following decomposition of the Hamiltonian:</p>
+<p><span class="math display">\[
+\hat{H}=\frac{V_{0}}{2 V} \hat{a}_{0}^{\dagger} \hat{a}_{0}^{\dagger} \hat{a}_{0} \hat{a}_{0}+\sum \frac{p^{2}}{2 m} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}+\frac{V_{0}}{2 V} \sum_{\mathbf{p} \neq 0}\left(4 \hat{a}_{0}^{\dagger} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{0} \hat{a}_{\mathbf{p}}+\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{-\mathbf{p}}^{\dagger} \hat{a}_{0} \hat{a}_{0}+\hat{a}_{0}^{\dagger} \hat{a}_{0}^{\dagger} \hat{a}_{\mathbf{p}} \hat{a}_{-\mathbf{p}}\right)
+\]</span></p>
+<p>As we have done previously, we can replace <span class="math inline">\(\hat{a}_{0}^{\dagger}\)</span> and <span class="math inline">\(\hat{a}_{0}\)</span> with <span class="math inline">\(\sqrt{N}\)</span> in the third term of eqn (4.18). However, in the first term one has to work with higher accuracy by using the normalization relation <span class="math inline">\(\hat{a}_{0}^{\dagger} \hat{a}_{0}+\sum_{\mathbf{p} \neq 0} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}=N\)</span> or, neglecting higher-order terms,</p>
+<p><span class="math display">\[
+\hat{a}_{0}^{\dagger} \hat{a}_{0}^{\dagger} \hat{a}_{0} \hat{a}_{0}=N^{2}-2 N \sum_{\mathbf{p} \neq 0} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}
+\]</span></p>
+<p>An analogous situation takes place when one looks for the relation between <span class="math inline">\(V_{0}\)</span> and the scattering length <span class="math inline">\(a\)</span>, beyond the lowest-order Born approximation. In this case one has to calculate <span class="math inline">\(a\)</span> up to quadratic terms in <span class="math inline">\(V_{0}\)</span>. Using higher-order perturbation theory one finds the result (see, for example, Landau and Lifshitz, 1987b):</p>
+<p><span class="math display">\[
+a=\frac{m}{4 \pi \hbar^{2}}\left(V_{0}-\frac{V_{0}^{2}}{V} \sum_{\mathbf{p} \neq 0} \frac{m}{p^{2}}\right)
+\]</span></p>
+<p>or, with equivalent accuracy,</p>
+<p><span class="math display">\[
+V_{0}=g\left(1+\frac{g}{V} \sum_{\mathbf{p} \neq 0} \frac{m}{p^{2}}\right)
+\]</span></p>
+<p>where <span class="math inline">\(g\)</span> is related to the scattering length by eqn (4.11). Equation (4.21) renormalizes the relationship between the effective potential and the physical coupling constant <span class="math inline">\(g\)</span>. The divergency occurring for large <span class="math inline">\(\mathbf{p}\)</span> in the sum of eqn (4.21) is the consequence of the replacement of the matrix element <span class="math inline">\(V_{\mathbf{q}}\)</span> with the constant value <span class="math inline">\(V_{0}\)</span>. This term is crucial to ensure a convergent result for the ground state energy calculated to the higher order of approximation (see eqn (4.30) below).</p>
+<p>Substitution of eqns (4.19) and (4.21) into (4.18) yields the following expression for the Hamiltonian:</p>
+<p><span class="math display">\[
+\hat{H}=g \frac{N^{2}}{2 V}+\sum \frac{p^{2}}{2 m} \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}+\frac{1}{2} g n \sum_{\mathbf{p} \neq 0}\left(2 \hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}+\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{-\mathbf{p}}^{\dagger}+\hat{a}_{\mathbf{p}} \hat{a}_{-\mathbf{p}}+\frac{m g n}{p^{2}}\right),
+\]</span></p>
+<p>which turns out to be uniquely fixed by the interaction coupling constant <span class="math inline">\(g\)</span>. The Hamiltonian (4.22) is quadratic in the operators <span class="math inline">\(\hat{a}_{\mathbf{p}}, \hat{a}_{\mathbf{p}}^{\dagger}\)</span> and can be diagonalized by the linear transformation</p>
+<p><span class="math display">\[
+\hat{a}_{\mathbf{p}}=u_{\mathbf{p}} \hat{b}_{\mathbf{p}}+v_{-\mathbf{p}}^{*} \hat{b}_{-\mathbf{p}}^{\dagger}, \hat{a}_{\mathbf{p}}^{\dagger}=u_{\mathbf{p}}^{*} \hat{b}_{\mathbf{p}}^{\dagger}+v_{-\mathbf{p}} \hat{b}_{-\mathbf{p}}
+\]</span></p>
+<p>known as the Bogoliubov transformation. This transformation introduces a new set of operators, <span class="math inline">\(\hat{b}_{\mathbf{p}}\)</span> and <span class="math inline">\(\hat{b}_{\mathbf{p}}^{\dagger}\)</span>, to which we impose the same Bose commutation relations <span class="math inline">\(\hat{b}_{\mathbf{p}} \hat{b}_{\mathbf{p}^{\prime}}^{\dagger}-\hat{b}_{\mathbf{p}^{\prime}}^{\dagger} \hat{b}_{\mathbf{p}}=\delta_{\mathbf{p p}^{\prime}}\)</span> obeyed by the original particle operators <span class="math inline">\(\hat{a}_{\mathbf{p}}\)</span> and <span class="math inline">\(\hat{a}_{\mathbf{p}}^{\dagger}\)</span>. It is easy to check that the commutation relations are satisfied if</p>
+<p><span class="math display">\[
+\left|u_{\mathbf{p}}\right|^{2}-\left|v_{-\mathbf{p}}\right|^{2}=1
+\]</span></p>
+<p>i.e.&nbsp;if one can write</p>
+<p><span class="math display">\[
+u_{\mathbf{p}}=\cosh \alpha_{\mathbf{p}}, \quad v_{-\mathbf{p}}=\sinh \alpha_{\mathbf{p}}
+\]</span></p>
+<p>The parameter <span class="math inline">\(\alpha_{\mathbf{p}}\)</span> will be chosen in order to make the coefficient of the non-diagonal terms <span class="math inline">\(b_{\mathbf{p}}^{\dagger} b_{-\mathbf{p}}^{\dagger}\)</span> and <span class="math inline">\(b_{\mathbf{p}} b_{-\mathbf{p}}\)</span> in the Hamiltonian (4.22) vanish. This condition takes the form</p>
+<p><span class="math display">\[
+\frac{g n}{2}\left(\left|u_{\mathbf{p}}\right|^{2}+\left|v_{-\mathbf{p}}\right|^{2}\right)+\left(\frac{p^{2}}{2 m}+g n\right) u_{\mathbf{p}} v_{-\mathbf{p}}=0
+\]</span></p>
+<p>Using the properties <span class="math inline">\(\cosh 2 \alpha=\cosh ^{2} \alpha+\sinh ^{2} \alpha\)</span> and <span class="math inline">\(\sinh 2 \alpha=2 \cosh \alpha \sinh \alpha\)</span>, one immediately finds that eqn (4.26) is solved by the choice</p>
+<p><span class="math display">\[
+\operatorname{coth} 2 \alpha_{\mathbf{p}}=-\frac{p^{2} / 2 m+g n}{g n}
+\]</span></p>
+<p>and that the explicit form of the coefficients <span class="math inline">\(u_{p}\)</span> and <span class="math inline">\(v_{p}\)</span> becomes</p>
+<p><span class="math display">\[
+u_{\mathbf{p}}, v_{-\mathbf{p}}= \pm\left(\frac{p^{2} / 2 m+g n}{2 \epsilon(p)} \pm \frac{1}{2}\right)^{1 / 2}
+\]</span></p>
+<p>with <span class="math inline">\(\epsilon(p)\)</span> defined by eqn (4.31) below. By virtue of the Bogoliubov transformation (4.23) and of result (4.28) for <span class="math inline">\(u_{\mathbf{p}}\)</span> and <span class="math inline">\(v_{-\mathbf{p}}\)</span>, the Hamiltonian (4.22) can finally be reduced to the diagonal form</p>
+<p><span class="math display">\[
+\hat{H}=E_{0}+\sum \epsilon(p) \hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}},
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+E_{0}=g \frac{N^{2}}{2 V}+\frac{1}{2} \sum_{\mathbf{p} \neq 0}\left[\epsilon(p)-g n-\frac{p^{2}}{2 m}+\frac{m(g n)^{2}}{p^{2}}\right]
+\]</span></p>
+<p>is the ground state energy calculated to the higher order of approximation and</p>
+<p><span class="math display">\[
+\epsilon(p)=\left[\frac{g n}{m} p^{2}+\left(\frac{p^{2}}{2 m}\right)^{2}\right]^{1 / 2}
+\]</span></p>
+<p>is the famous Bogoliubov dispersion law for the elementary excitations of the system (Bogoliubov, 1947). Results (4.29)-(4.31) have a deep physical meaning. They show that the original system of interacting particles can be described in terms of a Hamiltonian of independent quasi-particles having energy <span class="math inline">\(\epsilon(\mathbf{p})\)</span> and whose annihilation and creation operators are given, respectively, by <span class="math inline">\(\hat{b}_{p}\)</span> and <span class="math inline">\(\hat{b}_{\mathbf{p}}^{\dagger}\)</span>. The ground state of the interacting system then corresponds to the vacuum of quasi-particles:</p>
+<p><span class="math display">\[
+\hat{b}_{\mathbf{p}}|v a c\rangle=0
+\]</span></p>
+<p>for any <span class="math inline">\(\mathbf{p} \neq 0\)</span>. The ground state energy (4.30) can easily be calculated by replacing the sum with an integral in momentum space. The result is (Lee and Yang, 1957; Lee et al., 1957)</p>
+<p><span class="math display">\[
+E_{0}=g \frac{N^{2}}{2 V}\left[1+\frac{128}{15 \sqrt{\pi}}\left(n a^{3}\right)^{1 / 2}\right]
+\]</span></p>
+<p>while the chemical potential <span class="math inline">\(\mu=\partial E_{0} / \partial N\)</span> is given by</p>
+<p><span class="math display">\[
+\mu=g n\left[1+\frac{32}{3 \sqrt{\pi}}\left(n a^{3}\right)^{1 / 2}\right] .
+\]</span></p>
+<p>It is not difficult to see that in the integration yielding the above results only values <span class="math inline">\(p \sim \sqrt{m g n}=m c\)</span> are important. For such momenta the parameter <span class="math inline">\(p a / \hbar \sim\left(n a^{3}\right)^{1 / 2}\)</span> is very small compared to unity, which is consistent with our initial assumptions. This justifies a posteriori the replacement of <span class="math inline">\(V_{\mathbf{q}}\)</span> with <span class="math inline">\(V_{0}\)</span> made in the calculation of the renormalized scattering length (4.20). It is also worth pointing out that the perturbation parameter of the expansion (4.33) is given by <span class="math inline">\(\left(n a^{3}\right)^{1 / 2}\)</span>. One can show that the next term in the expansion is proportional to <span class="math inline">\(\left(n a^{3}\right) \ln \left(n a^{3}\right)\)</span>. The coefficient in front of the logarithm can also be calculated with proper accuracy. The one inside the logarithm depends instead on the details of the interaction (Wu, 1959).</p>
+</section>
+<section id="weakly-interacting-bose-gas-1" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="weakly-interacting-bose-gas-1">36 Weakly Interacting Bose Gas</h2>
+<p>The Lee-Huang-Yang (LHY) expansion (4.33)-(4.34) can also be formulated in the form</p>
+<p><span class="math display">\[
+P(\mu, a)=\frac{\hbar^{2}}{m a^{5}} h(\nu),
+\]</span></p>
+<p>with <span class="math inline">\(\nu=\mu a^{3} / g=\mu m a^{2} /\left(4 \pi \hbar^{2}\right)\)</span> and</p>
+<p><span class="math display">\[
+h(\nu)=2 \pi \nu^{2}\left(1-\frac{128}{15 \sqrt{\pi}} \sqrt{\nu}\right),
+\]</span></p>
+<p>exploiting the dependence of the pressure of the Bose gas on the scattering length and on the chemical potential. In this form the equation of state is well suited for a direct comparison with the experimental data available in trapped atomic gases. The first term in eqn (4.36) corresponds to the mean field result predicted by Bogoliubov theory, while the second one is the LHY correction. The procedure to obtain experimentally the equation of state of uniform matter starting from the density profiles of trapped atomic gases will be discussed in Section 13.6). In Figure 4.2 we report the experimental results obtained by Navon et al.&nbsp;(2011), obtained at the lowest available temperatures, which compare fairly well with theory, pointing out in a quantitative way the role played by beyond-mean-field effects in the equation of state of a dilute Bose-Einstein condensed gas.</p>
+<div id="fig-04-02" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-04-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/04_chapter_figure_02.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-04-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Figure 4.2 Experimental equation of state (EoS) of the homogeneous Bose gas expressed as the normalized pressure <span class="math inline">\(h\)</span> as a function of the gas parameter <span class="math inline">\(\nu\)</span> (see text). The solid line corresponds to the LHY prediction, and the dashed line to the mean-field <span class="math inline">\(\operatorname{EoS} h(\nu)= 2 \pi \nu^{2}\)</span>. The prediction of the Quantum Monte Carlo EoS, obtained at <span class="math inline">\(T / T_{c}=0.25\)</span>, is almost indistinguishable from the LHY EoS. From Navon et al.&nbsp;(2011). Reprinted with permission from Physical Review Letters, 107, 135301; © 2011, American Physical Society.
+</figcaption>
+</figure>
+</div>
+<p>We have often referred to (4.10) or (4.33) as the ground state energy of the interacting many-body system. This statement is not, however, completely correct. It is, in fact, well known that the ground state of most physical systems interacting with interatomic potentials does not correspond to a gas, but rather to a solid. For such systems the gas phase in the quantum degenerate regime actually represents only a metastable configuration where thermalization is ensured by two-body collisions. The Bogoliubov theory discussed above provides a description of this metastable phase. The theory ignores three-body collisions which, in actual systems, will eventually drive the system into the solid configuration. Experiments carried out on several atomic species have not only proven that the quantum gas phase can be realized, but that it survives for times large enough to allow for systematic measurements of many relevant physical quantities. With this caveat in mind we will refer in the following to (4.32) and (4.33) as the ground state and ground state energy of the system respectively.</p>
+<section id="particles-and-elementary-excitations" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="particles-and-elementary-excitations">4.3 Particles and elementary excitations</h3>
+<p>In the preceding section we have shown that the excited states of an interacting Bose gas can be described in terms of a gas of noninteracting quasi-particles (see eqn (4.29)).</p>
+<p>For small momenta <span class="math inline">\(p \ll m c\)</span> the dispersion law (4.31) of quasi-particles takes the phonon-like form</p>
+<p><span class="math display">\[
+\epsilon(p)=c p
+\]</span></p>
+<p>where <span class="math inline">\(c=\sqrt{g n / m}\)</span> is the sound velocity which coincides with the result (4.15) derived starting from the equation of state (4.12). The Bogoliubov theory then predicts that the long-wavelength excitations of an interacting Bose gas are sound waves. These excitations can be also regarded as the Goldstone modes associated with breaking of gauge symmetry caused by Bose-Einstein condensation. It is also worth noticing that in the phonon regime the coefficients (4.28), characterizing the Bogoliubov transformation (4.23), exhibit a divergent infrared behaviour: <span class="math inline">\(u_{\mathbf{p}} \rightarrow-v_{-\mathbf{p}} \rightarrow(m c / 2 p)^{1 / 2}\)</span>. This reflects the fact that in the phonon regime the Bogoliubov transformation introduces a drastic modification in the nature of elementary excitations with respect to the ideal gas.</p>
+<p>In the opposite limit <span class="math inline">\(p \gg m c\)</span> the dispersion law approaches the free particle law:</p>
+<p><span class="math display">\[
+\epsilon(p) \approx \frac{p^{2}}{2 m}+g n
+\]</span></p>
+<p>Correspondingly, one has <span class="math inline">\(\left|v_{-\mathbf{p}}\right| \ll u_{\mathbf{p}} \sim 1\)</span> and <span class="math inline">\(a_{\mathbf{p}} \sim b_{\mathbf{p}}\)</span>. The transition between the phonon and particle regimes takes place when <span class="math inline">\(p^{2} / 2 m \sim g n=m c^{2}\)</span>, i.e.&nbsp;for <span class="math inline">\(p \sim m c\)</span> (see Figure 4.3). By setting <span class="math inline">\(p^{2} / 2 m=g n\)</span> with <span class="math inline">\(p=\hbar / \xi\)</span> one can define the characteristic interaction length</p>
+<p><span class="math display">\[
+\xi=\sqrt{\frac{\hbar^{2}}{2 m g n}}=\frac{1}{\sqrt{2}} \frac{\hbar}{m c}
+\]</span></p>
+<p>38 Weakly Interacting Bose Gas</p>
+<div id="fig-04-03" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-04-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/04_chapter_figure_03.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-04-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Figure 4.3 Bogoliubov dispersion of elementary excitations (see eqn (4.31) with <span class="math inline">\(g n=m c^{2}\)</span> ). The transition between the phonon ( <span class="math inline">\(c p\)</span> ) and the free particle ( <span class="math inline">\(p^{2} / 2 m\)</span> ) regimes takes place at <span class="math inline">\(p \sim \hbar / \xi\)</span>. Energy is given in units of <span class="math inline">\(m c^{2}\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>also called the healing length. The physical meaning of this quantity will be discussed in Chapter 5.</p>
+<p>The thermodynamic behaviour of a gas of independent excitations (quasi-particles) can easily be obtained, starting from the results derived in Section 3.1 for the ideal gas, by simply setting the chemical potential equal to zero and using the expression (4.31) for the energy of the elementary excitations. This assumption is correct at low temperatures where the elementary excitations do not interact with each other and one can safely use the Bogoliubov dispersion law (4.31).</p>
+<p>The average occupation number <span class="math inline">\(N_{\mathbf{p}}\)</span> of quasi-particles carrying momentum <span class="math inline">\(\mathbf{p}\)</span> is given by (see eqn (3.14))</p>
+<p><span class="math display">\[
+N_{\mathbf{p}} \equiv\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle=\frac{1}{\exp [\beta \epsilon(p)]-1}
+\]</span></p>
+<p>This should not be confused with the average particle occupation number <span class="math inline">\(\left\langle\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}\right\rangle\)</span> (see eqn (4.43) below). In this connection it is worth noticing that the chemical potential of the gas of quasi-particles is zero by definition, since their number is not fixed but is determined by the condition of thermodynamic equilibrium, in analogy with the Planck’s law of black body radiation.</p>
+<p>By setting <span class="math inline">\(\mu=0\)</span> in the eqns (3.15)-(3.16) we can also evaluate the free energy <span class="math inline">\(A=E-T S\)</span> associated with the gas of quasi-particles. One finds</p>
+<p><span class="math display">\[
+A(T, V)=E_{0}+k_{B} T V \int \ln \left[1-e^{-\beta \epsilon(p)}\right] \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}},
+\]</span></p>
+<p>where we have added the energy <span class="math inline">\(E_{0}\)</span> of the system evaluated at zero temperature (ground state energy). Notice that the thermal contribution to <span class="math inline">\(A\)</span> is affected by two-body interactions through the dependence of <span class="math inline">\(\epsilon(p)\)</span> on the interaction coupling constant <span class="math inline">\(g\)</span> (see eqn (4.31)). The low <span class="math inline">\(T\)</span> expansion of eqn (4.41) yields the result</p>
+<p><span class="math display">\[
+A=E_{0}-V \frac{\pi^{2}\left(k_{B} T\right)^{4}}{90 \hbar^{3} c^{3}}
+\]</span></p>
+<p>holding for <span class="math inline">\(k_{B} T \ll m c^{2}\)</span>. Equation (4.42) reproduces the characteristic <span class="math inline">\(T^{3}\)</span> law for the specific heat in the phonon regime. This differs from the prediction of the ideal gas where the specific heat behaves like <span class="math inline">\(T^{3 / 2}\)</span>.</p>
+<p>As already mentioned it is important to distinguish between the quasi-particle occupation number <span class="math inline">\(\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle\)</span> given by (4.40) and the particle occupation number <span class="math inline">\(\left\langle\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}\right\rangle\)</span> already introduced in Section 2.2 and directly related to the particle momentum distribution. This can easily be calculated by using the Bogoliubov transformation (4.23) in order to express the operator <span class="math inline">\(\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}\)</span> in terms of the operators <span class="math inline">\(\hat{b}\)</span> and <span class="math inline">\(\hat{b}^{\dagger}\)</span>. Since the averages <span class="math inline">\(\left\langle\hat{b}_{\mathbf{p}} \hat{b}_{-\mathbf{p}}\right\rangle\)</span> and <span class="math inline">\(\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{-\mathbf{p}}^{\dagger}\right\rangle\)</span> identically vanish, one easily obtains the useful relationship</p>
+<p><span class="math display">\[
+n_{\mathbf{p}}=\left\langle\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{\mathbf{p}}\right\rangle=\left|v_{-\mathbf{p}}\right|^{2}+\left|u_{\mathbf{p}}\right|^{2}\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle+\left|v_{-\mathbf{p}}\right|^{2}\left\langle\hat{b}_{-\mathbf{p}}^{\dagger} \hat{b}_{-\mathbf{p}}\right\rangle,
+\]</span></p>
+<p>holding for <span class="math inline">\(p \neq 0\)</span>. The number of atoms in the condensate can be calculated through the relation</p>
+<p><span class="math display">\[
+N_{0}=N-\sum_{\mathbf{p} \neq 0} n_{\mathbf{p}}=N-\frac{V}{(2 \pi \hbar)^{3}} \int d \mathbf{p}\left[\left|v_{\mathbf{p}}\right|^{2}+\frac{\left|u_{\mathbf{p}}\right|^{2}+\left|v_{-\mathbf{p}}\right|^{2}}{\exp [\beta \epsilon(p)]-1}\right]
+\]</span></p>
+<p>where we have used result (4.40) for <span class="math inline">\(\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle\)</span>. The interactions in the gas cause the presence of particles with non-zero momentum even at absolute zero where <span class="math inline">\(\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle=0\)</span>. This is the consequence of quantum fluctuations, accounted for by the first term in the right-hand side of eqn (4.43). Using result (4.28) for <span class="math inline">\(v_{-\mathbf{p}}\)</span>, one finds that the particle occupation number is given, at <span class="math inline">\(T=0\)</span>, by</p>
+<p><span class="math display">\[
+n_{\mathbf{p}}=\frac{p^{2} / 2 m+m c^{2}}{2 \epsilon(p)}-\frac{1}{2}
+\]</span></p>
+<p>Equation (4.45) exhibits a singular behaviour at small momenta:</p>
+<p><span class="math display">\[
+\left(n_{\mathbf{p}}\right)_{p \rightarrow 0}=\frac{m c}{2 p}
+\]</span></p>
+<p>In Section 7.4 we will show that this infrared divergence is not a peculiarity of dilute Bose gases, but is a general property exhibited by Bose-Einstein condensed systems at zero temperature. At high momenta one instead finds the asymptotic behaviour</p>
+<p><span class="math display">\[
+\left(n_{\mathbf{p}}\right)_{p \rightarrow \infty}=\frac{m^{2} c^{2}}{p^{4}}
+\]</span></p>
+<p>holding for <span class="math inline">\(p \gg m c\)</span>. A simple result is also found for the so-called anomalous particle distribution <span class="math inline">\(\tilde{n}_{\mathbf{p}}=\left\langle\hat{a}_{\mathbf{p}}^{\dagger} \hat{a}_{-\mathbf{p}}^{\dagger}\right\rangle\)</span> for which one finds the result <span class="math inline">\(\tilde{n}_{\mathbf{p}}=m c^{2} / 2 \epsilon(p)\)</span>.</p>
+<p>Integration of (4.44) at <span class="math inline">\(T=0\)</span> yields the result</p>
+<p><span class="math display">\[
+n_{0} \equiv \frac{N_{0}}{V}=n\left[1-\frac{8}{3 \sqrt{\pi}}\left(n a^{3}\right)^{1 / 2}\right]
+\]</span></p>
+<p>for the condensate density, revealing that the quantum depletion of the condensate is fixed by the same parameter <span class="math inline">\(\sqrt{n a^{3}}\)</span> characterizing the first corrections to the ground state energy (see eqn (4.33)). Differently from the LHY expansion (4.33) for the energy, the first correction to the condensate fraction does not require the renormalization of the scattering length. This is due to the fact that, to lowest order, the value of <span class="math inline">\(n_{0}\)</span> does not depend on <span class="math inline">\(a\)</span> being equal to the total density <span class="math inline">\(n\)</span>. It is also worth mentioning that the integral <span class="math inline">\(\int d \mathbf{p}\left|v_{-\mathbf{p}}\right|^{2}\)</span> is exhausted by momenta up to <span class="math inline">\(p \sim m c\)</span>, which is consistent with the applicability of Bogoliubov theory. The convergence of result (4.48) at large momenta is ensured by the fact that the particle momentum distribution (4.45) behaves as <span class="math inline">\(1 / p^{4}\)</span> for large momenta (see eqn (4.47)). The convergence is, however, very slow, and one needs to integrate up to <span class="math inline">\(p \sim 10 m c\)</span> in order to saturate 90 per cent of the integral. Because of the <span class="math inline">\(1 / p^{4}\)</span> behaviour of <span class="math inline">\(n_{\mathbf{p}}\)</span>, the kinetic energy</p>
+<p><span class="math display">\[
+\langle K E\rangle=\sum_{\mathbf{p}} \frac{p^{2}}{2 m} n_{\mathbf{p}}
+\]</span></p>
+<p>exhibits an ultraviolet divergence, showing that this quantity cannot be calculated starting from the Bogoliubov prediction for the particle momentum distribution and is sensitive to the inclusion of dynamic correlations at a more microscopic scale. The actual value of the kinetic energy at <span class="math inline">\(T=0\)</span> can be expressed in terms of the dependence of the scattering length <span class="math inline">\(a\)</span> on the atomic mass. Indeed, from the exact identity <span class="math inline">\(\langle K E\rangle= m^{-1} \partial E_{0} / \partial m^{-1}\)</span>, where <span class="math inline">\(E_{0}=\langle 0| H|0\rangle\)</span> is the ground state energy, and using result (4.10) for <span class="math inline">\(E_{0}\)</span>, one finds the nontrivial identity (Cherny and Shanenko, 2000)</p>
+<p><span class="math display">\[
+\langle K E\rangle=2 \pi \frac{\hbar^{2}}{m} N n \frac{\partial\left(a m^{-1}\right)}{\partial m^{-1}}
+\]</span></p>
+<p>In the case of a gas interacting with a hard-sphere potential, where <span class="math inline">\(a\)</span> is independent of <span class="math inline">\(m\)</span>, eqn (4.50) directly shows that the kinetic energy coincides with the total energy <span class="math inline">\(E_{0}\)</span>. It is also worth noticing that, differently from the calculation of the kinetic energy, no ultraviolet divergence is encountered in the sum (4.30) for the total (kinetic plus interaction) energy which is safely evaluated within the Bogoliubov approach (see eqn (4.33)).</p>
+<p>Starting from the <span class="math inline">\(T=0\)</span> result (4.45) one can calculate the one-body density matrix (see Chapter 2). Using eqn (2.8) and the relationship (2.17) between the momentum distribution <span class="math inline">\(n(\mathbf{p})\)</span> and the particle occupation number <span class="math inline">\(n_{\mathbf{p}}\)</span>, one obtains the result</p>
+<p><span class="math display">\[
+n^{(1)}(s)=n_{0}+\frac{1}{(2 \pi \hbar)^{3}} \int d \mathbf{p}\left|v_{-\mathbf{p}}\right|^{2} e^{i \mathbf{p} \cdot \mathbf{s} / \hbar}=n_{0}+\frac{1}{\xi^{3}} D(s / \xi)
+\]</span></p>
+<p>where <span class="math inline">\(\xi\)</span> is the healing length (4.39), and we have defined the dimensionless function</p>
+<p><span class="math display">\[
+D(\tilde{s})=\frac{1}{2} \frac{1}{(2 \pi)^{3}} \int d \mathbf{k}\left(\frac{1+k^{2}}{\sqrt{k^{4}+2 k^{2}}}-1\right) e^{i \tilde{\mathbf{s}} \cdot \mathbf{k}}
+\]</span></p>
+<p>having set <span class="math inline">\(\mathbf{k}=\mathbf{p} \xi / \hbar\)</span> with <span class="math inline">\(\tilde{\mathbf{s}}=\mathbf{s} / \xi\)</span>. For large <span class="math inline">\(\tilde{s}\)</span> the function <span class="math inline">\(D(\tilde{s})\)</span> behaves like <span class="math inline">\(\left(\sqrt{32} \pi^{2} \tilde{s}^{2}\right)^{-1}\)</span>, while for <span class="math inline">\(\tilde{s} \rightarrow 0\)</span> it approaches the constant value <span class="math inline">\(\left(3 \sqrt{8} \pi^{2}\right)^{-1}\)</span>. Equation (4.51) shows that <span class="math inline">\(\xi\)</span> is the relevant length characterizing the behaviour of the one-body density matrix of a dilute gas at zero temperature.</p>
+<p>Equation (4.43) also accounts, through the terms <span class="math inline">\(\left\langle\hat{b}^{\dagger} \hat{b}\right\rangle\)</span>, for the contribution of the thermal excitations to <span class="math inline">\(n_{\mathrm{p}}\)</span>. In the low-energy regime where <span class="math inline">\(\epsilon \ll k_{B} T\)</span>, the occupation number of the excitations follows the law <span class="math inline">\(\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle \simeq k T / \epsilon(p)\)</span>, as clearly emerges from (4.40). On the other hand, from eqn (4.28), one finds, in the phonon regime, <span class="math inline">\(\left|u_{\mathbf{p}}\right|^{2}+\left|v_{-\mathbf{p}}\right|^{2} \rightarrow m c^{2} / \epsilon(p)\)</span> so that at finite temperatures the particle distribution function exhibits the divergent behaviour</p>
+<p><span class="math display">\[
+n_{\mathbf{p}} \rightarrow \frac{m k T m c^{2}}{\epsilon^{2}(p)}=\frac{m k T}{p^{2}}
+\]</span></p>
+<p>which is stronger than the one occurring at zero temperature (see eqn (4.46)). The infrared divergence (4.53) is equal, apart from a factor 2 , to the one exhibited by the ideal Bose gas at finite temperatures (see eqn (3.48)).</p>
+<p>By integrating the term containing the Bose factor in eqn (4.44), one can calculate the temperature dependence of the condensate which, for temperatures satisfying the inequality <span class="math inline">\(k T \ll m c^{2}\)</span>, takes the form</p>
+<p><span class="math display">\[
+\frac{n_{0}(T)-n_{0}(T=0)}{n_{0}(T=0)}=-\frac{m\left(k_{B} T\right)^{2}}{12 n c \hbar^{3}} .
+\]</span></p>
+<p>Let us finally comment on the range of applicability of the theory presented above. The fundamental assumption is that the majority of atoms are in the condensate, i.e.&nbsp;<span class="math inline">\(N_{0} \approx N\)</span>. This means, in particular, that the correction (4.54) must be small. This result is obvious at low enough temperatures. However the depletion of the condensate is also small at temperatures of the order of the chemical potential where one obtains <span class="math inline">\(\delta n_{0} / n_{0} \sim\left(n a^{3}\right)^{1 / 2} \ll 1\)</span>. At higher temperatures the elementary excitations which mainly contribute to the depletion satisfy the condition <span class="math inline">\(\epsilon(p) \gg m c^{2}\)</span> and hence correspond to free particles. As a consequence, in this regime the temperature dependence of <span class="math inline">\(n_{0}(T)\)</span> approaches the form given by the ideal gas. On the other hand, in a dilute gas the condition <span class="math inline">\(m c^{2} \ll k_{B} T_{c}\)</span>, where <span class="math inline">\(T_{c}\)</span> is the critical temperature (2.28), must be always satisfied, being exactly equivalent to the diluteness condition (4.2). One then concludes that, provided the condition</p>
+<p><span class="math display">\[
+T \ll T_{c}^{0}
+\]</span></p>
+<p>is satisfied, both the ‘phonon’ <span class="math inline">\(k_{B} T \ll m c^{2}\)</span> regime and the ‘particle’ regime <span class="math inline">\(k_{B} T \gg m c^{2}\)</span> are compatible with the use of the Bogoliubov approach. An example of application of the Bogoliubov approach concerns the mechanism of hybridization between first and second sound in a dilute Bose gas, which takes place at temperatures of order <span class="math inline">\(k_{B} T \sim m c^{2}\)</span> (see Section 6.6).</p>
+
+
+</section>
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

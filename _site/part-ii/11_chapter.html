@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">11</a></li>
+  <li><a href="#ground-state-of-a-trapped-condensate" id="toc-ground-state-of-a-trapped-condensate" class="nav-link" data-scroll-target="#ground-state-of-a-trapped-condensate">Ground State of a Trapped Condensate</a>
+  <ul>
+  <li><a href="#an-instructive-example-the-box-potential" id="toc-an-instructive-example-the-box-potential" class="nav-link" data-scroll-target="#an-instructive-example-the-box-potential">11.1 An instructive example: the box potential</a></li>
+  <li><a href="#interacting-condensates-in-harmonic-traps-density-and-momentum-distribution" id="toc-interacting-condensates-in-harmonic-traps-density-and-momentum-distribution" class="nav-link" data-scroll-target="#interacting-condensates-in-harmonic-traps-density-and-momentum-distribution">11.2 Interacting condensates in harmonic traps: density and momentum distribution</a></li>
+  <li><a href="#energy-chemical-potential-and-virial-theorem" id="toc-energy-chemical-potential-and-virial-theorem" class="nav-link" data-scroll-target="#energy-chemical-potential-and-virial-theorem">11.3 Energy, chemical potential, and virial theorem</a></li>
+  <li><a href="#finite-size-corrections-to-the-thomas-fermi-limit" id="toc-finite-size-corrections-to-the-thomas-fermi-limit" class="nav-link" data-scroll-target="#finite-size-corrections-to-the-thomas-fermi-limit">11.4 Finite-size corrections to the Thomas-Fermi limit</a></li>
+  <li><a href="#beyond-mean-field-corrections" id="toc-beyond-mean-field-corrections" class="nav-link" data-scroll-target="#beyond-mean-field-corrections">11.5 Beyond-mean-field corrections</a></li>
+  <li><a href="#attractive-forces" id="toc-attractive-forces" class="nav-link" data-scroll-target="#attractive-forces">11.6 Attractive forces</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">11</h2>
+</section>
+<section id="ground-state-of-a-trapped-condensate" class="level2">
+<h2 class="anchored" data-anchor-id="ground-state-of-a-trapped-condensate">Ground State of a Trapped Condensate</h2>
+<p>In this chapter we apply the general formalism developed in Chapter 4 for nonuniform gases to investigate the ground state of <span class="math inline">\(N\)</span> interacting bosons confined by an external potential. In particular, we discuss the predictions of the Gross-Pitaevskii equation (5.18)</p>
+<p><span class="math display">\[
+\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r})+g\left|\Psi_{0}(\mathbf{r})\right|^{2}\right) \Psi_{0}(\mathbf{r})=\mu_{0} \Psi_{0}(\mathbf{r})
+\]</span></p>
+<p>for the order parameter, with special emphasis on the case of harmonic confinement. In eqn (11.1) <span class="math inline">\(g=4 \pi \hbar^{2} a / m\)</span> is the relevant coupling constant of the problem, fixed by the <span class="math inline">\(s\)</span>-wave scattering length <span class="math inline">\(a\)</span>. In the absence of two-body interactions ( <span class="math inline">\(g=0\)</span> ) this equation reduces to the usual single-particle Schrödinger equation and, due to the assumption made for the normalization of the order parameter, one has <span class="math inline">\(\Psi_{0}=\sqrt{N} \varphi_{0}\)</span>, where <span class="math inline">\(\varphi_{0}\)</span> is the ground state wave function of the single-particle Hamiltonian (10.3), normalized to unity. In this chapter we will consider real solutions for the order parameter, which can be hence identified as the square root of the density: <span class="math inline">\(\Psi_{0}=\sqrt{n}\)</span>. It is worth stressing that this is not the most general situation. In fact, one can also find stationary solutions of the Gross-Pitaevskii equation corresponding to complex functions for the order parameter. In this case the solutions are associated with stationary currents, as happens for the vortical configurations discussed in Section 5.3. The main emphasis of this chapter is to point out how the combined effect of Bose-Einstein condensation, nonuniform confinement, and two-body interactions characterize the ground state properties of the system, which are significantly modified with respect to the predictions of the ideal gas model of Chapter 10. Many of the physical quantities discussed in this chapter can be measured with good accuracy and consequently their investigation provides an important test of Gross-Pitaevskii theory.</p>
+<section id="an-instructive-example-the-box-potential" class="level3">
+<h3 class="anchored" data-anchor-id="an-instructive-example-the-box-potential">11.1 An instructive example: the box potential</h3>
+<p>In this section we discuss the insightful problem in which <span class="math inline">\(N\)</span> interacting bosons are confined by a potential of the form <span class="math inline">\(V_{e x t}=0\)</span> for <span class="math inline">\(0&lt;z&lt;L\)</span> and <span class="math inline">\(+\infty\)</span> outside. This potential corresponds to imposing the boundary condition <span class="math inline">\(\Psi_{0}=0\)</span> on the planes <span class="math inline">\(z=0\)</span> and <span class="math inline">\(z=L\)</span>. In the absence of two-body interactions the order parameter relative to the ground state takes the form</p>
+<p><span class="math display">\[
+\Psi_{0}(\mathbf{r})=\sqrt{2 \bar{n}} \sin \frac{\pi z}{L},
+\]</span></p>
+<p>where <span class="math inline">\(\bar{n}=N / V\)</span> is the average density, <span class="math inline">\(V\)</span> is the volume of the box, and, to simplify the discussion, we have considered cyclic boundary conditions along the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> directions. The resulting density profile <span class="math inline">\(n=\left|\Psi_{0}\right|^{2}\)</span> has been shown in Figure 3.5. One can see that the boundary produces a highly inhomogeneous profile, the density varying on distances fixed by the size <span class="math inline">\(L\)</span> of the system. The effect of two-body interactions on the density profile is spectacular. In fact, the system gains a macroscopic amount of energy by making the density uniform in the interior of the box. The solution of the Gross-Pitaevskii equation (11.1) near <span class="math inline">\(z=0\)</span> is easily obtained by rescaling the wave function according to <span class="math inline">\(\tilde{\Psi}_{0}=\Psi_{0} / \sqrt{\bar{n}}\)</span> and by introducing the dimensionless variable <span class="math inline">\(\tilde{z}=z / \xi\)</span>, where</p>
+<p><span class="math display">\[
+\xi=\sqrt{\frac{\hbar^{2}}{2 m g n}}
+\]</span></p>
+<p>is the healing length evaluated at the average density <span class="math inline">\(n=\bar{n}\)</span>. As a result of the above transformations the Gross-Pitaevskii equation takes the dimensionless form</p>
+<p><span class="math display">\[
+-\frac{d^{2}}{d \tilde{z}^{2}} \tilde{\Psi}_{0}(\tilde{z})+\tilde{\Psi}_{0}^{3}(\tilde{z})=\tilde{\Psi}_{0}(\tilde{z})
+\]</span></p>
+<p>Assuming <span class="math inline">\(L \gg \xi\)</span>, the boundary conditions for the solution of (11.4) become <span class="math inline">\(\tilde{\Psi}_{0}(0)=0\)</span> and <span class="math inline">\(\tilde{\Psi}_{0}(\tilde{z})=1\)</span> for <span class="math inline">\(\tilde{z} \gg 1\)</span>. The solution of the Gross-Pitaevskii equation (11.1) then takes the simple form in the region <span class="math inline">\(z \ll L\)</span></p>
+<p><span class="math display">\[
+\Psi_{0}(z)=\sqrt{\bar{n}} \tanh \frac{z}{\sqrt{2} \xi}
+\]</span></p>
+<p>showing that the order parameter differs from the value <span class="math inline">\(\sqrt{\bar{n}}\)</span> in an interval of the order of the healing length <span class="math inline">\(\xi\)</span> near <span class="math inline">\(z=0\)</span>. Analogously, one can characterize the behaviour of <span class="math inline">\(\Psi_{0}\)</span> near the plane <span class="math inline">\(z=L\)</span>. The healing length <span class="math inline">\(\xi\)</span> then emerges as a crucial parameter of the theory, characterizing the interacting nature of the system. By increasing the size of the coupling constant <span class="math inline">\(g\)</span>, the value of <span class="math inline">\(\xi\)</span> reduces and consequently the region where the density varies in space is increasingly compressed. In this case <span class="math inline">\(\xi \ll L\)</span> and the system, as a whole, can be considered uniform (see Figure 3.5). In this limit the kinetic energy term in the Gross-Pitaevskii equation (11.1) can be neglected everywhere except near the boundary. In contrast, if <span class="math inline">\(\xi\)</span> becomes comparable to <span class="math inline">\(L\)</span> then the boundary conditions influence the solution in the whole interval <span class="math inline">\(0&lt;z&lt;L\)</span>. The above discussion reveals that two-body interactions can significantly modify the ground state profile of a BoseEinstein condensate. Of course, the final result depends crucially on the actual form of the trapping potential and new, interesting scenarios emerge in the case of harmonic trapping, as we will extensively discuss in the following sections.</p>
+</section>
+<section id="interacting-condensates-in-harmonic-traps-density-and-momentum-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="interacting-condensates-in-harmonic-traps-density-and-momentum-distribution">11.2 Interacting condensates in harmonic traps: density and momentum distribution</h3>
+<p>In the presence of harmonic trapping</p>
+<p><span class="math display">\[
+V_{e x t}(\mathbf{r})=\frac{m}{2} \omega_{x}^{2} x^{2}+\frac{m}{2} \omega_{y}^{2} y^{2}+\frac{m}{2} \omega_{z}^{2} z^{2}
+\]</span></p>
+<p>the Gross-Pitaevskii (11.1) equation should be solved numerically, except in some important limits. The physical consequence of the interaction on the solution of the equation is very clear. If the interaction is repulsive ( <span class="math inline">\(g&gt;0\)</span> ) the gas will expand and the size of the cloud will increase with respect to the noninteracting case. Notice that this effect does not take place in the case of the infinite wall potential, where the size of the system is fixed by the length <span class="math inline">\(L\)</span> of the box. Eventually, if the effect of the interaction is very important, the width of the gas will become so large and the density profile so smooth that one can ignore the kinetic energy term in the Gross-Pitaevskii equation. The effect of the kinetic energy term is, in fact, proportional to the gradient of the order parameter and hence of the density. The limit in which one ignores the kinetic energy term in the Gross-Pitaevskii equation (11.1) is called the Thomas-Fermi limit and is characterized by the analytic solution <span class="math inline">\(\Psi_{T F}=\sqrt{n_{T F}^{0}(\mathbf{r})}\)</span>, with</p>
+<p><span class="math display">\[
+n_{T F}^{0}(\mathbf{r})=\frac{1}{g}\left(\mu_{T F}^{0}-V_{e x t}(\mathbf{r})\right)
+\]</span></p>
+<p>if <span class="math inline">\(\mu_{T F}^{0}&gt;V_{\text {ext }}\)</span> and zero elsewhere (Baym and Pethick, 1996). The value of the chemical potential entering eqn (11.7) is fixed by imposing the proper normalization to the density and takes the value</p>
+<p><span class="math display">\[
+\mu_{T F}^{0}=\frac{\hbar \omega_{h o}}{2}\left(\frac{15 N a}{a_{h o}}\right)^{2 / 5}
+\]</span></p>
+<p>where <span class="math inline">\(a_{h o}=\sqrt{\hbar /\left(m \omega_{h o}\right)}\)</span> is the oscillator length associated with the geometrical average <span class="math inline">\(\omega_{h o}=\left(\omega_{x} \omega_{y} \omega_{z}\right)^{1 / 3}\)</span> of the three oscillator frequencies. By integrating the thermodynamic relation <span class="math inline">\(\mu=\partial E / \partial N\)</span> one also obtains the Thomas-Fermi result</p>
+<p><span class="math display">\[
+\frac{E_{T F}^{0}}{N}=\frac{5}{7} \mu_{T F}^{0}
+\]</span></p>
+<p>for the total energy per particle. The transition between the ideal gas and the Thomas-Fermi limit takes place in a smooth way by varying the relevant parameters of the problem. It is interesting to identify the proper combination of parameters which characterizes this transition. This can easily be found by rewriting the Gross-Pitaevskii equation in dimensionless variables. Let us consider, for simplicity, a spherical harmonic trap with frequency <span class="math inline">\(\omega_{h o}\)</span> and let us use <span class="math inline">\(a_{h o}\)</span> and <span class="math inline">\(\hbar \omega_{h o}\)</span> as units for lengths and energies respectively. By labelling the rescaled variables with a tilde, the Gross-Pitaevskii equation becomes</p>
+<p><span class="math display">\[
+\left[-\tilde{\nabla}^{2}+\tilde{r}^{2}+8 \pi N \frac{a}{a_{\mathrm{ho}}} \tilde{\Psi}^{2}(\tilde{\mathbf{r}})\right] \tilde{\Psi}(\tilde{\mathbf{r}})=2 \tilde{\mu} \tilde{\Psi}(\tilde{\mathbf{r}}),
+\]</span></p>
+<p>where <span class="math inline">\(\tilde{\Psi}=N^{-1 / 2} a_{h o}^{-3 / 2} \Psi_{0}\)</span>. In these units the order parameter satisfies the normalization condition <span class="math inline">\(\int d \tilde{\mathbf{r}}|\tilde{\Psi}|^{2}=1\)</span>. It is now evident that the importance of the atom-atom interaction is completely fixed by the combination <span class="math inline">\(N a / a_{h o}\)</span>, hereafter called the Thomas-Fermi parameter. The Thomas-Fermi approximation is valid if this parameter is very large:</p>
+<p><span class="math display">\[
+N \frac{a}{a_{h o}} \gg 1 .
+\]</span></p>
+<p>Typical values of <span class="math inline">\(a / a_{h o}\)</span> are of the order of <span class="math inline">\(10^{-3}\)</span> in standard experimental configurations, so that for samples containing more than <span class="math inline">\(10^{5}\)</span> atoms the Thomas-Fermi parameter is indeed very large.</p>
+<p>To illustrate the transition from the noninteracting model to the Thomas-Fermi limit we show in Figure 11.1 some typical results for the wave function <span class="math inline">\(\Psi_{0}\)</span> calculated by solving the Gross-Pitaevskii eqn (11.1) with different values of <span class="math inline">\(N a / a_{h o}\)</span>. The effects of the interaction are revealed by the deviations from the Gaussian profile predicted by the noninteracting model. For large values of the Thomas-Fermi parameter the solution of the equation becomes broader and broader and, consequently, the density is smaller and smaller. Excellent agreement is found by comparing the solution of the Gross-Pitaevskii equation with the experimental density profiles obtained at low temperature (see Figure 11.2). The comparison reveals the crucial role played by twobody interactions in characterizing the shape of the density profile of the ground states of these harmonically trapped Bose gases.</p>
+<p>The density profile, in the Thomas-Fermi limit, takes the form of an inverted parabola (see eqn (11.7)) which vanishes at the classical turning point, characterized</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/11_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 11.1 Condensate function, at <span class="math inline">\(T=0\)</span>, obtained by solving numerically the stationary Gross-Pitaevskii eqn (11.1) in a spherical trap with repulsive interaction. The three solid lines correspond to <span class="math inline">\(N a / a_{\mathrm{ho}}=1,10\)</span>, and 100 . The dashed line is the prediction of the ideal gas. The curves are normalized to 1 (see eqn (11.10)). From Dalfovo et al.&nbsp;(1999).</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/11_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 11.2 Density distribution of 80000 sodium atoms in the trap of Hau et al.&nbsp;(1998) as a function of the axial coordinate. The experimental points correspond to the measured optical density. The solid line is the prediction of GP theory, while the dashed line is the prediction of the noninteracting gas. From Dalfovo et al.&nbsp;(1999).</figcaption>
+</figure>
+</div>
+<p>by the three radii <span class="math inline">\(R_{k}\)</span> of the ellipsoid ( <span class="math inline">\(k=x, y, z\)</span> ). The value of these radii is fixed by the oscillator frequencies according to the relation</p>
+<p><span class="math display">\[
+\mu_{T F}^{0}=\frac{1}{2} m \omega_{x}^{2} R_{x}^{2}=\frac{1}{2} m \omega_{y}^{2} R_{y}^{2}=\frac{1}{2} m \omega_{z}^{2} R_{z}^{2} .
+\]</span></p>
+<p>Using the Thomas-Fermi expression (11.8) for the chemical potential, the radii <span class="math inline">\(R_{k}\)</span> can be written as</p>
+<p><span class="math display">\[
+R_{k}=a_{h o}\left(\frac{15 N a}{a_{h o}}\right)^{1 / 5} \frac{\omega_{h o}}{\omega_{k}},
+\]</span></p>
+<p>and reduce, in the case of isotropic trapping, to</p>
+<p><span class="math display">\[
+R=a_{h o}\left(\frac{15 N a}{a_{h o}}\right)^{1 / 5}
+\]</span></p>
+<p>With respect to the ideal gas, where the size of the condensate is fixed by the oscillator length and is independent of <span class="math inline">\(N\)</span>, in the Thomas-Fermi limit the size increases like <span class="math inline">\(N^{1 / 5}\)</span>.</p>
+<p>As with the case of the box potential (see Section 11.1) it is useful to discuss the conditions of applicability of the Thomas-Fermi approximation in terms of the healing length (11.3). This quantity, evaluated in the centre of the trap where the density takes the value <span class="math inline">\(n_{T F}^{0}(0)=\mu / g\)</span> (see eqn (11.7)), obeys the relationship</p>
+<p><span class="math display">\[
+\frac{\xi}{R}=\left(\frac{a_{h o}^{2}}{R}\right)^{2}=\left(\frac{15 N a}{a_{h o}}\right)^{-2 / 5},
+\]</span></p>
+<p>showing that, in the Thomas-Fermi limit <span class="math inline">\(N a / a_{h o} \gg 1\)</span>, the healing length becomes much smaller than the size of the condensate. This is the analogue of the condition <span class="math inline">\(\xi \ll L\)</span> discussed in Section 11.1.</p>
+<p>The average square radii <span class="math inline">\(\left\langle r_{k}^{2}\right\rangle=(1 / N) \int d \mathbf{r} r_{k}^{2} n_{T F}^{0}\)</span> in the Thomas-Fermi approximation are simply given by <span class="math inline">\(\left\langle r_{k}^{2}\right\rangle=(1 / 7) R_{k}^{2}\)</span> and consequently scale as the inverse of the square of the trapping frequencies:</p>
+<p><span class="math display">\[
+\frac{\left\langle r_{k}^{2}\right\rangle}{\left\langle r_{\ell}^{2}\right\rangle}=\frac{\omega_{\ell}^{2}}{\omega_{k}^{2}} .
+\]</span></p>
+<p>This result differs from the case of the ideal Bose gas, where they instead scale like the inverse of the corresponding frequencies (see eqn (10.43).</p>
+<p>The increase of the size of the condensate implies a reduction of the value of the density in the centre of the trap. Actually, the Thomas-Fermi value <span class="math inline">\(n_{T F}^{0}(0)=\mu / g\)</span> is much lower than the one predicted for noninteracting particles, where <span class="math inline">\(n_{h o}(0)= N\left(m \omega_{h o} / \pi \hbar\right)^{3 / 2}\)</span> (see eqn (10.5)). The ratio between the central densities evaluated in the two limits is given by the expression</p>
+<p><span class="math display">\[
+\frac{n_{T F}^{0}(0)}{n_{h o}(0)}=\frac{15^{2 / 5} \pi^{1 / 2}}{8}\left(\frac{N a}{a_{h o}}\right)^{-3 / 5} .
+\]</span></p>
+<p>Also, the momentum distribution of the condensate can be evaluated analytically in the Thomas-Fermi limit. By taking the Fourier transform of the Thomas-Fermi wave function <span class="math inline">\(\Psi_{T F}=\sqrt{\left(\mu-V_{\text {ext }}\right) / g}\)</span>, one finds the result (Baym and Pethick, 1996)</p>
+<p><span class="math display">\[
+n_{T F}(\mathbf{p})=N \frac{15}{16 \hbar^{3}} R^{3}\left(\frac{J_{2}(\tilde{p})}{\tilde{p}^{2}}\right)^{2},
+\]</span></p>
+<p>where <span class="math inline">\(R=\left(R_{x} R_{y} R_{z}\right)^{1 / 3}\)</span> is given by eqn (11.14), <span class="math inline">\(J_{2}\)</span> is the Bessel function of order 2 , and <span class="math inline">\(\tilde{p}=\sqrt{p_{x}^{2} R_{x}^{2}+p_{y}^{2} R_{y}^{2}+p_{z}^{2} R_{z}^{2}} / \hbar\)</span> is the dimensionless momentum variable. Equation (11.18) explicitly shows that the width of the momentum distribution in the <span class="math inline">\(k\)</span> th direction scales as <span class="math inline">\(1 / R_{k}\)</span> and is consequently much narrower than the width predicted by the noninteracting gas, which is instead fixed by the inverse of the oscillator length (see eqn 10.30). In the limit of a large sample, corresponding to a very smooth density profile, the momentum distribution of the condensate approaches a delta function, a typical feature of uniform Bose-Einstein condensed systems.</p>
+</section>
+<section id="energy-chemical-potential-and-virial-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="energy-chemical-potential-and-virial-theorem">11.3 Energy, chemical potential, and virial theorem</h3>
+<p>It is worth noticing that the stationary solution of the Gross-Pitaevskii eqn (11.1) minimizes the energy functional (5.8) for a fixed number of particles. Since we consider stationary solutions without current terms, the energy becomes a functional of the density only and can be written in the form</p>
+<p><span class="math display">\[
+E(n)=\int d \mathbf{r}\left[\frac{\hbar^{2}}{2 m}|\nabla \sqrt{n}|^{2}+n V_{e x t}+\frac{g n^{2}}{2}\right]
+\]</span></p>
+<p>The first term corresponds to the quantum kinetic energy</p>
+<p><span class="math display">\[
+E_{k i n}=\int d \mathbf{r} \frac{\hbar^{2}}{2 m}|\nabla \sqrt{n}|^{2}
+\]</span></p>
+<p>and is usually named quantum pressure. It vanishes for uniform systems and its contribution to the total energy becomes less and less important as the Thomas-Fermi parameter <span class="math inline">\(N a / a_{h o}\)</span> increases. The mean field kinetic energy (11.20) should not be confused with the true kinetic energy of the gas, which is sensitive to the microscopic details of the two-body interaction (see Section 4.3) and cannot be calculated within Gross-Pitaevskii theory. It accounts for the macroscopic component of the kinetic energy associated with the condensate wave function.</p>
+<p>The second and third terms are, respectively, the harmonic oscillator energy</p>
+<p><span class="math display">\[
+E_{h o}=\int d \mathbf{r} n V_{e x t}
+\]</span></p>
+<p>and the two-body interaction energy</p>
+<p><span class="math display">\[
+E_{i n t}=\frac{g}{2} \int d \mathbf{r} n^{2}
+\]</span></p>
+<p>By direct integration of the GP equation (11.1) one finds the useful expression</p>
+<p><span class="math display">\[
+\mu_{0}=\frac{1}{N}\left(E_{k i n}+E_{h o}+2 E_{i n t}\right)
+\]</span></p>
+<p>for the chemical potential in terms of the different contributions to the energy. A further important relationship can be found by means of the virial theorem. In fact, since the energy functional (5.7) is stationary for any variation of the function of <span class="math inline">\(\Psi\)</span> around the solution <span class="math inline">\(\Psi_{0}\)</span> of the Gross-Pitaevskii eqn (11.1), one can choose a scaling transformation of the form <span class="math inline">\(\Psi(x, y, z)=(1+\nu)^{3 / 2} \Psi_{0}[(1+\nu) x,(1+\nu) y,(1+\nu) z]\)</span>, corresponding to <span class="math inline">\(\left.n(x, y, z)=(1+\nu)^{3} n_{0}[(1+\nu) x,(1+\nu) y,(1+\nu) z)\right]\)</span>. By inserting this transformation into (11.19) and imposing that the energy variation vanishes at first order in <span class="math inline">\(\nu\)</span>, one obtains the identity</p>
+<p><span class="math display">\[
+2 E_{k i n}-2 E_{h o}+3 E_{i n t}=0
+\]</span></p>
+<p>also known as the virial relation. It is worth noticing that results (11.23)-(11.24) are exact within the Gross-Pitaevskii theory and hold for any value of the parameter <span class="math inline">\(N a / a_{h o}\)</span>, including the case of negative <span class="math inline">\(a\)</span>.</p>
+<p>In addition to the energy and to the chemical potential it is useful to discuss the so-called release, or internal energy, defined by the expression</p>
+<p><span class="math display">\[
+E_{\text {rel }}=E_{\text {kin }}+E_{\text {int }}
+\]</span></p>
+<p>The release energy can be measured by imaging the gas after the sudden switching off of the trap and measuring the asymptotic velocity distribution of the expanding gas.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/11_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 11.3 Release energy of the condensate as a function of the number of condensed atoms in the MIT trap with sodium atoms. For these condensates the initial kinetic energy is negligible and the release energy coincides with the mean-field energy. The symbol <span class="math inline">\(U_{\text {int }}\)</span> is used here for the mean-field energy per particle. Triangles-clouds with no visible thermal component; circles-clouds with both thermal and condensed fractions visible. The solid line is a fit proportional to <span class="math inline">\(N_{0}^{2 / 5}\)</span>. From Mewes et al.&nbsp;(1996). Reprinted with permission from Physical Review Letters, 77, 416; © 1996, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>During the first phase of the expansion both the quantum kinetic energy (quantum pressure) and the interaction energy are rapidly converted into kinetic energy of motion. Then the atoms expand at constant velocity. Since energy is conserved during the expansion, its initial value (11.25), calculated with the stationary GP equation, can be compared directly with experiments. The above discussion clearly reveals that these experiments do not measure the initial kinetic energy of the trapped gas as would happen in the noninteracting case, where <span class="math inline">\(E_{\text {int }}=0\)</span>. Rather, especially when the Thomas-Fermi parameter is large, they are mainly sensitive to the interaction energy <span class="math inline">\(E_{\text {int }}\)</span>. The experimental analysis of the release energy (Mewes et al., 1996; Holland et al., 1997) has actually provided clear evidence of the crucial role played by two-body interactions. In fact, the noninteracting model predicts that the release energy per particle is <span class="math inline">\(E_{\text {rel }} / N=(1 / 2) \hbar\left(\omega_{x}+\omega_{y}+\omega_{z}\right)\)</span>, independent of <span class="math inline">\(N\)</span>. Conversely, the observed release energy depends rather strongly on <span class="math inline">\(N\)</span>, in good agreement with the theoretical predictions obtained for the interacting gas. In Figure 11.3 we show the experimental data of Mewes et al.&nbsp;(1996), which explicitly reveal the <span class="math inline">\(N^{2 / 5}\)</span> dependence predicted in the Thomas-Fermi limit.</p>
+</section>
+<section id="finite-size-corrections-to-the-thomas-fermi-limit" class="level3">
+<h3 class="anchored" data-anchor-id="finite-size-corrections-to-the-thomas-fermi-limit">11.4 Finite-size corrections to the Thomas-Fermi limit</h3>
+<p>In the preceding sections we have shown that, when the Thomas-Fermi parameter <span class="math inline">\(N a / a_{h o}\)</span> is large and positive, the solution of the GP equation approaches the analytic solution (11.7) and the chemical potential takes the value (11.8). This limit corresponds to neglecting the quantum pressure term in the solution of the GP equation. Using eqns (11.23) and (11.24) one then obtains the useful asymptotic results for the oscillator and interaction energies: <span class="math inline">\(E_{h o} / N=(3 / 7) \mu_{T F}^{0}\)</span> and <span class="math inline">\(E_{i n t} / N=(2 / 7) \mu_{T F}^{0}\)</span>, with <span class="math inline">\(\mu_{T F}^{0}\)</span> given by eqn (11.8). In the Thomas-Fermi limit the main contribution to the integrals (11.21) and (11.22) for <span class="math inline">\(E_{h o}\)</span> and <span class="math inline">\(E_{i n t}\)</span> arises from the central region, where the density differs from zero and varies smoothly. This explains why the kinetic energy (11.20), which is sensitive to the surface region, is vanishingly small in this limit. An important question is how to calculate the kinetic energy when the Thomas-Fermi parameter <span class="math inline">\(N a / a_{h o}\)</span> becomes large. It would be wrong to estimate <span class="math inline">\(E_{k i n}\)</span> by inserting the ThomasFermi profile (11.7) into eqn (11.20). In fact, the integral would exhibit a divergent behaviour near the classical boundary, where <span class="math inline">\(n_{T F}\)</span> vanishes. Actually, the region where <span class="math inline">\(V_{\text {ext }} \sim \mu\)</span> is not correctly accounted for by the Thomas-Fermi approximation and its proper description requires the explicit inclusion of quantum effects. This unphysical divergent behaviour is also reflected in the large <span class="math inline">\(p\)</span> behaviour of the Thomas-Fermi momentum distribution (11.18), which behaves like <span class="math inline">\(1 / p^{5}\)</span>, yielding a divergence in the kinetic energy integral <span class="math inline">\(\int d \mathbf{p} n(\mathbf{p}) p^{2} / 2 m\)</span>.</p>
+<p>We will now discuss the proper description of the solution of the Gross-Pitaevskii equation near the classical boundary region, which allows for the explicit calculation of the kinetic energy in the Thomas-Fermi limit. With respect to similar procedures used in the study of the Schrödinger equation in the presence of an external field, the present method (Dalfovo et al., 1996) explicitly includes the interatomic forces which are responsible for crucial nonlinear effects in the equations of motion.</p>
+<p>Let us consider, for simplicity, a spherical trap. The Gross-Pitaevskii eqn (11.1) takes the form</p>
+<p><span class="math display">\[
+-\frac{\hbar^{2}}{2 m} \frac{d^{2}}{d r^{2}} \Psi_{0}-\frac{\hbar^{2}}{m r} \frac{d}{d r} \Psi_{0}+\left[V_{e x t}(r)-\mu\right] \Psi_{0}+g \Psi_{0}^{3}=0
+\]</span></p>
+<p>Let <span class="math inline">\(R\)</span> be the boundary of the system, determined by the equation <span class="math inline">\(\mu=V_{\text {ext }}(R)\)</span>. The value of <span class="math inline">\(R\)</span> is given by the Thomas-Fermi expression (11.14). Near this point, where <span class="math inline">\(|r-R| \ll R\)</span>, one can carry out the linear ramp expansion for the external potential:</p>
+<p><span class="math display">\[
+V_{e x t}(r)-\mu=(r-R) F
+\]</span></p>
+<p>where <span class="math inline">\(F\)</span> is the modulus of the attractive external force <span class="math inline">\(\mathbf{F}=-\nabla V_{\text {ext }}\)</span>, evaluated at <span class="math inline">\(r=R\)</span>. Moreover, for values of <span class="math inline">\(R\)</span> much larger than the thickness of the boundary (see eqn (11.29)), the second term in (11.26) is negligible so that one can approximate the Gross-Pitaevskii eqn (11.26) with the new equation</p>
+<p><span class="math display">\[
+-\frac{\hbar^{2}}{2 m} \frac{d^{2}}{d r^{2}} \Psi_{0}+(r-R) F \Psi_{0}+g \Psi_{0}^{3}=0
+\]</span></p>
+<p>Let us now introduce the dimensionless variable <span class="math inline">\(s=(r-R) / d\)</span>, where</p>
+<p><span class="math display">\[
+d=\left(\frac{2 m}{\hbar^{2}} F\right)^{-1 / 3}=\left(\frac{a_{h o}^{4}}{2 R}\right)^{1 / 3}
+\]</span></p>
+<p>is the characteristic thickness of the boundary and we have used <span class="math inline">\(F=m \omega_{h o}^{2} R\)</span>. In terms of the dimensionless function <span class="math inline">\(\Phi\)</span>, defined by</p>
+<p><span class="math display">\[
+\Psi_{0}(r)=\sqrt{\frac{\hbar^{2}}{2 m g d^{2}}} \Phi(s),
+\]</span></p>
+<p>the Gross-Pitaevskii eqn (11.28) takes the universal form</p>
+<p><span class="math display">\[
+\Phi^{\prime \prime}-\left(s+\Phi^{2}\right) \Phi=0,
+\]</span></p>
+<p>where the nonlinear term <span class="math inline">\(\Phi^{3}\)</span> originates from the nonlinear interaction term of the Gross-Pitaevskii equation. When <span class="math inline">\(s \rightarrow+\infty\)</span>, the solution of (11.31) tends to zero and the cubic term can be neglected. In this limit eqn (11.31) takes the simpler form <span class="math inline">\(\Phi^{\prime \prime}-s \Phi=0\)</span>, which defines the Airy function. The asymptotic behaviour then has the form</p>
+<p><span class="math display">\[
+\Phi(s \rightarrow \infty) \simeq \frac{A}{2 s^{1 / 4}} \exp \left(-\frac{2}{3} s^{2 / 3}\right),
+\]</span></p>
+<p>where the value of <span class="math inline">\(A\)</span> can be determined by numerical integration of (11.31) (Dalfovo et al., 1996). The coefficient <span class="math inline">\(A\)</span> has been calculated analytically by Margetis (2000), who obtained the result <span class="math inline">\(A=1 / \sqrt{2}\)</span>.</p>
+<p>In the opposite limit <span class="math inline">\(s \rightarrow-\infty\)</span> one can neglect the second derivative <span class="math inline">\(\Phi^{\prime \prime}\)</span> and the asymptotic behaviour is given by <span class="math inline">\(\Phi(s \rightarrow-\infty)=\sqrt{-s}\)</span>, corresponding to <span class="math inline">\(\Psi_{0}(r)= \sqrt{(R-r) m \omega_{h o}^{2} R / g}\)</span>. The same behaviour is also derivable from the Thomas-Fermi result (11.7) in the limit <span class="math inline">\((R-r) \ll R\)</span>. The full behaviour of the function <span class="math inline">\(\Phi(s)\)</span> is shown in Figure 11.4. Results of the numerical solution of the GP equation for all values of <span class="math inline">\(r\)</span> are presented in Figure 11.5.</p>
+<p>The solution of eqn (11.31) provides, via eqns (11.29) and (11.30), the proper structure of the wave function of the condensate near the classical turning point <span class="math inline">\(R\)</span>. It is worth pointing out that eqn (11.31) does not depend on the form of the external potential, nor on the size of the interatomic force. These physical parameters enter the expression for the reduced variable <span class="math inline">\(s\)</span> and the transformation (11.30) for the wave function of the order parameter.</p>
+<p>The Thomas-Fermi solution (11.7) and the wave function (11.30) determine the behaviour of the wave function in two distinct regions of space: the former in the interior of the cloud; the latter in the boundary region. For sufficiently large <span class="math inline">\(N\)</span> these two regions are sufficiently extended to match each other and hence the solution of the Gross-Pitaevskii equation is defined in a complete way. An example is shown in Figure 11.4. A third region is the one at large distances beyond the boundary. The asymptotic behaviour in this region is determined by the chemical potential. The contribution of this asymptotic region to the relevant energy integrals can, however, be neglected in the Thomas-Fermi regime.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/11_chapter_figure_04.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 11.4 Solution of the universal eqn (11.31). The two asymptotic limits <span class="math inline">\(\sqrt{-s}\)</span> (dot-dash line) and (11.32) (dashed line) are also shown.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/11_chapter_figure_05.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 11.5 Condensate wave function for <span class="math inline">\(10^{5}\)</span> atoms of <span class="math inline">\({ }^{87} \mathrm{Rb}\)</span> (scattering length <span class="math inline">\(a=5.29 \times 10^{-7} \mathrm{~cm}\)</span> ). Solid line-numerical solution of the GP eqn (11.1); dot-dash line-Thomas-Fermi approximation (11.7) (indistinguishable from the solid line in the inner part); dashed linesurface profile obtained from the universal eqn (11.31).</figcaption>
+</figure>
+</div>
+<p>Let us now apply the above results to the calculation of the kinetic energy. The integral (11.20) can be naturally divided into two parts:</p>
+<p><span class="math display">\[
+E_{k i n}=\frac{4 \pi \hbar^{2}}{2 m}\left(\int_{0}^{R-\epsilon}\left|\Psi^{\prime}(r)\right|^{2} r^{2} d r+\int_{R-\epsilon}^{+\infty}\left|\Psi^{\prime}(r)\right|^{2} r^{2} d r\right)
+\]</span></p>
+<p>where the distance <span class="math inline">\(\epsilon&gt;0\)</span> from the boundary <span class="math inline">\(R\)</span> is chosen in order to satisfy the conditions</p>
+<p><span class="math display">\[
+d \ll \epsilon \ll R .
+\]</span></p>
+<p>This permits us to evaluate the first term using the Thomas-Fermi approximation (11.7) and the second one using the solution (11.30) of the universal eqn (11.31). The sum of the two terms should not depend on <span class="math inline">\(\epsilon\)</span>.</p>
+<p>The first integral is easily evaluated and becomes</p>
+<p><span class="math display">\[
+\int_{0}^{R-\epsilon}\left|\Psi^{\prime}(r)\right|^{2} r^{2} d r=\frac{R^{3}}{16 \pi a_{h o}^{4} a}\left[\ln \frac{2 R}{\epsilon}-\frac{8}{3}\right]
+\]</span></p>
+<p>where we have neglected corrections vanishing as <span class="math inline">\(\epsilon / R\)</span>. The relevant range of integration for the second integral is the boundary region, where the universal eqn (11.31) holds. To the leading order one finds:</p>
+<p><span class="math display">\[
+\int_{R-\epsilon}^{+\infty}\left|\Psi^{\prime}(r)\right|^{2} r^{2} d r=\frac{R^{3}}{4 \pi a_{h o}^{4} a} \int_{-\epsilon / d}^{+\infty}\left(\phi^{\prime}\right)^{2} d s
+\]</span></p>
+<p>where <span class="math inline">\(\phi^{\prime}=d \phi / d s\)</span>. If the ratio <span class="math inline">\(\epsilon / d\)</span> is sufficiently large (see condition (11.34)) the integral on the right-hand side is calculated by partial integration. Using the relationship <span class="math inline">\(\left.d \ln \left(\sqrt{1+s^{2}}+s\right) / d s=1 / \sqrt{1+s^{2}}\right)\)</span> we can write</p>
+<p><span class="math display">\[
+\int_{-\epsilon / d}^{+\infty}\left(\phi^{\prime}\right)^{2} d s=\frac{1}{4} \ln \frac{2 \epsilon}{d}+C
+\]</span></p>
+<p>with</p>
+<p><span class="math display">\[
+C=-\int_{-\infty}^{+\infty} \ln \left(\sqrt{1+s^{2}}+s\right) \frac{d}{d s}\left[\left(\phi^{\prime}\right)^{2} \sqrt{1+s^{2}}\right] d s=0.176
+\]</span></p>
+<p>Collecting the above results and using expression (11.29) for the thickness of the boundary, one finally finds the following result for the asymptotic value of the kinetic energy</p>
+<p><span class="math display">\[
+\frac{E_{k i n}}{N}=\frac{5}{2} \frac{\hbar^{2}}{m R^{2}}\left[\ln \frac{R}{a_{h o}}+(7 / 4) \ln 2-2+3 C\right]=\frac{5}{2} \frac{\hbar^{2}}{m R^{2}} \ln \frac{R}{1.3 a_{h o}},
+\]</span></p>
+<p>where we have used the Thomas-Fermi expression <span class="math inline">\(N=R^{5} /\left(15 a a_{h o}^{4}\right)\)</span>. Equation (11.39) provides the correct asymptotic behaviour of the kinetic energy in the Thomas-Fermi limit <span class="math inline">\(N a / a_{h o} \gg 1\)</span> or, equivalently, <span class="math inline">\(R \gg a_{h o}\)</span>. Notice that the ratio <span class="math inline">\(E_{k i n} / N \mu_{T F}\)</span>, which fixes the importance of the corrections to the Thomas-Fermi limit, is given by</p>
+<p><span class="math display">\[
+\frac{E_{k i n}}{N \mu_{T F}^{0}}=5\left(\frac{a_{h o}}{R}\right)^{4} \ln \frac{R}{1.3 a_{h o}}
+\]</span></p>
+<p>and vanishes like <span class="math inline">\(N^{-4 / 5} \ln N\)</span> for large <span class="math inline">\(N\)</span>. Analogous expansions can be derived for the other energy components (oscillator and interaction energies). The corresponding corrections to the Thomas-Fermi limit are determined by the changes in the order parameter with respect to the ThomasFermi result (11.7) due to the quantum pressure term in the Gross-Pitaevskii equation. Using the virial theorem (11.24), equation (11.23) for the chemical potential, and the thermodynamic relationship <span class="math inline">\(\mu=d E / d N\)</span> it is easy to derive the expression for the energy, analogous to (11.39). One finds:</p>
+<p><span class="math display">\[
+\frac{E}{N}=\frac{E_{T F}}{N}+\frac{E_{k i n}}{N}=\frac{5}{7} \mu_{T F}^{0}+\frac{5}{2} \frac{\hbar^{2}}{m R^{2}}\left[\ln \frac{R}{1.3 a_{h o}}+\frac{1}{4}\right]
+\]</span></p>
+<p>The separate expansions for the oscillator and interaction energies are instead given by</p>
+<p><span class="math display">\[
+\frac{E_{h o}}{N}=\frac{3}{7} \mu_{T F}^{0}+\frac{\hbar^{2}}{m R^{2}}\left[\ln \frac{R}{1.3 a_{h o}}+\frac{3}{8}\right]
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\frac{E_{i n t}}{N}=\frac{2}{7} \mu_{T F}^{0}-\frac{\hbar^{2}}{m R^{2}}\left[\ln \frac{R}{1.3 a_{h o}}-\frac{1}{4}\right]
+\]</span></p>
+<p>while for the chemical potential (11.23) we obtain the result</p>
+<p><span class="math display">\[
+\mu_{0}=\mu_{T F}^{0}+\frac{3}{2} \frac{\hbar^{2}}{m R^{2}}\left[\ln \frac{R}{1.3 a_{h o}}+\frac{7}{12}\right]
+\]</span></p>
+<p>(see Fetter and Feder, 1998 and Zambelli and Stringari, 2002). In the above equations the radius <span class="math inline">\(R\)</span> is given by the Thomas-Fermi expression (11.15). Notice that in the sum <span class="math inline">\(E_{h o}+E_{i n t}\)</span> the main logarithmic correction cancels out because this quantity is minimized by the Thomas-Fermi profile (11.7).</p>
+</section>
+<section id="beyond-mean-field-corrections" class="level3">
+<h3 class="anchored" data-anchor-id="beyond-mean-field-corrections">11.5 Beyond-mean-field corrections</h3>
+<p>So far we have investigated the ground state of a Bose-Einstein condensate in the framework of mean-field GP theory. This approach corresponds to the first approximation of Bogoliubov theory for uniform gases. A natural problem concerns the inclusion of higher-order corrections, accounting for the changes in the equation of state due to the occurrence of quantum correlations. In eqn (4.34) we have derived the first corrections to the chemical potential of a uniform gas which are determined by the gas parameter <span class="math inline">\(\left(n a^{3}\right)^{1 / 2}\)</span> according to the law</p>
+<p><span class="math display">\[
+\mu(n)=g n\left(1+\frac{32}{3 \sqrt{\pi}}\left(n a^{3}\right)^{1 / 2}\right) .
+\]</span></p>
+<p>Let us now calculate the changes in the equilibrium density profile caused by the new equation of state. If the density is sufficiently smooth, one can apply the local density approximation to the chemical potential. This yields, at equilibrium, the result</p>
+<p><span class="math display">\[
+\mu(n(\mathbf{r}))+V_{e x t}(\mathbf{r})=\mu_{T F},
+\]</span></p>
+<p>where <span class="math inline">\(\mu(n)\)</span> is the chemical potential of the uniform gas evaluated at the density <span class="math inline">\(n\)</span>, while the value of <span class="math inline">\(\mu_{T F}\)</span> is fixed by the normalization condition for the density and differs from the zeroth order result (eqn (11.8)) because of the presence of beyond-mean-field effects. Equation (11.46) can be solved by iteration by treating the correction of (11.45) as a small perturbation. One finds the result (Timmermans et al., 1997):</p>
+<p><span class="math display">\[
+n(\mathbf{r})_{T F}=n_{T F}^{0}(\mathbf{r})-\alpha\left(n_{T F}^{0}\right)^{3 / 2}(\mathbf{r}),
+\]</span></p>
+<p>where <span class="math inline">\(n_{T F}^{0}(\mathbf{r})=\left(\mu_{T F}-V_{e x t}(\mathbf{r})\right) / g\)</span> is the zeroth order Thomas-Fermi profile (11.7) for the ground state density calculated with a renormalized value of the chemical potential to account for the proper normalization of the density, and <span class="math inline">\(\alpha=(32 / 3 \sqrt{\pi}) a^{3 / 2}\)</span>. The new value of the chemical potential is given by</p>
+<p><span class="math display">\[
+\mu_{T F}=\mu_{T F}^{0}\left[1+\sqrt{\pi} \sqrt{a^{3} n(0)}\right],
+\]</span></p>
+<p>where <span class="math inline">\(\mu_{T F}^{0}\)</span> is the mean-field value (11.8) and</p>
+<p><span class="math display">\[
+a^{3} n(0)=\frac{15^{2 / 5}}{8 \pi}\left(N^{1 / 6} \frac{a}{a_{h o}}\right)^{12 / 5}
+\]</span></p>
+<p>is the gas parameter evaluated in the centre of the trap <span class="math inline">\(\left(n(0)=\mu_{T F}^{0} / g\right)\)</span>. Beyond-meanfield effects are also responsible for an increase of the Thomas-Fermi radii where the density (11.47) vanishes. In fact, the radii are directly related to the chemical potential by the general TF relation <span class="math inline">\(2 \mu_{T F}=m \omega_{x}^{2} R_{x}^{2}=\omega_{y}^{2} R_{y}^{2}=\omega_{z}^{2} R_{z}^{2}\)</span>. For sufficiently large <span class="math inline">\(N\)</span> the beyond-mean-field effect turns out to be larger than the correction due to finite size effects (see eqn (11.44)). This is important in view of the experimental possibility (Navon et al., 2011) of determining the equation of state of uniform matter, starting from the measurement of the density profiles (see Section 13.6 and Figure 4.2).</p>
+<p>At this level of accuracy the density profile (11.47) can no longer be identified with the condensate density <span class="math inline">\(n_{0}\)</span> for which, applying the local density approximation to the Bogoliubov result (4.48), one finds the expression</p>
+<p><span class="math display">\[
+n_{0}(\mathbf{r})=n_{T F}^{0}(\mathbf{r})-\frac{5}{4} \alpha\left(n_{T F}^{0}\right)^{3 / 2}(\mathbf{r}) .
+\]</span></p>
+<p>By integrating eqn (11.50) one finds the result</p>
+<p><span class="math display">\[
+\frac{\delta N_{0}}{N}=\frac{5 \sqrt{\pi}}{8} \sqrt{a^{3} n(0)}
+\]</span></p>
+<p>for the quantum depletion of the condensate of an atomic gas confined in a harmonic trap.</p>
+<p>Both results (11.48) for the chemical potential and (11.51) for the quantum depletion are similar to the expansions (4.34) and (4.48), which hold in uniform matter.</p>
+</section>
+<section id="attractive-forces" class="level3">
+<h3 class="anchored" data-anchor-id="attractive-forces">11.6 Attractive forces</h3>
+<p>If the interatomic forces are attractive ( <span class="math inline">\(a&lt;0\)</span> ), the behaviour of the solutions of the Gross-Pitaevskii equation is quite different. In this case the gas tends to increase its density in the centre of the trap in order to lower the interaction energy. This tendency is contrasted by the zero-point kinetic energy which can stabilize the system. However, if the central density grows too much, the kinetic energy is no longer able to avoid the collapse of the gas. The collapse is expected to occur when the number of particles in the condensate exceeds a critical value <span class="math inline">\(N_{c r}\)</span>, of the order of <span class="math inline">\(a_{h o} /|a|\)</span>. It is worth stressing that in a uniform gas, where quantum pressure is absent, the condensate is always unstable, so that the existence of metastable configurations with negative scattering length is a remarkable feature produced by the external trapping.</p>
+<p>The critical number <span class="math inline">\(N_{\text {cr }}\)</span> can be calculated at zero temperature by means of the Gross-Pitaevskii equation. The solutions of this equation for negative <span class="math inline">\(a\)</span> correspond to local minima of the energy functional (11.19). When <span class="math inline">\(N\)</span> increases, the depth of the local minimum decreases. Above <span class="math inline">\(N_{c r}\)</span> the minimum no longer exists and the Gross-Pitaevskii equation has no solution. For a spherical trap this happens at (Ruprecht et al., 1995)</p>
+<p><span class="math display">\[
+\frac{N_{c r}|a|}{a_{h o}}=0.575
+\]</span></p>
+<p>A physical insight into the behaviour of the gas with attractive forces can be obtained by means of a variational approach based on Gaussian functions. For a spherical trap one can minimize the energy (11.19) using the ansatz</p>
+<p><span class="math display">\[
+\phi(r)=\left(\frac{N}{w^{3} a_{h o}^{3} \pi^{3 / 2}}\right)^{1 / 2} \exp \left(-\frac{r^{2}}{2 w^{2} a_{h o}^{2}}\right)
+\]</span></p>
+<p>where <span class="math inline">\(w\)</span> is a dimensionless variational parameter which fixes the width of the condensate. One obtains</p>
+<p><span class="math display">\[
+\frac{E(w)}{N \hbar \omega_{h o}}=\frac{3}{4}\left(w^{-2}+w^{2}\right)-(2 \pi)^{-1 / 2} \frac{N|a|}{a_{h o}} w^{-3} .
+\]</span></p>
+<p>This energy is plotted in Figure 11.6 as a function of <span class="math inline">\(w\)</span> for several values of the parameter <span class="math inline">\(N|a| / a_{h o}\)</span>. One clearly sees that the local minimum disappears when this</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/11_chapter_figure_06.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 11.6 Energy per particle, in units of <span class="math inline">\(\hbar \omega_{h o}\)</span>, for atoms in a spherical trap with attractive forces, as a function of the effective width <span class="math inline">\(w\)</span> in the Gaussian model of eqns (11.53) and (11.54). Curves are plotted for several values of the parameter <span class="math inline">\(N|a| / a_{h o}\)</span>. In the Gaussian model the minimum disappears for <span class="math inline">\(N|a| / a_{h o}=0.671\)</span>.</figcaption>
+</figure>
+</div>
+<p>parameter exceeds a critical value. This can be calculated by requiring that the first and second derivative of <span class="math inline">\(E(w)\)</span> vanish at the critical point ( <span class="math inline">\(w=w_{c r}\)</span> and <span class="math inline">\(N=N_{c r}\)</span> ). One finds <span class="math inline">\(w_{c r}=5^{-1 / 4} \approx 0.669\)</span> and <span class="math inline">\(N_{\text {cr }}|a| / a_{\text {ho }} \approx 0.671\)</span>. The last formula provides an estimate of the critical number of atoms, reasonably close to the value (11.52) obtained by solving exactly the GP equation.</p>
+<p>Experiments with trapped Bose gases interacting with negative scattering length were first carried out with lithium vapours (Bradley et al., 1995 and 1997). The measurements are consistent with the theoretical predictions for the maximum number of atoms that can be hosted in the condensate. More recently, it has been possible to carry out experiments on <span class="math inline">\({ }^{85} \mathrm{Rb}\)</span> condensates, where the value of the scattering length was tuned by applying an additional magnetic field (Roberts et al., 2001). These experiments have permitted the exploration, in a quantitative way, of the dependence of the critical number on the value of the scattering length. The results seem to suggest that condensates collapse at a slightly lower value of the interaction strength than predicted by GP theory. For an accurate comparison with theory one should also take into account the role of the deformation of the trap.</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

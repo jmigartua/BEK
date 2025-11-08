@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">18</a></li>
+  <li><a href="#tan-relations-and-the-contact-parameter" id="toc-tan-relations-and-the-contact-parameter" class="nav-link" data-scroll-target="#tan-relations-and-the-contact-parameter">Tan Relations and the Contact Parameter</a>
+  <ul>
+  <li><a href="#wave-function-of-a-dilute-fermi-gas-near-a-feshbach-resonance" id="toc-wave-function-of-a-dilute-fermi-gas-near-a-feshbach-resonance" class="nav-link" data-scroll-target="#wave-function-of-a-dilute-fermi-gas-near-a-feshbach-resonance">18.1 Wave function of a dilute Fermi gas near a Feshbach resonance</a></li>
+  <li><a href="#tails-of-the-momentum-distribution" id="toc-tails-of-the-momentum-distribution" class="nav-link" data-scroll-target="#tails-of-the-momentum-distribution">18.2 Tails of the momentum distribution</a></li>
+  <li><a href="#dependence-of-energy-on-scattering-length" id="toc-dependence-of-energy-on-scattering-length" class="nav-link" data-scroll-target="#dependence-of-energy-on-scattering-length">18.3 Dependence of energy on scattering length</a></li>
+  <li><a href="#relation-between-the-energy-and-the-momentum-distribution" id="toc-relation-between-the-energy-and-the-momentum-distribution" class="nav-link" data-scroll-target="#relation-between-the-energy-and-the-momentum-distribution">18.4 Relation between the energy and the momentum distribution</a></li>
+  <li><a href="#static-structure-factor" id="toc-static-structure-factor" class="nav-link" data-scroll-target="#static-structure-factor">18.5 Static structure factor</a></li>
+  <li><a href="#the-contact-of-a-harmonically-trapped-gas" id="toc-the-contact-of-a-harmonically-trapped-gas" class="nav-link" data-scroll-target="#the-contact-of-a-harmonically-trapped-gas">18.6 The contact of a harmonically trapped gas</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">18</h2>
+</section>
+<section id="tan-relations-and-the-contact-parameter" class="level2">
+<h2 class="anchored" data-anchor-id="tan-relations-and-the-contact-parameter">Tan Relations and the Contact Parameter</h2>
+<p>This chapter is devoted to illustrating various thermodynamic relations, known as Tan relations, involving the so-called contact parameter. This physical quantity, which determines the behaviour of the momentum distribution of an interacting gas at large momenta (Section 18.2), plays a crucial role in characterizing various thermodynamic quantities, like the dependence of the energy on the scattering length (sweep theorem, Section 18.3), the relation between the energy and the momentum distribution (Section 18.4), the behaviour of the static structure factor at large wave vectors (Section 18.5), and the virial theorem in the presence of harmonic trapping (Section 18.6).</p>
+<section id="wave-function-of-a-dilute-fermi-gas-near-a-feshbach-resonance" class="level3">
+<h3 class="anchored" data-anchor-id="wave-function-of-a-dilute-fermi-gas-near-a-feshbach-resonance">18.1 Wave function of a dilute Fermi gas near a Feshbach resonance</h3>
+<p>As already anticipated, Fermi gases near a Feshbach resonance exhibit unique manybody properties. In fact, the gas can be dilute in the sense that the average distance <span class="math inline">\(d \sim n^{-1 / 3}\)</span> between atoms is much larger than the range <span class="math inline">\(r_{0}\)</span> of the force fixed by the atomic size, i.e.&nbsp;<span class="math inline">\(n^{-1 / 3} \gg r_{0}\)</span>. At the same time the interaction can be strong, in the sense that the scattering length can be of the order (or even larger) of the interatomic distances. The calculation of the macroscopic properties of the system in such conditions requires the solution of a difficult many-body problem. However, simple and important relationships can be derived (Tan, 2008a, b) which connect the microscopic behaviour of the wave function at short distances <span class="math inline">\(r \ll n^{-1 / 3}\)</span> with its macroscopic behaviour, including the dependence of the equation of state on the value of the scattering length. We will derive the Tan relations for a non-polarized system of fermions occupying two spin states. Similar relations can be derived for polarized systems and fermionic mixtures with different masses. More exhaustive discussions concerning the derivation of the Tan relations can be found in the review paper by Braaten (2012).</p>
+<p>Let us write the wave function of the system in the form</p>
+<p><span class="math display">\[
+\Psi=\Psi\left(\mathbf{r}_{1 \uparrow}, \mathbf{r}_{2 \uparrow} \ldots \mathbf{r}_{\mathcal{N} \uparrow} ; \mathbf{r}_{1 \downarrow}, \mathbf{r}_{2 \downarrow} \ldots \mathbf{r}_{\mathcal{N} \downarrow}\right),
+\]</span></p>
+<p>where <span class="math inline">\(\mathcal{N}=N / 2\)</span> is the number of fermions in one of the two spin states and <span class="math inline">\(N\)</span> is the number of atoms. The function <span class="math inline">\(\Psi\)</span> is antisymmetric with respect to permutations of the spatial coordinates of two fermions occupying the same spin state. It is assumed to be normalized according to the condition</p>
+<p><span class="math display">\[
+\int|\Psi|^{2} d \mathbf{r}_{1 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \uparrow} d \mathbf{r}_{1 \downarrow}, \ldots d \mathbf{r}_{\mathcal{N} \downarrow}=1
+\]</span></p>
+<p>The wave function of a stationary state satisfies the usual Schrödinger equation:</p>
+<p><span class="math display">\[
+\sum_{i \uparrow, k \downarrow}\left[-\frac{\hbar^{2}}{2 m} \nabla_{i \uparrow}^{2}-\frac{\hbar^{2}}{2 m} \nabla_{k \downarrow}^{2}+V\left(\left|\mathbf{r}_{i \uparrow}-\mathbf{r}_{k \downarrow}\right|\right)\right] \Psi=E \Psi
+\]</span></p>
+<p>where <span class="math inline">\(V(r)\)</span> is the two-body interaction potential and only interactions between atoms of different spins are taken into account. This model describes in the proper way the behaviour of the system in the presence of a Feshbach resonance (see Section 16.7).</p>
+<p>The central point of Tan’s approach is the behavior of the many-body wave function of an interacting Fermi gas when the distance <span class="math inline">\(r=\left|\boldsymbol{r}_{1 \uparrow}-r_{1 \downarrow}\right|\)</span> between two particles of opposite spin (we have chosen here <span class="math inline">\(i=k=1\)</span> without any loss of generality) satisfies the condition <span class="math inline">\(r \ll n^{-1 / 3}\)</span>. In this region the many body wave function (18.1) can be presented in the form</p>
+<p><span class="math display">\[
+\Psi \approx \phi\left(\left|\boldsymbol{r}_{1 \uparrow}-r_{1 \downarrow}\right|\right) \Phi\left(\boldsymbol{r}_{2 \uparrow} \ldots \boldsymbol{r}_{\mathcal{N} \uparrow} ; \boldsymbol{r}_{2 \downarrow} \ldots \boldsymbol{r}_{\mathcal{N} \downarrow}\right)
+\]</span></p>
+<p>the wave function <span class="math inline">\(\phi\)</span> satisfying the two-body Schrödinger equation with zero energy (see (9.14)):</p>
+<p><span class="math display">\[
+-\frac{\hbar^{2}}{m} \nabla_{r}^{2} \phi+V(r) \phi=0
+\]</span></p>
+<p>For <span class="math inline">\(r \gg r_{0}\)</span>, where on can ignore the interaction potential, the function <span class="math inline">\(\phi\)</span> takes the simple form (see eqn (9.21)):</p>
+<p><span class="math display">\[
+\phi=\frac{1}{r}-\frac{1}{a}
+\]</span></p>
+<p>It is worth discussing more carefully the conditions of applicability of eqn (18.6). For negative values of the scattering length expression, (18.6) holds provided <span class="math inline">\(r \ll n^{-1 / 3}\)</span>. In the case of positive values of the scattering length, giving rise to a Feshbach molecule, it instead requires the additional condition <span class="math inline">\(r \ll a\)</span>. This can be easily understood in the deep BEC regime of the crossover where the gas can be approximated as a gas of dimers whose wave function <span class="math inline">\(e^{-r / a} / r\)</span> coincides with (18.6) only for <span class="math inline">\(r \ll a\)</span>.</p>
+</section>
+<section id="tails-of-the-momentum-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="tails-of-the-momentum-distribution">18.2 Tails of the momentum distribution</h3>
+<p>In this section we will investigate the asymptotic behaviour of the momentum distribution <span class="math inline">\(n(\mathbf{k})\)</span> for momenta much larger than the average momentum of atoms. For a degenerate Fermi gas this corresponds to considering values of <span class="math inline">\(|\mathbf{k}|\)</span> such that</p>
+<p><span class="math display">\[
+r_{0}^{-1} \gg|\mathbf{k}| \gg n^{1 / 3}
+\]</span></p>
+<p>where the behaviour of <span class="math inline">\(n(\mathbf{k})\)</span> is determined by the region in coordinate space where the wave function takes the form (18.4, 18.6). If the scattering length is positive and we are close to a Feshbach resonance, one should satisfy the additional condition <span class="math inline">\(k \gg 1 / a\)</span> (see discussion after eqn (18.6)). Let us rewrite the wave function in the ‘mixed’ representation:</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp; \Psi\left(\mathbf{k}_{1 \uparrow} ; \mathbf{r}_{2 \uparrow} \ldots \mathbf{r}_{\mathcal{N} \uparrow} ; \mathbf{k}_{1 \downarrow} ; \mathbf{r}_{2 \downarrow} \ldots \mathbf{r}_{\mathcal{N} \downarrow}\right)= \\
+&amp; \int \Psi\left(\mathbf{r}_{1 \uparrow}, \mathbf{r}_{2 \uparrow} \ldots \mathbf{r}_{\mathcal{N} \uparrow} ; \mathbf{r}_{1 \downarrow}, \mathbf{r}_{2 \downarrow} \ldots \mathbf{r}_{\mathcal{N} \downarrow}\right) \exp \left[-i\left(\mathbf{k}_{1 \uparrow} \cdot \mathbf{r}_{1 \uparrow}+\mathbf{k}_{1 \downarrow} \cdot \mathbf{r}_{1 \downarrow}\right)\right] \frac{d \mathbf{r}_{1 \uparrow} d \mathbf{r}_{1 \downarrow}}{(2 \pi)^{3}}
+\end{aligned}
+\]</span></p>
+<p>A simple calculation gives</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp; \int \phi\left(\left|\mathbf{r}_{\uparrow}-\mathbf{r}_{\downarrow}\right|\right) \exp \left[-i\left(\mathbf{k}_{\uparrow} \cdot \mathbf{r}_{\uparrow}+\mathbf{k}_{\downarrow} \cdot \mathbf{r}_{\downarrow}\right)\right] \frac{d \mathbf{r}_{\uparrow} d \mathbf{r}_{\downarrow}}{(2 \pi)^{3}} \\
+&amp; =\delta\left(\mathbf{k}_{\uparrow}+\mathbf{k}_{\downarrow}\right) \int \phi(r) \exp \left[-i\left(\mathbf{k}_{\uparrow} \cdot \mathbf{r}\right)\right] d \mathbf{r}=\delta\left(\mathbf{k}_{\uparrow}+\mathbf{k}_{\downarrow}\right) \frac{4 \pi}{k_{\uparrow}^{2}}
+\end{aligned}
+\]</span></p>
+<p>where we have omitted an inessential contribution arising from the <span class="math inline">\(1 / a\)</span> term of (18.6) and, for simplicity, we have omitted the suffix ’ 1 ’. The many-body wave function (18.8) then takes the form</p>
+<p><span class="math display">\[
+\Psi\left(\mathbf{k}_{\uparrow} ; \mathbf{r}_{2 \uparrow} \ldots \mathbf{r}_{\mathcal{N} \uparrow} ; \mathbf{k}_{\downarrow} ; \mathbf{r}_{2 \downarrow} \ldots \mathbf{r}_{\mathcal{N} \downarrow}\right)=\boldsymbol{\delta}\left(\mathbf{k}_{\uparrow}+\mathbf{k}_{\downarrow}\right) \frac{4 \pi}{k_{\uparrow}^{2}} \Phi .
+\]</span></p>
+<p>We are interested in the quantity <span class="math inline">\(W=\left|\Psi\left(\boldsymbol{k}_{\uparrow}, \ldots \boldsymbol{r}_{\mathcal{N} \downarrow}\right)\right|^{2}\)</span>, providing the probability in the space <span class="math inline">\(\left\{\mathbf{k}_{\uparrow}, \mathbf{r}_{2 \uparrow} \ldots \mathbf{r}_{\mathcal{N} \uparrow}, \mathbf{k}_{\downarrow}, \mathbf{r}_{2 \downarrow} \ldots \mathbf{r}_{\mathcal{N} \downarrow}\right\}\)</span>. This quantity involves the square of the delta function that can be written in the form <span class="math inline">\(\left[\boldsymbol{\delta}\left(\mathbf{k}_{\uparrow}+\mathbf{k}_{\downarrow}\right)\right]^{2}=V /\left((2 \pi)^{3}\right) \delta\left(\mathbf{k}_{\uparrow}+\mathbf{k}_{\downarrow}\right)\)</span>, where <span class="math inline">\(V\)</span> is the volume of the gas. The momentum distribution of the spin-‘up’ particles, which we are looking for, can be obtained by integration over all the variables except <span class="math inline">\(\mathbf{k}_{\uparrow}\)</span>. We should also include the factor <span class="math inline">\(\mathcal{N}^{2}\)</span> giving the number of pairs of opposite spin. In conclusion, the momentum distribution, satisfying the normalization condition</p>
+<p><span class="math display">\[
+\int n\left(\mathbf{k}_{\uparrow}\right) d \mathbf{k}_{\uparrow}=\frac{N}{2},
+\]</span></p>
+<p>for large values of <span class="math inline">\(k_{\uparrow}\)</span> takes the form</p>
+<p><span class="math display">\[
+n\left(\mathbf{k}_{\uparrow}\right)=\frac{N^{2}}{4} \int W d \mathbf{k}_{\downarrow}, d \mathbf{r}_{2 \uparrow} \ldots d \mathbf{r}_{\mathcal{N} \downarrow}=\frac{1}{(2 \pi)^{3}} \frac{V \mathcal{C}}{k_{\uparrow}^{4}}
+\]</span></p>
+<p>where we have defined the ‘contact’ (Tan, 2008a)</p>
+<p><span class="math display">\[
+\mathcal{C}=16 \pi^{2} \frac{N^{2}}{4} \int|\Phi|^{2} d \mathbf{r}_{2 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \uparrow} d \mathbf{r}_{2 \downarrow}, \ldots d \mathbf{r}_{\mathcal{N} \downarrow}
+\]</span></p>
+<p>The momentum distribution of the spin-down particles is given by the same equation. The quantity <span class="math inline">\(\mathcal{C}\)</span> is an intensive quantity and is also called the homogeneous or local contact. It should not be confused with the total contact <span class="math inline">\(\mathcal{I}\)</span> (see eqn (18.40)) which is the integral of the local contact and is relevant for nonuniform configurations.</p>
+<p>So far we have considered a state with a given energy. At finite temperatures one should average with respect to the Gibbs distribution. This results in the simple replacement <span class="math inline">\(\left.\left.|\Phi|^{2} \rightarrow\langle | \Phi\right|^{2}\right\rangle\)</span>.</p>
+<p>The explicit calculation of the contact (18.13) requires the knowledge of the manybody wave function <span class="math inline">\(\Psi\)</span> beyond the asymptotic regime of short distances and cannot be carried out in an analytic way. However, as we will show in the following sections, other important observables can be expressed in terms of the same contact parameter. This provides important connections between different physical quantities.</p>
+</section>
+<section id="dependence-of-energy-on-scattering-length" class="level3">
+<h3 class="anchored" data-anchor-id="dependence-of-energy-on-scattering-length">18.3 Dependence of energy on scattering length</h3>
+<p>In this section we will derive an important relation between the derivative of the energy of the gas with respect to the scattering length and the contact parameter (18.13). Let us consider two wave functions of the gas, <span class="math inline">\(\Psi\)</span> and <span class="math inline">\(\Psi^{\prime}\)</span>, corresponding to two different values <span class="math inline">\(a\)</span> and <span class="math inline">\(a^{\prime}\)</span> of the scattering length and, correspondingly, to two different values <span class="math inline">\(E\)</span> and <span class="math inline">\(E^{\prime}\)</span> of the energy. Let us multiply equation (18.3) by <span class="math inline">\(\Psi^{\prime *}\)</span> and the corresponding equation for <span class="math inline">\(\Psi^{\prime *}\)</span> by <span class="math inline">\(\Psi\)</span>. By taking the difference between the two resulting expressions, and noticing that the terms containing the interaction potential exactly cancel out, we obtain</p>
+<p><span class="math display">\[
+\begin{aligned}
+- &amp; \frac{\hbar^{2}}{2 m}\left[\sum_{i \uparrow} \boldsymbol{\nabla}_{i \uparrow} \cdot\left(\Psi^{\prime *} \boldsymbol{\nabla}_{(i \uparrow)} \Psi-\Psi \boldsymbol{\nabla}_{i \uparrow} \Psi^{\prime *}\right)+\sum_{k \downarrow} \boldsymbol{\nabla}_{k \downarrow} \cdot\left(\Psi^{\prime *} \boldsymbol{\nabla}_{k \downarrow} \Psi-\Psi \boldsymbol{\nabla}_{(k \downarrow)} \Psi^{\prime *}\right)\right] \\
+&amp; =\left(E-E^{\prime}\right) \Psi^{\prime *} \Psi .
+\end{aligned}
+\]</span></p>
+<p>Let us now integrate equation (18.14) on the whole coordinate space, excluding the spheres of a small radius <span class="math inline">\(\varepsilon\)</span> around the points where the coordinates of atoms with different spins coincide, i.e.&nbsp;the spheres defined by <span class="math inline">\(\left|\mathbf{r}_{i \uparrow}-\mathbf{r}_{k \downarrow}\right| \leq \varepsilon\)</span> where the wave function <span class="math inline">\(\phi\left(\left|\mathbf{r}_{i \uparrow}-\mathbf{r}_{k \downarrow}\right|\right)\)</span> exhibits the short-range behaviour (18.6). This corresponds to considering <span class="math inline">\(\mathcal{N}^{2}\)</span> small spheres, each responsible for the same contribution to the integral. By introducing for each of these atomic pairs the new variables <span class="math inline">\(\mathbf{r}=\mathbf{r}_{1 \uparrow}-\mathbf{r}_{1 \downarrow}\)</span> and <span class="math inline">\(\mathbf{R}=\left(\mathbf{r}_{1 \uparrow}+\mathbf{r}_{1 \downarrow}\right) / 2\)</span>, where without any loss of generality we have set <span class="math inline">\(i=k=1\)</span>, the integral of eqn (18.14) can be written in the form</p>
+<p><span class="math display">\[
+\begin{aligned}
+- &amp; \frac{\hbar^{2}}{4 m} N^{2} \int_{r&lt;\epsilon} d \mathbf{r} d \mathbf{R} d \mathbf{r}_{2 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \uparrow} d \mathbf{r}_{2 \downarrow}, \ldots d \mathbf{r}_{\mathcal{N} \downarrow} \\
+&amp; \times\left[\boldsymbol{\nabla}_{\mathbf{r}} \cdot\left(\Psi^{\prime *} \boldsymbol{\nabla}_{\mathbf{r}} \Psi-\Psi \nabla_{r} \Psi^{\prime *}\right)+\frac{1}{4} \nabla_{\mathbf{R}} \cdot\left(\Psi^{\prime *} \nabla_{\mathbf{R}} \Psi-\Psi \nabla_{R} \Psi^{\prime *}\right)\right] \\
+&amp; =\left(E-E^{\prime}\right) \int d \mathbf{r} d \mathbf{R} d \mathbf{r}_{2 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \uparrow} d \mathbf{r}_{2 \downarrow}, \ldots d \mathbf{r}_{\mathcal{N} \downarrow} \Psi^{\prime *} \Psi
+\end{aligned}
+\]</span></p>
+<p>The integral over <span class="math inline">\(\mathbf{R}\)</span> of the second term in the left side of the equation can be transformed into a surface integral on the remote surface fixed by the boundary of the box.</p>
+<p>This integral does not contribute, due to the vanishing of the wave function at the boundary. The integral over <span class="math inline">\(\boldsymbol{r}\)</span> of the first term can be transformed into an additional integral on the surface of the small sphere of radius <span class="math inline">\(\epsilon\)</span> where we can use the asymptotic form (18.4) of the wave function, giving the result <span class="math inline">\(\int d \mathbf{r}\left[\boldsymbol{\nabla}_{r} \cdot\left(\phi^{\prime} \boldsymbol{\nabla}_{r} \phi-\phi \boldsymbol{\nabla}_{r} \phi^{\prime}\right)\right]= \left[4 \pi\left(1 / a-1 / a^{\prime}\right)\right]\)</span>. Since the function <span class="math inline">\(\Psi\)</span> on the surface of radius <span class="math inline">\(\epsilon\)</span> does not depend on <span class="math inline">\(\boldsymbol{R}\)</span> the integration on <span class="math inline">\(\mathbf{R}\)</span> simply gives the volume <span class="math inline">\(V\)</span>.</p>
+<p>Let us now consider the right-hand side. In the limit <span class="math inline">\(a^{\prime} \rightarrow a\)</span>, corresponding to <span class="math inline">\(E^{\prime} \rightarrow E\)</span>, we can set <span class="math inline">\(\Psi^{\prime *}=\Psi^{*}\)</span> and the integral is then equal to 1 due the normalization condition (18.2). In conclusion, for <span class="math inline">\(a^{\prime} \rightarrow a\)</span> we find the result</p>
+<p><span class="math display">\[
+\frac{\hbar^{2}}{m} \pi\left(\frac{1}{a^{\prime}}-\frac{1}{a}\right) V N^{2} \int|\Phi|^{2} d \mathbf{r}_{2 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \uparrow} d \mathbf{r}_{2 \downarrow}, \ldots d \boldsymbol{r}_{\mathcal{N} \downarrow}=E-E^{\prime}
+\]</span></p>
+<p>and, recalling the definition (18.13) for the contact, we obtain the important relationship (Tan, 2008b)</p>
+<p><span class="math display">\[
+\frac{d E}{d(1 / a)}=-\frac{\hbar^{2}}{4 \pi m} V \mathcal{C}
+\]</span></p>
+<p>This equation is called the adiabatic sweep theorem. Notice that equation (18.17) is valid for any stationary state. At finite temperatures one should take the statistical average <span class="math inline">\(\langle d E /(d(1 / a))\rangle\)</span>. Starting from the canonical relation</p>
+<p><span class="math display">\[
+\sum_{n} e^{\left(A-E_{n}\right) / k_{B} T}=1,
+\]</span></p>
+<p>where <span class="math inline">\(A\)</span> is the free energy, after differentiation with respect to <span class="math inline">\(1 / a\)</span> one finds the result</p>
+<p><span class="math display">\[
+\left(\frac{d A}{d(1 / a)}\right)_{T}=\sum_{n} e^{\left(A-E_{n}\right) / k_{B} T} \frac{d E_{n}}{d(1 / a)}=-\frac{\hbar^{2}}{4 \pi m} V \mathcal{C}(T),
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\mathcal{C}(T)=\langle\mathcal{C}\rangle=\sum_{n} e^{\left(A-E_{n}\right) / k_{B} T} \mathcal{C}\left(E_{n}\right)
+\]</span></p>
+<p>is the statistical average of the contact. From the above equations the contact <span class="math inline">\(\mathcal{C}\)</span> emerges as a thermodynamic parameter characterizing the variation of the free energy with respect to <span class="math inline">\(1 / a\)</span>. This possibility is a peculiar feature of ultracold atomic gases where interactions are accounted for by a single parameter, the scattering length. The concept of the contact is not restricted to the superfluid phase but applies to the normal phase too, being solely related to the short-range behaviour of the many-body wave function of any system where interaction effects can be characterized in terms of the scattering length. The variation of the free energy can consequently be written in the general form</p>
+<p><span class="math display">\[
+d A=-S d T-P d V+\mu d N-\frac{\hbar^{2} V \mathcal{C}}{4 \pi m} d \frac{1}{a}
+\]</span></p>
+<p>An analogous equation, with the substitution <span class="math inline">\(\mu d N \rightarrow-N d \mu\)</span>, holds for the grand canonical potential <span class="math inline">\(\Omega=-P V\)</span> and can be rewritten as an equation for the variation of the pressure as</p>
+<p><span class="math display">\[
+d P=s d T+n d \mu+\frac{\hbar^{2} \mathcal{C}}{4 \pi m} d \frac{1}{a}
+\]</span></p>
+<p>Equation (18.22) generalizes the Gibbs-Duhem relationship (13.48) to account for the changes of the scattering length. In accordance with dimensional considerations, the pressure can be written in the form <span class="math inline">\(P(T, \mu, a)=\left(\mu / a^{3}\right) p\left(\mu / k_{B} T, \mu a^{2} m / \hbar^{2}\right)\)</span>, where <span class="math inline">\(p\)</span> is a dimensionless function of the dimensionless parameters <span class="math inline">\(\mu / T\)</span> and <span class="math inline">\(\mu a^{2} m / \hbar^{2}\)</span>. Let us now make the transformation <span class="math inline">\(T \rightarrow(1+\alpha) T, \mu \rightarrow(1+\alpha) \mu\)</span> and <span class="math inline">\(a \rightarrow(1+\alpha)^{-1 / 2} a\)</span>. The pressure is then transformed as <span class="math inline">\(P\left[(1+\alpha) T,(1+\alpha) \mu,(1+\alpha)^{-1 / 2} a\right]=(1+\alpha)^{5 / 2} P[T, \mu, a]\)</span>. Expanding both sides of this equation to first order in <span class="math inline">\(\alpha\)</span> and using eqn (18.22), we the find the useful relation</p>
+<p><span class="math display">\[
+P=\frac{2}{3} \epsilon+\frac{\hbar^{2}}{12 \pi m a} \mathcal{C}
+\]</span></p>
+<p>where <span class="math inline">\(\epsilon=E / V\)</span> is the energy density and we have used the thermodynamic identity <span class="math inline">\(\mu n=\epsilon-T s+P\)</span>.</p>
+<p>In the remaining part of this section we show some examples of calculation of the contact using the sweep theorem. As a first example let us consider the ground state of a free gas of <span class="math inline">\(N / 2\)</span> dimers occupying a volume <span class="math inline">\(V\)</span>. Each dimer is composed of two interacting fermions of opposite spin near a Feshbach resonance. The energy of the system is equal to <span class="math inline">\(E=-N \hbar^{2} / 2\left(m a^{2}\right)\)</span> (see Section 16.4) and hence, according to (18.17), one finds the result <span class="math inline">\(\mathcal{C}=(4 \pi n) / a\)</span> with <span class="math inline">\(n=N / V\)</span>. This result is consistent with the asymptotic <span class="math inline">\(1 / k^{4}\)</span> behaviour exhibited by the atomic momentum distribution (16.60) of the dimer (notice that, unlike in eqn (18.11), eqn (16.60) is normalized to <span class="math inline">\(\int n_{\mathbf{k}} \frac{V d^{3} \mathbf{k}}{(2 \pi)^{3}}=N\)</span> ).</p>
+<p>As a second example, let us consider a dilute Fermi gas with repulsive interaction at <span class="math inline">\(T=0\)</span>, where the ground state energy is given by eqn (16.8). A simple calculation, based on the leading term at small <span class="math inline">\(a\)</span>, gives <span class="math inline">\(\mathcal{C}=\left(4 / 9 \pi^{2}\right) k_{F}^{6} a^{2}\)</span>, in agreement with the value of <span class="math inline">\(\mathcal{C}\)</span> extracted from the asymptotic behaviour of the momentum distribution (see eqn (16.11)) and the definition (18.12) of the contact.</p>
+<p>The determination of the contact at unitarity demands instead a numerical calculation. Let us expand the ground state energy of the gas near unitarity, taking into account the first correction in <span class="math inline">\(1 / a\)</span>. One finds:</p>
+<p><span class="math display">\[
+\frac{E}{N}=\frac{\hbar^{2}}{2 m} k_{F}^{2}\left(\frac{3}{5} \xi_{B}-\frac{3 \pi \alpha}{2} \frac{1}{k_{F} a}\right)
+\]</span></p>
+<p>corresponding (see eqn (18.17) to</p>
+<p><span class="math display">\[
+\mathcal{C}(1 / a=0)=\alpha k_{F}^{4}
+\]</span></p>
+<p>The parameter <span class="math inline">\(\xi_{B}\)</span> is the Bertsch parameter ( <span class="math inline">\(\xi_{B}=0.37\)</span>, see Section 16.6) which renormalizes the equation of state of the ideal Fermi gas at unitarity, while the parameter <span class="math inline">\(\alpha\)</span> fixes the value of the contact at unitarity. Quantum Monte Carlo simulations predict the value <span class="math inline">\(\alpha \sim 0.12\)</span> (Carlson et al., 2011; Forbes et al., 2012). The above results permit us to calculate the first correction to the compressibility, when one moves from unitarity, in terms of the contact. In fact, one can write:</p>
+<p><span class="math display">\[
+n \frac{\partial \mu}{\partial n}=\frac{\hbar^{2}}{3 m} k_{F}^{2}\left(\xi_{B}-\pi \mathcal{C}(1 / a=0) \frac{1}{k_{F}^{4} a}\right)
+\]</span></p>
+<p>Equation (18.26) has been used to calculate the changes in the compressional frequencies of a harmonically trapped Fermi gas, when one moves away from unitarity (Bulgac and Bertsch, 2005; Li and Stringari, 2011).</p>
+<p>In the high-temperature regime <span class="math inline">\(T \gg T_{F}\)</span> one can calculate the contact using the virial expansion. The asymptotic high-temperature expression for the contact of an interacting Fermi gas at unitarity is (Hu, Liu, and Drummond, 2011)</p>
+<p><span class="math display">\[
+\mathcal{C}=16 \pi n^{2} \lambda_{T}^{2}
+\]</span></p>
+<p>In this case, the contact provides the large <span class="math inline">\(k\)</span> behaviour of the momentum distribution (18.12) for momenta satisfying the condition <span class="math inline">\(k \gg \lambda_{T}^{-1}\)</span> where <span class="math inline">\(\lambda_{T}\)</span> is the thermal wave length.</p>
+<p>One can also easily apply the theory of the contact to dilute monoatomic Bose gases. In this case, the number of pairs is <span class="math inline">\(N(N-1) / 2 \approx N^{2} / 2\)</span>. Furthermore, one should not distinguish between the spin-up and spin-down particles. This results in an additional factor <span class="math inline">\(1 / 2\)</span> in (18.13), and eqn (18.17) takes the form <span class="math inline">\(d E / d(1 / a)=-\hbar^{2} V \mathcal{C} /(8 \pi m)\)</span>. At <span class="math inline">\(T=0\)</span> the energy of the gas in the lowest-order Bogoliubov approximation is given by (4.10) and we find</p>
+<p><span class="math display">\[
+\mathcal{C}=16 \pi^{2} n^{2} a^{2}
+\]</span></p>
+<p>This value is consistent with the asymptotic behaviour of eqn (4.47) for the momentum distribution holding for <span class="math inline">\(p \gg m c\)</span> within Bogoliubov theory. Inclusion of the Lee-Huang-Yang correction in the equation of state (see eqn (4.33)) would, of course, affect the value of the contact. It is worth noticing that in order to apply Tan’s theory to a Bose gas with large values of <span class="math inline">\(a\)</span>, near a Feshbach resonance, one should include the contribution arising from three-body Efimov states (Werner and Castin, 2012a).</p>
+</section>
+<section id="relation-between-the-energy-and-the-momentum-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="relation-between-the-energy-and-the-momentum-distribution">18.4 Relation between the energy and the momentum distribution</h3>
+<p>In this section we will show that the knowledge of the contact permits us to express the energy <span class="math inline">\(E=E_{\text {kin }}+E_{\text {int }}\)</span> of the system in terms of its momentum distribution. The kinetic energy is given by</p>
+<p><span class="math display">\[
+E_{k i n}=\frac{\hbar^{2}}{m} \int k^{2} n\left(\mathbf{k}_{\uparrow}\right) d \mathbf{k}_{\uparrow}
+\]</span></p>
+<p>where we have used the equality <span class="math inline">\(n\left(\mathbf{k}_{\uparrow}\right)=n\left(\mathbf{k}_{\downarrow}\right)\)</span> for the momentum distributions of the two atomic spin species (we will omit the suffix <span class="math inline">\(\uparrow\)</span> in the intermediate equations below). The integral (18.29) diverges, because <span class="math inline">\(n(\mathbf{k}) \propto k^{-4}\)</span>. This means that the <span class="math inline">\(1 / k_{\uparrow}^{4}\)</span> asymptotic behaviour of the momentum distribution is valid only for <span class="math inline">\(k \ll r_{0}^{-1}\)</span> and that the actual value of the kinetic energy is defined by the behaviour of <span class="math inline">\(n(k)\)</span> at larger momenta, of order <span class="math inline">\(k \sim r_{0}^{-1}\)</span>. However, we will see that this divergent behaviour is compensated by a divergent behaviour in the interaction energy and that the resulting value for the total energy is convergent and is actually determined by the behaviour of the momentum distribution in the region <span class="math inline">\(k \ll r_{0}^{-1}\)</span>.</p>
+<p>The interaction energy is equal to</p>
+<p><span class="math display">\[
+E_{i n t}=\frac{N^{2}}{4} \int \Psi^{*} V\left(\left|\mathbf{r}_{1 \uparrow}-\mathbf{r}_{1 \downarrow}\right|\right) \Psi d \mathbf{r}_{1 \uparrow} d \mathbf{r}_{1 \downarrow}
+\]</span></p>
+<p>and since the interaction potential <span class="math inline">\(V(r)\)</span> decreases fast as <span class="math inline">\(r&gt;r_{0}\)</span> we can safely use the asymptotic expression (18.4) for <span class="math inline">\(\Psi\)</span>. We then get</p>
+<p><span class="math display">\[
+E_{i n t}=V \frac{N^{2}}{4} \int \phi^{*}(r) V(r) \phi(r) d \mathbf{r} \int|\Phi|^{2} d \mathbf{r}_{2 \uparrow}, \ldots d \mathbf{r}_{\mathcal{N} \downarrow}
+\]</span></p>
+<p>where the function <span class="math inline">\(\phi\)</span> can safely be replaced with the zero-energy solution of the twobody Schrödinger eqn (18.5). By using for <span class="math inline">\(V(r)\)</span> the pseudopotential <span class="math inline">\(V=g \delta(\mathbf{r})(\partial / \partial r) r\)</span>, with <span class="math inline">\(g=4 \pi \hbar^{2} a / m\)</span> (see eqn (9.22)), we find</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int \phi^{*}(r) V(r) \phi(r) d \mathbf{r} &amp; =-\frac{4 \pi \hbar^{2}}{m}\left[\int d \mathbf{r} \frac{1}{r} \delta(\mathbf{r})-\frac{1}{a}\right] \\
+&amp; =-\frac{16 \pi^{2} \hbar^{2}}{m} \int \frac{1}{k^{2}} \frac{d \mathbf{k}}{(2 \pi)^{3}}+\frac{4 \pi \hbar^{2}}{m a}
+\end{aligned}
+\]</span></p>
+<p>where we have used the momentum representation of the delta function: <span class="math inline">\(\delta(\mathbf{r})= \int e^{-i \mathbf{k} \cdot \mathbf{r}} d \mathbf{k} /(2 \pi)^{3}\)</span>. By substituting the above result in (18.31) and comparing with definition (18.13) for the contact we finally obtain the convergent result</p>
+<p><span class="math display">\[
+E=\frac{\hbar^{2}}{m} \int k_{\uparrow}^{2}\left[n\left(\mathbf{k}_{\uparrow}\right)-\frac{1}{(2 \pi)^{3}} \frac{V \mathcal{C}}{k_{\uparrow}^{4}}\right] d \mathbf{k}_{\uparrow}+V \mathcal{C} \frac{\hbar^{2}}{4 \pi m a}
+\]</span></p>
+<p>for the total energy <span class="math inline">\(E_{k i n}+E_{i n t}\)</span> (Tan, 2008a), where, for the sake of clarity, we have restored the suffix <span class="math inline">\(\uparrow\)</span>. One can check this equation for a system of two atoms, using the results <span class="math inline">\(E=-\hbar^{2} /\left(m a^{2}\right)\)</span> for the energy, <span class="math inline">\(\mathcal{C}=4 \pi n / a\)</span> for the contact and eqn (16.60) for the momentum distribution <span class="math inline">\(\left(n\left(\mathbf{k}_{\uparrow}\right)=V /(2 \pi)^{3} n_{\mathbf{k}_{\uparrow}}\right.\)</span> ).</p>
+</section>
+<section id="static-structure-factor" class="level3">
+<h3 class="anchored" data-anchor-id="static-structure-factor">18.5 Static structure factor</h3>
+<p>Interactions near resonance are responsible for an enhancement of the density correlations between spin-up and spin-down particles. We are interested in the spin-up-down structure factor</p>
+<p><span class="math display">\[
+S_{\uparrow \downarrow}(\mathbf{q})=\frac{1}{N} \int d \mathbf{r}_{\uparrow} d \mathbf{r}_{\downarrow}\left[n^{(2)}\left(\mathbf{r}_{\uparrow}, \mathbf{r}_{\downarrow}\right)-n_{\uparrow} n_{\downarrow}\right] e^{i q \cdot\left(\mathbf{r}_{\uparrow}-\mathbf{r}_{\downarrow}\right)}
+\]</span></p>
+<p>which generalizes the usual density structure factor (7.40) and which exactly vanishes in the noninteracting Fermi gas model. The corresponding spin up-down two-body density matrix is defined by</p>
+<p><span class="math display">\[
+n^{(2)}\left(\mathbf{r}_{\uparrow}, \mathbf{r}_{\downarrow}\right)=\frac{N^{2}}{4} \int\left|\Psi\left(\mathbf{r}_{\uparrow}, \mathbf{r}_{2 \uparrow} \ldots ; \mathbf{r}_{\downarrow}, \mathbf{r}_{2 \downarrow} \ldots\right)\right|^{2} d \mathbf{r}_{2 \uparrow} \ldots d \mathbf{r}_{2 \downarrow} \ldots d \mathbf{r}_{\mathcal{N} \downarrow},
+\]</span></p>
+<p>the factor <span class="math inline">\(N^{2} / 4\)</span> accounting for the proper normalization <span class="math inline">\(\int n^{(2)}\left(\mathbf{r}_{\uparrow}, \mathbf{r}_{\downarrow}\right) d \mathbf{r}_{\uparrow} \ldots d \mathbf{r}_{\downarrow}=\mathcal{N}^{2}\)</span>. In the short-range domain, where we can use the asymptotic behaviour (18.4)-(18.6), we can write (apart from a trivial constant term)</p>
+<p><span class="math display">\[
+n^{(2)}\left(\mathbf{r}_{\uparrow}, \mathbf{r}_{\downarrow}\right)=\frac{\mathcal{C}}{16 \pi^{2}}\left|\phi\left(\mathbf{r}_{\uparrow}-\mathbf{r}_{\downarrow}\right)\right|^{2}=\frac{\mathcal{C}}{16 \pi^{2}}\left(\frac{1}{r^{2}}-\frac{2}{a r}\right),
+\]</span></p>
+<p>where <span class="math inline">\(r=\left|r_{\uparrow}-r_{\downarrow}\right|\)</span>. Performing the Fourier transform, we find that the structure factor exhibits, at large <span class="math inline">\(q\)</span>, the following asymptotic behaviour:</p>
+<p><span class="math display">\[
+S_{\uparrow \downarrow}(q)=\frac{\mathcal{C}}{8 n}\left(\frac{1}{q}-\frac{4}{\pi a q^{2}}\right) .
+\]</span></p>
+<p>Since the structure factors <span class="math inline">\(S_{\uparrow \uparrow}(q)=S_{\downarrow \downarrow}(q)\)</span> relative to particles with the same spin do not contain the singular terms (18.37) and in the considered region of large wavevectors</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/18_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 18.1 Homogeneous static structure factor <span class="math inline">\(\mathrm{S}(\mathrm{q})\)</span> for different values of the interaction strength, as a function of <span class="math inline">\(k / k_{F}\)</span>. Solid lines correspond to QMC results and dashed lines to the predictions of the BdG mean-field theory. The lowest line refers to the noninteracting gas. From Combescot et al.&nbsp;(2006a).</figcaption>
+</figure>
+</div>
+<p>can be taken equal to <span class="math inline">\(1 / 2\)</span>, one then finds that the asymptotic behaviour of the total structure form factor is given by</p>
+<p><span class="math display">\[
+S(q)=1+\frac{\mathcal{C}}{8 n}\left(\frac{1}{q}-\frac{4}{\pi a q^{2}}\right)
+\]</span></p>
+<p>Quantum Monte Carlo results for the <span class="math inline">\(q\)</span> dependence of the static structure factor are reported in Figure 18.1, showing explicitly the decrease of <span class="math inline">\(S(q)\)</span> at large <span class="math inline">\(q\)</span>, as predicted by eqn (18.38).</p>
+<p>It is instructive to compare result (18.38) for the structure factor with the prediction <span class="math inline">\(S(q)=1-(q \xi)^{-2}\)</span> of Bogoliubov theory for weakly interacting Bose gases, where <span class="math inline">\(\xi=1 / \sqrt{8 \pi a n}\)</span> is the healing length (see eqn (7.98)). The applicability of Bogoliubov theory requires the condition <span class="math inline">\(q a \ll 1\)</span> and in this regime the leading term in (18.38) is provided by the <span class="math inline">\(1 / q^{2}\)</span> term, in agreement with the Bogoliubov expansion of <span class="math inline">\(S(q)\)</span> (see result (18.28) for the contact).</p>
+</section>
+<section id="the-contact-of-a-harmonically-trapped-gas" class="level3">
+<h3 class="anchored" data-anchor-id="the-contact-of-a-harmonically-trapped-gas">18.6 The contact of a harmonically trapped gas</h3>
+<p>In the presence of harmonic traps one can introduce the concept of total contact, by looking at the high- <span class="math inline">\(k\)</span> behaviour of the momentum distribution of the trapped gas which still exhibits a <span class="math inline">\(1 / k^{4}\)</span> behaviour, as in uniform systems:</p>
+<p><span class="math display">\[
+n\left(\mathbf{k}_{\uparrow}\right)=\frac{1}{(2 \pi)^{3}} \frac{\mathcal{I}}{k_{\uparrow}^{4}}
+\]</span></p>
+<p>The coefficient of proportionality is called the total contact and is related to the local contact parameter <span class="math inline">\(\mathcal{C}\)</span> introduced in Section 18.2, by the integral relation</p>
+<p><span class="math display">\[
+\mathcal{I}=\int d \mathbf{r} \mathcal{C}[n(\mathbf{r})]
+\]</span></p>
+<p>based on the local density approximation (LDA). For example, at unitarity one has <span class="math inline">\(\mathcal{C}= \alpha k_{F}^{4}\)</span> at <span class="math inline">\(T=0\)</span> with <span class="math inline">\(k_{F}(\mathbf{r})=\left[3 \pi^{2} n(\mathbf{r})\right]^{1 / 3}\)</span> (see eqn (18.25)). Here, <span class="math inline">\(n(\mathbf{r})\)</span> is the ThomasFermi density fixed by LDA relationship (17.11) with <span class="math inline">\(\mu=\xi_{B}\left(\hbar^{2} / 2 m\right)\left(3 \pi^{2} n\right)^{2 / 3}\)</span> (see Chapter 17). A simple integration gives (Li and Stringari, 2011; Hoinka et al., 2013)</p>
+<p><span class="math display">\[
+\mathcal{I}=\frac{256 \pi}{35} \frac{\alpha N k_{F}^{0}}{\xi_{B}^{1 / 4}}
+\]</span></p>
+<p>with the Fermi momentum calculated according to eqn (17.9). In terms of the total contact <span class="math inline">\(\mathcal{I}\)</span> one can derive various thermodynamic relations (Tan, 2008b)) which are the analogues of the ones derived in the previous section for a homogeneous gas, as well as a new formulation of the virial theorem which makes explicit use of the scaling properties of the harmonic potential.</p>
+<p>Let us first consider the sweep theorem. In the presence of harmonic trapping the total contact (18.20) is related to the derivative of the total energy with respect to the inverse scattering length.</p>
+<p><span class="math display">\[
+\left(\frac{\partial E}{\partial(1 / a)}\right)_{S, N}=\left(\frac{\partial A}{\partial(1 / a)}\right)_{T, N}=-\frac{\hbar^{2}}{4 \pi m} \mathcal{I},
+\]</span></p>
+<p>where the energy</p>
+<p><span class="math display">\[
+E=E_{k i n}+E_{i n t}+E_{h o}
+\]</span></p>
+<p>now includes the additional oscillator potential (17.13). The quantity</p>
+<p><span class="math display">\[
+E_{\text {rel }}=E_{\text {kin }}+E_{\text {int }}=\int d \mathbf{r} \epsilon[n(\mathbf{r})]
+\]</span></p>
+<p>given by the sum of the kinetic and interaction energies, is called the release energy. It plays an important role experimentally since it coincides with the energy of the expanding gas after switching off the confining trap and is measurable with time-of-flight techniques. It is a quantity conserved during the expansion and was first measured along the crossover by Bourdel et al.&nbsp;(2004) on a gas of <span class="math inline">\({ }^{6} \mathrm{Li}\)</span> atoms. It is worth noting that the two contributions to <span class="math inline">\(E_{\text {rel }}\)</span> always enter together in the determination of the relevant thermodynamic relations. Actually, in the BdG approach the two contributions separately diverge (see Section 16.8) and only the sum is a well-defined quantity, fixed by the scattering length. The oscillator energy <span class="math inline">\(E_{h o}\)</span> (see eqn (17.13)) is also an experimentally accessible quantity that can be determined through the in situ measurement of the density profile.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/18_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 18.2 Measured total contact <span class="math inline">\(I\)</span> as a function of <span class="math inline">\(\left(k_{F}^{0} a\right)^{-1}\)</span> using three different methods. Filled circles correspond to direct measurements of the fermion momentum distribution <span class="math inline">\(n(k)\)</span> using a fast magnetic-field sweep to project the many-body state onto a noninteracting state. The momentum distribution can then be measured in ballistic expansion. Open circles correspond to <span class="math inline">\(n(k)\)</span> obtained using atom photoemission spectroscopy measurements. Stars correspond to the contact obtained from rf spectroscopy. The values obtained with these different methods show good agreement. The contact is nearly zero for a weakly interacting Fermi gas with attractive interactions (left-hand side of plot) and then increases as the interaction strength increases to the unitarity regime where <span class="math inline">\(\left(k_{F}^{0} a\right)^{-1}=0\)</span>. The line is a theory curve obtained from Werner et al.&nbsp;(2009). From Stewart et al.&nbsp;(2010). Reprinted with permission from Physical Review Letters, 104, 235301; © 2010, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>A novel thermodynamic relationship holding in the presence of harmonic trapping is given by the virial theorem. This theorem provides the relationship</p>
+<p><span class="math display">\[
+2 E_{r e l}-2 E_{h o}=-\frac{\hbar^{2}}{4 \pi m} \frac{\mathcal{I}}{a}
+\]</span></p>
+<p>between the release energy, the oscillator energy, and the contact. The virial theorem (18.45) can be derived by applying the number-conserving transformation <span class="math inline">\(n(\mathbf{r}) \rightarrow(1+\alpha)^{3} n[(1+\alpha) \mathbf{r}]\)</span> to the density of the gas at equilibrium. By imposing that the variation of the free energy <span class="math inline">\(A=\int f d \mathbf{r}\)</span> vanishes to first order in <span class="math inline">\(\alpha\)</span> and writing the free energy density as <span class="math inline">\(\left.f=(\epsilon-T s)=\left(\hbar^{2}\right) / m\right) n^{5 / 3} \tilde{f}\left(T / T_{F}, n a^{3}\right)\)</span>, where <span class="math inline">\(\tilde{f}\)</span> is a dimensionless function of the parameters <span class="math inline">\(T / T_{F}\)</span> and <span class="math inline">\(n a^{3}\)</span>, use of simple thermodynamic relationships yields result (18.45).</p>
+<p>At unitarity, where <span class="math inline">\(a \rightarrow \infty\)</span>, the virial theorem reduces to the relationship <span class="math inline">\(E_{\text {rel }}= E_{h o}\)</span> and was checked experimentally by Thomas et al.&nbsp;(2005). In the Thomas-Fermi limit of a weakly interacting harmonically trapped Bose gas at <span class="math inline">\(T=0\)</span>, one instead finds <span class="math inline">\(a \partial E / \partial a=(2 / 5) E=(2 / 5)\left(E_{\text {ho }}+E_{\text {int }}\right)\)</span> and hence the result <span class="math inline">\(3 E_{\text {rel }}=2 E_{\text {ho }}\)</span>, already derived in Section 11.3.</p>
+<p>The contact was measured in interacting Fermi gases, along the BCS-BEC crossover, in a series of experiments at zero as well as at finite temperatures. Figure 18.2</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/18_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 18.3 Total contact parameter as a function of <span class="math inline">\(\left(k_{F}^{0} a\right)^{-1}\)</span>. The solid line is obtained from QMC data combined with the LDA, and the dotted line is a Nozières-Schmitt-Rink (NSR) calculation by Hu et al.&nbsp;(2011). The grey squares are experimental data from Kuhnle et al.&nbsp;(2011) obtained from the measured large- <span class="math inline">\(k\)</span> behavior of the structure factor. At unitarity, the experimental result is <span class="math inline">\(\mathcal{I} / N k_{F}^{0}=3.06 \pm 0.08\)</span>, compared with the QMC value: 3.336, and NSR result: 3.26 (Hu et al., 2011). At <span class="math inline">\(k_{F}^{0} a=0.93\)</span> the experiment yields <span class="math inline">\(11.9 \pm 0.3\)</span>, while the QMC and NSR values are <span class="math inline">\(\sim 12.35\)</span> (Hu et al., 2011). From Hoinka et al.&nbsp;(2013). Reprinted with permission from Physical Review Letters, 110, 055305; © 2013, American Physical Society.</figcaption>
+</figure>
+</div>
+<p>reports the experimental results of Stewart et al.&nbsp;for the total contact based on the measurement of the momentum distribution at high momenta and on the large <span class="math inline">\(\omega\)</span> behaviour of the rf cross section (Schneider et al., 2009)</p>
+<p><span class="math display">\[
+\Gamma(\omega)=\frac{\mathcal{I}}{4 \pi^{2} \omega^{3 / 2}} \sqrt{\hbar / m}
+\]</span></p>
+<p>Stewart et al.&nbsp;(2010) have also tested the universal relations connecting the contact with the thermodynamic behaviour of a trapped Fermi gas. In particular, they have checked the validity of the sweep theorem and of the virial theorem, through the separate measurement of the release and oscillator energies.</p>
+<p>Figure 18.3 reports the experimental results for the contact (Hoinka et al., 2013) obtained from the large- <span class="math inline">\(k\)</span> behaviour of the structure factor <span class="math inline">\(S(k)\)</span> (see previous section), based on Bragg spectroscopic measurements at <span class="math inline">\(T \sim 0\)</span>. In both figures, the experimental data are compared with the theoretical predictions available along the crossover. The theoretical line in Figure 18.2 corresponds to the predictions of Werner et al.&nbsp;(2009), while the one in Figure 18.3 corresponds to quantum MC calculations carried out by the same authors combined with the LDA. Using eqn (18.41), which provides a useful relationship between the measured total contact and the local contact parameterized in terms of the dimensionless coefficient <span class="math inline">\(\alpha\)</span>, Stewart et al.&nbsp;(2010) determined the value <span class="math inline">\(\alpha \approx 0.11\)</span>, in fair agreement with the predictions of quantum Monte Carlo simulations.</p>
+<p>The local contact of the unitary Fermi gas was also measured at finite temperatures by Sagi et al.&nbsp;(2012), by selectively probing the centre of the trapped gas in rf spectroscopic experiments. At high temperatures these authors found good agreement with the predictions of Hu et al.&nbsp;(2011), based on the virial expansion.</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

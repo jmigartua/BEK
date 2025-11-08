@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">6</a></li>
+  <li><a href="#superfluidity" id="toc-superfluidity" class="nav-link" data-scroll-target="#superfluidity">Superfluidity</a>
+  <ul>
+  <li><a href="#landaus-criterion-of-superfluidity" id="toc-landaus-criterion-of-superfluidity" class="nav-link" data-scroll-target="#landaus-criterion-of-superfluidity">6.1 Landau’s criterion of superfluidity</a></li>
+  <li><a href="#bose-einstein-condensation-and-superfluidity" id="toc-bose-einstein-condensation-and-superfluidity" class="nav-link" data-scroll-target="#bose-einstein-condensation-and-superfluidity">6.2 Bose-Einstein condensation and superfluidity</a></li>
+  <li><a href="#hydrodynamic-theory-of-superfluids-zero-temperature" id="toc-hydrodynamic-theory-of-superfluids-zero-temperature" class="nav-link" data-scroll-target="#hydrodynamic-theory-of-superfluids-zero-temperature">6.3 Hydrodynamic theory of superfluids: zero temperature</a></li>
+  <li><a href="#quantum-hydrodynamics" id="toc-quantum-hydrodynamics" class="nav-link" data-scroll-target="#quantum-hydrodynamics">6.4 Quantum hydrodynamics</a></li>
+  <li><a href="#beliaev-decay-of-phonons" id="toc-beliaev-decay-of-phonons" class="nav-link" data-scroll-target="#beliaev-decay-of-phonons">6.5 Beliaev decay of phonons</a></li>
+  <li><a href="#two-fluid-hydrodynamics-first-and-second-sound" id="toc-two-fluid-hydrodynamics-first-and-second-sound" class="nav-link" data-scroll-target="#two-fluid-hydrodynamics-first-and-second-sound">6.6 Two-fluid hydrodynamics: first and second sound</a></li>
+  <li><a href="#fluctuations-of-the-phase" id="toc-fluctuations-of-the-phase" class="nav-link" data-scroll-target="#fluctuations-of-the-phase">6.7 Fluctuations of the phase</a></li>
+  <li><a href="#rotation-of-superfluids" id="toc-rotation-of-superfluids" class="nav-link" data-scroll-target="#rotation-of-superfluids">6.8 Rotation of superfluids</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">6</h2>
+</section>
+<section id="superfluidity" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="superfluidity">Superfluidity</h2>
+<p>Superfluidity is strongly related to the phenomenon of Bose-Einstein condensation. Superfluids can flow through narrow capillaries or slits without dissipating energy, their shear viscosity being equal to zero. The superfluidity of liquid <span class="math inline">\({ }^{4} \mathrm{He}\)</span>, below the so-called <span class="math inline">\(\lambda\)</span>-point, was discovered by Kapitza (1938) and, independently, by Allen and Misener (1938). The phenomenon was soon explained by Landau (1941) who showed that, if the spectrum of elementary excitations satisfies suitable criteria, the motion of the fluid cannot give rise to dissipation. In the present chapter we develop Landau’s argument and discuss the crucial role played by irrotationality in characterizing the superfluid motion. Irrotationality is directly related to Bose-Einstein condensation, being naturally associated with the phase of the order parameter which fixes the shape of the velocity potential. In this chapter we also discuss the main features of the hydrodynamic theory of superfluids which provides a general description of the dynamical behaviour of such systems at a macroscopic level. The hydrodynamic theory permits, in particular, the calculation of the fluctuations of the phase of the order parameter, providing a further link between superfluidity and Bose-Einstein condensation. In the last part of this chapter we will focus on the rotational properties, with special emphasis on the behaviour of quantized vortices. Some of the important features exhibited by superfluids (irrotationality, applicability of hydrodynamic theory, and occurrence of quantized vortices) have already been discussed in the previous chapter, which was devoted to dilute Bose gases. In this chapter we show that these concepts have a broader range of applicability, including the most famous cases of superfluid <span class="math inline">\({ }^{4} \mathrm{He}\)</span> and of superfluid Fermi gases. This also permits better clarification of the conceptual difference between superfluidity and Bose-Einstein condensation, a distinction which does not always emerge clearly in three-dimensional dilute gases.</p>
+<section id="landaus-criterion-of-superfluidity" class="level3">
+<h3 class="anchored" data-anchor-id="landaus-criterion-of-superfluidity">6.1 Landau’s criterion of superfluidity</h3>
+<p>A major role in Landau’s theory of superfluids is played by the transformation laws of energy and momentum under Galilean transformations. Let <span class="math inline">\(E\)</span> and <span class="math inline">\(\mathbf{P}\)</span> be, respectively, the energy and the momentum of the fluid in a reference system <span class="math inline">\(K\)</span>. The energy and the momentum in the system <span class="math inline">\(K^{\prime}\)</span>, moving with velocity <span class="math inline">\(\mathbf{V}\)</span> with respect to <span class="math inline">\(K\)</span>, are given by</p>
+<p><span class="math display">\[
+E^{\prime}=E-\mathbf{P} \cdot \mathbf{V}+\frac{1}{2} M V^{2}, \mathbf{P}^{\prime}=\mathbf{P}-M \mathbf{V},
+\]</span></p>
+<p>where <span class="math inline">\(M\)</span> is the total mass of the fluid.</p>
+<p>Let us first consider a uniform fluid at zero temperature flowing along a capillary at constant velocity <span class="math inline">\(\mathbf{v}\)</span>. If the fluid is viscous the motion will produce dissipation of energy with consequent heating and decrease of the kinetic energy. In the following we will consider only dissipative processes taking place through the creation of elementary excitations. Let us describe the process in the reference frame moving with the fluid. If a single excitation with momentum <span class="math inline">\(\mathbf{p}\)</span> appears in the fluid then the total energy is <span class="math inline">\(E_{0}+\epsilon(\mathbf{p})\)</span>, where <span class="math inline">\(E_{0}\)</span> and <span class="math inline">\(\epsilon(\mathbf{p})\)</span> are, respectively, the energy of the ground state and of the excitation, while the momentum carried by the fluid is given by <span class="math inline">\(\mathbf{p}\)</span>. Let us now go to the reference system where the capillary is at rest. In this frame, which moves with respect to the fluid with velocity <span class="math inline">\(-\mathbf{v}\)</span>, the energy <span class="math inline">\(E^{\prime}\)</span> and momentum <span class="math inline">\(\mathbf{P}^{\prime}\)</span> are given, according to (6.1), by</p>
+<p><span class="math display">\[
+E^{\prime}=E_{0}+\epsilon(\mathbf{p})+\mathbf{p} \cdot \mathbf{v}+\frac{1}{2} M v^{2}, \mathbf{P}^{\prime}=\mathbf{p}+M \mathbf{v}
+\]</span></p>
+<p>Equation (6.2) shows that the quantities <span class="math inline">\(\epsilon(\mathbf{p})+\mathbf{p} \cdot \mathbf{v}\)</span> and <span class="math inline">\(\mathbf{p}\)</span> are, respectively, the change in energy and in momentum due to the appearance of the excitation. Thus we can conclude that <span class="math inline">\(\epsilon(\mathbf{p})+\mathbf{p} \cdot \mathbf{v}\)</span> is the energy of an elementary excitation in the frame where the capillary is at rest. The crucial point now is that the process of spontaneous creation of excitations can take place only if it is energetically ‘profitable’, i.e.&nbsp;if the excitation energy is negative:</p>
+<p><span class="math display">\[
+\epsilon(\mathbf{p})+\mathbf{p} \cdot \mathbf{v}&lt;0
+\]</span></p>
+<p>This is possible if <span class="math inline">\(v&gt;\epsilon(\mathbf{p}) / p\)</span> and, of course, we assume that the sample can transfer the momentum <span class="math inline">\(\mathbf{p}\)</span> to the capillary. In this case the flow of the fluid is unstable and its kinetic energy will be transformed into heat. If instead the velocity is smaller than the value</p>
+<p><span class="math display">\[
+v_{c}=\min _{\mathbf{p}} \frac{\epsilon(\mathbf{p})}{p}
+\]</span></p>
+<p>where the minimum is calculated over all the values of <span class="math inline">\(\mathbf{p}\)</span>, then the condition (6.3) is never satisfied and no excitation will spontaneously grow in the fluid. Landau’s criterion for superfluidity can then be written in the form</p>
+<p><span class="math display">\[
+v&lt;v_{c}
+\]</span></p>
+<p>and ensures that if the relative velocity between the fluid and the capillary is smaller than the critical value (6.4) then there will be a persistent flow without friction. The realized configuration corresponds to a state of metastable equilibrium. It is in fact stable with respect to the creation of elementary excitations, but differs from full thermodynamic equilibrium where the whole system is at rest. Examples of metastable currents and of possible decay mechanisms will be discussed in Section 14.9 in the context of toroidal configurations.</p>
+<p>By looking at the Bogoliubov excitation spectrum (4.31), one easily concludes that the weakly interacting Bose gas fulfils the Landau criterion for superfluidity and that the critical velocity is given by the velocity of sound. Strongly interacting superfluids like <span class="math inline">\({ }^{4} \mathrm{He}\)</span> also meet Landau’s criterion, although in this case the critical velocity is smaller than the sound velocity due to the more complex structure of the excitation spectrum. According to the Landau criterion given in (6.4) and (6.5), the ideal Bose gas is instead not superfluid. In fact, in this case <span class="math inline">\(\epsilon(\mathbf{p})=p^{2} / 2 m\)</span> and the value of <span class="math inline">\(v_{c}\)</span> is equal to zero.</p>
+<p>Landau’s criterion (6.4) for the critical velocity can be also derived using a different approach, based on the inclusion of a heavy impurity moving with velocity <span class="math inline">\(v\)</span> with respect to the fluid at rest and generating a weak perturbation on the fluid of the form <span class="math inline">\(U(\mathbf{r}-\mathbf{v} t)=\int d \mathbf{q} \exp (i \mathbf{q} \cdot(\mathbf{r}-\mathbf{v} t)) U_{\mathbf{q}}\)</span>, where <span class="math inline">\(U_{\mathbf{q}}\)</span> is the Fourier transform of the perturbation. Using the formalism of response function theory (see Chapter 7) it is then easy to prove that the Fermi golden rule gives rise to finite transitions in the fluid, generating dissipation, only if <span class="math inline">\(v \geq \epsilon(p) / p\)</span>, where <span class="math inline">\(\epsilon(p)\)</span> is the excitation spectrum of the fluid and <span class="math inline">\(\mathbf{p}=\hbar \mathbf{q}\)</span>. The approach of the moving impurity will be employed in Section 24.5 to calculate the friction force in a one-dimensional Bose gas.</p>
+<p>Let us now consider a uniform fluid at finite, although small, temperature, and let us assume that the thermodynamic properties of the system are equivalent to those of a gas of non-interacting excitations (quasi-particles) in thermal equilibrium. These quasi-particles can transport part of the mass of the system, but, in virtue of the arguments discussed above, no new excitations can be created because of the motion of the superfluid with respect to the capillary. The additional mass flow associated with the thermally excited quasi-particles is not superfluid. These excitations can collide with the walls of the capillary and exchange momentum and energy. Because of these collisions new excitations can be created in the system, and the corresponding motion will exhibit dissipation like in ordinary fluids. Thus we have the following scenario: at non-zero temperature part of the fluid behaves as a normal viscous liquid, while the remaining part behaves as a superfluid without viscosity. Collisions establish thermodynamic equilibrium in the gas of excitations. At equilibrium the velocity <span class="math inline">\(\mathbf{v}_{n}\)</span> of this gas coincides with the velocity of the frame where the capillary is at rest. The relative velocity of the superfluid and the capillary is given by <span class="math inline">\(\mathbf{v}_{s}-\mathbf{v}_{n}\)</span>, so that the energy of elementary excitations in the capillary frame is given by <span class="math inline">\(\varepsilon(\mathbf{p})+\mathbf{p} \cdot\left(\mathbf{v}_{s}-\mathbf{v}_{n}\right)\)</span>, where <span class="math inline">\(\varepsilon(\mathbf{p})\)</span> and <span class="math inline">\(\mathbf{p}\)</span> are the energy and the momentum of the excitation in the coordinate system where the superfluid is at rest. Correspondingly, the equilibrium distribution function <span class="math inline">\(N_{\mathbf{p}}\)</span> of elementary excitations is</p>
+<p><span class="math display">\[
+N_{\mathbf{p}}=\left[\exp \left(\frac{\varepsilon(\mathbf{p})+\mathbf{p} \cdot\left(\mathbf{v}_{s}-\mathbf{v}_{n}\right)}{k_{B} T}\right)-1\right]^{-1} .
+\]</span></p>
+<p>This equation again reveals the consistency of Landau’s criterion (6.5). In fact, only if the relative velocity <span class="math inline">\(\left|\mathbf{v}_{s}-\mathbf{v}_{n}\right|\)</span> is smaller than the critical velocity <span class="math inline">\(v_{c}\)</span> will the distribution function (6.6) be positive for all values of <span class="math inline">\(\mathbf{p}\)</span>. Notice also that the existence of thermodynamic equilibrium characterized by the function (6.6) implies that there is no friction between the normal and superfluid components of the liquid. The existence of friction would in fact violate even the meaning of (6.6).</p>
+<p>According to the picture described above, the mass density of the superfluid liquid can be written as the sum <span class="math inline">\(\rho=\rho_{s}+\rho_{n}\)</span> of a normal and of a superfluid component, moving with velocities <span class="math inline">\(\mathbf{v}_{s}\)</span> and <span class="math inline">\(\mathbf{v}_{n}\)</span> respectively (following the standard literature, in this Chapter we will make use of the mass density <span class="math inline">\(\rho=n m\)</span> rather than of the number density <span class="math inline">\(n\)</span> employed in the previous chapters). The mass current of the liquid, i.e.&nbsp;the momentum per unit volume, takes the form</p>
+<p><span class="math display">\[
+m \mathbf{j}=\rho_{s} \mathbf{v}_{s}+\rho_{n} \mathbf{v}_{n} .
+\]</span></p>
+<p>Equation (6.7) permits to derive an explicit form for the normal density of the fluid in terms of the elementary excitations present in the system. Let us go to the frame where the superfluid is at rest, i.e.&nbsp;<span class="math inline">\(\mathbf{v}_{s}=0\)</span>. Then <span class="math inline">\(m \mathbf{j}=\rho_{n} \mathbf{v}_{n}\)</span>. On the other hand the total momentum carried by the fluid in this frame can be written as <span class="math inline">\(\mathbf{P}=\sum_{\mathbf{p}} N_{\mathbf{p}} \mathbf{p}\)</span>, where the sum is taken on all the elementary excitations. If we rewrite this equation per unit volume we derive the expression</p>
+<p><span class="math display">\[
+m \mathbf{j}=\int \mathbf{p} N_{\mathbf{p}} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}
+\]</span></p>
+<p>Comparison of equation (6.7) with (6.8) yields the following equation for the normal density:</p>
+<p><span class="math display">\[
+\rho_{n} \mathbf{v}_{n}=\int \mathbf{p} N_{\mathbf{p}} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}
+\]</span></p>
+<p>with <span class="math inline">\(N_{\mathbf{p}}\)</span> given by eqn (6.6) with <span class="math inline">\(\mathbf{v}_{s}=0\)</span>. Let us now assume that velocity <span class="math inline">\(\mathbf{v}_{n}\)</span> is small and expand <span class="math inline">\(N_{\mathbf{p}}\)</span> in powers of <span class="math inline">\(\mathbf{v}_{n}\)</span>. The zero-order term vanishes while the linear one, after some straightforward algebra, gives the result</p>
+<p><span class="math display">\[
+\rho_{n}=-\frac{1}{3} \int \frac{d N_{\mathbf{p}}(\varepsilon)}{d \varepsilon} p^{2} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}
+\]</span></p>
+<p>where we have used the fact that the distribution function of elementary excitations is an isotropic function of <span class="math inline">\(\mathbf{p}\)</span>. Equation (6.10) is the central result of Landau’s theory of superfluidity and permits the calculation of the normal component in terms of the distribution function <span class="math inline">\(N_{\mathbf{p}}\)</span> of elementary excitations. We recall, however, that this equation is meaningful only if the elementary excitations are well defined and do not interact. This condition is usually satisfied in uniform systems at low enough temperatures. It is, however, violated at higher temperatures and in particular near the critical point where thermal excitations are numerous and interact each other. Even at low temperatures, however, Landau’s formula (6.10) is not applicable in all situations. For example, in the presence of disorder, the concept of elementary excitation is not well defined and the normal component of the fluid should be calculated using different procedures. As a simple application of eqn (6.10) we calculate the normal density of the weakly interacting Bose gas discussed in Chapter 3. In the integration (6.10) only energies of the order of <span class="math inline">\(k_{B} T\)</span> are important and, for low temperatures such that <span class="math inline">\(k_{B} T \ll \mu\)</span>, only the phonon part of the spectrum contributes to the integral. Putting <span class="math inline">\(\varepsilon(p)=c p\)</span> in eqn (6.6) and (6.10) and integrating by parts we obtain the result</p>
+<p><span class="math display">\[
+\rho_{n}=-\frac{1}{3 u} \int \frac{d N_{\mathbf{p}}}{d p} p^{2} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}=\frac{2 \pi^{2}\left(k_{B} T\right)^{4}}{45 \hbar^{3} c^{5}}
+\]</span></p>
+<p>which shows that the temperature dependence of <span class="math inline">\(\rho_{n}\)</span> differs from the one exhibited by the thermal depletion of the condensate (see eqn 4.53), which is of order <span class="math inline">\(T^{2}\)</span> at low temperatures. In the opposite limit, <span class="math inline">\(k_{B} T \gg \mu\)</span>, the integral (6.10) is dominated by the single-particle part of the spectrum <span class="math inline">\(\epsilon(p)=p^{2} / 2 m\)</span>. In this regime the particle and quasi-particle occupation numbers coincide and one finds the result</p>
+<p><span class="math display">\[
+\rho_{n}=m \int n_{\mathbf{p}} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}=m n_{T},
+\]</span></p>
+<p>showing that, in this case, the normal part coincides with the thermal depletion of the condensate. We stress again, however, that the present calculation is not valid near the critical temperature since it neglects interactions between excitations.</p>
+<p>It is worth noticing that expression (6.10), applied to the ideal gas where <span class="math inline">\(\epsilon(\mathbf{p})=p^{2} / 2 m\)</span>, would yield result (6.12) for <span class="math inline">\(\rho_{n}\)</span> for all values of <span class="math inline">\(T\)</span>, indicating that the system is superfluid below <span class="math inline">\(T_{c}\)</span>. This result seems to contradict the fact that the ideal Bose gas does not meet the Landau criterion for the critical velocity. The contradiction is only an apparent one. In fact, result (6.10) for <span class="math inline">\(\rho_{n}\)</span> has been obtained by carrying out a linear expansion of the momentum distribution (6.6) for small values of <span class="math inline">\(\mathbf{v}_{s}-\mathbf{v}_{n}\)</span>. While for a superfluid, where <span class="math inline">\(v_{c} \neq 0\)</span>, we are always allowed to carry out the expansion and the integral converges uniformly to its linear limit, in the ideal gas not only is the expansion meaningless, but the same definition of <span class="math inline">\(N_{\mathbf{p}}\)</span> given in (6.6) violates the positiveness condition.</p>
+</section>
+<section id="bose-einstein-condensation-and-superfluidity" class="level3">
+<h3 class="anchored" data-anchor-id="bose-einstein-condensation-and-superfluidity">6.2 Bose-Einstein condensation and superfluidity</h3>
+<p>Let us now discuss the relation between Bose-Einstein condensation and superfluidity. To understand this important connection it is useful to consider the properties of the condensate wave function <span class="math inline">\(\Psi_{0}\)</span> under Galilean transformations. It is worth noticing that, even if the system is uniform and the condensate density <span class="math inline">\(\left|\Psi_{0}\right|^{2}\)</span> is constant, the function <span class="math inline">\(\Psi_{0}\)</span> itself is not Galilean invariant since it acquires a phase factor. This factor is easily calculated by recalling that, in the Heisenberg representation, the field operator <span class="math inline">\(\hat{\Psi}(\mathbf{r}, t)\)</span> obeys the equation (see eqn (5.1) with <span class="math inline">\(V_{\text {ext }}=0\)</span> )</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial}{\partial t} \hat{\Psi}(\mathbf{r}, t)=\left[-\frac{\hbar^{2} \nabla^{2}}{2 m}+\int \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}, t\right) V\left(\mathbf{r}^{\prime}-\mathbf{r}\right) \hat{\Psi}\left(\mathbf{r}^{\prime}, t\right) d \mathbf{r}^{\prime}\right] \hat{\Psi}(\mathbf{r}, t)
+\]</span></p>
+<p>It is immediate to check that if <span class="math inline">\(\hat{\Psi}(\mathbf{r}, t)\)</span> satisfies (6.13) then</p>
+<p><span class="math display">\[
+\hat{\Psi}^{\prime}(\mathbf{r}, t)=\hat{\Psi}(\mathbf{r}-\mathbf{v} t, t) \exp \left[\frac{i}{\hbar}\left(m \mathbf{v} \cdot \mathbf{r}-\frac{1}{2} m v^{2} t\right)\right],
+\]</span></p>
+<p>where <span class="math inline">\(\mathbf{v}\)</span>, a constant vector, is a solution. This equation gives the Galilean transformation of the field operator that we are looking for. The order parameter, which corresponds to the condensate component of the operator (6.14) or, as discussed in Chapter 2, to its expectation value <span class="math inline">\(\langle\hat{\Psi}\rangle\)</span>, obeys the same transformation law. In the coordinate system where the sample is in equilibrium, the condensate wave function of a uniform fluid is given by <span class="math inline">\(\Psi_{0}=\sqrt{n_{0}} e^{-i \mu t / \hbar}\)</span>, where <span class="math inline">\(n_{0}\)</span> is a constant independent of <span class="math inline">\(\mathbf{r}\)</span>. In the frame where the fluid moves with velocity <span class="math inline">\(\mathbf{v}\)</span>, the order parameter instead takes the form <span class="math inline">\(\Psi_{0}=\sqrt{n_{0}} e^{i S}\)</span>, where</p>
+<p><span class="math display">\[
+S(\mathbf{r}, t)=\frac{1}{\hbar}\left[m \mathbf{v} \cdot \mathbf{r}-\left(\frac{1}{2} m v^{2}+\mu\right) t\right]
+\]</span></p>
+<p>is the new phase, while the modulus <span class="math inline">\(\sqrt{n_{0}}\)</span> has not changed. Equation (6.15) shows that the velocity is proportional to the gradient of the phase</p>
+<p><span class="math display">\[
+\mathbf{v}_{s}=\frac{\hbar}{m} \boldsymbol{\nabla} S
+\]</span></p>
+<p>and can be identified as the superfluid velocity. Although derived for a constant velocity, eqn (6.16) is also valid for <span class="math inline">\(\mathbf{v}_{s}\)</span> varying slowing in space and time. This equation establishes the irrotationality of the superfluid motion, the phase of the order parameter playing the role of a velocity potential. Notice that in deriving eqn (6.16) we have never assumed that the system is a dilute gas, nor that we work at zero temperature. Result (6.16) is a genuine consequence of Bose-Einstein condensation, i.e.&nbsp;of the existence of the classical field <span class="math inline">\(\Psi_{0}\)</span>, associated with the macroscopic component of the field operator. The identification of the superfluid velocity with the gradient of the phase of the order parameter represents a key relationship between Bose-Einstein condensation and superfluidity. It is worth noticing that this relationship does not involve the modulus of the order parameter which, in contrast to the phase <span class="math inline">\(S\)</span>, plays a more indirect role in the theory of superfluidity and does not directly affect the thermodynamic properties of the system. In this respect we recall that it would be wrong to identify the condensate density <span class="math inline">\(m n_{0}=m\left|\Psi_{0}\right|^{2}\)</span> with the superfluid density <span class="math inline">\(\rho_{s}\)</span>. The distinction between these quantities is already clear at <span class="math inline">\(T=0\)</span>, where, according to the above discussions, the whole fluid is superfluid and <span class="math inline">\(\rho_{s}=\rho\)</span>, while the condensate density <span class="math inline">\(m\left|\Psi_{0}\right|^{2}\)</span> is smaller than <span class="math inline">\(\rho\)</span> because of the quantum depletion of the condensate.</p>
+<p>From a microscopic point of view, the link between BEC and the dynamic behaviour of superfluids has been the object of an extensive literature, based on the development of sophisiticated many-body approaches (see, for example, Griffin, 1993).</p>
+</section>
+<section id="hydrodynamic-theory-of-superfluids-zero-temperature" class="level3">
+<h3 class="anchored" data-anchor-id="hydrodynamic-theory-of-superfluids-zero-temperature">6.3 Hydrodynamic theory of superfluids: zero temperature</h3>
+<p>At zero temperature the equations which describe the macroscopic dynamics of superfluids have the classical form of irrotational hydrodynamics. In fact, in the absence of thermal excitations the macroscopic state of a superfluid can be described in terms of two variables, namely the density and the superfluid velocity. The equation for the mass density <span class="math inline">\(\rho=m n\)</span> is given by the continuity equation</p>
+<p><span class="math display">\[
+\frac{\partial \rho}{\partial t}+\operatorname{div}\left(\mathbf{v}_{s} \rho\right)=0
+\]</span></p>
+<p>expressing the conservation of mass. To derive the second equation we use the fact that, according to (6.15), the phase of the order parameter obeys the law</p>
+<p><span class="math display">\[
+\hbar \frac{\partial S}{\partial t}=-\left(\frac{1}{2} m v_{s}^{2}+\mu\right)
+\]</span></p>
+<p>As already mentioned in the previous section, it is natural to expect that this equation is valid not only at equilibrium, where both members are independent of position and time, but also when <span class="math inline">\(\mathbf{v}_{s}\)</span> and <span class="math inline">\(\rho\)</span> vary sufficiently slowly in space and time. Taking the gradient of the equation for the phase and using expression (6.16) for the superfluid velocity, we find the result</p>
+<p><span class="math display">\[
+m \frac{\partial \mathbf{v}_{s}}{\partial t}+\nabla\left(\frac{m}{2} \mathbf{v}_{s}^{2}+\mu(\rho)\right)=0
+\]</span></p>
+<p>where the chemical potential is evaluated locally by taking the value of a uniform fluid at density <span class="math inline">\(\rho\)</span>. Equation (6.19) has the same form as the Euler equation for the potential flow of a nonviscous liquid. In the presence of an external potential <span class="math inline">\(V_{\text {ext }}\)</span> the chemical potential of eqn (6.19) should be replaced by <span class="math inline">\(\mu(\rho)+V_{e x t}\)</span>, and the equation for the velocity field becomes</p>
+<p><span class="math display">\[
+m \frac{\partial \mathbf{v}_{s}}{\partial t}+\nabla\left(\frac{m}{2} \mathbf{v}_{s}^{2}+\mu(\rho)+V_{e x t}\right)=0
+\]</span></p>
+<p>A nontrivial solution of (6.20) is given by the equilibrium configuration where <span class="math inline">\(\mathbf{v}_{\mathbf{s}}=0\)</span>. In this case the density profile satisfies the equation</p>
+<p><span class="math display">\[
+\mu(\rho(\mathbf{r}))+V_{e x t}(\mathbf{r})=\mu_{0}
+\]</span></p>
+<p>which provides the ground state profile in the so-called Thomas-Fermi approximation. In this equation <span class="math inline">\(\mu_{0}\)</span> fixes the ground state value of the chemical potential in the presence of external trapping and is determined by the normalization condition <span class="math inline">\(\int d \mathbf{r} \rho=N m\)</span>. For dilute gases the hydrodynamic equations (6.17)-(6.20) can be derived explicitly starting from the time-dependent Gross-Pitaevskii equations and taking the Thomas-Fermi limit (see Section 5.2). In this case the chemical potential exhibits a linear dependence on the density and eqn (6.20) reduces to (5.23). The validity of the equations of hydrodynamics is, however, more general and also applies to strongly interacting superfluids, like helium, as well as to Fermi superfluids, where the dependence of the chemical potential on the density is very different. Their applicability is always limited to the study of macroscopic phenomena.</p>
+</section>
+<section id="quantum-hydrodynamics" class="level3">
+<h3 class="anchored" data-anchor-id="quantum-hydrodynamics">6.4 Quantum hydrodynamics</h3>
+<p>According to equations (6.17)-(6.19) the small oscillations of the liquid are sound waves. In quantum mechanics these oscillations correspond to phonons, i.e.&nbsp;to the quanta of sound waves which can be described in the framework of a quantum scheme where the density and the velocity field are replaced by proper operators. With respect to the traditional procedure of quantization of the classical field described in Section 5.6, which is well suited for discussing dilute Bose gases, the quantization of the hydrodynamic equations has the advantage of also being applicable to highly correlated systems. An important application of the method is given by the Beliaev decay of phonons, a phenomenon experimentally observed in superfluid helium and which will be discussed in the next section.</p>
+<p>In order to establish the commutation rules between the density and velocity field operators it is convenient to derive the classical equations using the Hamilton formalism. The energy of the liquid, which will be denoted by <span class="math inline">\(H\)</span>, can be presented in the form</p>
+<p><span class="math display">\[
+H=\int\left(\frac{\rho}{2}(\nabla \phi)^{2}+e(\rho)\right) d \mathbf{r}
+\]</span></p>
+<p>where we have introduced the velocity potential <span class="math inline">\(\phi\)</span> defined by <span class="math inline">\(\mathbf{v}_{s}=\nabla \phi\)</span>, while <span class="math inline">\(\rho\)</span> is the density of the fluid and <span class="math inline">\(e(\rho)\)</span> is the internal energy per unit of volume. Since the chemical potential <span class="math inline">\(\mu\)</span> can be obtained from <span class="math inline">\(e(\rho)\)</span> according to the law <span class="math inline">\(\mu=m d e / d \rho\)</span>, one gets, for the variation of <span class="math inline">\(H\)</span>,</p>
+<p><span class="math display">\[
+\delta H=\int\left[-\operatorname{div}\left(\rho \mathbf{v}_{s}\right) \delta \phi+\left(\frac{1}{2}(\nabla \phi)^{2}+\frac{\mu(\rho)}{m}\right) \delta \rho\right] d \mathbf{r}
+\]</span></p>
+<p>Thus the hydrodynamic equations (6.17)-(6.19) can be rewritten in the form</p>
+<p><span class="math display">\[
+\frac{\partial \rho}{\partial t}=\frac{\delta H}{\delta \phi}, \frac{\partial \phi}{\partial t}=-\frac{\delta H}{\delta \rho}
+\]</span></p>
+<p>which permits the identification of the variables <span class="math inline">\(\rho\)</span> and <span class="math inline">\(\phi\)</span> as the conjugate variables of the problem. This suggests that the quantization procedure is achieved by replacing these classical observables by operators satisfying the commutation rule (Landau, 1941)</p>
+<p><span class="math display">\[
+\hat{\phi}(\mathbf{r}) \hat{\rho}\left(\mathbf{r}^{\prime}\right)-\hat{\rho}\left(\mathbf{r}^{\prime}\right) \hat{\phi}(\mathbf{r})=-i \hbar \delta\left(\mathbf{r}-\mathbf{r}^{\prime}\right)
+\]</span></p>
+<p>The quantization (6.24) transforms classical hydrodynamics into quantum hydrodynamics. Also, in the new scheme the phase <span class="math inline">\(S\)</span> of the condensate, which fixes the velocity potential through the relation (6.16), becomes an operator according to the relationship</p>
+<p><span class="math display">\[
+\hat{S}=\frac{m}{\hbar} \hat{\phi}
+\]</span></p>
+<p>The quantum Hamiltonian can be obtained from (6.22) by choosing the proper symmetrized expression</p>
+<p><span class="math display">\[
+\hat{H}=\int\left(\nabla \hat{\phi} \frac{\hat{\rho}}{2} \nabla \hat{\phi}+e(\hat{\rho})\right) d \mathbf{r}
+\]</span></p>
+<p>Quantum hydrodynamics, like any local quantum field theory, exhibits ultraviolet divergencies. In our case these divergencies have a clear physical origin. In fact, we know that hydrodynamic theory is valid only in the macroscopic regime of small wave vectors. Despite these divergencies, the theory can be usefully employed to describe important phonon processes and to calculate the infrared behaviour of the relevant correlation functions. This is particularly important in systems where Bogoliubov theory is not applicable, such as strongly correlated superfluids or in lower dimensions.</p>
+<p>Let us use the commutation relations (6.24) to express the operators <span class="math inline">\(\hat{\rho}\)</span> and <span class="math inline">\(\hat{\phi}\)</span> in terms of the phonon annihilation and creation operators <span class="math inline">\(\hat{b}\)</span> and <span class="math inline">\(\hat{b}^{\dagger}\)</span>, respectively. For this purpose it is convenient to introduce the operators corresponding to the density change <span class="math inline">\(\hat{\rho}^{\prime}=\hat{\rho}-\bar{\rho}\)</span>, where <span class="math inline">\(\bar{\rho}\)</span> is the constant density of the system (in this section we only consider uniform systems). The operator <span class="math inline">\(\rho^{\prime}\)</span> can be presented in the form</p>
+<p><span class="math display">\[
+\hat{\rho}^{\prime}=\frac{1}{\sqrt{2 V}} \sum_{\mathbf{k} \neq 0} A_{\mathbf{k}}\left(\hat{b}_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}}+\hat{b}_{\mathbf{k}}^{\dagger} e^{-i \mathbf{k} \cdot \mathbf{r}}\right),
+\]</span></p>
+<p>where <span class="math inline">\(V\)</span> is the volume of the system and we have used a complete basis of plane wave functions. The operators <span class="math inline">\(\hat{b}_{\mathbf{k}}\)</span> and <span class="math inline">\(\hat{b}_{\mathbf{k}}^{\dagger}\)</span> are required to fulfil the usual Bose commutation relations</p>
+<p><span class="math display">\[
+\hat{b}_{\mathbf{k}^{\prime}} \hat{b}_{\mathbf{k}}^{\dagger}-\hat{b}_{\mathbf{k}}^{\dagger} \hat{b}_{\mathbf{k}^{\prime}}=\delta_{\mathbf{k k}^{\prime}}
+\]</span></p>
+<p>while the coefficients <span class="math inline">\(A_{k}\)</span> will be chosen in order to reduce the Hamiltonian in a diagonal form, when expanded up to quadratic terms in <span class="math inline">\(\hat{\rho}^{\prime}\)</span> and <span class="math inline">\(\hat{\phi}\)</span>. The operator <span class="math inline">\(\hat{\phi}\)</span>, which satisfies the commutation rule (6.24) with the density operator, is given by</p>
+<p><span class="math display">\[
+\hat{\phi}=-\frac{1}{\sqrt{2 V}} \sum_{\mathbf{k} \neq 0} i \hbar\left(A_{\mathbf{k}}\right)^{-1}\left(\hat{b}_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}}-\hat{b}_{\mathbf{k}}^{\dagger} e^{-i \mathbf{k} \cdot \mathbf{r}}\right)
+\]</span></p>
+<p>This can easily be checked by using the identity <span class="math inline">\(V^{-1} \sum_{\mathbf{k} \neq 0} e^{i \mathbf{k} \cdot\left(\mathbf{r}-\mathbf{r}^{\prime}\right)}=\delta\left(\mathbf{r}-\mathbf{r}^{\prime}\right)\)</span>, holding for large <span class="math inline">\(V\)</span>.</p>
+<p>Let us expand (6.26) with respect to <span class="math inline">\(\hat{\rho}^{\prime}\)</span>. The linear term disappears because of the conservation of the mass ( <span class="math inline">\(\int d \mathbf{r} \hat{\rho}^{\prime}=0\)</span> ). The next term, quadratic in the operators <span class="math inline">\(\hat{\rho}^{\prime}\)</span> and <span class="math inline">\(\hat{\phi}\)</span>, is given by</p>
+<p><span class="math display">\[
+H^{(2)}=\int\left(\frac{1}{2} \bar{\rho}(\nabla \hat{\phi})^{2}+\frac{c^{2}}{2} \frac{\hat{\rho}^{\prime 2}}{\bar{\rho}}\right) d \mathbf{r}
+\]</span></p>
+<p>where <span class="math inline">\(c^{2}=(\rho / m) d \mu / d \rho\)</span> is the square of the sound velocity. By substituting equations (6.27) and (6.29) into (6.30), one finds that (6.30) takes the diagonal form</p>
+<p><span class="math display">\[
+H^{(2)}=\sum_{k} \hbar \omega_{k} \hat{b}_{k}^{\dagger} \hat{b}_{k},
+\]</span></p>
+<p>which is typical of the Hamiltonian of independent phonons with dispersion <span class="math inline">\(\omega_{k}=c k\)</span>, if one makes the choice</p>
+<p><span class="math display">\[
+A_{\mathbf{k}}=\left(\frac{\hbar k \bar{\rho}}{c}\right)^{1 / 2}
+\]</span></p>
+<p>which fixes the final form of the operators <span class="math inline">\(\hat{\phi}\)</span> and <span class="math inline">\(\hat{\rho}\)</span> in terms of the phonon operators <span class="math inline">\(b\)</span> and <span class="math inline">\(b^{\dagger}\)</span>. In deriving eqn (6.31) we have omitted a constant term originating from the noncommutativity of the operators <span class="math inline">\(b\)</span> and <span class="math inline">\(b^{\dagger}\)</span>. The diagonalization of the hydrodynamic Hamiltonian (6.26) in the form (6.31) has a close relation with the diagonalization of the Bogoliubov Hamiltonian made in Chapter 4 in the context of weakly interacting Bose gases. In particular, the occurrence of the infrared divergency in the velocity potential <span class="math inline">\(\hat{\phi}\)</span> (see eqns (6.29) and (6.32)) is closely related to the one exhibited by the parameters <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> characterizing the Bogoliubov transformation (4.23). In Section 6.7 we will exploit the physical consequences of these divergencies which give rise to interesting features in the fluctuations of the phase of the order parameter.</p>
+<p>The next term in the expansion of the Hamiltonian (6.26) describes the interaction between phonons. For example, processes involving three phonons are described by the third-order term</p>
+<p><span class="math display">\[
+H^{(3)}=\int\left(\nabla \hat{\phi} \frac{\hat{\rho}}{2} \nabla \hat{\phi}+\frac{1}{6}\left(\frac{d}{d \bar{\rho}} \frac{c^{2}}{\bar{\rho}}\right)(\hat{\rho})^{3}\right) d \mathbf{r}
+\]</span></p>
+<p>which will be used in the next section to calculate the Beliaev damping associated with the decay of one phonon into two phonons.</p>
+</section>
+<section id="beliaev-decay-of-phonons" class="level3">
+<h3 class="anchored" data-anchor-id="beliaev-decay-of-phonons">6.5 Beliaev decay of phonons</h3>
+<p>In this section we apply the formalism of quantum hydrodynamics to discuss the problem of the disintegration of a phonon carrying momentum <span class="math inline">\(\mathbf{p}\)</span> into two phonons with momenta <span class="math inline">\(\mathbf{q}\)</span> and <span class="math inline">\(\mathbf{p}-\mathbf{q}\)</span> respectively. This is a nonlinear process which can only be described by including the third-order term (6.33) in the Hamiltonian. Energy conservation gives the condition</p>
+<p><span class="math display">\[
+\epsilon(p)=\epsilon(q)+\epsilon(|\mathbf{p}-\mathbf{q}|)
+\]</span></p>
+<p>where <span class="math inline">\(\epsilon(p)\)</span> is the phonon dispersion law. For phonons with linear dispersion ( <span class="math inline">\(\epsilon=u p\)</span> ) this equation can only be satisfied if the momenta of all the three particles are parallel. Inclusion of the next term in the expansion</p>
+<p><span class="math display">\[
+\epsilon(p) \approx c p+\alpha p^{3}
+\]</span></p>
+<p>for small <span class="math inline">\(p\)</span> will generally yield a different result. In fact, in this case eqn (6.34) takes the form <span class="math inline">\(c(p-q-|\mathbf{p}-\mathbf{q}|)=-\alpha\left(p^{3}-q^{3}-|\mathbf{p}-\mathbf{q}|^{3}\right)\)</span>. At small <span class="math inline">\(p\)</span> phonons are emitted at a small angle <span class="math inline">\(\vartheta\)</span> with respect to the direction of the initial phonon. On the left-hand side we have</p>
+<p><span class="math display">\[
+p-q-|\mathbf{p}-\mathbf{q}| \approx-\frac{p q}{p-q}(1-\cos \vartheta)
+\]</span></p>
+<p>while on right-hand side it is sufficient to put <span class="math inline">\(|\mathbf{p}-\mathbf{q}| \approx(p-q)\)</span>. One then obtains the relationship</p>
+<p><span class="math display">\[
+1-\cos \vartheta=3 \alpha(p-q)^{2}
+\]</span></p>
+<p>which fixes the value of the emission angle <span class="math inline">\(\vartheta\)</span>. This equation can only be satisfied if the coefficient <span class="math inline">\(\alpha\)</span> is positive. In the opposite case the decay process cannot take place. For a dilute Bose gas the coefficient <span class="math inline">\(\alpha\)</span> is easily calculated using the Bogoliubov dispersion law (4.31) and is positive: <span class="math inline">\(\alpha=\left(8 m^{2} c\right)^{-1}\)</span>. In superfluid <span class="math inline">\({ }^{4} \mathrm{He} \alpha\)</span> is positive at zero pressure (see Figure 8.5), but becomes negative at higher pressure.</p>
+<p>In order to calculate the probability of decay we must evaluate the matrix element of the third-order term (6.33) of the Hamiltonian. The terms in the operator <span class="math inline">\(\hat{\rho}^{\prime}\)</span>, responsible for the transition, are</p>
+<p><span class="math display">\[
+\hat{\rho}^{\prime} \sim \frac{1}{\sqrt{2 V}}\left(A_{\mathbf{p}} \hat{b}_{\mathbf{p}} e^{i \mathbf{p} \cdot \mathbf{r} / \hbar}+A_{\mathbf{q}} \hat{b}_{\mathbf{q}}^{\dagger} e^{-i \mathbf{q} \cdot \mathbf{r} / \hbar}+A_{\mathbf{p}-\mathbf{q}} \hat{b}_{\mathbf{p}-\mathbf{q}}^{\dagger} e^{-i(\mathbf{p}-\mathbf{q}) \cdot \mathbf{r} / \hbar}\right),
+\]</span></p>
+<p>and analogously for <span class="math inline">\(\hat{\phi}\)</span>. Substituting these operators in (6.33) and collecting terms with the combination <span class="math inline">\(\hat{b}_{\mathbf{p}} \hat{b}_{\mathbf{q}}^{\dagger} \hat{b}_{\mathbf{p}-\mathbf{q}}^{\dagger}\)</span> one obtains the result</p>
+<p><span class="math display">\[
+H_{i f}^{(3)}=-i \frac{1}{\sqrt{2 V}}\left(\frac{c}{\rho} p q(p-q)\right)^{1 / 2}
+\]</span></p>
+<p>for the relevant matrix element <span class="math inline">\(H_{i f}^{(3)}=\langle\mathbf{p}| H^{(3)}|\mathbf{q}, \mathbf{p}-\mathbf{q}\rangle\)</span>. Result (6.38) holds for small values of <span class="math inline">\(p\)</span> where the directions of <span class="math inline">\(\mathbf{p}, \mathbf{q}\)</span> and <span class="math inline">\(\mathbf{p}-\mathbf{q}\)</span> are practically the same. The probability per unit time for one phonon to decay into two phonons is given by the ‘golden rule’:</p>
+<p><span class="math display">\[
+w=\frac{2 \pi}{\hbar} \sum_{\mathbf{q}}\left|H_{i f}^{(3)}\right|^{2} \frac{1}{2} \delta(\varepsilon(p)-\epsilon(q)-\epsilon(|\mathbf{p}-\mathbf{q}|))
+\]</span></p>
+<p>where the factor <span class="math inline">\(1 / 2\)</span> accounts for the double counting of the phonon pairs with momentum <span class="math inline">\(\mathbf{q}\)</span> and <span class="math inline">\(\mathbf{p}-\mathbf{q}\)</span>. By substituting the matrix element (6.38) and integrating over <span class="math inline">\(\mathbf{q}\)</span> one obtains the result</p>
+<p><span class="math display">\[
+w=p^{5} \frac{3}{320 \pi \rho \hbar^{4}}\left(1+\frac{\rho^{2}}{3 c^{2}} \frac{d}{d \rho} \frac{c^{2}}{\rho}\right)^{2}
+\]</span></p>
+<p>It is worth noticing that this probability does not depend on the explicit value of the parameter <span class="math inline">\(\alpha\)</span>, provided that this value is positive.</p>
+<p>The finite lifetime of the phonon implies that its energy possesses an imaginary part related to the decay probability by the relation <span class="math inline">\(\operatorname{Im} \epsilon(p)=-\hbar w / 2\)</span>. The factor 2 follows from the fact that the normalization integral <span class="math inline">\(\int\left|\psi_{p h}\right|^{2} d^{3} x\)</span> of the excitation depends quadratically on the phonon wave function and hence decays like <span class="math inline">\(e^{-2 \operatorname{Im} \epsilon t / \hbar}\)</span>. For a dilute Bose gas the quantity <span class="math inline">\(c^{2}\)</span> is linear in the density so that the second term in the parentheses of the right-hand side of eqn (6.40) vanishes and the imaginary part of the phonon frequency becomes (Beliaev (1958))</p>
+<p><span class="math display">\[
+\gamma \equiv-\operatorname{Im} \epsilon(p)=\frac{3 p^{5}}{640 \pi \rho \hbar^{3}}
+\]</span></p>
+<p>The phonon decay discussed above is known in the literature as Beliaev decay. This decay mechanism can also be studied in nonuniform systems. Special care should be given in this case to the discreteness of the spectrum of elementary excitations.</p>
+</section>
+<section id="two-fluid-hydrodynamics-first-and-second-sound" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="two-fluid-hydrodynamics-first-and-second-sound">6.6 Two-fluid hydrodynamics: first and second sound</h3>
+<p>This section is devoted to the description of the dynamics of a superfluid at a finite temperature. We will consider situations where the free path of the elementary excitation is small compared to its wavelength and local thermodynamic equilibrium is ensured by collisions. In this case one can define the density and the temperature (or entropy) in every point of the fluid. One has also to define the local superfluid and normal velocities. The general system of equations for these quantities was obtained by Landau (1941) (see also Landau and Lifshitz, 1987a).</p>
+<p>In the following we will limit ourselves to the description of the small-amplitude oscillations. The propagation of such oscillations at a finite temperature provides an important tool for investigating the consequences of superfluidity. First of all, the equation for <span class="math inline">\(\mathbf{v}_{s}\)</span> has the same form (6.19) holding at zero temperature. Neglecting the term in <span class="math inline">\(\mathbf{v}_{s}^{2}\)</span>, we can write</p>
+<p><span class="math display">\[
+m \frac{\partial \mathbf{v}_{s}}{\partial t}+\nabla \mu=0
+\]</span></p>
+<p>where, at a finite temperature, one should take into account that the chemical potential <span class="math inline">\(\mu\)</span> depends not only on <span class="math inline">\(\rho\)</span>, but also on <span class="math inline">\(T\)</span>.</p>
+<p>The equation for the density has the usual form of the continuity equation:</p>
+<p><span class="math display">\[
+\frac{\partial \rho}{\partial t}+\operatorname{div}(m \mathbf{j})=0,
+\]</span></p>
+<p>where, according to eqn (6.7), the momentum density can be separated into the normal and superfluid components:</p>
+<p><span class="math display">\[
+m \mathbf{j}=\rho_{s} \mathbf{v}_{s}+\rho_{n} \mathbf{v}_{n}
+\]</span></p>
+<p>and the densities <span class="math inline">\(\rho_{s}\)</span> and <span class="math inline">\(\rho_{n}\)</span> can be taken equal to their equilibrium values. The time derivative of the momentum density <span class="math inline">\(m \boldsymbol{j}\)</span> is equal to the force per unit volume which in linear approximation is fixed by the gradient of the pressure (we are here neglecting the presence of external fields). Thus we have the equation</p>
+<p><span class="math display">\[
+m \frac{\partial \mathbf{j}}{\partial t}+\nabla P=0
+\]</span></p>
+<p>The last equation is the equation for the entropy per unit volume <span class="math inline">\(s\)</span>. This can be derived from general arguments. In fact if, dissipative processes such as viscosity and thermoconductivity are absent, the entropy is conserved and the equation for <span class="math inline">\(s\)</span> takes the form of a continuity equation. Furthermore, only elementary excitations contribute to the entropy whose transport is hence fixed by the normal velocity <span class="math inline">\(\mathbf{v}_{n}\)</span> of the fluid. The equation for the entropy per unit volume then takes the form</p>
+<p><span class="math display">\[
+\frac{\partial s}{\partial t}+\operatorname{div}\left(s \mathbf{v}_{n}\right)=0
+\]</span></p>
+<p>where, in the linear regime, the entropy entering the second term should be taken at equilibrium.</p>
+<p>The thermodynamic quantities entering the above equations are not independent and obey the Gibbs-Duhem thermodynamic equation</p>
+<p><span class="math display">\[
+\rho d \mu=-m s d T+m d P .
+\]</span></p>
+<p>It is also worth mentioning that this thermodynamic identity is valid only in the linear regime. In fact, in general the thermodynamic functions can also exhibit a dependence on the relative velocity <span class="math inline">\(\mathbf{v}_{n}-\mathbf{v}_{s}\)</span> between the normal and the superfluid velocities.</p>
+<p>By excluding <span class="math inline">\(\mathbf{j}\)</span> from eqns (6.43) and (6.45) one obtains the important equation</p>
+<p><span class="math display">\[
+\frac{\partial^{2} \rho}{\partial t^{2}}=\nabla^{2} P,
+\]</span></p>
+<p>relating the time and space variations of the density and of the pressure, respectively. Our purpose now is to derive an equation relating the time and space variations of the temperature and of the entropy. To achieve this it is convenient to rewrite eqn (6.46) in terms of the entropy per unit mass <span class="math inline">\(\widetilde{s}=s / \rho\)</span>. Using the equation of continuity (6.43) one can write</p>
+<p><span class="math display">\[
+\frac{\partial \widetilde{s}}{\partial t}+\frac{\widetilde{s} \rho_{s}}{\rho} \operatorname{div}\left(\mathbf{v}_{n}-\mathbf{v}_{s}\right)=0
+\]</span></p>
+<p>On the other hand, using the thermodynamic relation (6.47) and eqns (6.42) and (6.45), one finds</p>
+<p><span class="math display">\[
+\rho_{n} \frac{\partial}{\partial t}\left(\mathbf{v}_{n}-\mathbf{v}_{s}\right)+\rho \widetilde{s} \nabla T=0
+\]</span></p>
+<p>which, combined with eqn (6.49) yields the required equation</p>
+<p><span class="math display">\[
+\frac{\partial^{2} \widetilde{s}}{\partial t^{2}}=\frac{\rho_{s} \widetilde{s}^{2}}{\rho_{n}} \nabla^{2} T
+\]</span></p>
+<p>By using the relationships</p>
+<p><span class="math display">\[
+\delta \rho=\frac{\partial \rho}{\partial P} \delta P+\frac{\partial \rho}{\partial T} \delta T, \delta \widetilde{s}=\frac{\partial \widetilde{s}}{\partial p} \delta p+\frac{\partial \widetilde{s}}{\partial T} \delta T
+\]</span></p>
+<p>one finds that equations (6.48) and (6.51) provide coupled equations for the pressure and the temperature. By looking for plane wave solutions varying in time and space like <span class="math inline">\(\mathrm{e}^{-i \omega(t-x / c)}\)</span>, one then obtains the following equation for the velocity of sound:</p>
+<p><span class="math display">\[
+\left[\frac{\partial \widetilde{s}}{\partial T} \frac{\partial \rho}{\partial P}-\frac{\partial \widetilde{s}}{\partial P} \frac{\partial \rho}{\partial T}\right] c^{4}-\left[\frac{\partial \widetilde{s}}{\partial T}+\frac{\rho_{s} \widetilde{s}^{2}}{\rho_{n}} \frac{\partial \rho}{\partial P}\right] c^{2}+\frac{\rho_{s} \widetilde{s}^{2}}{\rho_{n}}=0
+\]</span></p>
+<p>where the derivatives with respect to <span class="math inline">\(T\)</span> are taken at constant pressure and vice versa. A lengthy but straightforward calculation, based on standard thermodynamic relations, permits us to rewrite equation (6.53) in the more convenient form (Landau, 1941)</p>
+<p><span class="math display">\[
+c^{4}-\left[\left(\frac{\partial P}{\partial \rho}\right)_{\widetilde{s}}+\frac{\rho_{s} T \widetilde{s}^{2}}{\rho_{n} \tilde{c}_{v}}\right] c^{2}+\frac{\rho_{s} T \widetilde{s}^{2}}{\rho_{n} \tilde{c}_{v}}\left(\frac{\partial P}{\partial \rho}\right)_{T}=0,
+\]</span></p>
+<p>where <span class="math inline">\(\tilde{c}_{v}=T(\partial \tilde{s} / \partial T)_{\rho}\)</span> is the specific heat at constant volume per unit mass and the derivative at constant <span class="math inline">\(\tilde{s}\)</span> corresponds to an isoentropic transformation since the quantity <span class="math inline">\(N m \tilde{s}\)</span> coincides with the entropy of the system.</p>
+<p>Equation (6.54) gives rise to two distinct sound velocities if <span class="math inline">\(\rho_{s} \neq 0\)</span>. This is the consequence of the fact that in a superfluid there are two degrees of freedom associated with the normal and superfluid components. The existence of two types of sound waves in a Bose-Einstein condensed system was first noted by Tisza (1940).</p>
+<p>Equation (6.54) is easily solved as <span class="math inline">\(T \rightarrow T_{c}\)</span>, i.e.&nbsp;close to the transition temperature where <span class="math inline">\(\rho_{s} \rightarrow 0\)</span>. In this case the upper solution (first sound) is given by the isoentropic velocity</p>
+<p><span class="math display">\[
+c_{1}^{2}=\left(\frac{\partial P}{\partial \rho}\right)_{\widetilde{s}},
+\]</span></p>
+<p>and exhibits a continuous transition to the usual sound velocity above <span class="math inline">\(T_{c}\)</span>. In the same limit the lower solution (second sound) takes the form</p>
+<p><span class="math display">\[
+c_{2}^{2}=\frac{\rho_{s} T \widetilde{s}^{2}}{\rho_{n} \tilde{C}_{p}},
+\]</span></p>
+<p>and identically vanishes at the transition where <span class="math inline">\(\rho_{s}=0\)</span>. In the above equation we have introduced the specific heat at constant pressure, related to <span class="math inline">\(\tilde{C}_{v}\)</span> by the thermodynamic relation <span class="math inline">\(\tilde{C}_{p} / \tilde{C}_{v}=(\partial P / \partial \rho)_{\tilde{s}} /(\partial P / \partial \rho)_{\tilde{T}}\)</span>.</p>
+<p>Results (6.55) and (6.56) hold also in the <span class="math inline">\(T \rightarrow 0\)</span> limit where one can set <span class="math inline">\((\partial P / \partial \rho)_{T}= (\partial P / \partial \rho)_{\tilde{s}}\)</span> and <span class="math inline">\(\tilde{C}_{P}=\tilde{C}_{v}\)</span>. In this limit all the thermodynamic functions as well as the normal density <span class="math inline">\(\rho_{n}\)</span> are fixed by the thermal excitation of phonons and eqn (6.56) yields result <span class="math inline">\(c_{2}^{2}=c_{1}^{2} / 3\)</span> for the second sound velocity.</p>
+<p>For systems characterized by a small thermal expansion coefficient (and hence almost equal values of the isothermal and adiabatic compressibilities), eqn (6.56) provides an excellent approximation to the second sound velocity in the entire superfluid region <span class="math inline">\(0&lt;T&lt;T_{c}\)</span>. These systems include the celebrated superfluid <span class="math inline">\({ }^{4} \mathrm{He}\)</span> and the interacting Fermi gas at unitarity (see Section 16.6). Equation (6.56) points out explicitly the crucial role played by the superfluid density and was actually employed to determine the temperature dependence of the superfluid density in liquid <span class="math inline">\({ }^{4} \mathrm{He}\)</span> in a wide interval of temperatures (Dash and Taylor, 1957).</p>
+<p>However, eqns (6.55) and (6.56) are inadequate to describe the sound velocities in dilute Bose gases at intermediate values of <span class="math inline">\(T\)</span>, due to the high isothermal compressibility exhibited by these systems. A simple description is obtained by noticing that, for temperatures <span class="math inline">\(k_{B} T \gg \mu=g n\)</span>, all the thermodynamic functions of the weakly interacting Bose gas, except the isothermal compressibility, can be safely evaluated using the ideal Bose gas model. This simplifies significantly the calculation of eqn (6.54). In fact, in the ideal Bose gas model one finds the simple result</p>
+<p><span class="math display">\[
+\left(\frac{\partial P}{\partial \rho}\right)_{\tilde{s}}+\frac{\rho_{s} T \tilde{s}^{2}}{\rho_{n} \tilde{C}_{v}}=\frac{\rho T \tilde{s}^{2}}{\rho_{n} \tilde{C}_{v}}
+\]</span></p>
+<p>for the coefficient of the <span class="math inline">\(c^{2}\)</span> term. It is now easy to derive the two solutions satisfying the condition <span class="math inline">\(c_{1} \gg c_{2}\)</span>. To obtain the larger velocity <span class="math inline">\(c_{1}\)</span> one can neglect the last term in (6.54). Using the thermodynamic relations of the ideal Bose gas model (see Section 3.2) and identifying the normal density with the thermal density ( <span class="math inline">\(\rho_{n}=m n_{T}= \left.m N_{T} / V\right)\)</span> one obtains the prediction</p>
+<p><span class="math display">\[
+c_{1}^{2}=\frac{5}{3} \frac{g_{5 / 2}}{g_{3 / 2}} \frac{k_{B} T}{m}
+\]</span></p>
+<p>for the first sound velocity (Lee and Yang, 1959). Corrections to <span class="math inline">\(c_{1}^{2}\)</span> due to the interaction have been calculated by Griffin and Zaremba (1997). As <span class="math inline">\(T \rightarrow T_{c}\)</span> this branch approaches the usual sound velocity of an ideal Bose gas above <span class="math inline">\(T_{c}\)</span>.</p>
+<p>To calculate <span class="math inline">\(c_{2}\)</span> we must instead neglect the <span class="math inline">\(c^{4}\)</span> term in (6.54), and using result (6.57) one finds</p>
+<p><span class="math display">\[
+c_{2}^{2}=\frac{\rho_{s}}{\rho}\left(\frac{\partial P}{\partial \rho}\right)_{T} .
+\]</span></p>
+<p>To a first approximation the inverse isothermal compressibility <span class="math inline">\(\rho(\partial P / \partial \rho)_{T}\)</span> of a weakly interacting Bose gas, except near the critical temperature, is equal to its zero-temperature value <span class="math inline">\(g \rho^{2} / m^{2}\)</span>. This result can easily be understood working in the Hartree-Fock approximation (see Section 13.2) which yields the result <span class="math inline">\(\mu=g\left(n+n_{T}\right)\)</span> for the chemical potential where <span class="math inline">\(n_{T}\)</span> is the thermal density. Using the thermodynamic identity <span class="math inline">\((\partial P / \partial \rho)_{T}=n(\partial \mu / \partial \rho)_{T}\)</span> and noting that in first approximation <span class="math inline">\(n_{T}\)</span> is independent of the density, we obtain the result <span class="math inline">\((\partial P / \partial \rho)_{T}=g n / m\)</span> which permits us to rewrite the second sound velocity as</p>
+<p><span class="math display">\[
+c_{2}^{2}=\frac{g n_{0}(T)}{m},
+\]</span></p>
+<p>where, consistently with the approximation made above, we have set <span class="math inline">\(\rho_{s}(T)= m n_{0}(T)=m N_{0}(T) / V\)</span>.</p>
+<p>At temperatures much smaller than <span class="math inline">\(T_{c}\)</span> (where <span class="math inline">\(n_{0}(T) \sim n\)</span> ), but still large compared to <span class="math inline">\(\mu / k_{B} T\)</span>, result (6.60) approaches the <span class="math inline">\(T=0\)</span> Bogoliubov sound velocity (4.15). This is a clear signature of a hybridization between the first and second sound modes which is schematically illustrated in Figure 6.1. The occurrence of this hybridization was first identified in the seminal work by Lee and Yang (1959). In order to obtain the results for <span class="math inline">\(c_{1}^{2}\)</span> and <span class="math inline">\(c_{2}^{2}\)</span> in the intermediate region <span class="math inline">\(k_{B} T \sim \mu\)</span> one should calculate the thermodynamic functions using the Bogoliubov spectrum of elementary excitations. This region is conveniently described by introducing the dimensionless variables <span class="math inline">\(\tilde{t}=k_{B} T / g n\)</span> and <span class="math inline">\(\eta=g n / k_{B} T_{c}\)</span> where <span class="math inline">\(T_{c}\)</span> is the critical temperature of the ideal Bose gas. Bogoliubov theory provides the correct thermodynamic functions provided <span class="math inline">\(T \ll T_{c}\)</span>, i.e.&nbsp;<span class="math inline">\(\tilde{t} \ll \eta^{-1}\)</span>. The hybridization region <span class="math inline">\(\tilde{t} \sim 1\)</span> is consequently compatible with the use of Bogoliubov theory provided <span class="math inline">\(\eta \ll 1\)</span> and hence <span class="math inline">\(T \ll T_{c}\)</span>. In this range of temperatures one can safely use the <span class="math inline">\(T=0\)</span> Bogoliubov spectrum of elementary excitations to calculate</p>
+<div id="fig-06-01" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-cap-location="margin">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-06-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/06_chapter_figure_01.jpg" class="img-fluid figure-img" data-fig-cap-location="margin">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-06-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Figure 6.1 Schematic representation of the velocity of first and second sound in a dilute Bose gas as a function of temperature in units of the <span class="math inline">\(T=0\)</span> Bogoliubov velocity <span class="math inline">\(\sqrt{g n / m}\)</span>. The figure points out the effect of hybridization between the two modes taking place at low temperature. Above <span class="math inline">\(T_{c}\)</span> only the first sound survives.
+</figcaption>
+</figure>
+</div>
+<p>the thermodynamic functions. For the free energy one finds the following expression (Verney et al., 2015)</p>
+<p><span class="math display">\[
+\frac{A}{g n N}=\frac{E_{0}}{g n N}+\frac{2 \tilde{t}}{\zeta(3 / 2) \sqrt{2 \pi}} \eta^{3 / 2} \int_{0}^{\infty} \tilde{p}^{2} \ln \left(1-e^{-\tilde{p} \sqrt{\tilde{p}^{2}+4} / 2 \tilde{t}}\right) d \tilde{p}
+\]</span></p>
+<p>in terms of <span class="math inline">\(\tilde{t}\)</span> and <span class="math inline">\(\eta\)</span>, from which all the thermodynamic functions can be easily calculated. <span class="math inline">\(E_{0}\)</span> is here the ground state energy. The normal density, using the Landau’s definition (6.10), instead takes the form</p>
+<p><span class="math display">\[
+\frac{\rho_{n}}{\rho}=\frac{2}{3 \zeta(3 / 2) \tilde{t} \sqrt{2 \pi}} \eta^{3 / 2} \int_{0}^{\infty} \frac{\tilde{p}^{4} e^{\tilde{p} \sqrt{\tilde{p}^{2}+4} / 2 \tilde{t}}}{\left(e^{\tilde{p} \sqrt{\tilde{p}^{2}+4} / 2 \tilde{t}}-1\right)^{2}} d \tilde{p}
+\]</span></p>
+<p>The idea now is to calculate the two solutions of (6.54) for a fixed value of <span class="math inline">\(\tilde{t}\)</span> of the order of unity, taking the limit <span class="math inline">\(\eta \rightarrow 0\)</span>. Physically this corresponds to considering very low temperatures (of the order of <span class="math inline">\(\mu\)</span> ) and very small values of the gas parameter <span class="math inline">\(n a^{3} \sim \eta^{3}\)</span>. By writing the solutions of eqn (6.54) in terms of the <span class="math inline">\(T=0\)</span> Bogoliubov sound velocity <span class="math inline">\(c_{B}=\sqrt{g n / m}\)</span>, one finds that in the <span class="math inline">\(\eta \rightarrow 0\)</span> limit the two sound velocities only depend on the dimensionless parameter <span class="math inline">\(\tilde{t}\)</span> and are given by</p>
+<p><span class="math display">\[
+c_{+}^{2}=c_{B}^{2} \quad c_{-}^{2}(\tilde{t})=c_{B}^{2} f(\tilde{t}),
+\]</span></p>
+<p>where <span class="math inline">\(f(\tilde{t})\)</span> is a dimensionless function determined by</p>
+<p><span class="math display">\[
+f(\tilde{t})=\lim _{\eta \rightarrow 0} \frac{m \rho T \tilde{s}^{2}}{\rho_{n} \tilde{c}_{v} g n} .
+\]</span></p>
+<p>The two velocities coincide (hybridization point) for <span class="math inline">\(\tilde{t}=\tilde{t}_{c r} \sim 0.6\)</span>. At lower temperatures <span class="math inline">\(c_{-}^{2}\)</span> approaches, as expected, the zero temperature value <span class="math inline">\(c_{B}^{2} / 3\)</span>. Inclusion of finite, although small, values of <span class="math inline">\(\eta\)</span> causes the appearance of a gap between the two branches at the hybridization point, proportional to <span class="math inline">\(\eta^{3 / 4}\)</span>. The mechanism of hybridization permits the identification of an upper branch <span class="math inline">\(c_{1}\)</span> (which coincides with <span class="math inline">\(c_{+}\)</span>for <span class="math inline">\(\tilde{t}&lt;\tilde{t}_{c r}\)</span> and with <span class="math inline">\(c_{-}\)</span>for <span class="math inline">\(\tilde{t}&gt;\tilde{t}_{c r}\)</span> ) and a lower branch <span class="math inline">\(c_{2}\)</span> (which instead coincides with <span class="math inline">\(c_{-}\)</span>for <span class="math inline">\(\tilde{t}&lt;\tilde{t}_{c r}\)</span> and with <span class="math inline">\(c_{+}\)</span>for <span class="math inline">\(\tilde{t}&gt;\tilde{t}_{c r}\)</span> ). The above discussion explains why, for temperatures larger than <span class="math inline">\(\mu / k_{B}\)</span>, the lower branch (second sound) physically coincides with the oscillation of the condensate, sharing the same physical behaviour of the <span class="math inline">\(T=0\)</span> sound mode predicted by Bogoliubov theory. This behavior has been confirmed experimentally by Meppelink et al.&nbsp;(2009).</p>
+<p>The results illustrated in this section are valid if all the thermodynamic quantities vary slowly over distances of the order of the mean free path of the elementary excitations. This condition is rather severe at low temperatures where collisions are rare. In this respect an alternative regime that one should investigate is the collisionless regime, which is particularly important at low temperatures (see Section 13.7).</p>
+</section>
+<section id="fluctuations-of-the-phase" class="level3">
+<h3 class="anchored" data-anchor-id="fluctuations-of-the-phase">6.7 Fluctuations of the phase</h3>
+<p>By developing the formalism of hydrodynamics in Section 6.4 we have derived the explicit form for the density and the velocity potential operators in terms of the phonon creation and annihilation operators <span class="math inline">\(\hat{b}^{\dagger}\)</span> and <span class="math inline">\(\hat{b}\)</span> (see eqns (6.27) and (6.29)). These results permit us to calculate the fluctuations of the density as well as of the phase of the condensate. In fact, the phase of the order parameter is related to the velocity potential by the relation (6.25). By using result (6.32) the density and phase operators take the following form, holding at low temperature where <span class="math inline">\(\rho_{s} \sim \rho\)</span> :</p>
+<p><span class="math display">\[
+\hat{\rho}^{\prime}=\frac{1}{\sqrt{2 V}} \sum_{\mathbf{k}}\left(\frac{\bar{\rho} \hbar k}{c}\right)^{1 / 2}\left(\hat{b}_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}}+\hat{b}_{\mathbf{k}}^{\dagger} e^{-i \mathbf{k} \cdot \mathbf{r}}\right),
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\hat{S}=-\frac{\mu t}{\hbar}-\frac{1}{\sqrt{2 V}} \sum_{\mathbf{k}} i\left(\frac{m c}{\bar{\rho} \hbar k}\right)^{1 / 2}\left(\hat{b}_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}}-\hat{b}_{\mathbf{k}}^{\dagger} e^{-i \mathbf{k} \cdot \mathbf{r}}\right)
+\]</span></p>
+<p>which explicitly show that the Fourier components of the phase operators become increasingly large as <span class="math inline">\(k \rightarrow 0\)</span>. It is worth noticing that the kinetic energy term depends on the square of the gradient of the phase, so that the infrared divergency of the phase does not result in any peculiar effect in the energy. Other physical quantities, like the long-range behaviour of the one-body density matrix, are instead strongly affected by this divergency, as we will discuss below.</p>
+<p>The one-body density matrix <span class="math inline">\(n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\left\langle\hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}\left(\mathbf{r}^{\prime}\right)\right\rangle\)</span> can be calculated in the long-range limit using the following macroscopic representation of the field operator:</p>
+<p><span class="math display">\[
+\hat{\Psi}(\mathbf{r}, t)=\sqrt{n_{0}} e^{i \hat{S}},
+\]</span></p>
+<p>where <span class="math inline">\(n_{0}\)</span> is the condensate density and <span class="math inline">\(\hat{S}\)</span> is the phase operator for which we will use the hydrodynamic expression (6.66). In writing (6.67) we have used the fact that the operatorial nature of <span class="math inline">\(n_{0}\)</span> can be ignored for calculating the one-body matrix at large distances where the leading effects are given by the fluctuations of the phase. By using the fact that the probability distribution for the occurrence of phase fluctuations is Gaussian, the one-body density matrix can be written in the form</p>
+<p><span class="math display">\[
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=n_{0}\left\langle e^{-i\left(\hat{S}(\mathbf{r})-\hat{S}\left(\mathbf{r}^{\prime}\right)\right)}\right\rangle=n_{0} e^{-\left\langle\left(\hat{S}(\mathbf{r})-\hat{S}\left(\mathbf{r}^{\prime}\right)\right)^{2}\right\rangle / 2}=n_{0} e^{-(\chi(0)-\chi(s))}
+\]</span></p>
+<p>where we have defined the phase correlation function</p>
+<p><span class="math display">\[
+\chi(s)=\left\langle S(\mathbf{r}) S\left(\mathbf{r}^{\prime}\right)\right\rangle
+\]</span></p>
+<p>and <span class="math inline">\(s=\left|\mathbf{r}-\mathbf{r}^{\prime}\right|\)</span>. The relation (6.68) between the one-body density matrix and the phase correlation function holds at both zero and a finite temperature. By expanding the exponent up to terms linear in the phase correlation function we find</p>
+<p><span class="math display">\[
+n^{(1)}(s) \approx n_{0} e^{-\chi(0)}(1+\chi(s))
+\]</span></p>
+<p>Notice that, in contrast to the one-body density matrix, the phase correlation function is not gauge invariant. In carrying out the expansion (6.69) we have assumed that <span class="math inline">\(\chi\)</span> vanishes when <span class="math inline">\(s \rightarrow \infty\)</span> (this can always be imposed by a proper choice of the absolute value of the phase). According to the general definition (2.10), the quantity <span class="math inline">\(n_{0} e^{-\chi(0)}\)</span> provides the renormalized value of the condensate fraction which differs from unity even at <span class="math inline">\(T=0\)</span> because of quantum depletion (in the following this renormalized value will still be indicated with <span class="math inline">\(n_{0}\)</span> ). Using result (6.66) for the phase operator the function <span class="math inline">\(\chi\)</span> takes, for low temperatures, the form</p>
+<p><span class="math display">\[
+\chi(s)=\frac{m^{2} c}{\rho} \int\left(N_{\mathbf{p}}+\frac{1}{2}\right) \frac{e^{i \mathbf{p} \cdot \mathbf{s} / \hbar}}{p} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}
+\]</span></p>
+<p>where <span class="math inline">\(s=\left|\mathbf{r}-\mathbf{r}^{\prime}\right|, \mathbf{p}=\hbar \mathbf{k}\)</span> and <span class="math inline">\(N_{\mathbf{p}}=\left\langle\hat{b}_{\mathbf{p}}^{\dagger} \hat{b}_{\mathbf{p}}\right\rangle=\left[e^{c p / k_{B} T}-1\right]\)</span> is the thermal distribution of phonons. The Fourier transform of (6.69) permits us to calculate the particle occupation number (see eqns (2.5) and (2.17)), for which we obtain the result</p>
+<p><span class="math display">\[
+n_{\mathbf{p}}=\frac{n_{0} m c}{n p}\left(N_{\mathbf{p}}+\frac{1}{2}\right)
+\]</span></p>
+<p>at small <span class="math inline">\(p\)</span>. At zero temperature, where <span class="math inline">\(N_{\mathbf{p}}=0\)</span> one finds the divergent behaviour (Gavoret and Nozières, 1964)</p>
+<p><span class="math display">\[
+n_{\mathbf{p}}=\frac{n_{0} m c}{2 n p}
+\]</span></p>
+<p>at small <span class="math inline">\(p\)</span>, giving rise to the asymptotic behaviour</p>
+<p><span class="math display">\[
+n^{(1)}(s)=n_{0}+n_{0} \frac{m c}{s^{2} 4 \pi^{2} \hbar}
+\]</span></p>
+<p>for large <span class="math inline">\(s\)</span>. Results (6.73) and (6.74) agree with eqns (4.46) and (4.51) which were derived for a dilute gas where <span class="math inline">\(n_{0} \approx n\)</span>. At finite temperatures one instead finds, for <span class="math inline">\(c p \ll k_{B} T\)</span>,</p>
+<p><span class="math display">\[
+n_{\mathbf{p}}=\frac{n_{0} m k_{B} T}{n p^{2}}
+\]</span></p>
+<p>(Hohenberg and Martin, 1965). Also this equation is in agreement with result (4.52) derived for a dilute gas.</p>
+<p>Equation (6.72) permits the calculation of the thermal depletion of the condensate. In fact, the direct integration of the momentum distribution for the particle with <span class="math inline">\(\mathbf{p} \neq 0\)</span> yields the following result (Ferrell et al., 1968):</p>
+<p><span class="math display">\[
+\frac{n_{0}(T)-n_{0}(0)}{n_{0}(0)}=-\frac{m c}{n} \int \frac{N_{\mathbf{p}}}{p} \frac{d \mathbf{p}}{(2 \pi \hbar)^{3}}=-\frac{m\left(k_{B} T\right)^{2}}{12 n c \hbar^{3}}
+\]</span></p>
+<p>which was already derived in Chapter 4 for a weakly interacting Bose gas (see eqn (4.54)). It is worth noticing that the quantum depletion at zero temperature can not be calculated by this method, since the corresponding integral contains an ultraviolet divergency.</p>
+<p>The thermal fluctuations of the phase can be calculated not only at low temperatures where <span class="math inline">\(\rho_{s} \sim \rho\)</span> but also for higher temperatures up to the transition point, starting from the expression</p>
+<p><span class="math display">\[
+E_{k i n}=\int d \mathbf{r}\left(\frac{1}{2} \rho_{s} \mathbf{v}_{s}^{2}+\frac{1}{2} \rho_{n} \mathbf{v}_{n}^{2}\right)
+\]</span></p>
+<p>for the kinetic energy. To this purpose it is convenient to write the phase of the order parameter in the form</p>
+<p><span class="math display">\[
+S(\mathbf{r})=\frac{1}{V} \sum_{\mathbf{k}} S_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}},
+\]</span></p>
+<p>so that, using the expression <span class="math inline">\(\mathbf{v}_{s}=\hbar / m \nabla S\)</span> for the superfluid velocity, the superfluid contribution to (6.77) can be written as</p>
+<p><span class="math display">\[
+\frac{1}{2} \int \rho_{s} \mathbf{v}_{s}^{2} d \mathbf{r}=\left(\frac{\hbar}{m}\right)^{2} \frac{\rho_{s}}{2} \frac{1}{V} \sum_{\mathbf{k}} k^{2}\left|S_{\mathbf{k}}\right|^{2}
+\]</span></p>
+<p>This equation implies that the probability <span class="math inline">\(P\left(S_{k}\right)\)</span> of generating a fluctuation of the phase with Fourier component <span class="math inline">\(S_{\mathrm{k}}\)</span> is given by</p>
+<p><span class="math display">\[
+P\left(S_{k}\right)=e^{-\delta E / k T}=\exp \left[-\frac{\hbar^{2} \rho_{s} k^{2}}{2 m^{2} k_{B} T} \frac{\left.\left.\langle | S_{\mathbf{k}}\right|^{2}\right\rangle}{V}\right],
+\]</span></p>
+<p>and the corresponding average of <span class="math inline">\(\left|S_{\mathbf{k}}\right|^{2}\)</span> takes the value</p>
+<p><span class="math display">\[
+\frac{\left.\left.\langle | S_{k}\right|^{2}\right\rangle}{V}=\frac{k_{B} T m^{2}}{k^{2} \hbar^{2} \rho_{s}} .
+\]</span></p>
+<p>By using the relationship</p>
+<p><span class="math display">\[
+\left\langle S(\mathbf{r}) S\left(\mathbf{r}^{\prime}\right)\right\rangle=\frac{1}{V} \sum_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{s}} \frac{\left.\left.\langle | S_{\mathbf{k}}\right|^{2}\right\rangle}{V}
+\]</span></p>
+<p>and result (6.81) one can evaluate the long-range behaviour of the one-body density matrix (6.68). One finds</p>
+<p><span class="math display">\[
+n^{(1)}(s)_{s \rightarrow \infty}=n_{0}\left(1+\frac{k_{B} T m^{2}}{s 4 \pi \hbar^{2} \rho_{s}}\right)
+\]</span></p>
+<p>or, equivalently, the particle occupation number</p>
+<p><span class="math display">\[
+\left(n_{\mathbf{p}}\right)_{\mathbf{p} \rightarrow 0}=\frac{k_{B} T n_{0} m^{2}}{p^{2} \rho_{s}}
+\]</span></p>
+<p>where <span class="math inline">\(\mathbf{p}=\hbar \mathbf{k}\)</span>. This equation generalizes result (6.75) to higher temperatures where <span class="math inline">\(\rho_{s} \neq \rho\)</span> and is even valid near the transition point where both <span class="math inline">\(n_{0}\)</span> and <span class="math inline">\(\rho_{s}\)</span> tend to zero. However, the condition of applicability near the transition point becomes severe since the healing length is very large and the applicability of the hydrodynamic approach is restricted to extremely small values of <span class="math inline">\(p\)</span>.</p>
+<p>Let us conclude this session by discussing the behaviour of the thermal fluctuations of the velocity field. Equation (6.81) permits us to calculate directly the fluctuations of the superfluid velocity <span class="math inline">\(\mathbf{v}_{s}\)</span>. In fact, defining the Fourier component of the velocity field according to <span class="math inline">\(v_{\ell}=(1 / V) \sum_{\mathbf{k}}\left(v_{\mathbf{k}}\right)_{\ell} e^{i \mathbf{k} \cdot \mathbf{r}}\)</span>, one finds that the Fourier transform of the superfluid velocity is given by <span class="math inline">\(i \mathbf{k} S_{\mathbf{k}} \hbar / m\)</span>, and hence</p>
+<p><span class="math display">\[
+\left\langle\left(v_{s \mathbf{k}}\right)_{\ell}\left(v_{s \mathbf{k}}\right)_{m}^{*}\right\rangle=\frac{k_{B} T}{k^{2} \rho_{s}} k_{\ell} k_{m} V
+\]</span></p>
+<p>The fluctuations of the normal velocity <span class="math inline">\(\mathbf{v}_{n}\)</span> can instead be calculated directly from the contribution of the normal component to the kinetic energy (6.77). They are given by</p>
+<p><span class="math display">\[
+\left\langle\left(v_{n \mathbf{k}}\right)_{\ell}\left(v_{n \mathbf{k}}\right)_{m}^{*}\right\rangle=\frac{k_{B} T}{\rho_{n}} \delta_{\ell m} V
+\]</span></p>
+<p>and exhibit a different tensorial structure with respect to (6.85). The difference is the consequence of the irrotationality constraint obeyed by the superfluid velocity field. Using expression (6.7) for the current one can finally obtain the following result for the fluctuations of the <span class="math inline">\(k\)</span>-th component of the current:</p>
+<p><span class="math display">\[
+\left\langle\left(j_{\mathbf{k}}\right)_{\ell}\left(j_{\mathbf{k}}\right)_{m}^{*}\right\rangle=\frac{\rho_{s}}{m^{2}} \frac{k_{B} T}{k^{2}} k_{\ell} k_{m} V+\frac{\rho_{n}}{m^{2}} k_{B} T \delta_{\ell m} V
+\]</span></p>
+<p>This relationship holds in the regime of ‘high’ temperatures <span class="math inline">\(k_{B} T \gg \epsilon(p)\)</span> where <span class="math inline">\(\epsilon\)</span> is the energy of the elementary excitations and <span class="math inline">\(p=\hbar k\)</span>. Under these conditions the fluctuations of the phase are dominated by thermal effects and one can safely ignore the quantum fluctuations which only become important at lower temperatures.</p>
+</section>
+<section id="rotation-of-superfluids" class="level3">
+<h3 class="anchored" data-anchor-id="rotation-of-superfluids">6.8 Rotation of superfluids</h3>
+<p>We have already mentioned that a superfluid cannot rotate as an ordinary liquid. If the liquid is enclosed in a cylindrical container rotating around its axis of symmetry, only the normal component will be brought into rotation. At a low enough angular velocity the superfluid part will instead remain at rest. However, for a sufficiently large angular velocity such a state becomes energetically unfavourable. The reason is that, in the frame rotating with the angular velocity of the container where thermal equilibrium is expected to take place, the physical quantity to minimize is</p>
+<p><span class="math display">\[
+E_{r}=E-\boldsymbol{\Omega} \cdot \mathbf{L}
+\]</span></p>
+<p>where <span class="math inline">\(E\)</span> and <span class="math inline">\(\mathbf{L}\)</span> are, respectively, the energy and angular momentum in the coordinate frame of the laboratory and <span class="math inline">\(\boldsymbol{\Omega}\)</span> is the angular velocity of the container. From eqn (6.88) one can deduce that, for sufficiently large <span class="math inline">\(\Omega\)</span>, states with <span class="math inline">\(\boldsymbol{\Omega} \cdot \mathbf{L}&gt;0\)</span> will be thermodynamically more favourable than the state with <span class="math inline">\(\mathbf{L}=0\)</span>, corresponding to the superfluid at rest. Since a superfluid cannot rotate in a rigid way the rotation will eventually be realized through the creation of quantized vortex lines. In Section 5.3 we investigated such configurations in a dilute Bose gas. In this section we provide a generalization to arbitrary superfluids.</p>
+<p>Let us first calculate the circulation of the superfluid velocity around such a line. The superfluid velocity can be expressed by equation (6.16) in terms of the phase <span class="math inline">\(S\)</span> of the condensate wave function. This implies that the circulation takes the form</p>
+<p><span class="math display">\[
+\oint \mathbf{v}_{s} \cdot d \mathbf{l}=\oint \frac{\hbar}{m} \nabla S \cdot d \mathbf{l}=2 \pi \frac{\hbar}{m} s
+\]</span></p>
+<p>where <span class="math inline">\(s\)</span> should be an integer in order to ensure that the wave function be single valued. This implies that the circulation is quantized in units of <span class="math inline">\(h / m\)</span>.</p>
+<p>Let us consider a single straight vortex line along the symmetry axis of a cylindrical vessel. In this case the streamlines of <span class="math inline">\(\mathbf{v}_{s}\)</span> are circles lying on planes perpendicular to the symmetry axis, and from equation (6.89) one has</p>
+<p><span class="math display">\[
+v_{s}=s \frac{\hbar}{m r},
+\]</span></p>
+<p>where <span class="math inline">\(r\)</span> is the distance from the line. This law should be compared with the velocity field <span class="math inline">\(v=\Omega r\)</span> associated with a rigid rotation. The angular momentum <span class="math inline">\(L_{z}\)</span> of the fluid is easily calculated and is given by</p>
+<p><span class="math display">\[
+L_{z}=\int \rho_{s} v_{s} r d \mathbf{r}=\pi R^{2} L s \rho_{s} \frac{\hbar}{m}
+\]</span></p>
+<p>where <span class="math inline">\(L\)</span> is the length of the vessel and <span class="math inline">\(R\)</span> its radius. In deriving the last equality we have assumed that the size <span class="math inline">\(r_{c}\)</span> of the vortex core, characterizing the region where the superfluid density is significantly perturbed, is small compared to <span class="math inline">\(R\)</span>, and <span class="math inline">\(\rho_{s}\)</span> is the value of the superfluid density far from the core.</p>
+<p>The energy associated with the vortex line is dominated by the kinetic energy term. A simple calculation yields</p>
+<p><span class="math display">\[
+E_{v}=\int \frac{1}{2} \rho_{s} v_{s}^{2} d \mathbf{r}=L \pi \rho_{s} s^{2}\left(\frac{\hbar}{m}\right)^{2} \ln \left(\frac{R}{r_{c}}\right)
+\]</span></p>
+<p>where the integration with respect to the radial variable has been taken between the size <span class="math inline">\(r_{c}\)</span> of the vortex core and the radius <span class="math inline">\(R\)</span> of the sample. In the case of superfluid helium the size of the core is of the order of the interatomic distance, while in a dilute gas it is fixed by the healing length ( <span class="math inline">\(r_{c}=\xi / 1.46\)</span> ). Notice, however, that the dependence of (6.92) on <span class="math inline">\(r_{c}\)</span> is logarithmic and hence the energy of the vortex depends very weakly on the actual value of the core size. Equations (6.91) and (6.92) also explain why vortices with <span class="math inline">\(|s|&gt;1\)</span> are energetically unstable. This follows from the fact that the energy <span class="math inline">\(E_{v}\)</span> scales like <span class="math inline">\(s^{2}\)</span> while <span class="math inline">\(L_{z}\)</span> increases linearly with <span class="math inline">\(s\)</span>.</p>
+<p>Using result (6.92) we can easily find the critical value <span class="math inline">\(\Omega_{c}\)</span> for the existence of an energetically stable vortex line. This value is obtained by imposing that the change in the energy <span class="math inline">\(E_{r}\)</span> (6.88) due to the creation of the vortex be equal to <span class="math inline">\(E_{v}\)</span>. Using (6.91) and (6.92) we find</p>
+<p><span class="math display">\[
+\Omega_{c}=\frac{E_{v}}{L_{z}}=\frac{\hbar}{m R^{2}} \ln \left(\frac{R}{r_{c}}\right)
+\]</span></p>
+<p>for vortices with a single quantum of circulation, <span class="math inline">\(s=1\)</span> (Feynman, 1954). It is worth stressing that vortex lines can exist as a stationary configuration only in a superfluid. In fact, even in the presence of an small shear viscosity, the vorticity</p>
+<p><span class="math display">\[
+\operatorname{curl}_{s}=2 \pi \frac{\hbar}{m} \delta^{(2)}\left(\mathbf{r}_{\perp}\right) \hat{\mathbf{z}}
+\]</span></p>
+<p>characterizing the vortex will diffuse from the <span class="math inline">\(z\)</span>-axis and will eventually spread over the whole volume of the vessel resulting in a solid-like rotation. It follows that the existence of quantized vortex lines can be considered a proof of the absence of viscosity and consequently of superfluidity.</p>
+<p>If one considers angular velocities significantly larger than <span class="math inline">\(\Omega_{c}\)</span> then more vortices will appear in the fluid. For very large <span class="math inline">\(\Omega\)</span> the rotation of the system will then look similar to the one of a rigid body characterized by the law <span class="math inline">\(\operatorname{curlv}_{s}=2 \boldsymbol{\Omega}\)</span>. Using result (6.94) one finds that the average vorticity per unit area is given by curlv <span class="math inline">\({ }_{s}=(h / m) n_{v} \hat{\mathbf{z}}\)</span>, where <span class="math inline">\(n_{v}\)</span> is the number of vortices per unit area, so that the density of vortices is related to the angular velocity <span class="math inline">\(\Omega\)</span> by the relation</p>
+<p><span class="math display">\[
+n_{v}=\frac{m}{\pi \hbar} \Omega
+\]</span></p>
+<p>Equation (6.95) can be used to evaluate the maximum number of vortices that can be hosted in a given area as a function of the angular velocity.</p>
+<p>At a finite temperature the presence of vortices changes the properties of a superfluid in a substantial way. A vortex line is at rest with respect to the superfluid and actually represents a defect. Elementary excitations of the normal part can scatter on it, transferring momentum. As a result, in the presence of a relative motion <span class="math inline">\(\mathbf{v}_{s}-\mathbf{v}_{n}\)</span> in the plane perpendicular to the line, such collisions give rise to a mutual friction force between the normal and the superfluid components, causing energy dissipation. This implies that, in the presence of vortex lines, the equilibrium distribution (6.6) of elementary excitations cannot be achieved, unless <span class="math inline">\(\mathbf{v}_{s}=\mathbf{v}_{n}\)</span>. The concept of mutual friction was introduced empirically by Gorter and Mellink (1949) and measured in rotating superfluid <span class="math inline">\({ }^{4} \mathrm{He}\)</span> by Hall and Vinen (1956).</p>
+<p>The vortex configurations discussed above correspond to a uniform rotation of the system. Different rotational motions can occur if the vortex lines have a more complicated form. As in the case of a dilute gas one can generate, for example, vortex rings whose macroscopic description, presented in the first part of Section 5.4, also holds for a generic superfluid. In the following we will discuss the behaviour of the longwave oscillations of a slightly deformed vortex line. In these oscillations the vortex line takes the form of a rotating spiral. The coordinates of the line can be represented as</p>
+<p><span class="math display">\[
+x=d \cos (k z-\omega t), y=d \sin (k x-\omega t)
+\]</span></p>
+<p>and correspond to a wave of length <span class="math inline">\(\lambda 2 \pi / k\)</span> propagating along the <span class="math inline">\(z\)</span>-th axis. The value of the angular velocity <span class="math inline">\(\omega\)</span> fixes the precession of the spiral and can be calculated from the knowledge of the energy and of the angular momentum carried by the spiral vortical line.</p>
+<p>The kinetic energy <span class="math inline">\((1 / 2) \int \rho_{s} v_{s}^{2} d \mathbf{r}\)</span> associated with the deformed line should be calculated starting from the expression <span class="math inline">\(\mathbf{v}=(\hbar / 2 m) \int d \mathbf{l} \times \mathbf{r} / r^{3}\)</span> for the velocity field, where <span class="math inline">\(d \mathbf{l}\)</span> is an element of the line. The problem is equivalent to the calculation of the magnetic energy associated with a curved wire carrying a stationary current, the superfluid velocity field playing the role of the magnetic field. Within logarithmic accuracy the energy can be obtained starting from result (6.92) derived for a straight line. The length <span class="math inline">\(L\)</span> entering eqn (6.92) becomes the length of the deformed line and is given by the simple expression</p>
+<p><span class="math display">\[
+L=\int \sqrt{1+\left(\frac{\partial x}{\partial z}\right)^{2}+\left(\frac{\partial y}{\partial z}\right)^{2}} d z \simeq L_{0}\left(1+\frac{1}{2} d^{2} k^{2}\right)
+\]</span></p>
+<p>where <span class="math inline">\(L_{0}\)</span> is the length of the line at rest. In the following we will consider oscillations satisfying the condition <span class="math inline">\(\lambda=2 \pi / k \ll R\)</span>, where <span class="math inline">\(R\)</span> is the radial size of the sample. In this case the region of space contributing to the energy change caused by the deformation extends up to radial distances of the order of <span class="math inline">\(\lambda\)</span>. In fact, for larger distances the changes in the velocity field vanish rapidly and the spiral behaves like a straight line. In conclusion, the energy change due to the deformation is given by the simple law</p>
+<p><span class="math display">\[
+\delta E_{v}=L_{0} d^{2} \frac{\pi}{2} \rho_{s}\left(\frac{\hbar}{m}\right)^{2} k^{2} \ln \left(\frac{1}{k \tilde{r}_{c}}\right),
+\]</span></p>
+<p>where the actual value of <span class="math inline">\(\tilde{r}_{c}\)</span> is sensitive to both the short-range cut-off fixed by the size of the vortex core as well as to the long-range cut-off of the order of the wavelength of the oscillation. If <span class="math inline">\(\lambda\)</span> is comparable to or larger than the radial size, the radial integration needed to calculate <span class="math inline">\(\delta E_{v}\)</span> extends up to <span class="math inline">\(R\)</span> and in this case the value of <span class="math inline">\(\delta E_{v}\)</span> would depend explicitly on the radial size of the sample.</p>
+<p>Let us now calculate the angular momentum of the spiral. This calculation is simplified by the fact that, in the limit of large wavelengths, the result is independent of <span class="math inline">\(k\)</span> and can consequently be derived by considering a straight vortex line displaced from the <span class="math inline">\(z\)</span>-th axis by the distance <span class="math inline">\(d\)</span>. By writing the integral (6.91) in cylindrical coordinates <span class="math inline">\(r, \varphi\)</span>, and <span class="math inline">\(z\)</span> with respect to the axis of the cylinder, i.e.&nbsp;with respect to the axis of the vortical line at rest, one finds</p>
+<p><span class="math display">\[
+L_{z}=\rho_{s} L_{0} \int r d r_{\perp} d \varphi r v_{\varphi}=\rho_{s} L_{0} \int r d r \oint \mathbf{v} \cdot d \mathbf{l}
+\]</span></p>
+<p>where the countour of the integration <span class="math inline">\(\oint\)</span> corresponds to a circle of radius <span class="math inline">\(r\)</span>. The corresponding integral vanishes if <span class="math inline">\(r&lt;d\)</span> since in this case the circuit does not enclose the vortex line. Conversely for <span class="math inline">\(r&gt;d\)</span> one has <span class="math inline">\(\oint \mathbf{v} \cdot d \mathbf{l}=2 \pi \hbar / m\)</span>. In conclusion, one simply finds the result</p>
+<p><span class="math display">\[
+\delta L_{z}=-\pi d^{2} L_{0} \rho_{s} \frac{\hbar}{m}
+\]</span></p>
+<p>showing that the deformation of the vortex line always reduces the value of angular momentum. The angular velocity of the precession can now be calculated using the general equation <span class="math inline">\(\omega=\partial E_{v} / \partial L_{z}\)</span>. One finds</p>
+<p><span class="math display">\[
+\omega=\frac{\partial E_{v} / \partial d}{\partial L_{z} / \partial d}=-\frac{\hbar}{2 m} k^{2} \ln \left(\frac{1}{k r_{c}}\right)
+\]</span></p>
+<p>and this turns out to be negative. This means that the spiral rotates in a direction opposite to the rotation of the liquid. The dispersion law (6.101) was first derived by Lord Kelvin, who studied the small oscillations (Kelvin waves) of a classical vortex (Thomson, 1880). In a dilute Bose gas it is possible to calculate the exact value of <span class="math inline">\(\tilde{r}_{c}\)</span> by solving the Gross-Pitaevskii equation. The result is that the value of <span class="math inline">\(\tilde{r}_{c}\)</span> practically coincides with the healing length (Roberts, 2001 and 2003).</p>
+<p>The harmonic oscillations of the vortex line discussed above can be naturally quantized. This provides an interesting class of elementary excitations exhibited by superfluids in the presence of a vortex line. In the quantum picture each excitation has energy <span class="math inline">\(\hbar|\omega|\)</span>. By comparing eqn (6.101) with (6.98) one finds that the value of <span class="math inline">\(d^{2}\)</span> associated with a single quantum of excitation is fixed by the relation <span class="math inline">\(\pi d^{2} L_{0} \rho_{s} / m=1\)</span>. According to (6.100) this implies that the angular momentum carried by each quantum of excitation is given by <span class="math inline">\((-\hbar)\)</span>.</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

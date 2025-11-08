@@ -1,0 +1,448 @@
+---
+bibliography: 03_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 3
+
+## The Ideal Bose Gas
+
+The quantum statistical description of the noninteracting Bose gas is a popular subject described in many text books of statistical mechanics. The ideal Bose gas provides the simplest example of realization of Bose-Einstein condensation and some of its predictions correctly describe important properties of actual systems. London (1938) first had the intuition that important features of superfluid helium could be interpreted using the basic concepts of the ideal Bose gas. More recently the value of the critical temperature predicted by the ideal Bose gas has provided experimentalists with valuable guidance for reaching the BEC regime in the investigation of dilute atomic gases confined in harmonic traps.
+
+### 3.1 The ideal Bose gas in the grand canonical ensemble
+
+In the following we will provide the quantum statistical description of the ideal Bose gas in the context of the grand canonical ensemble where the formalism becomes particularly simple. Let us recall that, in the grand canonical ensemble the probability to realize a configuration with $N^{\prime}$ particles in a state $k$ with energy $E_{k}$ is calculated as
+
+$$
+P_{N^{\prime}}\left(E_{k}\right)=e^{\beta\left(\mu N^{\prime}-E_{k}\right)}
+$$
+
+where $\beta=1 / k_{B} T$ and $\mu$ is the chemical potential of the reservoir with which the system is in thermal equilibrium. A major issue of statistical mechanics is the calculation of the grand canonical partition function
+
+$$
+Z(\beta, \mu)=\sum_{N^{\prime}=0}^{\infty} \sum_{k} P_{N^{\prime}}\left(E_{k}\right)=\sum_{N^{\prime}=0}^{\infty} e^{\beta \mu N^{\prime}} Q_{N^{\prime}}(\beta),
+$$
+
+where $Q_{N^{\prime}}=\sum_{k} e^{-\beta E_{k}}$ is the canonical partition function calculated for a system of $N^{\prime}$ particles and the sum $\sum_{k}$ includes a complete set of eigenstates of the Hamiltonian with energy $E_{k}$. The natural variables in the grand canonical ensemble are the temperature and the chemical potential, as well as the parameters needed to characterize the external constraints of mechanical nature. These latter parameters, which can be the volume of the sample or the oscillator frequency in the case of harmonic trapping, enter the grand partition function only through the eigenvalues $E_{k}$ of the Hamiltonian and have not been explicitly indicated in eqn (3.2). From the knowledge of the grand
+canonical partition function one can straightforwardly evaluate the thermodynamic behaviour of the system through the identification
+
+$$
+\Omega=-k_{B} T \ln Z
+$$
+
+for the grand canonical potential $\Omega=E-T S-\mu N$, where
+
+$$
+S=-\frac{\partial \Omega}{\partial T}
+$$
+
+is the entropy of the system. The total number of particles
+
+$$
+N=-\frac{\partial \Omega}{\partial \mu}
+$$
+
+and the energy
+
+$$
+E=\Omega-T \frac{\partial \Omega}{\partial T}-\mu \frac{\partial \Omega}{\partial \mu}
+$$
+
+coincide, respectively, with the grand canonical averages $\sum_{N^{\prime}=0}^{\infty} \sum_{k} N^{\prime} P_{N^{\prime}}\left(E_{k}\right)$ and $\sum_{N^{\prime}=0}^{\infty} \sum_{k} E_{k} P_{N^{\prime}}\left(E_{k}\right)$, calculated starting from (3.1).
+
+If the system is uniform and occupies a volume $V$, then the grand potential function $\Omega$ reduces to
+
+$$
+\Omega=-P V
+$$
+
+where $P$ is the pressure acting on the system, and hence directly provides the equation of state.
+
+Let us now consider a system described by the independent particle Hamiltonian
+
+$$
+\hat{H}=\sum_{i} \hat{H}_{i}^{(1)}
+$$
+
+In this case the eigenstates $k$ are defined by specifying the set $\left\{n_{i}\right\}$ of the microscopic occupation numbers $n_{i}$ of the single-particle states, obtained by solving the Schrödinger equation
+
+$$
+\hat{H}^{(1)} \varphi_{i}(\mathbf{r})=\epsilon_{i} \varphi_{i}(\mathbf{r})
+$$
+
+In fact, using the formalism of second quantization, the state
+
+$$
+|k\rangle \propto\left(a_{0}^{\dagger}\right)^{n_{0}}\left(a_{1}^{\dagger}\right)^{n_{1}} \ldots|v a c\rangle
+$$
+
+specifies in a complete way the many-body eigenstate of the Hamiltonian (3.8). Here $a_{i}^{\dagger}\left(a_{i}\right)$ are the particle creation (annihilation) operators relative to the $i$-th singleparticle state. They obey the commutation rule $\left[a_{i}, a_{j}^{\dagger}\right]=\delta_{i j}$ for bosons and the anticommutation rule $\left\{a_{i}, a_{j}^{\dagger}\right\}=\delta_{i j}$ for fermions, while the state $|v a c\rangle$ is the vacuum of particles ( $a_{i}|v a c\rangle=0$ ).
+
+For the independent particle Hamiltonian (3.8) the grand canonical function (3.2) can be worked out exactly. In fact, in this case $N^{\prime}=\sum_{i} n_{i}$ and $E_{k}=\sum_{i} \epsilon_{i} n_{i}$, where $\epsilon_{i}$ are the single-particle eigenenergies determined by the solution of (3.9), and the grand partition function (3.2) can be written as
+
+$$
+Z=\sum_{n_{0}}\left(e^{\beta\left(\mu-\epsilon_{0}\right)}\right)^{n_{0}} \sum_{n_{1}}\left(e^{\beta\left(\mu-\epsilon_{1}\right)}\right)^{n_{1}} \ldots
+$$
+
+where, in Bose statistics, the sum $\sum_{n}$ extends over the values $n=0,1,2, \ldots$, while in the Fermi case it is limited to the values $n=0,1$. Notice that the sums in (3.11) have no restriction imposed by the total number of particles because the grand canonical sum (3.2) includes all the possible values of $N^{\prime}$.
+
+In the ideal Bose gas the sum (3.11) yields the following result for the grand canonical potential (3.3):
+
+$$
+\Omega=k_{B} T \sum_{i} \ln \left(1-e^{\beta\left(\mu-\epsilon_{i}\right)}\right) .
+$$
+
+Using (3.5) one can easily evaluate the total number of particles
+
+$$
+N=\sum_{i} \frac{1}{\exp \left[\beta\left(\epsilon_{i}-\mu\right)\right]-1}=\sum_{i} \bar{n}_{i},
+$$
+
+which can be written as the sum of the average occupation numbers
+
+$$
+\bar{n}_{i}=-\frac{\partial}{\partial \beta \epsilon_{i}} \ln Z=\frac{1}{\exp \left[\beta\left(\epsilon_{i}-\mu\right)\right]-1}
+$$
+
+of each single-particle state. One can now easily evaluate all the other thermodynamic functions. For example, the energy and the entropy are given by
+
+$$
+E=\sum_{i} \frac{\epsilon_{i}}{\exp \left[\beta\left(\epsilon_{i}-\mu\right)\right]-1}
+$$
+
+and
+
+$$
+\begin{aligned}
+\frac{S}{k_{B}} & =\sum_{i}\left[\left(1+\bar{n}_{i}\right) \ln \left(1+\bar{n}_{i}\right)-\bar{n}_{i} \ln \bar{n}_{i}\right] \\
+& =\sum_{i}\left[\frac{\beta\left(\epsilon_{i}-\mu\right)}{\exp \left[\beta\left(\epsilon_{i}-\mu\right)\right]-1}-\ln \left(1-e^{\beta\left(\mu-\epsilon_{i}\right)}\right)\right]
+\end{aligned}
+$$
+
+respectively.
+Result (3.14) provides the important physical constraint $\mu<\epsilon_{0}$ for the chemical potential of the ideal Bose gas where $\epsilon_{0}$ is the lowest eigenvalue of the single-particle Hamiltonian $H^{(1)}$. The violation of this inequality would result in a negative value for
+the occupation number of the states with energy smaller than $\mu$. When $\mu \rightarrow \epsilon_{0}$ the occupation number
+
+$$
+N_{0} \equiv \bar{n}_{0}=\frac{1}{\exp \left[\beta\left(\epsilon_{0}-\mu\right)\right]-1}
+$$
+
+of the lowest energy state becomes larger and larger. This is actually the mechanism at the origin of Bose-Einstein condensation. Let us write the total number of particles as
+
+$$
+N=N_{0}+N_{T},
+$$
+
+where
+
+$$
+N_{T}(T, \mu)=\sum_{i \neq 0} \bar{n}_{i}(T, \mu)
+$$
+
+is the number of particles out of the condensate, also called the thermal component of the gas. The value of $N_{T}$, being proportional to the density of states, increases with the size of the system (see eqn (3.23) below). For a fixed value of $T$, the function $N_{T}$ has a smooth behaviour as a function of $\mu$ and reaches its maximum $N_{c}$ at $\mu=\epsilon_{0}$ (see Figure 3.1). The behaviour of $N_{0}$ is very different. In fact $N_{0}$ is always of order 1, except when $\mu$ is close to $\epsilon_{0}$ where $N_{0}$ diverges. If the value of $N_{c}=N_{T}\left(T, \mu=\epsilon_{0}\right)$ is larger than $N$, then eqn (3.18) is satisfied for values of $\mu$ smaller than $\epsilon_{0}$ and $N_{0}$ is negligible with respect to $N$. Since the function $N_{c}(T)$ is an increasing function
+
+![Figure 3.1 Ideal gas model. The number of particles out of the condensate ( $N_{T}$, solid line) and in the condensate ( $N_{0}$, dashed line) as a function of the chemical potential, for a fixed value of $T$. The actual value of $\mu$ is fixed by the normalization condition $N=N_{0}+N_{T}$. If $N>N_{c}$ the solution is given by $\mu \sim \epsilon_{0}$ and the system exhibits Bose-Einstein condensation $\left(N_{0} / N \neq 0\right)$ in the thermodynamic limit.](figures/03_chapter_figure_01.jpg){#fig-03-01 fig-cap-location="margin"}
+
+of $T$, this scenario takes place for temperatures higher than the critical temperature $T_{c}$ defined by the relation
+
+$$
+N_{T}\left(T_{c}, \mu=\epsilon_{0}\right)=N .
+$$
+
+If instead $N_{c}(T)$ is smaller than $N$ (or, equivalently, $T<T_{c}$ ), then the contribution of the condensate is crucial in order to satisfy the normalization condition (3.18) and the value of $\mu$ will approach $\epsilon_{0}$ in the thermodynamic (large $N$ ) limit. The temperature $T_{c}$ then defines the critical temperature below which the phenomenon of Bose-Einstein condensation, i.e. the macroscopic occupation of a single-particle state, takes place.
+
+### 3.2 The ideal Bose gas in the box
+
+Let us apply the formalism described above to the problem of an ideal Bose gas confined in a box of volume $V$. In this case the single-particle Hamiltonian has the simple form
+
+$$
+H^{(1)}=\frac{p^{2}}{2 m},
+$$
+
+whose solutions, using cyclic boundary conditions $\varphi(x, y, z)=\varphi(x+L, y, z)$ etc., with $L=V^{1 / 3}$, are plane waves
+
+$$
+\varphi_{\mathbf{p}}=\frac{1}{\sqrt{V}} e^{i \mathbf{p} \cdot \mathbf{r} / \hbar}
+$$
+
+with energy $\epsilon=p^{2} / 2 m$ and momentum $\mathbf{p}=2 \pi \hbar \mathbf{n} / L$ where $\mathbf{n}$ is a vector whose components $n_{x}, n_{y}, n_{z}$ are 0 or $\pm$ integers. The lowest eigenvalue has zero energy ( $\epsilon_{0}=0$ ) so that the chemical potential must be always negative. By making the replacement $\sum_{\mathbf{p}} \rightarrow V /\left(2 \pi h^{3}\right) \int d \mathbf{p}$ to evaluate the sum over the states with $\mathbf{p} \neq 0$ and using the transformation $p^{2}=2 m k_{B} T x$, the number of atoms out of the condensate (thermal depletion of the condensate) can be written in the form
+
+$$
+N_{T}=\sum_{\mathbf{p} \neq 0} \frac{1}{\exp \left[\beta\left(p^{2} / 2 m-\mu\right)\right]-1}=\frac{V}{\lambda_{T}^{3}} g_{3 / 2}\left(\mathrm{e}^{\beta \mu}\right),
+$$
+
+where
+
+$$
+\lambda_{T}=\sqrt{\frac{2 \pi \hbar^{2}}{m k_{B} T}}
+$$
+
+is the thermal wave length and
+
+$$
+g_{3 / 2}(z)=\frac{2}{\sqrt{\pi}} \int_{0}^{\infty} d x x^{1 / 2} \frac{1}{z^{-1} e^{x}-1}
+$$
+
+is a special case of the more general class of Bose functions
+
+$$
+g_{p}(z)=\frac{1}{\Gamma(p)} \int_{0}^{\infty} d x x^{p-1} \frac{1}{z^{-1} e^{x}-1}=\sum_{\ell=1}^{\infty} \frac{z^{\ell}}{\ell^{p}}
+$$
+
+Here $z=\exp (\beta \mu)$ is the so-called fugacity and $\Gamma(p)$ is the factorial function $(p-1)!$. The functions $g_{p}(z)$ satisfy the recurrence relations
+
+$$
+g_{p}(z)=z \frac{d g_{p+1}(z)}{d z}
+$$
+
+Notice that the replacement of the sum with an integral in the derivation of $(3.23)-(3.25)$ is justified only if the thermal energy $k_{B} T$ is much larger than the energy spacing between single-particle levels, i.e. if $k_{B} T \gg h^{2} / 2 m V^{2 / 3}$. Notice also that the above results have been derived in three dimensions and that the behaviour of the corresponding functions is very different in lower dimensions.
+
+The criterion for BEC discussed in the previous section yields the following result for the critical temperature (3.20) for Bose-Einstein condensation:
+
+$$
+k_{B} T_{c}=\frac{2 \pi \hbar^{2}}{m}\left(\frac{n}{g_{3 / 2}(1)}\right)^{2 / 3}
+$$
+
+with $g_{3 / 2}(1)=2.612$. Equation (3.28) shows that the critical temperature of an ideal gas confined in a three-dimensional box is fully determined by the density $n=N / V$ and by the mass of the constituents. For temperatures $T>T_{c}$ the value of the chemical potential is obtained by setting $N_{T}=N$ in eqn (3.23), which becomes
+
+$$
+g_{3 / 2}(z)=\lambda_{T}^{3} n
+$$
+
+For temperatures below $T_{c}$ eqn (3.18) is instead solved by setting $\mu=0$ in $N_{T}$. In this case, using result (3.28), eqn (3.23) yields
+
+$$
+N_{T}=\left(\frac{m k_{B} T}{2 \pi \hbar^{2}}\right)^{3 / 2} g_{3 / 2}(1) V=\left(\frac{T}{T_{c}}\right)^{3 / 2} N
+$$
+
+and the number of particles in the condensate
+
+$$
+N_{0}(T)=N\left[1-\left(\frac{T}{T_{c}}\right)^{3 / 2}\right]
+$$
+
+becomes macroscopic (Figure 3.2). Analogously, for a fixed value of $T$ one can define a critical volume
+
+$$
+v_{c}=\frac{\lambda_{T}^{3}}{g_{3 / 2}(1)}
+$$
+
+![Figure 3.2 Condensate fraction $N_{0} / N$ versus temperature for a uniform ideal Bose gas. The condensate fraction is different from zero below $T_{c}$ where the system exhibits Bose-Einstein condensation.](figures/03_chapter_figure_02.jpg){#fig-03-02 fig-cap-location="margin"}
+
+It is then immediate to see that Bose-Einstein condensation takes place if the specific volume $v=1 / n$ is smaller than $v_{c}$. Result (3.30) reflects the saturation property of the Bose-Einstein condensed gas. In fact, it shows that, for a given temperature, the number $N_{T}$ of thermal atoms does not depend on the total number $N$, but only on the volume of the box. Adding more atoms to the system will consequently result in an increase of $N_{0}$, but not of $N_{T}$. The saturation property of a Bose-Einstein condensed gas confined in a box has recently been confirmed in experiments by Schmidutz et al. (2014).
+
+Equation (3.30) shows that at low temperatures the number of particles $N_{T}$ out of the condensate tends to zero. This result is consistent with the fact that in the ideal gas model (3.9) the ground state is obtained by putting all the particles in the lowest single-particle state ( $N_{0}=N$ ). However, one should not confuse the microscopic criterion
+
+$$
+k_{B} T \ll\left(\epsilon_{1}-\epsilon_{0}\right)=\frac{h^{2}}{2 m V^{2 / 3}}
+$$
+
+for the system being in the ground state with the condition $N_{T} \ll N$ which requires the weaker condition $T \ll T_{c}$. Here $\epsilon_{1}$ is the energy of the first single-particle excited state. For large samples the condition $h^{2} /\left(2 m V^{2 / 3}\right) \ll k_{B} T \ll k_{B} T_{c}$ can actually be well satisfied, so that in this case Bose-Einstein condensation ( $N_{0}$ of the order of $N$ ) also takes place for these macroscopic values of $T$. The use of macroscopic values of $T$ is actually crucial in order to treat the thermal component as a continuum of excitations and to replace the sum over the single-particle states with an integral in the evaluation of the thermodynamic functions. Another question concerns the exact value of $\mu$ which
+was set equal to $\epsilon_{0}$ in the derivation of result (3.23) for $N_{T}$. The actual value of $\mu$ can be evaluated from the relation
+
+$$
+\epsilon_{0}-\mu=k_{B} T \ln \left(1+\frac{1}{N_{0}}\right) \simeq \frac{k_{B} T}{N_{0}}
+$$
+
+following from eqn (3.17) and showing that $\mu \rightarrow \epsilon_{0}$ only in the thermodynamic limit where $N_{0} \rightarrow \infty$. Replacing $\mu$ with $\epsilon_{0}$ in the evaluation of $N_{T}$ is then justified only if $\left(\epsilon_{1}-\epsilon_{0}\right) \gg\left(\epsilon_{0}-\mu\right) \sim k_{B} T / N_{0}$, i.e. if the condition $N_{0} \gg k_{B} T V^{2 / 3} 2 m / h^{2}$ is satisfied.
+
+All the thermodynamic functions can now be easily evaluated. The energy (3.15) takes the value
+
+$$
+E=\frac{3}{2} k_{B} T \frac{V}{\lambda_{T}^{3}} g_{5 / 2}(1)
+$$
+
+for $T<T_{c}$, and
+
+$$
+E=\frac{3}{2} k_{B} T \frac{V}{\lambda_{T}^{3}} g_{5 / 2}(z)
+$$
+
+for $T>T_{c}$, where the function $g_{5 / 2}(z)$ is given by
+
+$$
+g_{5 / 2}(z)=\frac{4}{3 \sqrt{\pi}} \int_{0}^{\infty} d x x^{3 / 2} \frac{1}{z^{-1} e^{x}-1}
+$$
+
+and corresponds to the $p=5 / 2$ Bose function (3.26). At $z=1$ one has $g_{5 / 2}(1)=1.342$. Simple results are also obtained for the specific heat $C_{V}=\partial E / \partial T$ for which one finds the result
+
+$$
+\frac{C_{V}}{k_{B} N}=\frac{15}{4} \frac{v}{\lambda_{T}^{3}} g_{5 / 2}(1)
+$$
+
+for $T<T_{c}$ and
+
+$$
+\frac{C_{V}}{k_{B} N}=\frac{15}{4} \frac{v}{\lambda_{T}^{3}} g_{5 / 2}(z)-\frac{9}{4} \frac{g_{3 / 2}(z)}{g_{1 / 2}(z)}
+$$
+
+for $T>T_{c}$. The specific heat has a typical cusp at $T_{c}$ but is a continuous function at the transition (see Figure 3.3). The Bose function $g_{1 / 2}(z)$ in fact diverges as $z \rightarrow 1$. The continuity of the specific heat is not, however, a general rule of the ideal Bose gas. For example, in the case of harmonic trapping the specific heat predicted by the ideal Bose gas model exhibits a discontinuity at $T=T_{c}$ (see Chapter 10).
+
+Using the thermodynamic relation
+
+$$
+P=\frac{2}{3} \frac{E}{V},
+$$
+
+holding for ideal gases in three dimensions, and results (3.35) and (3.36) for the energy of the gas, one can also easily calculate the equation of state $P(V)$. It is worth noticing
+
+![Figure 3.3 Specific heat of the uniform ideal Bose gas versus temperature. For large $T$ the curve approaches the classical value $3 / 2$. The curve exhibits a cusp at $T=T_{c}$.](figures/03_chapter_figure_03.jpg){#fig-03-03 fig-cap-location="margin"}
+
+that in the Bose-Einstein condensed phase ( $T<T_{c}$ ) the energy increases linearly with the volume (see eqn (3.35)) so that the pressure of the gas, which takes the form
+
+$$
+P=\frac{k_{B} T}{\lambda_{T}^{3}} g_{5 / 2}(1),
+$$
+
+does not depend on the volume. This implies that in the BEC phase the isothermal compressibility $\kappa_{T}=(\partial n / \partial P)_{T} / n$, with $n=N / V$ the density of the gas, is infinite. This pathological feature is changed by the inclusion of two-body interactions (see Chapter 4). The adiabatic compressibility is instead finite also below $T_{c}$ and diverges only as $T \rightarrow 0$ :
+
+$$
+\kappa_{S}=\frac{1}{n}\left(\frac{\partial n}{\partial P}\right)_{S}=\frac{3}{5 g_{5 / 2}(1)} \frac{\lambda_{T}^{3}}{k_{B} T} .
+$$
+
+In Figure 3.4 we show the equation of state of the ideal Bose gas. The transition line below which the gas exhibits BEC is fixed by the law $P v^{5 / 3}=\left(2 \pi \hbar^{2} m\right) g_{5 / 2}(1) / \left(g_{3 / 2}(1)\right)^{5 / 3}$ and is also shown in the figure.
+
+In the noninteracting Bose gas we can also easily calculate the off-diagonal onebody density (2.1), a key quantity for understanding the nature of long-range order. One finds
+
+$$
+n^{(1)}\left(\mathbf{r}_{1}, \mathbf{r}_{2}\right)=\sum_{i} \bar{n}_{i} \varphi_{i}^{*}\left(\mathbf{r}_{1}\right) \varphi_{i}\left(\mathbf{r}_{2}\right)
+$$
+
+where $\varphi_{i}$ are the solutions of the Schrödinger equation (3.9) and $\bar{n}_{i}$ are the average occupation numbers (3.14) calculated using the grand canonical ensemble. By comparison with (2.12) we see that the eigenfrequencies and eigenvalues of the one-body
+
+![Figure 3.4 Pressure of the ideal Bose gas as a function of $v=V / N$ for two different temperatures. Below $v_{c}$ the pressure is constant. The transition line (dashed curve) is also shown (see text).](figures/03_chapter_figure_04.jpg){#fig-03-04 fig-cap-location="margin"}
+
+density matrix coincide with the solutions of the Schrödinger equation and with the corresponding average occupation numbers. The same property also holds for the ideal Fermi gas and is the consequence of the noninteracting nature of the system. By separating in eqn (3.43) the contribution of the condensate ( $i=0$ ) from that of the thermal component $(i \neq 0)$ and using the plane wave solutions (3.22) for $\varphi_{i}$ we finally obtain the result ( $\mathbf{s}=\mathbf{r}_{1}-\mathbf{r}_{2}$ )
+
+$$
+n^{(1)}(s)=n_{0}+\frac{1}{(2 \pi \hbar)^{3}} \int d \mathbf{p} \frac{e^{i \mathbf{p} \cdot \mathbf{s} / \hbar}}{e^{\beta p^{2} / 2 m}-1}
+$$
+
+for $T<T_{c}$, where $n_{0}=N_{0} / V$ is the condensate fraction, and
+
+$$
+n^{(1)}(s)=\frac{1}{(2 \pi \hbar)^{3}} \int d \mathbf{p} \frac{e^{i \mathbf{p} \cdot \mathbf{s} / \hbar}}{e^{\beta\left(p^{2} / 2 m-\mu\right)}-1}
+$$
+
+for $T>T_{c}$.
+Recalling the relationships between the one-body density matrix and the momentum distribution $n(\mathbf{p})$ discussed in section 2.1, one can immediately identify the momentum distribution of the ideal Bose gas. In the Bose-Einstein condensed phase ( $T<T_{c}$ ) one finds the result
+
+$$
+n(\mathbf{p})=N_{0} \delta(\mathbf{p})+\frac{V}{(2 \pi \hbar)^{3}} \frac{1}{e^{\beta p^{2} / 2 m}-1},
+$$
+
+while for $T>T_{c}$ one obtains
+
+$$
+n(\mathbf{p})=\frac{V}{(2 \pi \hbar)^{3}} \frac{1}{e^{\beta\left(p^{2} / 2 m-\mu\right)}-1}
+$$
+
+The occurrence of the $\delta$ function in the momentum distribution for $T<T_{c}$ is the clear signature of Bose-Einstein condensation.
+
+It is interesting to discuss the behaviour of the one-body density matrix $n^{(1)}(s)$ at large distances. This is fixed by the low $\mathbf{p}$ behaviour of the momentum distribution. For $T<T_{c}$ one can use the low- $p$ expansion
+
+$$
+\frac{1}{\exp \left[\beta p^{2} / 2 m\right]-1} \approx \frac{2 m k_{B} T}{p^{2}},
+$$
+
+so that eqn (3.44) is characterized by the $1 / s$ behaviour
+
+$$
+n^{(1)}(s) \rightarrow n_{0}+\frac{1}{(2 \pi)^{3} \lambda_{T}^{2}} \frac{1}{s}
+$$
+
+at large $s$, where $\lambda_{T}$ is the thermal wavelength (3.24). It is worth noticing that the $1 / p^{2}$ infrared divergency exhibited by the momentum distribution is not peculiar of the ideal Bose gas. In Chapter 16 we will show that this behaviour is a general consequence of Bose-Einstein condensation at finite temperature, holding also for interacting systems.
+
+In order to discuss the behaviour of the one-body density above $T_{c}$ it is convenient to calculate the Fourier transform (2.8) of the momentum distribution by carrying out the integration $V n^{(1)}(s)=(4 \pi / s) \int_{0}^{\infty} n(p) p \sin (p s / \hbar) d p=(2 \pi / s) \operatorname{lm} \int_{-\infty}^{+\infty} n(p) p e^{i p s / \hbar}$ in the complex plane. By moving the contour of integration into the upper half-plane, the integral takes the large $s$ leading contribution from the first pole at $p=i p_{c}$ where $p_{c}=\sqrt{2 m|\mu|}$. Near the singularity one has
+
+$$
+n(p) \approx \frac{V}{(2 \pi \hbar)^{3}} \frac{2 m k_{B} T}{p^{2}+p_{c}^{2}},
+$$
+
+and the integral yields the Yukawa-type asymptotic law
+
+$$
+n^{(1)}(s) \propto \frac{e^{-p_{c} s / \hbar}}{s},
+$$
+
+holding for $s \gg \hbar / p_{c}$. The above results explicitly show that for $T>T_{c}$ the one-body density goes to zero within a microscopic distance, fixed by the chemical potential, and that only below $T_{c}$, due to Bose-Einstein condensation ( $n_{0} \neq 0$ ), does it remain different from zero at macroscopic distances.
+
+Results (3.44) and (3.45) have been derived imposing cyclic boundary conditions to the solution of the Schrödinger equation. Another choice is to assume that the wavefunctions $\varphi$ vanish at the border of the box (Dirichlet boundary condition). This corresponds to choosing a box with walls of infinite height. The thermodynamic behaviour of a macroscopic system (large $N, V$ ) should not depend on the choice of the boundary conditions, which are expected to modify only the properties at microscopic distances from the boundary. However, the ideal Bose gas is an exception because the shape of the wave function of the condensate is crucially sensitive to the nature of
+
+26 The Ideal Bose Gas
+
+![Figure 3.5 Density profile $n_{0}(z)=\int d x d y n_{0}(\mathbf{r})$ of a noninteracting condensate confined in a box potential, using periodic (full line) and Dirichlet (dashed line) boundary conditions (see text). The dotted line takes into account the effects of two-body interactions (see Section 11.1).](figures/03_chapter_figure_05.jpg){#fig-03-05 fig-cap-location="margin"}
+
+the boundary. The ground state wave function of the free-particle Hamiltonian $p^{2} / 2 m$, obeying the Dirichlet boundary conditions (namely $\varphi=0$ at the boundary), is in fact given by
+
+$$
+\varphi_{0}=\sqrt{\frac{8}{V}} \sin \left(\frac{\pi x}{L}\right) \sin \left(\frac{\pi y}{L}\right) \sin \left(\frac{\pi z}{L}\right),
+$$
+
+with $x, y, z$ defined in the interval $[0, L]$. Equation (3.52) shows that the condensate contribution $N_{0}\left|\varphi_{0}\right|^{2}$ to the density of the gas exhibits a nonuniform behaviour over macroscopic lengths of the order of the size of the system. This differs dramatically from the uniform behaviour obtained by imposing cyclic boundary conditions (see Figure 3.5). The sensitivity of the ideal gas Bose gas model to the choice of the boundary conditions reflects its infinite compressibility in the BEC phase. As we will see in Section 11.1 the inclusion of two-body interactions restores the uniformity of the condensate, up to microscopic distances from the boundary.
+
+### 3.3 Fluctuations and two-body density
+
+In the preceding section we discussed the behaviour of the one-body density (2.1) predicted by the ideal Bose gas model. An interesting feature of the ideal Bose gas is that the one-body density $n^{(1)}\left(\mathbf{r}_{1}, \mathbf{r}_{2}\right)$ also determines the behaviour of the two-body density
+
+$$
+n^{(2)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\left\langle\hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}(\mathbf{r})\right\rangle .
+$$
+
+This can be shown by expanding the field operator in terms of the single-particle operators $\hat{a}_{i}$ (see eqn 2.20) and evaluating the expectation value of the corresponding products of the particle operators:
+
+$$
+n^{(2)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\sum_{m, n, k, l} \varphi_{m}^{*}(\mathbf{r}) \varphi_{n}^{*}\left(\mathbf{r}^{\prime}\right) \varphi_{k}^{*}\left(\mathbf{r}^{\prime}\right) \varphi_{l}^{*}(\mathbf{r})\left\langle\hat{a}_{m}^{\dagger} \hat{a}_{n}^{\dagger} \hat{a}_{k} \hat{a}_{l}\right\rangle .
+$$
+
+Let us first consider the ideal Bose gas above $T_{c}$. In this case the average valuse can be safely calculated using the grand canonical ensemble where the different eigenstates $\varphi_{i}(\mathbf{r})$ are statistically populated in an independent way. Only the terms $k=m, l=n$ and $k=n, l=m$ give a non-vanishing contribution to (3.54), and from expression (3.11) for the grand canonical partition function one finds the simple relation
+
+$$
+\left\langle\hat{n}_{i} \hat{n}_{k}\right\rangle-\bar{n}_{i} \bar{n}_{k}=\frac{\partial^{2}}{\partial\left(\beta \epsilon_{i}\right) \partial\left(\beta \epsilon_{k}\right)} \log Z=\delta_{i k} \bar{n}_{i}\left(\bar{n}_{i}+1\right)
+$$
+
+where $\hat{n}_{i}=\hat{a}_{i}^{\dagger} \hat{a}_{i}$ and $\bar{n}_{i}=\left\langle\hat{n}_{i}\right\rangle$ is the average occupation number (3.14). It is then possible to show that the two-body correlation function takes the form (see, for example, Naraschewski and Glauber, 1999):
+
+$$
+n^{(2)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=n(\mathbf{r}) n\left(\mathbf{r}^{\prime}\right)+\left|n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)\right|^{2},
+$$
+
+where the second term is a quantum-statistical exchange term and we have used result (3.43) for the off-diagonal one-body density. It manifests a tendency of bosons to cluster together (bunching effect). In the case of fermions this term would have a negative sign, reflecting the consequence of the Pauli exclusion principle. For $\mathbf{r}^{\prime} \rightarrow \mathbf{r}$ it gives rise to a factor-2 increase in the value of the pair correlation function with respect to the uncorrelated result $n^{2}(\mathbf{r})$.
+
+Below the critical temperature one should proceed more carefully, because the grand canonical ensemble does not provide a correct description of the fluctuations of atoms in the condensate as a consequence of the infinite compressibility of the ideal gas. In this case the fluctuations of atoms in the condensate should not be calculated using eqn (3.55), and one should instead use the result
+
+$$
+\left\langle\hat{a}_{0}^{\dagger} \hat{a}_{0}^{\dagger} \hat{a}_{0} \hat{a}_{0}\right\rangle-\left\langle\hat{a}_{0}^{\dagger} \hat{a}_{0}\right\rangle\left\langle\hat{a}_{0}^{\dagger} \hat{a}_{0}\right\rangle=O(N),
+$$
+
+consistently with the Bogoliubov prescription discussed in Section 2.2. Below $T_{c}$ the two-body density then takes the different form (see for example, Naraschewski and Glauber, 1998)
+
+$$
+n^{(2)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=n(\mathbf{r}) n\left(\mathbf{r}^{\prime}\right)+\left|n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)\right|^{2}-n_{0}(\mathbf{r}) n_{0}\left(\mathbf{r}^{\prime}\right),
+$$
+
+where $n_{0}(\mathbf{r})$ is the density of atoms in the condensate. Equations (3.56-3.58) hold in uniform as well as in nonuniform Bose gases. At $T=0$, where $n(\mathbf{r})=n_{0}(\mathbf{r})$, eqn (3.58) reduces to $n^{(2)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\left|n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)\right|^{2}$, revealing perfect second-order coherence.
+
+In particular, when $\mathbf{r}^{\prime} \rightarrow \mathbf{r}$ one finds $n^{2}(\mathbf{r}, \mathbf{r})=n^{2}(\mathbf{r})$, which is a factor 2 less than the corresponding value above $T_{c}$.
+
+The occurrence of bunching in bosonic gases at finite temperatures was experimentally observed by Schellekens et al. (2005) who repeated, in atomic gases, the most celebrated Hanbury-Brown and Twiss (1956) experiment with photons, by measuring the two-body correlations of atoms in an expanding cloud above and below the BoseEinstein condensation threshold. A similar experiment, carried out on a fermionic sample, has pointed out the opposite, anti-bunching effect (Jeltes et al., 2007).
+
+Result (3.55) can be used to calculate explicitly the fluctuations of the total number $N_{T}=\sum_{i \neq 0} \bar{n}_{i}$ of atoms out of the condensate, for which one finds the result
+
+$$
+\Delta\left(N_{T}^{2}\right)=\sum_{i \neq 0} \bar{n}_{i}\left(\bar{n}_{i}+1\right)
+$$
+
+In the case of the box potential, for $T>T_{c}$, one can safely replace the sum $\sum_{\mathbf{p}}$ with the integral $\left(V /(2 \pi \hbar)^{3}\right) \int d \mathbf{p}$, and eqn (3.59) turns out to be proportional to the volume $V$ of the box. For $T \leq T_{c}$, i.e. in the presence of Bose-Einstein condensation, the situation is different. In this case the occupation number of the single-particle states is given by $\bar{n}_{\mathbf{p}}=\left(\exp \left(\beta p^{2} / 2 m\right)-1\right)^{-1}$ and, at small $p$, the quantity $\bar{n}_{\mathbf{p}}\left(\bar{n}_{\mathbf{p}}+1\right)$ diverges like $1 / p^{4}$. As a consequence, one cannot evaluate the sum (3.59) through the usual replacement $\sum_{\mathbf{p}} \rightarrow\left(V /(2 \pi \hbar)^{3}\right) \int d \mathbf{p}$. The main contribution to the sum (3.59) is due to the small momenta of order $\hbar / L \sim \hbar / V^{1 / 3}$. This implies that the fluctuations of the thermal component follow the peculiar law
+
+$$
+\Delta\left(N_{T}^{2}\right) \propto \frac{m^{2}\left(k_{B} T\right)^{2} V^{4 / 3}}{\hbar^{4}}
+$$
+
+and are hence larger than the values usually found for extensive quantities. Nevertheless, the relative fluctuations $\Delta\left(N_{T}^{2}\right) / N_{T}^{2}$ still tend to zero in the thermodynamic limit, since $N_{T}$ increases linearly with the volume. The peculiar dependence (3.60) exhibited by $\Delta\left(N_{T}^{2}\right)$ is a non-trivial consequence of Bose-Einstein condensation, and is also preserved if one works in the canonical ensemble where both results (3.14) for the average occupation number of the single-particle states and (3.60) for the fluctuations of the thermal component can be exactly derived (Ziff et al., 1977).
+
+As already pointed out, the fluctuations of the number of atoms in the condensate cannot be calculated in the grand canonical ensemble, where eqn (3.55) would predict the unphysical and pathological result $\Delta\left(N_{0}^{2}\right)=N_{0}\left(N_{0}+1\right)$. The value of $\Delta\left(N_{0}^{2}\right)$ can instead be safely calculated in the canonical ensemble, where the total number $N=N_{0}+N_{T}$ does not fluctuate. One consequently obtains the simple result $\Delta\left(N_{0}^{2}\right)=\Delta\left(N_{T}^{2}\right)$. Thus in this case the fluctuations of the condensate are governed by the same law (3.60) which hold for the thermal component. In particular they vanish when $T \rightarrow 0$.
+
+The above results have been derived for the ideal Bose gas. The effects of two-body interactions have been discussed by Giorgini et al. (1998) who have shown that the fluctuations also follow the same law (3.60) in the presence of interactions.

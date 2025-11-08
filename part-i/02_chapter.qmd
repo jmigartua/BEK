@@ -1,0 +1,181 @@
+---
+bibliography: 02_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 2
+
+## Long-range Order, Symmetry Breaking, and Order Parameter
+
+Long-range order, symmetry breaking, and order parameter are key concepts underlying the phenomenon of Bose-Einstein condensation (BEC). These concepts are usually discussed in the context of uniform macroscopic systems. Since an important part of this book is devoted to discussing BEC in atomic gases confined in traps, it is useful to develop from the very beginning a formalism accounting for the new features exhibited by nonuniform systems and to discuss to what extent these fundamental concepts of statistical mechanics can be extended to finite samples.
+
+The concept of long-range order and Bose-Einstein condensation also plays a crucial role in Fermi gases. Noninteracting fermions do not exhibit the phenomenon of Bose-Einstein condensation, but interactions can give rise to pairing effects which appear, in the superfluid phase, in a characteristic long range order exhibited by the two-body density matrix. This behaviour will be discussed in Section 16.7.
+
+### 2.1 One-body density matrix and long-range order
+
+Let us start our discussion by introducing the one-body density matrix
+
+$$
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\left\langle\hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}\left(\mathbf{r}^{\prime}\right)\right\rangle,
+$$
+
+where $\hat{\Psi}^{\dagger}(\mathbf{r})(\hat{\Psi}(\mathbf{r}))$ is the field operator creating (annihilating) a particle at point $\mathbf{r}$. The meaning of the average $\langle\cdots\rangle$ will be discussed later. Since $n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)= \left(n^{(1)}\left(\mathbf{r}^{\prime}, \mathbf{r}\right)\right)^{*}$ the matrix $n^{(1)}$ is hermitian.
+
+Equation (2.1) provides a very general definition which applies to any system, independently of statistics, in as well as out of equilibrium. In the latter case the density matrix will of course depend on time. For a system of bosons the field operators of eqn (2.1) satisfy the well-known commutation relations
+
+$$
+\left[\hat{\Psi}(\mathbf{r}), \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}\right)\right]=\delta\left(\mathbf{r}-\mathbf{r}^{\prime}\right), \quad\left[\hat{\Psi}(\mathbf{r}), \hat{\Psi}\left(\mathbf{r}^{\prime}\right)\right]=\left[\hat{\Psi}^{\dagger}(\mathbf{r}), \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}\right)\right]=0 .
+$$
+
+The one-body density matrix (2.1) contains information on important physical observables. By setting $\mathbf{r}=\mathbf{r}^{\prime}$ one finds the diagonal density of the system:
+
+$$
+n(\mathbf{r})=\left\langle\hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}(\mathbf{r})\right\rangle=n^{(1)}(\mathbf{r}, \mathbf{r}) .
+$$
+
+The total number of particles is then $N=\int d \boldsymbol{r} n(\boldsymbol{r})=\int d \boldsymbol{r} n^{(1)}(\boldsymbol{r}, \boldsymbol{r})$. This equation defines the normalization of the one-body density matrix. The density matrix (2.1) also determines the momentum distribution
+
+$$
+n(\mathbf{p})=\left\langle\hat{\Psi}^{\dagger}(\mathbf{p}) \hat{\Psi}(\mathbf{p})\right\rangle
+$$
+
+where $\hat{\Psi}(\mathbf{p})=(2 \pi \hbar)^{-3 / 2} \int d \mathbf{r} \exp [-i \mathbf{p} \cdot \mathbf{r} / \hbar] \hat{\Psi}(\mathbf{r})$ is the field operator in momentum representation. By inserting the above expression for $\hat{\Psi}(\mathbf{p})$ into eqn (2.4) one immediately finds the relation
+
+$$
+n(\mathbf{p})=\frac{1}{(2 \pi \hbar)^{3}} \int d \mathbf{R} d \mathbf{s} n^{(1)}\left(\mathbf{R}+\frac{\mathrm{s}}{2}, \mathbf{R}-\frac{\mathrm{s}}{2}\right) e^{-i \mathbf{p} \cdot \mathbf{s} / \hbar}
+$$
+
+between the one-body density matrix and the momentum distribution, where $\mathbf{s}=\mathbf{r}-\mathbf{r}^{\prime}$ and $\mathbf{R}=\left(\mathbf{r}+\mathbf{r}^{\prime}\right) / 2$. The momentum distribution has the same normalization $\int d \mathbf{p} n(\mathbf{p})=N$ as the diagonal density, fixed by the total number of particles.
+
+If the system occupies a pure state, described by the $N$-body wave function $\Psi_{n}\left(\boldsymbol{r}_{1}, \ldots, \boldsymbol{r}_{N}\right)$, then the average (2.1) is taken following the standard rules of quantum mechanics and the one-body density matrix can be written as
+
+$$
+n_{n}^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=N \int d \mathbf{r}_{2} \ldots d \mathbf{r}_{N} \Psi_{n}^{*}\left(\mathbf{r}, \mathbf{r}_{2}, \ldots, \mathbf{r}_{N}\right) \Psi_{n}\left(\mathbf{r}^{\prime}, \mathbf{r}_{2}, \ldots, \mathbf{r}_{N}\right)
+$$
+
+involving the integration over the $N-1$ variables $\boldsymbol{r}_{2}, \ldots \boldsymbol{r}_{N}$. The many-body wave function $\Psi_{n}\left(\mathbf{r}_{1}, \ldots, \mathbf{r}_{N}\right)$ is here normalized to 1 . The above formalism is easily extended to include additional degrees of freedom, like spin.
+
+For the more general case of a statistical mixture, expression (2.6) should be averaged according to the probability of a system occupying the different states $n$. The most important example is a system in thermodynamic equilibrium. In this case the states $\Psi_{n}$ are eigenstates of the Hamiltonian with energy $E_{n}$ and the weight of each state is fixed by the factor $\exp \left(-E_{n} / k_{B} T\right)$, so that the density matrix becomes
+
+$$
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\frac{1}{Q} \sum_{n} e^{-E_{n} / k_{B} T} n_{n}^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right),
+$$
+
+where $Q=\Sigma_{n} \exp \left(-E_{n} / k_{B} T\right)$ is the partition function.
+Let us first consider the case of a uniform and isotropic system of $N$ particles occupying a volume $V$ in the absence of external potentials. In the thermodynamic limit, where $N, V \rightarrow \infty$ with the density $n=N / V$ kept fixed, the one-body density depends only on the modulus of the relative variable $\mathbf{s}=\mathbf{r}-\mathbf{r}^{\prime}: n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=n^{(1)}(s)$ and one can write
+
+$$
+n^{(1)}(s)=\frac{1}{V} \int d \mathbf{p} n(\mathbf{p}) e^{i \mathbf{p} \cdot \mathbf{s} / \hbar}
+$$
+
+For a normal system the momentum distribution has a smooth behaviour at small momenta and consequently the one-body density vanishes when $s \rightarrow \infty$. The situation is different in the presence of Bose-Einstein condensation where, due to
+the macroscopic occupation of the single particle state with momentum $\mathbf{p}=0$, the momentum distribution contains a delta-function term
+
+$$
+n(\mathbf{p})=N_{0} \delta(\mathbf{p})+\tilde{n}(\mathbf{p})
+$$
+
+whose weight $N_{0}$ is proportional to the total number of particles. The quantity $N_{0} / N \leq 1$ is called the condensate fraction. By taking the Fourier transform (2.8) one finds that, in the presence of BEC , the one-body density matrix does not vanish at large distances but approaches a finite value:
+
+$$
+n^{(1)}(s)_{s \rightarrow \infty} \rightarrow n_{0},
+$$
+
+fixed by the parameter $n_{0}=N_{0} / V$. This behaviour was pointed out by Landau and Lifshitz (1951), Penrose (1951), and Penrose and Onsager (1956), and is often referred to as off-diagonal long-range order, since it involves the nondiagonal components ( $\mathbf{r} \neq \mathbf{r}^{\prime}$ ) of the one-body density (2.1). The above considerations also hold in the presence of interactions which of course affect the value of the parameter $n_{0}$. For example, while in the ideal gas all the particles are in the condensate at $T=0$ and $N_{0}=N$, in the presence of interactions one has $N_{0}<N$ even at $T=0$. The condensate fraction $N_{0} / N$ depends on the temperature of the sample and vanishes above the critical temperature $T_{c}$ for Bose-Einstein condensation where the system exhibits a normal behaviour. In Figure 2.1 we show the typical behaviour of $n^{(1)}(s)$ at different temperatures. For completeness it is also useful to carry out the low- $s$ expansion of the one-body density matrix. From eqn (2.8) one immediately finds the result
+
+$$
+n^{(1)}(s)_{s \rightarrow 0}=n\left(1-\frac{1}{2}\left\langle p_{z}^{2}\right\rangle \frac{s^{2}}{\hbar^{2}}+\ldots\right),
+$$
+
+where we have chosen $\mathbf{s}$ oriented along $z$ and we have defined $\left\langle p_{z}^{2}\right\rangle=N^{-1} \int d \mathbf{p} n(\mathbf{p}) p_{z}^{2}$.
+
+![Figure 2.1 Off-diagonal one-body density as a function of the relative distance $s$. For temperatures below the critical temperature, $n^{(1)}(s)$ approaches, for large $s$, the value $n_{0}=N_{0} / V$, where $N_{0}$ is the number of particles in the condensate. At $s=0, n^{(1)}(s)$ coincides with the diagonal density $n=N / V$.](figures/02_chapter_figure_01.jpg){#fig-02-01 fig-cap-location="margin"}
+
+The long-range order exhibited by the one-body density matrix is strongly connected with the behaviour of its eigenvalues $n_{i}$ defined by the solution of the eigen equation
+
+$$
+\int d \mathbf{r}^{\prime} n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right) \varphi_{i}\left(\mathbf{r}^{\prime}\right)=n_{i} \varphi_{i}(\mathbf{r})
+$$
+
+The solutions of (2.12) provide a natural basis of ortho-normalized single-particle wave functions: $\int \varphi_{i}^{*} \varphi_{j} d \mathbf{r}=\delta_{i j}$. By multiplying (2.12) by $\varphi_{i}^{*}(\mathbf{r})$ and integrating over $\mathbf{r}$, one finds the normalization condition $\Sigma_{i} n_{i}=N$ which follows from the completeness relation $\Sigma_{i} \varphi_{i}^{*}(\mathbf{r}) \varphi_{i}^{*}\left(\mathbf{r}^{\prime}\right)=\delta\left(\mathbf{r}-\mathbf{r}^{\prime}\right)$ and from the normalization of the diagonal density. Notice that the single-particle wave functions $\varphi_{i}$ are well defined not only for an ideal gas, but also for interacting and nonuniform systems. The knowledge of the functions $\varphi_{i}$ and of the eigenvalues $n_{i}$ permits us to write the density matrix in the useful diagonalized form:
+
+$$
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\Sigma_{i} n_{i} \varphi_{i}^{*}(\mathbf{r}) \varphi_{i}\left(\mathbf{r}^{\prime}\right)
+$$
+
+In the language of second quantization (see eqn (2.18)) the eigenvalues $n_{i}$ provide the single-particle occupation numbers relative to the single-particle states $\varphi_{i}$.
+
+Bose-Einstein condensation occurs when one of the single-particle states (hereafter called the condensate, $i=0$ ) is occupied in a macroscopic way, i.e. when $n_{i=0} \equiv N_{0}$ is a number of order $N$, while the other single-particle states have a microscopic occupation of order 1 . In this case eqn (2.13) can be conveniently rewritten in the separated form
+
+$$
+n^{(1)}\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=N_{0} \varphi_{0}^{*}(\mathbf{r}) \varphi_{0}\left(\mathbf{r}^{\prime}\right)+\sum_{i \neq 0} n_{i} \varphi_{i}^{*}(\mathbf{r}) \varphi_{i}\left(\mathbf{r}^{\prime}\right)
+$$
+
+In the thermodynamic limit $(N \rightarrow \infty)$ the sum with $i \neq 0$ can be replaced by a proper integration which consequently tends to zero at large distances $s=\left|\mathbf{r}-\mathbf{r}^{\prime}\right|$. Vice versa, the contribution of the condensate remains finite up to distances $\left|\mathbf{r}-\mathbf{r}^{\prime}\right|$ fixed by the extension of the function $\varphi_{0}$.
+
+For uniform systems the solutions of (2.12) are plane waves
+
+$$
+\varphi_{\mathbf{p}_{i}}(\mathbf{r})=\frac{1}{\sqrt{V}} e^{i \mathbf{p}_{i} \cdot r / \hbar}
+$$
+
+with the value of $\mathbf{p}_{i}$ determined by the boundary conditions. In this case one finds a direct relation between the occupation numbers $n_{\mathbf{p}_{i}}$ and the momentum distribution $n(\mathbf{p})$. In fact, inserting (2.14) into (2.5) one finds the result
+
+$$
+n(\mathbf{p})=N_{0} \delta(\mathbf{p})+\sum_{\mathbf{p}_{i} \neq 0} n_{\mathbf{p}_{i}} \delta\left(\mathbf{p}-\mathbf{p}_{i}\right)
+$$
+
+from which, by replacing the sum over the states $\mathbf{p}_{i} \neq 0$ with the integral $V /(2 \pi \hbar)^{3} \int d \mathbf{p}$, one immediately obtains eqn (2.9) with the identification
+
+$$
+\tilde{n}(\mathbf{p})=\frac{V}{(2 \pi \hbar)^{3}} n_{\mathbf{p}}
+$$
+
+If the system is not uniform the solutions of (2.12) are no longer plane waves and must be in general determined numerically. Provided $N$ is sufficiently large, the concept of Bose-Einstein condensation is also well defined in this case, being associated with the macroscopic occupation of a single-particle state.
+
+### 2.2 Order parameter
+
+A major consequence of the diagonalization (2.13) is given by the possibility of identifying in an unambiguous way the single-particle wave functions $\varphi_{i}$ for both interacting and nonuniform systems. These functions can be used to write the field operator $\hat{\Psi}(\mathbf{r})$ in the form
+
+$$
+\hat{\Psi}(\mathbf{r})=\sum_{i} \varphi_{i} \hat{a}_{i}
+$$
+
+where $\hat{a}_{i}\left(\hat{a}_{i}^{\dagger}\right)$ are the annihilation (creation) operators of a particle in the state $\varphi_{i}$ and obey the commutation relations
+
+$$
+\left[\hat{a}_{i}, \hat{a}_{j}^{\dagger}\right]=\delta_{i j},\left[\hat{a}_{i}, \hat{a}_{j}^{\dagger}\right]=\left[\hat{a}_{i}^{\dagger}, \hat{a}_{j}^{\dagger}\right]=0
+$$
+
+Inserting eqn (2.18) into (2.1) and comparing with eqn (2.14) one finds that the expectation value of the operators $\hat{a}_{j}^{\dagger} \hat{a}_{i}$ is given by $\left\langle\hat{a}_{j}^{\dagger} \hat{a}_{i}\right\rangle=\delta_{i j} n_{i}$. The wave function relative to the macroscopic eigenvalue $N_{0}$ plays a crucial role in the theory of BEC and characterizes the so-called wave function of the condensate. It is useful to separate in the field operator (2.18) the 'condensate' term $i=0$ from the other components:
+
+$$
+\hat{\Psi}(\mathbf{r})=\varphi_{0}(\mathbf{r}) \hat{a}_{0}+\sum_{i \neq 0} \varphi_{i}(\mathbf{r}) \hat{a}_{i}
+$$
+
+This equation provides the natural starting point for introducing the Bogoliubov approximation, which consists of replacing the operators $\hat{a}_{0}$ and $\hat{a}_{0}^{\dagger}$ with the $c$-number $\sqrt{N_{0}}$. This is equivalent to ignoring the noncommutativity of the operators $\hat{a}_{0}$ and $\hat{a}_{0}^{\dagger}$ and is a good approximation for describing the macroscopic phenomena associated with BEC, where $N_{0}=\left\langle a_{0}^{\dagger} a_{0}\right\rangle \gg 1$. In fact, the commutator between the operators $a_{0}$ and $a_{0}^{\dagger}$ is equal to 1 , while the operators themselves are of order $\sqrt{N_{0}}$. The Bogoliubov approximation is equivalent to treating the macroscopic component $\varphi_{0} \hat{a}_{0}$ of the field operator (2.20) as a classical field so that eqn (2.20) can be rewritten as
+
+$$
+\hat{\Psi}(\mathbf{r})=\Psi_{0}(\mathbf{r})+\delta \hat{\Psi}(\mathbf{r}),
+$$
+
+where we have defined $\Psi_{0}=\sqrt{N_{0}} \varphi_{0}$ and $\delta \hat{\Psi}=\sum_{i \neq 0} \varphi_{i} a_{i}$. If one can neglect the noncondensed component $\delta \hat{\Psi}$, as happens, for example, in dilute Bose gases at very low temperatures, then the field operator coincides exactly with the classical field $\Psi_{0}$ and the system behaves like a classical object. This is the analogue of the classical limit of quantum electrodynamics where the classical electromagnetic field entirely replaces the microscopic description of photons. Though the separation (2.21) is particularly
+useful in the case of dilute gases, where it is possible to obtain closed equations for the field $\Psi_{0}$ (see Chapter 5), it can also be employed in the case of strongly interacting systems like superfluid helium, its validity being guaranteed by the occurrence of a macroscopic occupation of a single-particle state ( $N_{0} \gg 1$ ).
+
+The function $\Psi_{0}(\boldsymbol{r})$ is called the wave function of the condensate and plays the role of an order parameter. It is a complex quantity, characterized by a modulus and a phase:
+
+$$
+\Psi_{0}(\mathbf{r})=\left|\Psi_{0}(\mathbf{r})\right| e^{i S(\mathbf{r})}
+$$
+
+The modulus determines the contribution of the condensate to the diagonal density (2.3). The phase $S(\boldsymbol{r})$ plays, as we will see, a major role in characterizing the coherence and superfluid phenomena. The order parameter (2.22) characterizes the Bose-Einstein condensed phase and vanishes above the critical temperature. As one can see from its definition (2.14), the order parameter $\Psi_{0}=\sqrt{N_{0}} \varphi_{0}$ is defined only up to a constant phase factor. One can always multiply this function by the numerical factor $e^{i \alpha}$ without changing any physical property. This reflects the gauge symmetry exhibited by all the physical equations of the problem. Making an explicit choice for the value of the order parameter (and hence for the phase) corresponds to a formal breaking of gauge symmetry.
+
+The Bogoliubov ansatz (2.21) for the field operator can be interpreted by saying that the expectation value $\langle\hat{\Psi}\rangle$ of the field operator is different from zero. This would not be possible if the states on the left and on the right had exactly the same number of particles. From a physical point of view, this symmetry breaking means that the condensate plays the role of a reservoir. Since $N_{0} \gg 1$ adding a particle in the condensate does not change the physical properties of the system. In other words the state $|N\rangle$ containing $N$ particles and the states $|N+1\rangle \propto a_{0}^{\dagger}|N\rangle$ and $|N-1\rangle \propto a_{0}|N\rangle$ are physically equivalent, apart from corrections of order $1 / N_{0}$. In conclusion, one can write $\Psi_{0}=\langle\hat{\Psi}\rangle$, having in mind that the states on the left have one less particle in the condensate than those on the right. Similarly, one has $\Psi_{0}^{*}=\left\langle\hat{\Psi}^{\dagger}\right\rangle$. If we take this average over stationary states, whose time dependence is governed by the law $e^{-i E t / \hbar}$, it is easy to see that the time dependence of the order parameter is given by the law
+
+$$
+\Psi_{0}(\mathbf{r}, t)=\Psi_{0}(\mathbf{r}) e^{-i \mu t / \hbar}
+$$
+
+where $\mu=E(N)-E(N-1) \approx \partial E / \partial N$ is the chemical potential. It is interesting to remark that the time evolution of the order parameter is not governed by the energy, as happens with usual wave functions, but by the chemical potential which emerges as a key parameter in the physics of Bose-Einstein condensates.

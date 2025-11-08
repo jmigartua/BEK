@@ -1,0 +1,576 @@
+---
+bibliography: 16_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 16
+
+## Interacting Fermi Gases and the BCS-BEC Crossover
+
+The following Chapters (from 16 to 20) are devoted to the study of interacting Fermi gases. As anticipated in the Introduction, these systems have become the object of intense experimental and theoretical research in recent years.
+
+After a brief summary of the properties of the ideal Fermi gas (Section 16.1), the present chapter focuses on the properties of dilute interacting Fermi gases. The weakly repulsive Fermi gas is discussed in Section 16.3, while in Sections 16.4 and 16.5 we discuss, respectively, the gas of composite bosons and the BCS limit of a weakly interacting Fermi gas. The main properties of the strongly interacting (but still dilute) unitary Fermi gas, where the scattering length is much larger than the average interatomic distance, are discussed in Section 16.6. Some general features of the BCS-BEC crossover are discussed in Section 16.7, while in Section 16.8 we derive the formalism of the mean-field Bogoliubov-de Gennes approach. A discussion of the main physical quantities predicted by mean-field theory and by Quantum Monte Carlo simulations, including, in particular, the equation of state, the momentum distribution, and the condensation of pairs, is presented in Section 16.9.
+
+### 16.1 The ideal Fermi gas
+
+In this section we recall some basic features of the ideal Fermi gas model. This model provides a benchmark of fundamental relevance in different domains of physics. Due to the Pauli principle, no quantum state can be occupied by more than one fermion with the same quantum numbers, and the many-body eigenstates of the Hamiltonian are described in terms of Slater determinants, ensuring the proper antisymmetry property of the wave function. This is a major difference to the case of bosons, and for this reason the ideal Fermi gas can not exhibit the phenomenon of Bose-Einstein condensation. Interactions can, however, change the many-body scenario in a significant way, giving rise to pairing phenomena, condensation of pairs, and superfluid effects, as we will extensively discuss in the following sections.
+
+We will consider fermions occupying either one or two internal spin states, hereafter called, for simplicity, spin up ( $\sigma=\uparrow$ ) and spin down ( $\sigma=\downarrow$ ). The ideal Fermi gas is characterized by the well-known law
+
+$$
+\bar{n}_{\sigma, i}=\frac{1}{e^{\beta\left(\epsilon_{i}-\mu_{\sigma}\right)}+1}
+$$
+
+for the average occupation numbers of the $i$ th single-particle state with spin $\sigma$. This law can easily be derived in the framework of the grand canonical ensemble. Here $\mu_{\sigma}$ is the chemical potential fixed by the normalization condition
+
+$$
+N_{\sigma}=\sum_{i} \bar{n}_{\sigma, i}
+$$
+
+Since spontaneous transitions between the spin states are inhibited one can assume that $N_{\uparrow}$ and $N_{\downarrow}$ are conserved quantities and hence in general $\mu_{\uparrow} \neq \mu_{\downarrow}$. With respect to the corresponding result (3.14), which holds for the ideal Bose gas, the sign + in the denominator in (16.1) reflects the consequence of the condition of antisymmetry imposed on the many-body wave function by the Pauli exclusion principle. At $T=0$, where the chemical potential $\mu_{\sigma}$ of the ideal Fermi gas defines the value of the Fermi temperature $E_{F, \sigma}$, one finds $\bar{n}_{\sigma, i}=1$ for $\epsilon_{i}<E_{F, \sigma}$ and $\bar{n}_{\sigma, i}=0$ for $\epsilon_{i}>E_{F, \sigma}$.
+
+In a uniform system occupying a volume $V$, the single-particle states are plane waves $\varphi_{\mathbf{p}}=(1 / \sqrt{V}) e^{i \mathbf{p} \cdot \mathbf{r} / \hbar}$ and $\epsilon_{\mathbf{p}}=\mathbf{p}^{2} / 2 m$ with the momentum $\mathbf{p}$ fixed by the usual periodic boundary conditions $\mathbf{p}=2 \pi \hbar \mathbf{n} / L$ where $\mathbf{n}$ is a vector whose components $n_{x}, n_{y}, n_{z}$ are 0 or $\pm$ integers. The total number of particles occupying each spin state is then given, in the thermodynamic limit, by
+
+$$
+N_{\sigma}=\frac{V}{(2 \pi)^{3}} \int d \mathbf{k} \bar{n}_{\sigma, \mathbf{k}}=\int d \epsilon \frac{g(\epsilon)}{e^{\beta\left(\epsilon-\mu_{\sigma}\right)}+1}
+$$
+
+where $g_{\epsilon}$ is the density of single-particle states of uniform matter (see eqn (10.14)), while the Fermi energy takes the simple value
+
+$$
+E_{F, \sigma}=k_{B} T_{F, \sigma}=\frac{\hbar^{2}}{2 m}\left(6 \pi^{2} n_{\sigma}\right)^{2 / 3}
+$$
+
+fixed by the density $n_{\sigma}=N_{\sigma} / V$. One can also write $E_{F, \sigma}=\left(\hbar^{2} / 2 m\right) p_{F, \sigma}^{2}$ where $p_{F, \sigma}=\hbar\left(6 \pi^{2} n_{\sigma}\right)^{1 / 3}$ is the Fermi momentum. Equation (16.4) fixes an important energy (and temperature) scale in the problem that will also used in the case of interacting systems.
+
+At finite temperatures all the thermodynamic functions of the ideal threedimensional uniform Fermi gas can be expressed in terms of the integrals
+
+$$
+F_{p}(z)=\frac{1}{\Gamma(p)} \int_{0}^{\infty} d x x^{p-1} \frac{1}{z^{-1} e^{x}+1}=\sum_{\ell=1}^{\infty} \frac{(-1)^{\ell+1} z^{\ell}}{\ell^{p}}
+$$
+
+where $z=\exp \left(\beta \mu_{\sigma}\right)$, which are the fermionic counterpart of the bosonic integrals $g_{p}(z)$ introduced in eqn (3.26). For example, the density and the pressure can be written as
+
+$$
+n_{\sigma} \lambda_{T}^{3}=F_{3 / 2}(z)
+$$
+
+and
+
+$$
+P_{\sigma} \beta \lambda_{T}^{3}=F_{5 / 2}(z)
+$$
+
+respectively, where $\lambda_{T}=\sqrt{2 \pi \hbar^{2} / m k_{B} T}$ is the thermal wavelength.
+
+### 16.2 Dilute interacting Fermi gases
+
+The ideal gas model described in the previous section provides a good description of a cold spin-polarized Fermi gas ( $N_{\uparrow}=N, N_{\downarrow}=0$ ). In this case the effects of short-range interactions are in fact inhibited by the Pauli exclusion principle. When atoms occupy different spin states, interactions can instead strongly affect the solution of the manybody problem. This is particularly true at very low temperatures, where an attractive force can give rise to pairing effects responsible for a superfluid behaviour.
+
+Dilute gases are characterized by the condition $r_{0} \ll d$, where $r_{0}$ is the typical range of the two-body force and $d \sim n^{-1 / 3}$, with $n$ the total density, is the average interparticle distance. In these systems the s-wave scattering length, characterizing the low-energy scattering between two fermions occupying different spin states, turns out to be the crucial interaction parameter for classifying the physical properties of the many-body system at low temperatures, where the scattering lengths with higher angular momentum provide minor contributions.
+
+It is worth mentioning that in a dilute Fermi gas the conditions of stability do not impose restrictions on the value of the scattering length; in particular, the scattering length can be either positive or negative. Furthermore, its value can be smaller or larger than the interparticle average separation. This is a major difference with respect to the case of Bose gases, where the scattering length should be positive to ensure the stability of uniform configurations, and the stability conditions against losses and three-body recombinations require that the gas should be weakly interacting $\left(n a^{3} \ll 1\right.$; see Chapter 4). The many-body solution of the interacting Fermi gas is actually also well defined for $a<0$, as a consequence of the stabilizing effect of the Fermi pressure. In the $|a| \ll d$ limit this solution corresponds to the celebrated BCS regime typical of superconductivity. In the Fermi case, thanks to the consequences of the Pauli exclusion principle, one can also reach long-lived configurations for large values of the scattering length. In other words, the gas can simultaneously be dilute ( $r_{0} \ll d$ ) and strongly interacting, in the sense that the scattering length can be larger than the interatomic distances. In this context the most interesting case is the so-called unitary Fermi gas characterized by the condition $a \gg d$ (see Section 16.6).
+
+The availability of broad Fano-Feshbach resonances in Fermi gases, allowing for a controlled tuning of the scattering length via an external magnetic field (see Chapter 9), has initiated in recent years a wonderful way to study the interaction and superfluid effects in atomic Fermi gases. In particular, it has been possible to investigate systematically the crossover from the BCS regime of small and negative scattering lengths to the regime of small and positive scattering lengths, where bound dimers of atoms with different spin are formed, giving rise to Bose-Einstein condensation of dimers. In the following we will discuss some of the most relevant features of these interesting configurations.
+
+### 16.3 The weakly repulsive Fermi gas
+
+There are important cases in which the many-body problem for the interacting Fermi gas can be solved in an exact way. A first example is the dilute repulsive branch. Let us consider a dilute uniform Fermi gas with equal numbers of particles in the two spin
+states ( $n_{\uparrow}=n_{\downarrow}=n / 2$ ) and interacting with a positive value of the scattering length satisfying the condition $n a^{3} \ll 1$ or, equivalently, $a k_{F} \ll 1$ where $k_{F}=\left(3 \pi^{2} n\right)^{1 / 3}$ is the Fermi momentum. Applying perturbation theory with the pseudo potential (9.22), starting from the ground state of the ideal Fermi gas, one finds the expansion (Huang and Yang, 1957; Lee and Yang, 1957)
+
+$$
+\frac{E_{\text {pert }}}{N}=\frac{3}{5} E_{F}\left[1+\frac{10}{9 \pi} k_{F} a+\frac{4(11-2 \ln 2)}{21 \pi^{2}}\left(k_{F} a\right)^{2}+\ldots\right]
+$$
+
+for the energy, where
+
+$$
+E_{F}=k_{B} T_{F}=\frac{\hbar^{2}}{2 m}\left(3 \pi^{2} n\right)^{2 / 3}
+$$
+
+is the Fermi energy of the unpolarized Fermi gas and $T_{F}$ the corresponding temperature. The expansion (16.8) holds for small values of the dimensionless parameter $k_{F} a$ and has universal character up to the term in $a^{2}$. Higher-order corrections in the scattering length will instead depend on the details of the potential. In the case of purely repulsive potentials, such as the hard-sphere model, the expansion (16.8) corresponds to the ground state energy of the system (Lieb et al., 2005; Seiringer, 2006). For more realistic potentials, with an attractive tail, the above result describes the metastable branch of the repulsive atomic gas. This specification is particularly important in the presence of bound states at the two-body level, since lower-energy configurations, satisfying the same condition $k_{F} a \ll 1$, consist of a gas of dimers (see next section). The weakly repulsive gas remains normal down to extremely low temperatures when the repulsive potential produces $\ell>0$ pairing effects, bringing the system into a superfluid phase (Kohn and Luttinger, 1965).
+
+Another important property characterizing the repulsive Fermi gas is the momentum distribution $n(p)$, related to the occupation number $n_{k}$ of the single-particle states by the relation $n(p)=V /(2 \pi \hbar)^{3} n_{k}$ with $p=\hbar k$. The function $n_{k}$ differs from the $\Theta\left(k-k_{F}\right)$ behaviour of the ideal Fermi gas model. The problem was solved by Belyakov (1961) using perturbation theory up to second-order terms in the scattering length (see also Migdal, 1957; Galitskii, 1958). In particular, the jump at the Fermi surface is given by
+
+$$
+n_{k_{\bar{F}}}-n_{k_{F}^{+}}=1-\frac{4}{\pi^{2}} \ln 2\left(k_{F} a\right)^{2}
+$$
+
+while at large $k$ interactions are responsible for a typical $1 / k^{4}$ behaviour according to the law
+
+$$
+n_{k} \rightarrow\left(\frac{2 k_{F} a}{3 \pi}\right)^{2}\left(\frac{k_{F}}{k}\right)^{4}
+$$
+
+Of course result (16.11) holds under the condition that $k$ is smaller than the inverse of the range of the potential.
+
+The atomic repulsive gas configuration has been experimentally achieved in a Fermi gas by ramping up adiabatically the value of the scattering length (Bourdel et al., 2003;
+
+Jo et al., 2009), starting from the value $a=0$ where the many-body state corresponds to the ideal Fermi gas. If one stays sufficiently far from the resonance, losses caused by the transition to the more stable molecular configuration (see next section) are not important and the lifetime of the configuration is long enough.
+
+The magnetic properties of the repulsive Fermi gas will be discussed in Section 20.1.
+
+### 16.4 Gas of composite bosons
+
+In Chapter 9 we showed that, due to the availability of Feshbach resonances, it is possible to tune the value of the scattering length in a highly controlled way. For example, starting from a negative and small value of the scattering length one can increase the value of $a$, reach the resonance, and explore the other side of the resonance where $a$ becomes positive and eventually small. One might naively expect in this case to reach the regime of the weakly repulsive gas discussed in the previous section. This is not the case because, in the presence of a Feshbach resonance, the positive value of the scattering length is associated with the emergence of a weakly bound state in the two-body problem and the consequent formation of dimers (also called Feshbach molecules) with wave function
+
+$$
+\phi(r)=\frac{1}{r} e^{-r / a} .
+$$
+
+The size of these dimers is fixed by the scattering length $a$ and their binding energy is $\epsilon_{b}=-\hbar^{2} / m a^{2}$. They have a bosonic nature, being composed of two fermions, and if the gas is sufficiently dilute and cold they give rise to Bose-Einstein condensation. The size of the dimers cannot, however, be too small, as it should remain large compared to the size of the deeply bound energy levels of the molecules whose size is fixed by the typical range of the potential. This condition ensures, in particular, that dimers are stable against the transition to deeper molecular states due to collisions.
+
+Unlike the repulsive gas of atoms discussed in the previous section, the gas of dimers cannot be described using perturbation theory starting from the ideal Fermi gas ground state. It instead requires a non-perturbative approach. The two pictures (repulsive gas and gas of dimers) actually represent two different branches of the many-body problem, both corresponding to positive and small values of the scattering length. The gas of dimers, which is the lower and hence energetically more stable branch, can in practice be realized by crossing adiabatically the Feshbach resonance starting from negative values of $a$, which allows for an efficient conversion of pairs of atoms into molecules, or by cooling down a gas with a fixed (positive) value of the scattering length.
+
+The behaviour of the dilute ( $k_{F} a \ll 1$ ) gas of dimers, hereafter called the BEC limit, is described by the theory of Bose-Einstein condensation discussed here in previous chapters. One can easily evaluate the critical temperature for the occurrence of BoseEinstein condensation in the ideal uniform gas (see eqn (3.28)) and express it in terms of the Fermi temperature (16.4). One finds
+
+$$
+T_{c}=0.218 T_{F},
+$$
+
+where $T_{F}$ is the Fermi temperature (16.9) and $n=2 n_{\sigma}$ is the total density.
+
+The occurrence of Bose-Einstein condensation of dimers emerging from an interacting Fermi gas has been experimentally proven (Greiner et al., 2003; Zwierlein et al., 2003; Bourdel et al., 2004; Bartenstein et al., 2004a; Partridge et al., 2005) by measuring the typical bi-modal distribution of the density profile after expansion, which is the characteristic feature of Bose-Einstein condensation in harmonically trapped configurations (see Figure 1.2).
+
+Interactions among dimers yield the Bogoliubov gas widely discussed in the previous chapters of this volume. One should recall that in the case of composite bosons emerging from a gas of interacting fermions the mass of constituents is equal to twice the mass of single atoms and that the dimer-dimer scattering length should not be confused with the atomic scattering length characterizing the interaction between fermions. The identification of the dimer-dimer scattering length, which is the key parameter needed to calculate the equilibrium as well as the dynamic behaviour of the interacting BEC gas of dimers, represents a nontrivial scattering problem. Using the zero-range approximation together with the contact boundary condition (9.18) Petrov et al. (2004) solved exactly the problem, obtaining the important result
+
+$$
+a_{d d}=0.60 a,
+$$
+
+which provides a nontrivial link between the dimer-dimer scattering length and the atomic scattering length. The same approach provides the result $a_{a d}=1.18 a$ for the atom-dimer scattering length (Petrov, 2003). The problem of the scattering between atoms and weakly bound dimers was actually first investigated by Skorniakov and Ter-Martirosian (1956) in connection with neutron-deuteron scattering. It is worth pointing out that, by applying the Born approximation, one would instead find the results $a_{d d}=2 a$ and $a_{a d}=8 a / 3$ (Pieri and Strinati, 2006). Starting from the knowledge of $a_{d d}$ one can calculate the beyond-mean-field corrections to the equation of state of the interacting Fermi gas in the BEC regime by replacing $m$ with $2 m$ and $a$ with $a_{d d}$ in the bosonic coupling constant entering the expansion (4.33) which then takes the form
+
+$$
+E=\frac{N}{2} \epsilon_{b}+N \frac{\pi \hbar^{2} a_{d d}}{2 m} n_{d}\left(1+\frac{128}{15 \sqrt{\pi}} \sqrt{n_{d} a_{d d}^{3}}+\ldots\right)
+$$
+
+where $N$ is the total number of atoms, $n_{d}$ is the dimer density, and, with respect to eqn (4.33), we have also added the binding energy term $\epsilon_{b}$ of a noninteracting dimer. The equation of state of the weakly interacting gas of dimers was measured by Navon et al. (2010) exploring the BEC side of the resonance of an ultracold interacting Fermi gas, confirming at the same time the validity of result (16.14) for the dimer-dimer interaction and of the Lee-Huang-Yang correction of eqn (16.15).
+
+The weakly bound dimers formed near a Feshbach resonance are molecules in the highest roto-vibrational bound state. Due to collisions they can fall into deeper bound states of size of the order of the interaction range $r_{0}$. In this process a large energy of order $\hbar^{2} / m r_{0}^{2}$ is released and converted into kinetic energy of the colliding atoms, causing atomic losses. In the case of atom-dimer collisions one can estimate the probability of the three atoms approaching each other within distances $\sim r_{0}$. This probability is suppressed by the Pauli principle, because two of the three atoms have
+
+![Figure 16.1 The dimer recombination coefficient $\alpha_{d d}$ as a function of the scattering length $a$. The slope of the dashed line corresponds to the theoretical dependence $\alpha_{d d} \propto a^{-2.5}$. From Petrov et al. (2005). Reprinted by permission Journal Physics B, 38, 5645; © 2005, IOP Publishing.](figures/16_chapter_figure_01.jpg){#fig-16-01 fig-cap-location="margin"}
+
+the same spin. A description of the relaxation process is provided by the equation $\dot{n}_{a}=-\alpha_{a d} n_{a} n_{d}$, where $n_{a}$ and $n_{d}$ are, respectively, the densities of atoms and of dimers, and $\dot{n}_{a}$ is the rate of atom losses. For the atom-dimer relaxation coefficient $\alpha_{a d}$ the following dependence on $a$ has been predicted (Petrov et al., 2004):
+
+$$
+\alpha_{a d} \propto \frac{\hbar r_{0}}{m}\left(\frac{r_{0}}{a}\right)^{s},
+$$
+
+with $s=3.33$. In the case of relaxation processes caused by dimer-dimer collisions, the coefficient entering the dimer loss equation $\dot{n}_{d}=-\alpha_{d d} n_{d}^{2}$ satisfies the same law (16.16) with $s=2.55$. It is crucial that both $\alpha_{a d}$ and $\alpha_{d d}$ decrease with increasing $a$. This dependence ensures the stability of Fermi gases near a Feshbach resonance. It is the consequence of the fermionic nature of the atoms. In the case of bosons, instead, the relaxation time increases with increasing $a$ and the system becomes unstable approaching the resonance. According to the above results, the dimer-dimer relaxation rate should dominate over the atom-dimer rate in the limit $r_{0} / a \rightarrow 0$. Experiments on atomic losses both in potassium (Regal et al., 2004a) and in lithium (Bourdel et al., 2004; Petrov et al., 2005) close to the Feshbach resonance give relaxation rate constants $\alpha_{d d} \propto a^{-s}$ with values of the exponent $s$ in reasonable agreement with theory (see Figure 16.1).
+
+### 16.5 The BCS limit of a weakly attractive gas
+
+When the scattering length is small and negative the interacting Fermi gas exhibits very different features as to those of positive scattering lengths discussed in the
+two previous sections. At low enough temperatures the Fermi gas is, in fact, unstable against the formation of bound states-the Cooper pairs-which have an exponentially small binding energy (Cooper, 1956). The resulting many-body configuration corresponds to the most famous BCS picture first introduced to describe the phenomenon of superconductivity (Bardeen, Cooper, and Schrieffer, 1957). The many-body solution proceeds through a proper diagonalization of the Hamiltonian, which is obtained by applying the Bogoliubov transformations to the Fermi field operators (Bogoliubov, 1958a,b) as we will discuss in Section 16.8. This approach is non-perturbative and predicts a second-order phase transition. It is worth mentioning that the Cooper pairs differ from the dimers discussed in the previous section in a significant way: while the dimers correspond to the bound state of the two-body problem and exist only for positive and small values of $k_{F} a$, Cooper pairs are instead embedded in the many-body configuration. Their existence is predicted for negative values of $a$ and their size is much larger than the average interparticle distance. We refer to the resulting many-body configuration for negative values of $a$, satisfying the condition $k_{F}|a| \ll 1$, as the BCS limit. The transition from the BCS regime of Cooper pairs to the BEC regime of condensed dimers through the Feshbach resonance represents a challenging many-body problem that will be discussed in Sections 16.7 and 16.8.
+
+In the BCS regime an exact result is available for the critical temperature, resulting in the expression (Gorkov and Melik-Barkhudarov, 1961)
+
+$$
+T_{c}=\left(\frac{2}{e}\right)^{7 / 3} \frac{\gamma}{\pi} T_{F} e^{-\pi / 2 k_{F}|a|} \approx 0.28 T_{F} e^{-\pi / 2 k_{F}|a|}
+$$
+
+where $\gamma=e^{C} \simeq 1.781, C$ being the Euler constant. The exponential, non-analytical dependence of $T_{c}$ on the interaction strength $k_{F}|a|$ is typical of the BCS regime. With respect to the original treatment by Bardeen, Cooper, and Schrieffer (1957), the preexponential term in eqn (16.17) is a factor $\sim 2$ smaller as it accounts for the renormalization of the scattering length due to screening effects in the medium (Pethick and Smith, 2008).
+
+In the BCS regime one can also calculate the spectrum of single-particle excitations close to the Fermi surface, $\left|k-k_{F}\right| \ll k_{F}$ :
+
+$$
+\epsilon_{k}=\sqrt{\Delta_{g a p}^{2}+\left[\hbar v_{F}\left(k-k_{F}\right)\right]^{2}}
+$$
+
+where $v_{F}=\hbar k_{F} / m$ is the Fermi velocity, and it is minimum at $k=k_{F}$. The gap at $T=0$ is related to the critical temperature $T_{c}$ through the expression
+
+$$
+\Delta_{g a p}=\frac{\pi}{\gamma} k_{B} T_{c} \approx 1.76 k_{B} T_{c}
+$$
+
+Furthermore, the ground-state energy per particle takes the form
+
+$$
+\frac{E}{N}=\frac{E_{\text {pert }}}{N}-\frac{3 \Delta_{\mathrm{g} a p}^{2}}{8 E_{F}}
+$$
+
+where $E_{\text {pert }}$ is the perturbation expansion (16.8) with $a<0$, and the term proportional to $\Delta_{\text {gap }}^{2}$ corresponds to the exponentially small energy gain of the superfluid compared
+to the normal state. The gap also provides the estimate $\hbar v_{F} / \Delta_{g a p}$ for the size of the Cooper pairs, which turns out to be increasingly large as one approaches the $k_{F}|a| \rightarrow 0$ limit.
+
+Since the transition temperature $T_{c}$ becomes exponentially small as one decreases the value of $k_{F}|a|$, the observability of superfluid phenomena in the BCS regime is a difficult task in dilute gases. Furthermore, in the experimentally relevant case of harmonically trapped configurations the predicted value for the critical temperature easily becomes smaller than the oscillator temperature $\hbar \omega_{h o} / k_{B}$, and the superfluid phenomena cannot simply be described in terms of many-body theories based on uniform configurations, but should include finite size and shell effects, as happens in nuclear physics (see, for example, Bohr and Mottelson, 1969; Ring and Schuck 1980). First approaches of BCS theory to ultracold atomic Fermi gases were provided by Stoof et al. (1996) and Houbiers et al. (1997).
+
+### 16.6 Gas at unitarity
+
+A more difficult problem, compared to the BCS and BEC regimes discussed in the previous sections, concerns the behaviour of the many-body system when $k_{F}|a|$ is of the order or even larger than 1, i.e. when the scattering length is of the order or larger than the interparticle distance, which, in turn, is much larger than the range of the interatomic potential. This corresponds to the unusual situation of a gas which is dilute and strongly interacting at the same time. In this condition, it is not easy to predict whether the system is stable or will collapse. Moreover, if the gas remains stable, does it exhibit superfluidity as in the BCS and BEC regimes? Since at present an exact solution of the many-body problem for $k_{F}|a|>1$ is not available, one has to resort to approximate schemes or numerical simulations. These approaches, together with the experimental results, give a clear indication that the gas is indeed stable and that it is superfluid below a critical temperature. The limit $k_{F}|a| \rightarrow \infty$ is called the unitary regime, already introduced in Section 9.2 in the discussion of two-body collisions. This regime is characterized by the universal behaviour of the scattering amplitude $f_{0}(k)=i / k$, which bears important consequences at the many-body level. As the scattering length drops out of the problem, the only relevant length scales remain the inverse of the Fermi wave vector and the thermal wavelength. All thermodynamic quantities should therefore be universal functions of the Fermi energy (16.9) fixed by the density, and of the ratio $T / T_{F}$.
+
+An important example of this universal behaviour is provided by the $T=0$ value of the chemical potential. Due to the dimensional considerations discussed above the chemical potential should be proportional to the Fermi energy
+
+$$
+\mu=\xi_{B} E_{F},
+$$
+
+the coefficient of proportionality $\xi_{B}$, being a dimensionless number, called the Bertsch parameter (Bertsch, 1999; see also Heiselberg, 2001). This relation fixes the density dependence of the equation of state, with nontrivial consequences on the density profiles and on the collective frequencies of harmonically trapped superfluids, as we will discuss in Chapters 18 and 19. The value of $\xi_{B}$ has been calculated using quantum
+
+Monte Carlo techniques (Carlson et al., 2003; Astrakharchik et al., 2004a). The most recent estimate by Carlson et al. (2011) provides the value 0.37, in excellent agreement with the experimental determination by Ku et al. (2012). The fact that the value of $\xi_{B}$ is smaller than 1 reflects the attractive nature of interactions at unitarity. By integrating eqn (16.21) one finds that the coefficient $\xi_{B}$ also relates the ground state energy per particle $E / N$ and the pressure $P$ to the corresponding ideal gas values: $E / N=\xi_{B} 3 E_{F} / 5$ and $P=\xi_{B} 2 n E_{F} / 5$, respectively. According to the usual thermodynamic relation $m c^{2}=n \partial \mu / \partial n$, the speed of sound is given by the expression
+
+$$
+c=\xi_{B}^{1 / 2} \frac{v_{F}}{\sqrt{3}}
+$$
+
+where $v_{F} / \sqrt{3}$ is the speed of sound for an ideal Fermi gas. The superfluid gap at $T=0$ should also scale with the Fermi energy and numerical calculations yield the value $\Delta_{\text {gap }}=(0.50 \pm 0.03) E_{F}$ (Carlson et al., 2003; Carlson and Reddy, 2005).
+
+At finite temperatures the most relevant problem, both theoretically and experimentally, is the determination of the transition temperature $T_{c}$ which, again for dimensionality arguments, is expected to be proportional to the Fermi temperature:
+
+$$
+T_{c}=\alpha T_{F}
+$$
+
+where $\alpha$ is a dimensionless universal parameter. The most recent reliable theoretical calculations, based on quantum Monte Carlo (Burovski et al., 2006a,b; Goulko and Wingate, 2010) and diagrammatic (Haussmann et al., 2007) techniques, are in good agreement with the experimental value $\alpha=0.167$ determined by Ku et al. (2012).
+
+Since at unitarity the gas is strongly correlated, one expects a significantly large critical region near $T_{c}$. Furthermore, the phase transition should belong to the same universality class, corresponding to a complex order parameter, as the one in bosonic fluids and should exhibit similar features including the characteristic $\lambda$ singularity of the specific heat.
+
+At finite temperatures an additional length scale is the thermal wavelength (3.24) and the energy scales are now the temperature and the Fermi temperature (16.4) or, alternatively, the chemical potential $\mu$. It follows that at unitarity all the thermodynamic functions can be expressed (Ho, 2004) in terms of a universal function $f_{p}(x)$ depending on the dimensionless parameter $x \equiv \beta \mu$ where $\beta=1 / k_{B} T$. This function can be defined in terms of the pressure of the gas, according to the relationship
+
+$$
+P \beta \lambda_{T}^{3}=f_{p}(x),
+$$
+
+where $\lambda_{T}=\sqrt{2 \pi \hbar^{2} / m k_{B} T}$ is the thermal wavelength. Using the thermodynamic relation $n=(\partial P / \partial \mu)_{T}$, the density of the gas can then be written as
+
+$$
+n \lambda_{T}^{3}=f_{p}^{\prime}(x) \equiv f_{n}(x)
+$$
+
+From eqn (16.25) one also derives the useful relationship
+
+$$
+\frac{T}{T_{F}}=\frac{4 \pi}{\left[3 \pi^{2} f_{n}(x)\right]^{2 / 3}}
+$$
+
+for the ratio between the temperature and the Fermi temperature in terms of the ratio $x$ between the chemical potential and the temperature of the gas.
+
+In terms of $f_{n}$ and $f_{p}$ we can calculate all the thermodynamic functions of the unitary Fermi gas. For example, using the thermodynamic relation $S / N=-(\partial \mu / \partial T)_{P}$, we find the result
+
+$$
+\frac{S}{N k_{B}}=\frac{s}{n k_{B}}=\frac{5}{2} \frac{f_{p}}{f_{n}}-x,
+$$
+
+for the entropy, while the specific heats at constant volume and pressure become
+
+$$
+\frac{C_{V}}{N k_{B}}=\frac{15}{4} \frac{f_{p}}{f_{n}}-\frac{9}{4} \frac{f_{n}}{f_{n}^{\prime}},
+$$
+
+and
+
+$$
+\frac{C_{P}}{N k_{B}}=\left(\frac{15}{4} \frac{f_{p}}{f_{n}}-\frac{9}{4} \frac{f_{n}}{f_{n}^{\prime}}\right) \frac{5}{3} \frac{f_{n}^{\prime} f_{p}}{f_{n}^{2}} .
+$$
+
+In similar way one can derive the results
+
+$$
+\kappa_{T}=\frac{1}{n}\left(\frac{\partial n}{\partial P}\right)_{T, N}=\frac{\beta \lambda_{T}^{3} f_{n}^{\prime}}{f_{n}^{2}}
+$$
+
+and
+
+$$
+\kappa_{s}=\frac{1}{n}\left(\frac{\partial n}{\partial P}\right)_{S, N}=\frac{3}{5} \frac{\beta \lambda_{T}^{3}}{f_{p}}
+$$
+
+for the isothermal and adiabatic compressibilities, whose ratio coincides with the ratio between $C_{P}$ and $C_{V}$. It is worth noting that the above equations for the thermodynamic functions of the unitary Fermi gas are formally identical to the ones of the ideal Fermi gas, the dimensionless functions $f_{p}$ and $f_{n}$ replacing, apart from a factor 2 caused by spin degeneracy, the $F_{5 / 2}$ and $F_{3 / 2}$ Fermi integrals of Section 16.1. The above equations are consistent with the general rules of thermodynamics, according to which the specific heat at constant volume cannot diverge at the critical point. According to eqn (16.28) an upper bound to $C_{V}$ is obtained by setting $f_{n}^{\prime}=\infty$, corresponding to a divergent value of the specific heat at constant pressure. This provides the rigorous inequality $C_{V} / N k_{B} \leq(15 / 4) f_{p} / f_{n}=(15 / 4) P /\left(n k_{B} T\right)$.
+
+Equation (16.27) shows that the entropy only depends on the dimensionless parameter $x$, or, according to eqn (16.26), on the ratio $T / T_{F}$. From eqns (16.24) and (16.25) one then finds that during an adiabatic transformation the quantity $P / n^{5 / 3}$ remains constant, which is the same condition characterizing a noninteracting monoatomic gas.
+
+The scaling function $f_{p}(x)$ (and hence its derivative $f_{n}(x)$ ) can be determined through microscopic many-body calculations, or extracted directly from experiments carried out in trapped configurations, from which it is possible to build the equation of state of uniform matter, following the procedure discussed in Section 13.6. In Figure 16.2 we show the most relevant result for the equation of state $\beta \mu$ as a
+
+![Figure 16.2 Equation of state $\mu / k_{B} T$ versus $T / T_{F}$. The dash-dotted line corresponds to the phonon contribution to thermodynamics. The filled circles correspond to the experiment data by Ku et al. (2012) in the higher $T$ regime, while the solid line corresponds to the virial expansion in classical limit. The arrows indicate the critical point $T_{c} / T_{F}=0.167(13)$. The inset is an amplification in the lower $T$ regime. From Hou et al. (2013b).](figures/16_chapter_figure_02.jpg){#fig-16-02 fig-cap-location="margin"}
+
+function of $T / T_{F}$. The theoretical behaviour of the scaling functions is determined by exact thermodynamic relations for $x \rightarrow+\infty$ (low temperature, phonon regime) and for $x \rightarrow-\infty$ (high temperature). In the former case one finds
+
+$$
+f_{p}(x \rightarrow+\infty)=\frac{2}{5} \frac{(4 \pi)^{3 / 2}}{3 \pi^{2}}\left[\xi_{B}\left(\frac{x}{\xi_{B}}\right)^{5 / 2}+\frac{\pi^{4}}{96}\left(\frac{3}{x}\right)^{3 / 2}+\ldots\right],
+$$
+
+where $\xi_{B}$ is the Bertsch parameter. The first term in the expansion determines the $T=0$ value of the thermodynamic functions, while the second one accounts for the first contribution due to the thermal excitation of phonons. In the latter case one instead finds
+
+$$
+f_{p}(x \rightarrow-\infty)=2\left(e^{x}+b_{2} e^{2 x}+b_{3} e^{3 x}+\ldots\right),
+$$
+
+where the first term is the classical result, the factor 2 arising from spin degeneracy, while the coefficients $b_{2}$ and $b_{3}$ are related to the second and third virial coefficients (see following discussion).
+
+The behaviour in the most relevant region around $T_{C}$, corresponding to $x \sim 1$, is much more uncertain from the theoretical point of view. In the intermediate region we
+
+![Figure 16.3 Entropy and specific heats per particle in uniform matter, evaluated using eqns (16.27)-(16.29) and the experimental data by Ku et al. (2012). In the lower panel, the square-guided line corresponds to $C_{p} / N k_{B}$; the circle-guided line to $C_{v} / N k_{B}$; the inset is for the specific heats in a large temperature interval. The vertical line indicates the critical temperature. From Hou et al. (2013b).](figures/16_chapter_figure_03.jpg){#fig-16-03 fig-cap-location="margin"}
+
+report the values determined directly from experiments (Ku et al., 2012), with proper matching procedures at low and high temperatures (Hou et al. 2013b). In Figure 16.3 we show the relevant thermodynamic functions $S / N k_{B}, C_{V} / N k_{B}$, and $C_{P} / N k_{B}$ as functions of $T / T_{F}$. One can see that the characteristic $\lambda$-like behaviour is clearly exhibited by the specific heats, allowing for the experimental determination of the critical value $x_{c}=2.48$ corresponding to the result $T_{C}=0.167 T_{F}$ (Ku et al., 2012) for the critical temperature fixing the transition between the superfluid and the normal phase. Previous experimental measurements of the equation of state of the unitary Fermi gas were reported by Horikoshi et al. (2010) and Nascimbene et al. (2010b).
+
+As already mentioned (see eqn (16.33)) the scaling equations also hold at high temperatures, $T \gg T_{F}$. This is, however, only ensured if the thermal wavelength is still large compared to the effective range of the interaction, $\hbar / \sqrt{m k_{B} T} \gg r_{0}$. In this regime of temperatures the unitary gas can be described, to first approximation, by an ideal Maxwell-Boltzmann gas. First corrections to the equation of state are usually expressed in terms the second virial coefficient $B(T)$ defined from the
+expansion of the pressure $P \simeq n k_{B} T[1+n B(T)]$. Using the method of partial waves (Beth and Uhlenbeck, 1937; Landau and Lifshitz, 1980) and accounting for the unitary contribution of the $s$-wave phase shift $\delta_{0}=\mp \pi / 2$ when $a \rightarrow \pm \infty$, one obtains the result
+
+$$
+B(T)=-\lambda_{T}^{3} \frac{b_{2}}{2}=-\frac{3}{4}\left(\frac{\pi \hbar^{2}}{m k_{B} T}\right)^{3 / 2}
+$$
+
+corresponding to $b_{2}=3 / \sqrt{32}$. It is worth noting that the negative sign of the second virial coefficient corresponds to attraction. Equation (16.34) takes into account both the effects of Fermi statistics and interaction. The pure statistical contribution would be given by the same expression in brackets, but with the coefficient $+1 / 4$ of opposite sign. Results for the third virial coefficient of the unitary Fermi gas have also recently been calculated by Liu et al. (2009) who found the value $b_{3}=-0.29$. The theoretical predictions for the second and third virial coefficients have been experimentally confirmed with good accuracy (Nascimbene et al., 2010b; Ku et al., 2012).
+
+Let us finally point out that, except at very low temperatures, the superfluid density $n_{s}$ cannot be expressed in terms of the thermodynamic functions and cannot
+
+![Figure 16.4 Superfluid fraction for uniform resonantly interacting Fermi gas versus $T / T_{c}$. The points represent the experimental data of Sidorenkov et al. (2013), the shaded region being the corresponding uncertainty range. The two horizontal error bars indicate the systematic uncertainties resulting from the limited knowledge of the critical temperature $T_{c}$. The fraction for helium II (solid line) as measured in Dash and Taylor (1957) and the textbook expression $1-\left(T / T_{c}\right)^{3 / 2}$ for the Bose-Einstein condensed fraction of the ideal Bose gas (dashed line) are shown for comparison.](figures/16_chapter_figure_04.jpg){#fig-16-04 fig-cap-location="margin"}
+
+consequently be parameterized in terms of the scaling functions introduced above. At unitarity, according to dimensional arguments it can be written as
+
+$$
+n_{s}(T, x)=\frac{1}{\lambda_{T}^{3}} f_{s}(x),
+$$
+
+where $f_{s}$ is another scaling function of the dimensionless variable $x$. In addition to the low-temperature phonon regime (see eqn (6.11)), the behaviour of $n_{s}$ is known near the critical point, where it is expected to vanish according to the law (Josephson, 1966)
+
+$$
+n_{s} \propto\left(1-T / T_{C}\right)^{2 / 3} .
+$$
+
+First experimental results for the superfluid density in the unitary Fermi gases have recently become available (Sidorenkov et al., 2013) from the measurement of the speed of second sound (see Section 19.5). The extracted experimental values are shown in Figure 16.4 and compared with the experimental values measured in superfluid ${ }^{4} \mathrm{He}$. When expressed in terms of $T / T_{C}$ the two curves look similar.
+
+### 16.7 The BCS-BEC crossover
+
+In the previous sections we described general features of interacting Fermi gases in relevant asymptotic limits where the many-body description can be formulated and solved in an exact way. These include the case of a dilute gas of dimers, corresponding to positive (and small) values of the scattering length, and the BCS regime of Cooper pairs, corresponding to negative (and small) values of the scattering length. The description of the transition between these two different regimes has attracted the attention of a large community of scientists in recent years. The general scenario emerging from these studies, initially started in the context of superconductivity, is summarized in Figure 16.5, where above $T_{c}$, on the BCS side, one identifies a normal Fermi liquid where Cooper pairs are dissociated. On the BEC side pairs are instead still tightly bound above $T_{c}$, although they are not Bose-Einstein condensed. The two regions above $T_{c}$ are separated by the pair-formation crossover scale $T^{*}$ (for recent experimental and theoretical investigations of the pseudo-gap behaviour, see Gaebler et al. (2010) and the review book edited by Zwerger (2012)). The value of the critical temperature as a function of $1 / k_{F} a$ in the figure corresponds to the prediction of BCS mean-field theory (Sá de Melo et al., 1993). The asymptotic limits of the critical temperature in the BEC and BCS regimes are well understood (see eqns (16.13) and (16.17)), while the most reliable theoretical estimate at unitarity, shown as a diamond in the figure and now also confirmed experimentally, is $T_{c}=0.167 T_{F}$ (see previous section). The possibility of exploring the resonance region, where the scattering length can take values much larger than the average interparticle distance (the so-called unitary limit, see previous section), is particularly challenging because of the emergence of strong interaction effects and unique universal features. Tremendous progress in the understanding of the transition has recently been achieved from both experimental and theoretical points of view. There is now general consensus that the transition between the BCS regime of small and negative values of $a$ and the BEC
+
+![Figure 16.5 Transition temperature in units of the Fermi energy $E_{F}$ as a function of the interaction strength along the BCS-BEC crossover, calculated using BCS mean-field theory. From Randeria (2010). The pair-formation crossover temperature $T^{*}$ is also shown (see text). The diamond corresponds to the theoretical prediction for $T_{C}$ by Burovski et al. (2006a) based on a quantum Monte Carlo simulation at unitarity.](figures/16_chapter_figure_05.jpg){#fig-16-05 fig-cap-location="margin"}
+
+regime of small and positive values of $a$ is characterized by a continuous crossover (the so-called BCS-BEC crossover) through the unitary point, without any discontinuity in the thermodynamic functions. At first sight this is a surprise because the BCS regime of superconductivity, characterized by the emergence of Cooper pairs, and the gas of dimers exhibit very different features. All these regimes actually share, in three dimensions and at low temperatures, a common crucial feature which is at the origin of their superfluid behaviour: the existence of off-diagonal long-range order (ODLRO), according to the asymptotic behaviour (Gorkov, 1958)
+
+$$
+\lim _{r \rightarrow \infty}\left\langle\hat{\Psi}_{\uparrow}^{\dagger}\left(\mathbf{r}_{2}+\mathbf{r}\right) \hat{\Psi}_{\downarrow}^{\dagger}\left(\mathbf{r}_{1}+\mathbf{r}\right) \hat{\Psi}_{\downarrow}\left(\mathbf{r}_{1}\right) \hat{\Psi}_{\uparrow}\left(\mathbf{r}_{2}\right)\right\rangle=\left|F\left(\mathbf{r}_{1}, \mathbf{r}_{2}\right)\right|^{2}
+$$
+
+exhibited by the two-body density matrix. For this reason the repulsive gas of fermions discussed in Section 16.3 is not playing any role in the discussion of the present section, since it belongs to a different branch in the phase diagram, corresponding to the normal (non-superfluid) phase of the interacting Fermi gas. By assuming spontaneous breaking of gauge symmetry one can introduce the pairing field
+
+$$
+F(\mathbf{R}, \mathbf{s})=\left\langle\hat{\Psi}_{\downarrow}(\mathbf{R}+\mathbf{s} / 2) \hat{\Psi}_{\uparrow}(\mathbf{R}-\mathbf{s} / 2)\right\rangle .
+$$
+
+The vectors $\mathbf{R}=\left(\mathbf{r}_{1}+\mathbf{r}_{2}\right) / 2$ and $\mathbf{s}=\mathbf{r}_{1}-\mathbf{r}_{2}$ denote, respectively, the centre of mass and the relative coordinate of the pair of particles. In a Fermi superfluid ODLRO involves the expectation value of the product of two field operators instead of a single field operator as in the case of Bose-Einstein condensation (see Chapter 2). The pairing field in eqn (16.38) refers to spin-singlet pairing and the spatial function $F$ must satisfy the even-parity symmetry requirement $F(\mathbf{R},-\mathbf{s})=F(\mathbf{R}, \mathbf{s})$, imposed by the anticommutation rule of the field operators.
+
+The use of the Bethe-Peierls boundary conditions (9.18) for the many-body wave function $\Psi$ implies that the pairing field (16.38) is proportional to $(1 / s-1 / a)$ for small values of the relative coordinate $s$. One can then write the following short-range expansion:
+
+$$
+F(\mathbf{R}, \mathbf{s})=\frac{m}{4 \pi \hbar^{2}} \Delta(\mathbf{R})\left(\frac{1}{s}-\frac{1}{a}\right)+o(s)
+$$
+
+which defines the quantity $\Delta(\mathbf{R})$, hereafter called the order parameter. For uniform systems the dependence on the centre-of-mass coordinate $\mathbf{R}$ in eqns (16.38) and (16.39) drops out and the order parameter $\Delta$ becomes constant. Moreover, in the case of $s$-wave pairing, the function (16.38) becomes spherically symmetric: $F=F(s)$. The pairing field $F(s)$ can be interpreted as the wave function of the macroscopically occupied two-particle state. The condensate fraction of pairs is then defined according to
+
+$$
+n_{c o n d}=\frac{1}{n / 2} \int d \mathbf{s}|F(s)|^{2}
+$$
+
+where $\int d \mathbf{s}|F(s)|^{2}$ is the density of condensed pairs. The quantity $n_{\text {cond }}$ is exponentially small for large, weakly bound Cooper pairs. It instead approaches the value $n_{\text {cond }} \simeq 1$ for small, tightly bound dimers that are almost fully Bose-Einstein condensed at $T=0$.
+
+The order parameter characterizes in a fundamental way the superfluid phase and its vanishing fixes the transition to the normal phase at the critical temperature $T_{C}$. It is a complex quantity, characterized by a modulus and a phase
+
+$$
+\Delta=|\Delta| e^{i S}
+$$
+
+The phase, in particular, fixes the superfluid velocity according to the fundamental identification $\mathbf{v}_{s}=(\hbar / 2 m) \nabla S$, where, with respect to the analogous case holding in atomic BECs (see eqn (6.16)), one should notice the factor 2 which reflects the fact that that the relevant constituents responsible for the superfluid motion are pairs rather than single atoms. This is true along the whole BCS-BEC crossover.
+
+Another important feature of a superfluid Fermi gas is given by its excitation spectrum. In contrast to Bose systems, Fermi superfluids exhibit two branches in the excitation spectrum: a fermionic and a bosonic branch. Fermionic excitations possess half-integer spin, like particle and hole excitations in a normal Fermi fluid, and can also be called single-particle excitations. They can only be created in pairs, as a consequence of the fact that the total angular momentum can only be changed by an integer value. However, a fermionic excitation in the superfluid is a combination of a particle and a hole, as a consequence of the Bogoliubov transformations and the spontaneous breaking of gauge invariance. As a result, and unlike the normal phase where only colliding particle and hole excitations can annihilate during a collision with the consequent emission of phonons, the annihilation process in a superfluid can concern the collision of any pair of excitations. In this sense these excitations are the analogue of neutral Majorana particles of quantum field theory (see, for example, Beenakker, 2014).
+
+A peculiar feature of Fermi superfluids is the occurrence of a gap $\Delta_{\text {gap }}$ in the singleparticle excitation spectrum. At $T=0$ this gap is related to the minimum energy required to add or remove one particle starting from an unpolarized system according to the relationship $E(N / 2 \pm 1, N / 2)=E(N / 2, N / 2) \pm \mu+\Delta_{\text {gap }}$. Here, $E\left(N_{\uparrow}, N_{\downarrow}\right)$ is the ground state energy of the system with $N_{\uparrow(\downarrow)}$ particles of $\uparrow(\downarrow)$ spin, and $\mu$ is the chemical potential defined by $\mu=[E(N / 2+1, N / 2+1)-E(N / 2, N / 2)] / 2=\partial E / \partial N$. By combining these two relations, one obtains the following expression for the gap:
+
+$$
+\Delta_{\text {gap }}=\frac{1}{2}[2 E(N / 2+1, N / 2)-E(N / 2+1, N / 2+1)-E(N / 2, N / 2)]
+$$
+
+The gap corresponds to one half of the energy required to break a pair. The single-particle excitation spectrum, $\epsilon_{k}$, is instead defined according to the relation $E_{k}(N / 2 \pm 1, N / 2)=E(N / 2, N / 2) \pm \mu+\epsilon_{k}$, where $E_{k}(N / 2 \pm 1, N / 2)$ denotes the energy of the system with one more (less) particle with momentum $\hbar k$. Since $\Delta_{\text {gap }}$ corresponds to the lowest of such energies $E_{k}$, it coincides with the minimum of the excitation spectrum. Near the minimum the spectrum can be represented as
+
+$$
+\epsilon_{k}=\Delta_{g a p}+\frac{\hbar^{2}\left(k-k_{0}\right)^{2}}{2 m^{*}}
+$$
+
+In Section 16.5 we provided the explicit form for $\epsilon_{k}$ near the Fermi surface, holding in the BCS limit of negative and small values of the scattering length (see eqn (16.18)). In general, the order parameter $\Delta$ and the gap $\Delta_{g a p}$ are independent quantities. A direct relationship holds in the weakly attractive BCS regime (see Section 16.5), where one finds $\Delta_{g a p}=\Delta$. In this regime one also finds $k_{0}=k_{F}$ and $m^{*}=\Delta / v_{F}^{2}$. On the BEC side the gap instead coincides with one half of the dimer binding energy: $\Delta_{\text {gap }} \rightarrow \hbar^{2} / 2 m a^{2}$. This quantity, for small values of $a$, is much larger than the critical temperature. Thus, unlike the order parameter it is not always true that the gap vanishes above the critical temperature. On the BEC side bound molecules also exist above the critical temperature, but they are not Bose-Einstein condensed. In this case one finds $k_{0}=0$ and $m^{*}=m$. At unitarity one instead expects $k_{0} \sim k_{F}$
+and $m^{*} \sim m$. The role of the gap in characterizing the superfluid behaviour will be discussed in Section 19.3.
+
+Let us now discuss the behaviour of the bosonic branch of excitations. According to Landau, all neutral superfluids exhibit gapless density excitations. These modes are collective excitations and should not be confused with the gapped single-particle excitations of fermionic type discussed above. At small wave vectors they take the form of phonons, propagating at $T=0$ with the velocity
+
+$$
+m c^{2}=n \frac{\partial \mu}{\partial n} .
+$$
+
+These are the Goldstone sound modes associated with the breaking of gauge symmetry. The phonons are the only gapless excitations in the system and provide the main contribution to the temperature dependence of all thermodynamic functions at low temperatures ( $k_{B} T \ll \Delta_{\text {gap }}$ ). For example, the specific heat $C$ and the entropy $S$ of the uniform gas follow the phonon law $C=3 S \propto T^{3}$. The existence of phonons in neutral Fermi superfluids was noted by Bogoliubov, Tolmachev, and Shirkov (1958b) and by Anderson (1958). They are often referred to as the Bogoliubov-Anderson modes. The description of these density oscillations and of their discretized form, in the presence of harmonic trapping, will be presented in Section 19.1.
+
+We finally notice that single-particle excitations, being created in pairs, give rise to a continuum contribution to the dynamic form factor. However, the presence of the gap results in the existence of a threshold frequency $2 \Delta_{\text {gap }} / \hbar$ for their creation and in a singularity in the form factor, giving rise to weakly damped collective oscillations with frequency $2 \Delta_{g a p} / \hbar$, also known as Higgs modes (Volkov et al., 1973; Gurarie, 2009; Scott et al., 2012).
+
+### 16.8 The Bogoliubov-de Gennes approach to the BCS-BEC crossover
+
+A many-body description of the superfluid phase of an interacting Fermi system should account for the correlation effects responsible for the long-range order (16.37) in the two-body correlation functions. There is not at present an exact analytic solution of the many-body problem along the whole BCS-BEC crossover. A useful approximation is provided by the mean-field picture based on the Bogoliubov-de Gennes (BdG) equations. These equations can be derived using the formalism of the pseudo-potential developed in Section 9.2 and accounting only for pairing correlations at the mean-field level. We will consider here the $T=0$ limit and the unpolarized case $N_{\uparrow}=N_{\downarrow}=N / 2$. In the absence of external confinement we can write the expression
+
+$$
+\begin{aligned}
+\hat{H}_{\mathrm{BCS}}= & \sum_{\sigma} \int d \mathbf{r} \hat{\Psi}_{\sigma}^{\dagger}(\mathbf{r})\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}-\mu\right) \hat{\Psi}_{\sigma}(\mathbf{r}) \\
+& -\int d \mathbf{r}\left\{\Delta(\mathbf{r})\left[\hat{\Psi}_{\uparrow}^{\dagger}(\mathbf{r}) \hat{\Psi}_{\downarrow}^{\dagger}(\mathbf{r})-\frac{1}{2}\left\langle\hat{\Psi}_{\uparrow}^{\dagger}(\mathbf{r}) \hat{\Psi}_{\downarrow}^{\dagger}(\mathbf{r})\right\rangle\right]+\text { h.c. }\right\}
+\end{aligned}
+$$
+
+for the mean field Hamiltonian. The direct (Hartree) interaction term, proportional to the averages $\left\langle\hat{\Psi}_{\uparrow}^{\dagger}(\mathbf{r}) \hat{\Psi}_{\uparrow}(\mathbf{r})\right\rangle$ and $\left\langle\hat{\Psi}_{\downarrow}^{\dagger}(\mathbf{r}) \hat{\Psi}_{\downarrow}(\mathbf{r})\right\rangle$, is neglected in eqn (16.45) in order to avoid the presence of divergent terms in the theory when applied to the unitary limit $1 / a \rightarrow 0$. The order parameter $\Delta$ is defined here as the spatial integral of the short-range potential $V(\mathbf{s})$ weighted by the pairing field (16.38)
+
+$$
+\Delta(\mathbf{r})=-\int d \mathbf{s} V(\mathbf{s})\left\langle\hat{\Psi}_{\downarrow}(\mathbf{r}+\mathbf{s} / 2) \hat{\Psi}_{\uparrow}(\mathbf{r}-\mathbf{s} / 2)\right\rangle=-g(s F)_{s=0}^{\prime}
+$$
+
+where $g=4 \pi \hbar^{2} a / m$. The last equality, which is obtained using the pseudo-potential (9.22), is consistent with the definition of the order parameter given in eqn (16.39). The $c$-number term $\int d \mathbf{r}\left(\Delta(\mathbf{r})\left\langle\hat{\Psi}_{\uparrow}^{\dagger}(\mathbf{r}) \hat{\Psi}_{\downarrow}^{\dagger}(\mathbf{r})\right\rangle / 2+\right.$ h.c. $)$ has been included in the Hamiltonian (16.45) to avoid double counting in the ground state energy, a typical feature of the mean-field approach.
+
+The Hamiltonian (16.45) is diagonalized by the Bogoliubov transformation $\hat{\Psi}_{\uparrow}(\mathbf{r})= \sum_{i}\left(u_{i}(\mathbf{r}) \hat{\alpha}_{i}+v_{i}^{*}(\mathbf{r}) \hat{\beta}_{i}^{\dagger}\right), \hat{\Psi}_{\downarrow}(\mathbf{r})=\sum_{i}\left(u_{i}(\mathbf{r}) \hat{\beta}_{i}-v_{i}^{*}(\mathbf{r}) \hat{\alpha}_{i}^{\dagger}\right)$, which transforms particles into quasi-particles denoted by the operators $\hat{\alpha}_{i}$ and $\hat{\beta}_{i}$. Since quasi-particles should also satisfy the fermionic anti-commutation relations, $\left\{\hat{\alpha}_{i}, \hat{\alpha}_{i^{\prime}}^{\dagger}\right\}=\left\{\hat{\beta}_{i}, \hat{\beta}_{i^{\prime}}^{\dagger}\right\}=\delta_{i, i^{\prime}}$, the functions $u_{i}$ and $v_{i}$ obey the orthogonality relation $\int d \mathbf{r}\left[u_{i}^{*}(\mathbf{r}) u_{j}(\mathbf{r})+v_{i}^{*}(\mathbf{r}) v_{j}(\mathbf{r})\right]=\delta_{i j}$. As a consequence of the Bogoliubov transformations the Hamiltonian (16.45) can be written in the form
+
+$$
+\hat{H}_{\mathrm{BCS}}=\left(E_{0}-\mu N\right)+\sum_{i} \epsilon_{i}\left(\hat{\alpha}_{i}^{\dagger} \hat{\alpha}_{i}+\hat{\beta}_{i}^{\dagger} \hat{\beta}_{i}\right),
+$$
+
+which describes a system of independent quasi-particles. The corresponding expressions for the amplitudes $u_{i}$ and $v_{i}$ are obtained by solving the matrix equation
+
+$$
+\left(\begin{array}{cc}
+H_{0} & \Delta(\mathbf{r}) \\
+\Delta^{*}(\mathbf{r}) & -H_{0}
+\end{array}\right)\binom{u_{i}(\mathbf{r})}{v_{i}(\mathbf{r})}=\epsilon_{i}\binom{u_{i}(\mathbf{r})}{v_{i}(\mathbf{r})}
+$$
+
+where $H_{0}=-\left(\hbar^{2} / 2 m\right) \nabla^{2}-\mu$ is the single-particle Hamiltonian. The order parameter $\Delta(\mathbf{r})$ is in general a complex, position-dependent function. Equation (16.48) is known as the Bogoliubov-de Gennes equation (de Gennes, 1989). It can be used to describe both uniform and nonuniform configurations like, for example, quantized vortices (see Sensarma et al., 2006) or solitons (Antezza et al., 2007).
+
+In the uniform case the solutions take the simple form of plane waves $u_{i}(\mathbf{r}) \rightarrow e^{i \mathbf{k} \cdot \mathbf{r}} u_{k} / \sqrt{V}$ and $v_{i} \rightarrow e^{i \mathbf{k} \cdot \mathbf{r}} v_{k} / \sqrt{V}$, with
+
+$$
+u_{k}^{2}=1-v_{k}^{2}=\frac{1}{2}\left(1+\frac{\eta_{k}}{\epsilon_{k}}\right), \quad u_{k} v_{k}=\frac{\Delta}{2 \epsilon_{k}}
+$$
+
+where $\eta_{k}=\hbar^{2} k^{2} / 2 m-\mu$ is the energy of a free particle calculated with respect to the chemical potential. The spectrum of quasi-particles, which are the elementary excitations of the system, has the well-known form
+
+$$
+\epsilon_{k}=\sqrt{\Delta^{2}+\left(\frac{\hbar^{2} k^{2}}{2 m}-\mu\right)^{2}}
+$$
+
+and close to the Fermi surface coincides with the result (16.18) holding in the weak coupling BCS limit with $\Delta_{\text {gap }}=\Delta$. In the BCS regime, the minimum of $\epsilon_{k}$ corresponds to the Fermi wave vector $k_{F}$. The minimum is shifted towards smaller values of $k$ as one approaches the unitary limit and corresponds to $k=0$ when the chemical potential changes sign on the BEC side of the resonance. Furthermore, one should notice that while the BCS theory correctly predicts the occurrence of a gap in the single-particle excitations, it is instead unable to describe the low-lying density oscillations of the gas (Bogoliubov-Anderson phonons). These can be accounted for by a time-dependent version of the theory (see, for example, Urban and Schuck, 2006).
+
+The vacuum of quasi-particles, defined by $\hat{\alpha}_{\mathbf{k}}|0\rangle=\hat{\beta}_{\mathbf{k}}|0\rangle=0$, corresponds to the ground state of the system, whose energy is given by
+
+$$
+E=\sum_{\mathbf{k}}\left(2 \frac{\hbar^{2} k^{2}}{2 m} v_{k}^{2}-\frac{\Delta^{2}}{2 \epsilon_{k}}\right) .
+$$
+
+The above energy consists of the sum of two terms: the first is the kinetic energy of the two spin components, while the second corresponds to the interaction energy. One should notice that both terms, if calculated separately, exhibit an ultraviolet divergence which disappears in the sum, yielding a finite total energy.
+
+The order parameter $\Delta$ entering the above equations should satisfy a self-consistent condition determined by the short-range behaviour (16.39) of the pairing field (16.38). This function takes the form
+
+$$
+F(s)=\int \frac{d \mathbf{k}}{(2 \pi)^{3}} u_{k} v_{k} e^{i \mathbf{k} \cdot \mathbf{s}}=\Delta \int \frac{d \mathbf{k}}{(2 \pi)^{3}} \frac{e^{i \mathbf{k} \cdot \mathbf{s}}}{2 \epsilon_{k}} .
+$$
+
+By writing $(4 \pi s)^{-1}=\int d \mathbf{k} e^{i \mathbf{k} \cdot \mathbf{s}} /\left[(2 \pi)^{3} k^{2}\right]$ and comparing eqn (16.39) with eqn (16.52), one obtains the important equation
+
+$$
+\frac{m}{4 \pi \hbar^{2} a}=\int \frac{d \mathbf{k}}{(2 \pi)^{3}}\left(\frac{m}{\hbar^{2} k^{2}}-\frac{1}{2 \epsilon_{k}}\right),
+$$
+
+the integral of the difference in the brackets being convergent. Equation (16.53), through the expression (16.50) for the spectrum of the elementary excitations, provides a relationship between the order parameter $\Delta$ and the chemical potential $\mu$ entering the single-particle energy. A second relation is given by the normalization condition
+
+$$
+n=\frac{2}{V} \sum_{\mathbf{k}} v_{k}^{2}=\int \frac{d \mathbf{k}}{(2 \pi)^{3}}\left(1-\frac{\eta_{k}}{\epsilon_{k}}\right),
+$$
+
+which takes the form of an equation for the density. One can prove that the density dependence of the chemical potential arising from the solution of eqns (16.53) and (16.54) is consistent with the thermodynamic relation $\mu=\partial E_{0} / \partial N$, with $E_{0}$ given by eqn (16.51).
+
+It is worth mentioning that result (16.53) can equivalently be derived starting from the contact potential $\tilde{g} \delta(\mathbf{r})$, rather than from the regularized form (9.22), using the renormalized value
+
+$$
+\frac{1}{\tilde{g}}=\frac{m}{4 \pi \hbar^{2} a}-\int \frac{d \mathbf{k}}{(2 \pi)^{3}} \frac{m}{\hbar^{2} k^{2}}
+$$
+
+of the coupling constant, corresponding to the low-energy limit of the two-body Tmatrix (Randeria, 1995). In this case one must introduce a cut-off in the calculation of the order parameter $\Delta=-\tilde{g}\left\langle\hat{\Psi}_{\downarrow} \hat{\Psi}_{\uparrow}\right\rangle=-\tilde{g} \int d \mathbf{k} \Delta /\left[2 \epsilon_{k}(2 \pi)^{3}\right]$, as well as in the integral in eqn (16.55), in order to avoid the emergence of ultraviolet divergences.
+
+In the case of weakly attractive gases $\left(k_{F}|a| \ll 1\right.$ with $\left.a<0\right)$ the chemical potential approaches the Fermi energy $\mu \simeq E_{F}$ and eqn (16.53) reduces to the equation for the gap of standard BCS theory. In the general case, the value of $\mu$ and $\Delta$ should be calculated by solving the coupled equations (16.53) and (16.54). By expressing the energy in units of the Fermi energy $E_{F}$ these equations only depend on the dimensionless parameter $1 / k_{F} a$ which characterizes the interaction strength along the BCS-BEC crossover. In the following we will be referring to eqns (16.48), (16.53) and (16.54) as the Bogoliubov-de Gennes (BdG) mean-field equations.
+
+Analytical results for the energy per particle are obtained in the limiting cases $1 / k_{F} a \rightarrow \pm \infty$ corresponding, respectively, to the BEC and BCS regimes. In the BCS limit the mean-field equations give the result
+
+$$
+\frac{E}{N}=\frac{3}{5} E_{F}\left(1-\frac{40}{e^{4}} e^{-\pi / k_{F}|a|}+\ldots\right)
+$$
+
+while in the BEC limit one finds
+
+$$
+\frac{E_{0}}{N}=-\frac{\hbar^{2}}{2 m a^{2}}+\pi \frac{\hbar^{2}}{2 m} n_{d} 2 a+\ldots
+$$
+
+While the leading term in the energy per particle is correctly reproduced in both limits (yielding, respectively, the noninteracting energy $3 E_{F} / 5$ and half of the dimer binding energy $\epsilon_{b} / 2=-\hbar^{2} / 2 m a^{2}$ ), the higher-order terms are wrongly predicted by this approach. In fact, in the BCS limit the theory misses the interaction-dependent terms in the expansion (16.8). This is due to the absence of the Hartree term in the Hamiltonian (16.45). In the BEC limit the theory correctly reproduces a repulsive gas of dimers. However, the comparison with eqn (16.15) shows that the term arising from the interaction between dimers corresponds, in the expansion (16.57), to a moleculemolecule scattering length equal to $a_{d d}=2 a$ rather than to the correct value $a_{d d}= 0.60 a$ (see Section 21.4). Furthermore, the Lee-Huang-Yang correction in the equation of state of composite bosons (see eqn (16.15)) is not accounted for by the expansion, the first correction to eqn (16.57) being of order $a^{4}$ (see, for example, Giorgini et al., 2008).
+
+It is worth noticing that the energy per particle, as well as the chemical potential, change sign from the BCS to the BEC regime. This implies that there exists a value of $k_{F} a$ where $\mu=0$. This fact bears important consequences on the gap $\Delta_{g a p}$ characterizing the spectrum (16.50) of single-particle excitations. If $\mu>0, \Delta_{\text {gap }}$ coincides with the order parameter $\Delta$. This is the case, in particular, in the BCS regime, where one finds the result
+
+$$
+\Delta_{g a p}=\Delta=\frac{8}{e^{2}} E_{F} \exp \left[-\frac{\pi}{2 k_{F}|a|}\right] .
+$$
+
+Notice that result (16.58) does not include the Gorkov-Melik-Barkhudarov correction (see eqns (16.17) and (16.19)). At unitarity one finds (Randeria, 1995) $\Delta_{g a p}=\Delta \simeq 0.69 E_{F}$, a value significantly larger than the best available estimate $\Delta \sim 0.50 E_{F}$ provided by quantum Monte Carlo simulations (Carlson et al. 2003; Carlson and Reddy, 2005). When $\mu<0$ the gap predicted by the BdG mean field theory is instead given by $\Delta_{g a p}=\sqrt{\Delta^{2}+\mu^{2}}$ and in the deep BEC limit it approaches the value $\Delta_{\text {gap }}=\mu$. In this limit, in fact, $\Delta=(16 / 3 \pi)^{1 / 2} E_{F} / \sqrt{k_{F} a} \ll|\mu|$.
+
+The average single-particle occupation number of either spin species $n_{\mathbf{k}}= \left\langle\hat{a}_{\mathbf{k} \uparrow}^{\dagger} \hat{a}_{\mathbf{k} \uparrow}\right\rangle=\left\langle\hat{a}_{\mathbf{k} \downarrow}^{\dagger} \hat{a}_{\mathbf{k} \downarrow}\right\rangle$ is another direct output of the BdG mean-field theory. For a given value of $k_{F} a$ along the crossover it is readily obtained in terms of the corresponding values of $\mu$ and $\Delta$ through the expression
+
+$$
+n_{\mathbf{k}}=v_{k}^{2}=\frac{1}{2}\left(1-\frac{\eta_{k}}{\sqrt{\eta_{k}^{2}+\Delta^{2}}}\right)
+$$
+
+In the BCS regime, $n_{\mathbf{k}}$ coincides approximately with the step function $\Theta\left(1-k / k_{F}\right)$ characteristic of the noninteracting gas, the order parameter $\Delta$ providing only a small broadening around the Fermi wave vector. By increasing the interaction strength the broadening of the Fermi surface becomes more and more significant. At unitarity, $1 / k_{F} a=0$, the effect is of the order of $k_{F}$, consistent with the size of $\Delta$ being proportional to the Fermi energy (see Section 16.6). In the BEC regime $n_{\mathbf{k}}$ instead takes the limiting form
+
+$$
+n_{\mathbf{k}}=\frac{4\left(k_{F} a\right)^{3}}{3 \pi\left(1+k^{2} a^{2}\right)^{2}}
+$$
+
+which is proportional to the square of the Fourier transform of the molecular wave function (9.24).
+
+For large wave vectors the momentum distribution (16.59) decays as $n_{\mathbf{k}} \simeq 1 / k^{4}$. This behaviour has important consequences for the kinetic energy of the system $E_{\text {kin }}=2 \sum_{\mathbf{k}} n_{\mathbf{k}} \hbar^{2} k^{2} / 2 m$ which diverges in two and three dimensions. This unphysical behaviour arises from the use of the zero-range pseudopotential (9.22) which describes correctly only the region of wave vectors much smaller than the inverse effective range of interactions. It reflects the fact that, similarly to the case of interacting Bose gases (see Section 4.3), the kinetic energy is a microscopic quantity that cannot in general be expressed in terms of the scattering length and cannot be calculated employing
+mean-field theories. In Chapter 18 we will discuss this behaviour on a more general basis, providing a link between this asymptotic behaviour and the existence of relevant thermodynamic relations that were recently derived in a series of papers by Tan (2008a,b).
+
+Let us finally mention that a generalization of the BdG equation, based on a density functional approach and accounting for an improved description of the equation of state and of the superfluid gap, has been proposed by Bulgac et al. (2012) and employed for systematic time-dependent studies.
+
+Let us now briefly discuss the many-body structure of the ground state wave function. The BCS ground state, defined as the vacuum state for the quasi-particles $\hat{\alpha}_{\mathbf{k}}$ and $\hat{\beta}_{\mathbf{k}}$, can be written explicitly in terms of the amplitudes $u_{k}, v_{k}$ giving the result
+
+$$
+|\mathrm{BCS}\rangle=\prod_{\mathbf{k}}\left(u_{k}+v_{k} \hat{a}_{\mathbf{k} \uparrow}^{\dagger} \hat{a}_{-\mathbf{k} \downarrow}^{\dagger}\right)|0\rangle,
+$$
+
+where $|0\rangle$ is the particle vacuum. It is important to stress that the BdG mean-field eqns (16.53) and (16.54) can equivalently be derived from a variational calculation applied to the state (16.61) where the grand canonical energy is minimized with respect to $u_{k}, v_{k}$, subject to the normalization constraint $u_{k}^{2}+v_{k}^{2}=1$. The BCS state (16.61) does not correspond to a definite number of particles. In fact, it can be decomposed into a series of states having an even number of particles $\mid$ BCS $\rangle \propto|0\rangle+\hat{P}^{\dagger}|0\rangle+\left(\hat{P}^{\dagger}\right)^{2}|0\rangle+\ldots$, where $\hat{P}^{\dagger}=\sum_{\mathbf{k}} v_{k} / u_{k} \hat{a}_{\mathbf{k} \uparrow}^{\dagger} \hat{a}_{-\mathbf{k} \downarrow}^{\dagger}$ is the pair creation operator. By projecting the state (16.61) onto the Hilbert space corresponding to $N$ particles one can single out the component $|\mathrm{BCS}\rangle_{N} \propto\left(\hat{P}^{\dagger}\right)^{N / 2}|0\rangle$ of the series. In coordinate space this $N$-particle state can be expressed in terms of an antisymmetrized product of pair orbitals (Leggett, 1980):
+
+$$
+\Psi_{\mathrm{BCS}}\left(\mathbf{r}_{1}, \ldots, \mathbf{r}_{N}\right)=\hat{\mathcal{A}}\left[\phi\left(r_{11^{\prime}}\right) \phi\left(r_{22^{\prime}}\right) \ldots \phi\left(r_{N_{\uparrow} N_{\downarrow}}\right)\right]
+$$
+
+Here $\hat{\mathcal{A}}$ is the antisymmetrizer operator and the function $\phi(r)=(2 \pi)^{-3} \int d \mathbf{k}\left(v_{k} / u_{k}\right) e^{i \mathbf{k} \cdot \mathbf{r}}$ depends on the relative coordinate $r_{i i^{\prime}}=\left|\mathbf{r}_{i}-\mathbf{r}_{i^{\prime}}\right|$ of the pair of particles, $i\left(i^{\prime}\right)$ being labels for the spin-up (down) particles. It is worth noticing that in the deep BEC regime, corresponding to $|\mu| \simeq \hbar^{2} / 2 m a^{2} \gg \Delta$, the pair orbital becomes proportional to the molecular wave function (9.24), and the many-body wave function (16.62) describes a system where all atoms are paired into bound molecules. Wave functions of the form (16.62) are used in order to implement more microscopic approaches to the many-body problem (see, for example, Astrakharchik et al., 2004a; Chang et al., 2004).
+
+### 16.9 Equation of state, momentum distribution, and condensate fraction of pairs
+
+In the preceding sections we discussed several features of the equation of state of an interacting Fermi gas along the BCS-BEC crossover. The mean-field picture, based on the BdG equations, provides a comprehensive general description. Its main merit is to provide a continuous picture of the equation of state as a function of a single parameter-the scattering length-and to emphasize the key role played by the
+relevant order parameter of the problem, given by the off-diagonal long-range order characterizing the two-body density matrix in the superfluid phase. The mean-field theory is, however, inadequate in the description of important details of the problem, and it is consequently interesting to compare in a more systematic way its predictions with more microscopic approaches that have become available in recent years through quantum Monte Carlo simulations. In this section we restrict our discussion to the $T=0$ case where more systematic calculations have become available along the crossover.
+
+Figure 16.6 shows the energy per particle along the BCS-BEC crossover as a function of the relevant dimensionless parameter $1 / k_{F} a$. In order to emphasize many-body effects on the BEC side of the resonance, the contribution $\epsilon_{b} / 2$ of the dimer binding energy has been subtracted from $E / N$. The figure shows the predictions of the fixed-node diffusion Quantum Monte Carlo (FN-DMC) simulation of Astrakharchik et al. (2004a). In both the BCS and the BEC regimes the calculated energies agree, respectively, with the perturbation expansion (16.8) and (16.15). In particular, the inset in Figure 16.6 shows an enlarged view of the results in the BEC regime, indicating good agreement with the $a_{d d}=0.60 a$ result for the dimer-dimer scattering length as well as evidence
+
+![Figure 16.6 Energy per particle along the BCS-BEC crossover with the binding-energy term subtracted from $E / N$. Symbols: quantum Monte Carlo results from Astrakharchik et al. (2004a). The dot-dash line corresponds to the expansion (16.8) and the dashed line to the expansion (16.15) holding, respectively, in the BCS and in the BEC regime. The longdashed line refers to the result of the BdG mean-field theory. Inset: enlarged view of the BEC regime $-1 / k_{F} a \leq-1$. Here the solid line corresponds to the mean-field term in the expansion (16.15); the dashed line includes the Lee-Huang-Yang correction. From Giorgini et al. (2008).](figures/16_chapter_figure_06.jpg){#fig-16-06 fig-cap-location="margin"}
+
+for beyond-mean-field effects. This region of the equation of state has been explored experimentally by Nascimbene et al., confirming the predictions of the theory, as already discussed in Section 16.4. The mean-field results, based on the predictions of the BdG equations (see previous section) reproduce the correct qualitative behaviour, but are affected by important quantitative inadequacies. In particular, both the BEC and BCS regimes are not correctly described by the mean-field approach, resulting in visible discrepancies in the comparison shown in the figure. At unitarity the value of the energy is quenched with respect to the ideal Fermi gas model by the Bertsch parameter $\xi_{B}$. The BdG theory predicts the value 0.59 for $\xi_{B}$, while the FN-DMC result shown in the figure gives $\xi_{B}=0.42$. A smaller value ( $\xi_{B}=0.37$ ) is predicted by the more advanced quantum Monte Carlo approach of Carlson et al. (2011) which overcomes the fermion sign problem exhibited by previous simulations.
+
+The quantum FN-DMC and mean-field results for single-particle occupation number $n_{\mathbf{k}}$ (proportional to the momentum distribution) and for the condensate fraction of pairs $n_{\text {cond }}$ are reported in Figures 16.7 and 16.8, respectively (Astrakharchik et al., 2005a). In both cases, the mean-field predictions are in reasonable agreement with the findings of the FN-DMC calculations. Significant discrepancies are found in the behaviour of $n_{\mathbf{k}}$ at unitarity (see Figure 16.7), where the broadening of the distribution is overestimated by the mean-field theory, consistent with the larger value predicted for the pairing gap (Carlson et al., 2003). The momentum distribution in harmonic traps is discussed in Section 17.3. An important remark concerns the condensate fraction $n_{\text {cond }}$ defined in eqn (16.40) which, in the BEC regime, is characterized
+
+![Figure 16.7 Quantum Monte Carlo results of the single-particle occupation number $n_{\mathbf{k}}$ for different values of $1 / k_{F} a$ (solid lines). The dashed lines correspond to the mean-field results from eqn (16.59). Inset: $n_{\mathbf{k}}$ for $1 / k_{F} a=4$. The dotted line corresponds to the momentum distribution of the molecular state eqn (16.60). From Giorgini et al. (2008).](figures/16_chapter_figure_07.jpg){#fig-16-07 fig-cap-location="margin"}
+
+![Figure 16.8 Condensate fraction of pairs $n_{\text {cond }}$ (eqn (16.40)) as a function of the interaction strength: FN-DMC results (circles), Bogoliubov quantum depletion of a Bose gas with $a_{d d}= 0.60 a$ (dashed line), BCS theory including the Gorkov-Melik-Barkhudarov correction (dotdashed line), and mean-field theory using eqn (16.52) (solid line). From Giorgini et al. (2008).](figures/16_chapter_figure_08.jpg){#fig-16-08 fig-cap-location="margin"}
+
+by the Bogoliubov quantum depletion $1-n_{\text {cond }}=8 \sqrt{n_{d} a_{d d}^{3}} / 3 \sqrt{\pi}$ of a gas of interacting composite bosons with density $n_{d}=n / 2$ and scattering length $a_{d d}=0.60 a$. This behaviour is indeed demonstrated by the FN-DMC results of Figure 16.8, but is not recovered within the mean-field approximation. On the opposite BCS side of the resonance the FN-DMC results agree reasonably well with the condensate fraction (16.40) calculated using the BCS prediction (Bardeen et al., 1957)
+
+$$
+F_{B C S}(s)=\frac{\Delta k_{F}^{3}}{\epsilon_{F}} \frac{\sin \left(k_{F} s\right)}{4 \pi^{2} k_{F} s} K_{0}(s \xi)
+$$
+
+for the pairing function (16.38), after inclusion of the Gorkov-Melik-Barkhudarov correction in the expression of the gap (Astrakharchik et al., 2004b). Here $K_{0}$ is the modified Bessel function and $\xi=\hbar^{2} k_{F} / m \Delta$ id the BCS coherence length. This result is expected to reproduce the correct behaviour of $n_{\text {cond }}$ in the deep BCS regime and is significantly lower than the mean-field prediction (see Figure 16.8).
+
+Condensation of pairs has been observed on both sides of the Feshbach resonance by detecting the emergence of a bimodal distribution in the released cloud after the conversion of pairs of atoms into tightly bound molecules using a fast magnetic-field ramp (Regal, Greiner, and Jin, 2004b; Zwierlein et al., 2004; Zwierlein et al., 2005a). The magnetic-field sweep is slow enough to ensure full transfer of atomic pairs into dimers, but fast enough to act as a sudden projection of the many-body wave function onto the state of the gas far on the BEC side of the resonance. The resulting condensate fraction is an out-of-equilibrium property, whose theoretical interpretation is not straightforward (Perali, Pieri, and Strinati, 2005; Altman and Vishwanath, 2005), but
+it strongly supports the existence of ODLRO in the gas at equilibrium also on the BCS side of the Feshbach resonance (negative $a$ ) where no stable molecules exist in vacuum.
+
+It is worth observing that the condensate fraction should not be confused with the superfluid density. As already pointed out in the first part of volume, this identification is a good approximation only for a weakly interacting Bose gas. At zero temperature the superfluid density actually coincides with the total density (see also Figure 16.4), while the condensate fraction can significantly deviate from 1 in interacting configurations. This is the case of superfluid Helium where the condensate fraction is less than 10 per cent. In the Fermi gas at unitarity the quantum Monte Carlo calculations reported in Figure 16.8 predict that the condensate fraction of pairs is about 50 per cent. Even smaller fractions are predicted on the BCS side of the resonance where the system asymptotically approaches the ideal Fermi gas and the condensate fraction is exponentially small.
+
+Let us finally mention that Monte Carlo calculations also provide important predictions for other quantities of high physical interest, such as the pair correlation functions in both the density and spin channels. The discussion of these quantities lies outside the scope of this volume (for a general discussion see, for example, Giorgini et al., 2008).

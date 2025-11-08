@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>chapter – Bose-Einstein Condensation &amp; Superfluidity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b651517ce65839d647a86e2780455cfb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d7939a196130d6673223c19f4fbf0224.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a8afb79068bac78ffc25499421de4b96.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/custom.scss">
+<link rel="stylesheet" href="../styles/custom-ocean.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo light-content">
+    <img src="../assets/pisia.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Bose-Einstein Condensation &amp; Superfluidity</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../01_chapter.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part I</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-i">    
+        <li>
+    <a class="dropdown-item" href="../part-i/02_chapter.html">
+ <span class="dropdown-text">Ch. 2: Long-range Order, Symmetry Breaking, and Order Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/03_chapter.html">
+ <span class="dropdown-text">Ch. 3: The Ideal Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/04_chapter.html">
+ <span class="dropdown-text">Ch. 4: Weakly Interacting Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/05_chapter.html">
+ <span class="dropdown-text">Ch. 5: Nonuniform Bose Gases at Zero Temperature</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/06_chapter.html">
+ <span class="dropdown-text">Ch. 6: Superfluidity</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/07_chapter.html">
+ <span class="dropdown-text">Ch. 7: Linear Response Function</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/08_chapter.html">
+ <span class="dropdown-text">Ch. 8: Superfluid He-4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-i/09_chapter.html">
+ <span class="dropdown-text">Ch. 9: Atomic Gases: Collisions and Trapping</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part II</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-ii">    
+        <li>
+    <a class="dropdown-item" href="../part-ii/10_chapter.html">
+ <span class="dropdown-text">Ch. 10: The Ideal Bose Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/11_chapter.html">
+ <span class="dropdown-text">Ch. 11: Ground State of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/12_chapter.html">
+ <span class="dropdown-text">Ch. 12: Dynamics of a Trapped Condensate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/13_chapter.html">
+ <span class="dropdown-text">Ch. 13: Thermodynamics of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/14_chapter.html">
+ <span class="dropdown-text">Ch. 14: Superfluidity and Rotation of a Trapped Bose Gas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-ii/15_chapter.html">
+ <span class="dropdown-text">Ch. 15: Coherence, Interference, and the Josephson Effect</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part III</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iii">    
+        <li>
+    <a class="dropdown-item" href="../part-iii/16_chapter.html">
+ <span class="dropdown-text">Ch. 16: Interacting Fermi Gases and the BCS-BEC Crossover</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/17_chapter.html">
+ <span class="dropdown-text">Ch. 17: Fermi Gas in the Harmonic Trap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/18_chapter.html">
+ <span class="dropdown-text">Ch. 18: Tan Relations and the Contact Parameter</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/19_chapter.html">
+ <span class="dropdown-text">Ch. 19: Dynamics and Superfluidity of Fermi Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iii/20_chapter.html">
+ <span class="dropdown-text">Ch. 20: Spin-polarized Fermi Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-part-iv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Part IV</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-part-iv">    
+        <li>
+    <a class="dropdown-item" href="../part-iv/21_chapter.html">
+ <span class="dropdown-text">Ch. 21: Quantum Mixtures and Spinor Gases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/22_chapter.html">
+ <span class="dropdown-text">Ch. 22: Quantum Gases in Optical Lattices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/23_chapter.html">
+ <span class="dropdown-text">Ch. 23: Quantum Gases in Pancake and Two-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/24_chapter.html">
+ <span class="dropdown-text">Ch. 24: Quantum Gases in Cigar and One-dimensional Regimes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../part-iv/25_chapter.html">
+ <span class="dropdown-text">Ch. 25: Dipolar Gases</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-globe"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../index.html">
+            English
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/es/index.html">
+            Castellano
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../pages/eu/index.html">
+            Euskara
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">5</a></li>
+  <li><a href="#nonuniform-bose-gases-at-zero-temperature" id="toc-nonuniform-bose-gases-at-zero-temperature" class="nav-link" data-scroll-target="#nonuniform-bose-gases-at-zero-temperature">Nonuniform Bose Gases at Zero Temperature</a>
+  <ul>
+  <li><a href="#the-gross-pitaevskii-equation" id="toc-the-gross-pitaevskii-equation" class="nav-link" data-scroll-target="#the-gross-pitaevskii-equation">5.1 The Gross-Pitaevskii equation</a></li>
+  <li><a href="#thomas-fermi-limit" id="toc-thomas-fermi-limit" class="nav-link" data-scroll-target="#thomas-fermi-limit">5.2 Thomas-Fermi limit</a></li>
+  <li><a href="#vortex-line-in-the-weakly-interacting-bose-gas" id="toc-vortex-line-in-the-weakly-interacting-bose-gas" class="nav-link" data-scroll-target="#vortex-line-in-the-weakly-interacting-bose-gas">5.3 Vortex line in the weakly interacting Bose gas</a></li>
+  <li><a href="#vortex-rings" id="toc-vortex-rings" class="nav-link" data-scroll-target="#vortex-rings">5.4 Vortex rings</a></li>
+  <li><a href="#solitons" id="toc-solitons" class="nav-link" data-scroll-target="#solitons">5.5 Solitons</a></li>
+  <li><a href="#small-amplitude-oscillations" id="toc-small-amplitude-oscillations" class="nav-link" data-scroll-target="#small-amplitude-oscillations">5.6 Small-amplitude oscillations</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">5</h2>
+</section>
+<section id="nonuniform-bose-gases-at-zero-temperature" class="level2">
+<h2 class="anchored" data-anchor-id="nonuniform-bose-gases-at-zero-temperature">Nonuniform Bose Gases at Zero Temperature</h2>
+<p>In this chapter we develop the theory of nonuniform dilute Bose gases. The problem is important for at least two reasons. On one hand, Bose-Einstein condensation in atomic gases was experimentally achieved in traps, where gases are naturally nonuniform. On the other hand, nonuniformity gives rise to a new series of phenomena where the quantum nature of the system appears in a peculiar way. The theory can be developed for both stationary and nonstationary situations and hence permits the investigation of a wide class of physical problems. The formalism developed in this chapter will be extensively employed in the second part of this volume to discuss various situations of experimental interest.</p>
+<section id="the-gross-pitaevskii-equation" class="level3">
+<h3 class="anchored" data-anchor-id="the-gross-pitaevskii-equation">5.1 The Gross-Pitaevskii equation</h3>
+<p>In order to study interacting nonuniform gases one must generalize the Bogoliubov theory introduced in the previous chapter. To this purpose we will use the Bogoliubov prescription for the field operator in its general form (2.20). This implies that, to the lowest-order approximation and at very low temperature, one can simply replace the operator <span class="math inline">\(\hat{\Psi}(\mathbf{r}, t)\)</span> with a classical field <span class="math inline">\(\Psi(\mathbf{r}, t)\)</span>, also called the order parameter or the wave function of the condensate. This procedure has indeed a deep physical meaning. In fact the replacement is analogous to the transition from quantum electrodynamics to the classical description of electromagnetism. We know that this is justified if one has a large number of photons in the same quantum state. In this case the noncommutativity of the field operators is not important and one can describe the electromagnetic field employing classical functions, i.e.&nbsp;the electric and the magnetic fields, which obey the Maxwell equations. In our case the presence of a large number of atoms in a single state (Bose-Einstein condensate) permits the introduction of the classical function <span class="math inline">\(\Psi(\mathbf{r}, t)\)</span>. However, we have not yet established the equation governing this field. For this purpose we remember that the field operator <span class="math inline">\(\hat{\Psi}(\mathbf{r}, t)\)</span>, in the Heisenberg representation, fulfils the exact equation</p>
+<p><span class="math display">\[
+\begin{aligned}
+i \hbar \frac{\partial}{\partial t} \hat{\Psi}(\mathbf{r}, t)= &amp; {[\hat{\Psi}(\mathbf{r}, t), \hat{H}]=\left[-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r}, t)\right.} \\
+&amp; \left.+\int \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}, t\right) V\left(\mathbf{r}^{\prime}-\mathbf{r}\right) \hat{\Psi}\left(\mathbf{r}^{\prime}, t\right) d \mathbf{r}^{\prime}\right] \hat{\Psi}(\mathbf{r}, t)
+\end{aligned}
+\]</span></p>
+<p>which can be obtained using expression (4.3) for the Hamiltonian <span class="math inline">\(\hat{H}\)</span> and the commutation relations (2.2) for the field operator.</p>
+<p>We can now follow the same considerations used in Chapter 4. It would be wrong to replace <span class="math inline">\(\hat{\Psi}(\mathbf{r}, t)\)</span> with <span class="math inline">\(\Psi(\mathbf{r}, t)\)</span> for a realistic potential. The replacement is, however, accurate if one uses an effective soft potential <span class="math inline">\(V_{e f f}\)</span> where Born approximation is applicable. The potential <span class="math inline">\(V_{e f f}\)</span> should reproduce the same low-energy scattering properties given by the bare potential <span class="math inline">\(V\)</span>. By assuming that the function <span class="math inline">\(\Psi(\mathbf{r}, t)\)</span> varies slowly on distances of the order of the range of the interatomic force, one can substitute <span class="math inline">\(\mathbf{r}^{\prime}\)</span> with <span class="math inline">\(\mathbf{r}\)</span> in the arguments of <span class="math inline">\(\Psi\)</span> to finally obtain the equation</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t)=\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r}, t)+g|\Psi(\mathbf{r}, t)|^{2}\right) \Psi(\mathbf{r}, t)
+\]</span></p>
+<p>for the order parameter with <span class="math inline">\(g=\int V_{e f f}(\mathbf{r}) d \mathbf{r}\)</span>. By expressing this integral in terms of the <span class="math inline">\(s\)</span>-wave scattering length <span class="math inline">\(a\)</span>, one again recovers the relation (4.11)</p>
+<p><span class="math display">\[
+g=\frac{4 \pi \hbar^{2} a}{m}
+\]</span></p>
+<p>As explained in Chapter 4, the validity of equations (5.2) and (5.3) is not restricted to soft potentials, but holds in general for arbitrary forces, the <span class="math inline">\(s\)</span>-wave scattering amplitude <span class="math inline">\(a\)</span> providing the relevant interaction parameter. Equation (5.2) was derived independently by Gross (1961) and Pitaevskii (1961) and is the main theoretical tool for investigating nonuniform dilute Bose gases at low temperature. It has the typical form of a mean field equation where the order parameter must be calculated in a self-consistent way.</p>
+<p>We have already anticipated that equation (5.2) for the order parameter <span class="math inline">\(\Psi\)</span> plays a role analogous to the Maxwell equations in classical electrodynamics. One can say that the condensate wave function represents the classical limit of the de Broglie wave, where the corpuscular aspect of matter is no longer important. Still, unlike the Maxwell equations, eqn (5.2) contains the quantum constant <span class="math inline">\(\hbar\)</span> explicitly. The reason for this difference is due to the different relation between energy ( <span class="math inline">\(\epsilon\)</span> ) and momentum ( <span class="math inline">\(p\)</span> ) in the case of photons and atoms, which implies a different relation between the frequency <span class="math inline">\(\omega=\epsilon / \hbar\)</span> and the wave vector <span class="math inline">\(k=p / \hbar\)</span> of the corresponding waves. For photons, the relation <span class="math inline">\(\epsilon=c p\)</span> provides the classical dispersion relation <span class="math inline">\(\omega=c k\)</span>. For atoms, the relation <span class="math inline">\(\epsilon=p^{2} / 2 m\)</span> instead yields the dispersion law <span class="math inline">\(\omega=\hbar k^{2} / 2 m\)</span>, containing explicitly <span class="math inline">\(\hbar\)</span>. This implies, in particular, that the coherence phenomena, like interference, depend on the value of the Planck constant (see Chapter 15). Another important peculiarity of the Gross-Pitaevskii eqn (5.2) is its nonlinearity. This arises from the interaction among particles and introduces an important analogy between Bose-Einstein condensation in atomic gases and nonlinear optics. Coherence and interaction effects are important features which can be investigated starting from the Gross-Pitaevskii equation and which make the physics of Bose-Einstein condensation a rich field of experimental and theoretical research.</p>
+<p>Let us briefly discuss the conditions of applicability of eqn (5.2). First, the total number of atoms should be large enough because only in this case are we authorized to use the concept of Bose-Einstein condensation. Second, in order to replace the field operator with the classical field we must assume that the condition (4.3) of weak interactions is satisfied and that the temperature of the sample is low enough. This permits us to ignore both the quantum and the thermal depletion of the condensate and implies that the order parameter is normalized to the total number of atoms: <span class="math inline">\(\int|\Psi|^{2} d \mathbf{r}=N\)</span>. The same conditions were also required to derive the Bogoliubov theory of weakly interacting Bose gases to lowest order (see Section 4.1) and imply that the density of the condensate coincides with the density of the gas:</p>
+<p><span class="math display">\[
+n(\mathbf{r})=|\Psi(\mathbf{r})|^{2}
+\]</span></p>
+<p>A further condition is that we are only allowed to use the Gross-Pitaevskii eqn (5.2) to investigate phenomena taking place over distances much larger than the scattering length. In fact, for microscopic distances the approximations needed to derive (5.2) are no longer valid.</p>
+<p>It is not difficult to build the many-body wave function corresponding to a given solution <span class="math inline">\(\Psi_{a}\)</span> of the Gross-Pitaevskii equation. In fact, as a consequence of the diluteness of the gas, one can ignore, to first approximation, correlations among particles, and write the many-body wave function of the system in the factorized form (Hartree-Fock approximation)</p>
+<p><span class="math display">\[
+\Phi_{a}\left(\mathbf{r}_{1}, \mathbf{r}_{2}, \ldots \mathbf{r}_{N}\right)=\left(\frac{1}{\sqrt{N}} \Psi_{a}\left(\mathbf{r}_{1}\right)\right)\left(\frac{1}{\sqrt{N}} \Psi_{a}\left(\mathbf{r}_{2}\right)\right) \ldots\left(\frac{1}{\sqrt{N}} \Psi_{a}\left(\mathbf{r}_{N}\right)\right)
+\]</span></p>
+<p>where <span class="math inline">\(\Psi_{a}\)</span> is the order parameter obtained by solving the Gross-Pitaevskii equation. Since the Gross-Pitaevskii equation is not linear, two solutions, <span class="math inline">\(\Psi_{a}\)</span> and <span class="math inline">\(\Psi_{b}\)</span>, corresponding to different values <span class="math inline">\(\mu_{a}\)</span> and <span class="math inline">\(\mu_{b}\)</span> of the chemical potential, are not necessarily orthogonal, i.e.&nbsp;the quantity <span class="math inline">\(N^{-1} \int d \mathbf{r} \Psi_{a}^{*} \Psi_{b}\)</span> can be different from zero. At first sight this seems to contradict the orthogonality condition predicted by quantum mechanics. However, one should not confuse the order parameter with the many-body wave function. The nonlinearity of the GP equation for the order parameter follows directly from the nonlinearity of eqn (5.1) for the field operator. Actually, equation (5.5) permits us to easily understand why the nonlinearity of the GP equation is compatible with the orthogonality of the corresponding many-body wave functions. In fact, even if two solutions of the GP equation are not orthogonal, the corresponding many-body wave functions (5.5) become orthogonal in the thermodynamic limit, their scalar product being given by the expression <span class="math inline">\(\left(\Phi_{a}, \Phi_{b}\right)=\left(N^{-1} \int d \mathbf{r} \Psi_{a}^{*} \Psi_{b}\right)^{N}\)</span>. This quantity tends to zero when <span class="math inline">\(N \rightarrow \infty\)</span>, since the integral <span class="math inline">\(N^{-1} \int d \mathbf{r} \Psi_{a}^{*} \Psi_{b}\)</span> is always smaller than unity, except when <span class="math inline">\(\Psi_{a} \equiv \Psi_{b}\)</span>. This result also confirms that the consistency of the mean field picture, expressed by the Gross-Pitaevskii equation, is only guaranteed for large values of <span class="math inline">\(N\)</span>.</p>
+<p>An alternative way to derive the time-dependent eqn (5.2) is obtained by imposing the stationarity condition</p>
+<p><span class="math display">\[
+\delta\left[-i \hbar \int \Psi^{*} \frac{\partial}{\partial t} \Psi d \mathbf{r} d t+\int E d t\right]=0
+\]</span></p>
+<p>to the action, yielding the equation</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial \Psi(\mathbf{r}, t)}{\partial t}=\frac{\delta E}{\delta \Psi^{*}(\mathbf{r}, t)}
+\]</span></p>
+<p>for the order parameter, where</p>
+<p><span class="math display">\[
+E=\int\left(\frac{\hbar^{2}}{2 m}|\nabla \Psi|^{2}+V_{e x t}(\mathbf{r})|\Psi|^{2}+\frac{g}{2}|\Psi|^{4}\right) d \mathbf{r}
+\]</span></p>
+<p>is the energy functional of the system. Let us discuss the conservation laws associated with eqn (5.2). First of all, this equation guarantees the conservation of the number of atoms <span class="math inline">\(N=\int|\Psi|^{2} d \mathbf{r}\)</span>. Let us multiply (5.2) by <span class="math inline">\(\Psi^{*}\)</span> and subtract the complex conjugate of the resulting expression. One then easily obtains the continuity equation</p>
+<p><span class="math display">\[
+\frac{\partial n}{\partial t}+\operatorname{div} \mathbf{j}=0
+\]</span></p>
+<p>where we have used eqn (5.4) for the density of the gas, and introduced the current density</p>
+<p><span class="math display">\[
+\left.\mathbf{j}(\mathbf{r}, t)=-\frac{i \hbar}{2 m}\left(\Psi^{*} \nabla \Psi-\Psi \nabla \Psi^{*}\right)\right)=n \frac{\hbar}{m} \nabla S
+\]</span></p>
+<p>Here <span class="math inline">\(S\)</span> is the phase of the order parameter, defined by</p>
+<p><span class="math display">\[
+\Psi(\mathbf{r}, t)=\sqrt{n(\mathbf{r}, t)} e^{i S(\mathbf{r}, t)}
+\]</span></p>
+<p>From eqn (5.9) it immediately follows that <span class="math inline">\(d N / d t=0\)</span>. Equation (5.10) shows that the vector</p>
+<p><span class="math display">\[
+\mathbf{v}_{s}(\mathbf{r}, t)=\frac{\hbar}{m} \nabla S(\mathbf{r}, t)
+\]</span></p>
+<p>is the velocity of the condensate flow which turns out to be irrotational ( <span class="math inline">\(\operatorname{curl} \mathbf{v}_{s}=0\)</span> ), a typical characteristic of superfluids, as we will discuss in Chapter 6.</p>
+<p>From eqn (5.2) it also follows that the energy (5.8) of the system is conserved, i.e.&nbsp;<span class="math inline">\(d E / d t=0\)</span>. This can easily be checked by direct differentiation of (5.8) and use of the Gross-Pitaevskii eqn (5.2). Of course this result holds only if the external potential does not depend on time.</p>
+<p>Finally, the equation for the momentum density of the gas can be written in the form</p>
+<p><span class="math display">\[
+m \frac{\partial j_{i}}{\partial t}+\frac{\partial \Pi_{i k}}{\partial x_{k}}=-n \frac{\partial V_{e x t}}{\partial x_{i}}
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\Pi_{i k}=\frac{\hbar^{2}}{4 m^{2}}\left[\frac{\partial \Psi}{\partial x_{i}} \frac{\partial \Psi^{*}}{\partial x_{k}}-\Psi \frac{\partial^{2} \Psi^{*}}{\partial x_{i} \partial x_{k}}+\text { c.c. }\right]+\frac{g n^{2}}{2} \delta_{i k}
+\]</span></p>
+<p>is the momentum flux tensor. Equation (5.13) explicitly shows that, in the absence of external fields, the total momentum <span class="math inline">\(\mathbf{p}=m \int \mathbf{j} d \mathbf{r}\)</span> is also conserved.</p>
+<p>It is also useful to derive an explicit equation for the phase <span class="math inline">\(S\)</span> of the order parameter. Inserting (5.11) into (5.2) one finds the equation</p>
+<p><span class="math display">\[
+\hbar \frac{\partial}{\partial t} S+\left(\frac{1}{2} m \mathbf{v}_{s}^{2}+V_{e x t}+g n-\frac{\hbar^{2}}{2 m \sqrt{n}} \nabla^{2} \sqrt{n}\right)=0
+\]</span></p>
+<p>It is worth pointing out that the equation of continuity (5.9) and the equation for the phase (5.15) provide a closed set of coupled equations, exactly equivalent to the original Gross-Pitaevskii equation. The Planck constant <span class="math inline">\(\hbar\)</span> enters the right-hand side of (5.15) through the term containing the gradient of the density. This is called the ‘quantum pressure’ term and reveals that the importance of quantum effects is emphasized in nonuniform gases.</p>
+<p>The Gross-Pitaevskii eqn (5.2) takes a simple form in the case of stationary solutions where the condensate wave function evolves in time according to the law (see eqn (2.22))</p>
+<p><span class="math display">\[
+\Psi(\mathbf{r}, t)=\Psi_{0}(\mathbf{r}) \exp \left(-\frac{i \mu t}{\hbar}\right)
+\]</span></p>
+<p>The time dependence is fixed by the chemical potential</p>
+<p><span class="math display">\[
+\mu=\frac{\partial E}{\partial N}
+\]</span></p>
+<p>while the Gross-Pitaevskii equation reduces to</p>
+<p><span class="math display">\[
+\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}(\mathbf{r})+g\left|\Psi_{0}(\mathbf{r})\right|^{2}-\mu\right) \Psi_{0}(\mathbf{r})=0
+\]</span></p>
+<p>where we have assumed that the external potential does not depend on time. The value of the chemical potential <span class="math inline">\(\mu\)</span> is fixed by the normalization condition <span class="math inline">\(\int\left|\Psi_{0}(\mathbf{r})\right|^{2} d \mathbf{r}=N\)</span>. A mathematically rigorous proof that eqn (5.18) describes the ground state of a dilute Bose gas of particles interacting with repulsive forces has been given by Lieb et al.&nbsp;(2000). A rigorous derivation of the time-dependent GP eqn (5.2) has been given by Erdős et al.&nbsp;(2010).</p>
+<p>Equation (5.18) can be also obtained by imposing the stationarity condition to the energy (5.8) with respect to variations of <span class="math inline">\(\Psi_{0}^{*}\)</span>, with the constraint that the number <span class="math inline">\(N\)</span> of atoms is fixed. This corresponds to using the grand canonical energy</p>
+<p><span class="math display">\[
+E^{\prime}=E-\mu \int\left|\Psi_{0}(\mathbf{r})\right|^{2} d \mathbf{r}
+\]</span></p>
+<p>instead of <span class="math inline">\(E\)</span> in the variational calculation. In this case the natural thermodynamic variable is the chemical potential rather than the number of particles, which can be determined using the relation <span class="math inline">\(N=-\left(\partial E^{\prime} / \partial \mu\right)=\int\left|\Psi_{0}(\mathbf{r})\right|^{2} d \mathbf{r}\)</span>.</p>
+<p>Equation (5.18) admits different solutions. The solution with the lowest energy defines the order parameter of the ground state and in general turns out to be a real function. The excited solutions are instead usually given by complex functions, the vortex state being the most famous example. The Gross-Pitaevskii eqn (5.18) will be systematically employed in the second part of this volume to calculate the wave function of the condensate of interacting Bose gases confined in traps. An equation of similar form has also been considered in connection with the theory of superfluidity near the <span class="math inline">\(\lambda\)</span> point (Ginzburg and Pitaevskii, 1958) where, however, the coefficients of the equation have a different meaning.</p>
+<p>For a uniform gas, in the absence of the external potential, eqn (5.18) simply gives <span class="math inline">\(\mu=g\left|\Psi_{0}\right|^{2}=g n\)</span> in agreement with (4.16). In the same limit eqn (5.8) coincides with the Bogoliubov expression (4.10) for ground state energy. We then conclude that the theory presented in this section, when applied to the ground state, corresponds to the lowest-order approximation of Bogoliubov theory developed in Chapter 4 in the case of uniform gases.</p>
+</section>
+<section id="thomas-fermi-limit" class="level3">
+<h3 class="anchored" data-anchor-id="thomas-fermi-limit">5.2 Thomas-Fermi limit</h3>
+<p>If the density of the gas changes slowly in space, then the quantum pressure term proportional to <span class="math inline">\(\hbar^{2}\)</span> in eqn (5.15) can be neglected and the equations of motion simplify further. Let us indicate with <span class="math inline">\(D\)</span> the typical distance characterizing the density variations taking place in the system. This can be the size of the condensate if we are interested in the ground state, or the wavelength of the density oscillations if we consider time-dependent configurations. The quantum pressure term scales as <span class="math inline">\(\nabla^{2} \sqrt{n} / \sqrt{n} \sim D^{-2}\)</span> and, according to eqn (5.15), becomes negligible if <span class="math inline">\(D\)</span> is much larger than the healing length <span class="math inline">\(\xi=\hbar / \sqrt{2 m g n}\)</span> introduced in Chapter 4 (see eqn (4.39)) to discuss the transition between the phonon and single-particle regimes in the Bogoliubov excitation spectrum. It is interesting to compare the healing length with the average distance <span class="math inline">\(d=n^{-1 / 3}\)</span> between particles. The ratio</p>
+<p><span class="math display">\[
+\frac{\xi}{d}=\frac{1}{\sqrt{8 \pi}} \frac{1}{\left(n a^{3}\right)^{1 / 6}}
+\]</span></p>
+<p>increases by decreasing the value of the gas parameter. However, its dependence on the quantity <span class="math inline">\(n a^{3}\)</span> is very weak.</p>
+<p>If we neglect the quantum pressure term in eqn (5.15) (Thomas-Fermi approximation) we find the following equation for the gradient of the phase:</p>
+<p><span class="math display">\[
+m \frac{\partial}{\partial t} \mathbf{v}_{s}+\nabla\left(\frac{1}{2} m \mathbf{v}_{s}^{2}+V_{e x t}+g n\right)=0
+\]</span></p>
+<p>Notice that in eqn (5.21) the Planck constant has disappeared. Actually this equation coincides with the classical Euler’s equation for potential flow of a non-viscous gas with pressure <span class="math inline">\(P=g n^{2} / 2\)</span>. The sound velocity of such a gas is <span class="math inline">\(c=\sqrt{g n / m}\)</span>, in agreement with the Bogoliubov result (4.15). On the other hand, the equation of continuity (5.9) can be rewritten in terms of the superfluid velocity <span class="math inline">\(\mathbf{v}_{s}\)</span> as</p>
+<p><span class="math display">\[
+\frac{\partial n}{\partial t}+\operatorname{div}\left(v_{s} n\right)=0
+\]</span></p>
+<p>Equations (5.21) and (5.22) have the typical form of the hydrodynamic equations of superfluids (see Chapter 6) and will be used extensively in this volume.</p>
+<p>In the Thomas-Fermi limit the ground state configuration takes a particularly simple form. In fact, using eqn (5.21) with <span class="math inline">\(\boldsymbol{v}_{s}=0\)</span> or, equivalently, neglecting the kinetic energy term in (5.18), one obtains the result</p>
+<p><span class="math display">\[
+g n(\boldsymbol{r})+V_{e x t}(\boldsymbol{r})=\mu
+\]</span></p>
+<p>where <span class="math inline">\(\mu\)</span> is the ground state chemical potential. Equation (5.23) expresses the condition of local equilibrium for a system whose chemical potential, in the absence of the external field, would be given by the Bogoliubov relation <span class="math inline">\(\mu=g n\)</span>.</p>
+</section>
+<section id="vortex-line-in-the-weakly-interacting-bose-gas" class="level3">
+<h3 class="anchored" data-anchor-id="vortex-line-in-the-weakly-interacting-bose-gas">5.3 Vortex line in the weakly interacting Bose gas</h3>
+<p>As already anticipated, the stationary solutions of the Gross-Pitaevskii equation are characterized by an order parameter varying in time through a global phase fixed by the chemical potential (see eqn (5.16)), and the equation for the order parameter takes the form (5.18). The vortical solution of the GP equation, which will be discussed in the present section, exhibits nontrivial features due to the occurrence of a core region where the density goes to zero. The size of this region turns out to be of the order of the healing length so that the vortex solution cannot be described using the hydrodynamic equations developed in the previous section, but should be found including the quantum pressure term explicitly. Vortices are not, in general, stable configurations and only in a frame rotating at high angular velocity do they correspond to local or global minima of the energy functional (5.8). Quantized vortex lines were predicted by Onsager (1949) and Feynman (1955). The theory presented in this section was developed by Gross (1961) and Pitaevskii (1961).</p>
+<p>The study of vortices provides an important insight into the problem of rotations, a subject of great relevance in the physics of superfluids. In fact, it is well known that a superfluid cannot rotate as a normal fluid. In usual systems the velocity field corresponding to a rotation is given by the rigid-body form: <span class="math inline">\(\boldsymbol{v}=\boldsymbol{\Omega} \times \boldsymbol{r}\)</span> and is characterized by a diffused vorticity: curl <span class="math inline">\(\boldsymbol{v}=2 \boldsymbol{\Omega} \neq 0\)</span>. This velocity field contradicts the irrotationality condition (5.12) of superfluids, which are consequently expected to rotate in a different way.</p>
+<p>Let us take a gas confined in a macroscopical cylindrical vessel of radius <span class="math inline">\(R\)</span> and length <span class="math inline">\(L\)</span> and let us look for a solution of the Gross-Pitaevskii equation corresponding to a rotation around the axis of the cylinder. Such a solution can be found in the form (see eqn (5.11))</p>
+<p><span class="math display">\[
+\Psi_{0}(\boldsymbol{r})=e^{i s \varphi}\left|\Psi_{0}(r)\right|
+\]</span></p>
+<p>where we have introduced the cylindrical coordinates <span class="math inline">\(r, \varphi\)</span>, and <span class="math inline">\(z\)</span> and <span class="math inline">\(\left|\Psi_{0}\right|=\sqrt{n}\)</span>. Due to the symmetry of the problem the modulus of the order parameter depends only on the radial variable <span class="math inline">\(r\)</span>. The parameter <span class="math inline">\(s\)</span> is an integer in order to ensure that the wave function (5.24) is single valued. This wave function is an eigenstate of the angular momentum with <span class="math inline">\(\ell_{z}=s \hbar\)</span> so that the vortex carries a total angular momentum equal to <span class="math inline">\(L_{z}=N s \hbar\)</span>. The wave function (5.24) represents a gas rotating around the <span class="math inline">\(z\)</span>-axis with tangential velocity (see eqn (5.12))</p>
+<p><span class="math display">\[
+v_{s}=\frac{\hbar}{m} \frac{s}{r} .
+\]</span></p>
+<p>This law is completely different from the rigid rotational field <span class="math inline">\(\mathbf{v}=\boldsymbol{\Omega} \times \mathbf{r}\)</span> which is also tangential, but whose modulus increases with <span class="math inline">\(r\)</span> (see Figure 5.1). The circulation of the velocity field over a closed contour around the <span class="math inline">\(z\)</span>-axis is given by</p>
+<p><span class="math display">\[
+\oint \mathbf{v}_{s} \cdot d \mathbf{l}=2 \pi s \frac{\hbar}{m}
+\]</span></p>
+<p>and turns out to be quantized in units of <span class="math inline">\(h / m\)</span>, independent of the radius of the contour. This is the consequence of the fact that the vorticity of the velocity field (5.25) is concentrated on the <span class="math inline">\(z\)</span>-axis according to the law</p>
+<p><span class="math display">\[
+\operatorname{curl}_{s}=2 \pi s \frac{\hbar}{m} \delta^{(2)}\left(\mathbf{r}_{\perp}\right) \hat{\mathbf{z}}
+\]</span></p>
+<p>where <span class="math inline">\(\mathbf{r}_{\perp}\)</span> is a two-dimensional vector in the <span class="math inline">\(x, y\)</span> plane, and <span class="math inline">\(\hat{\mathbf{z}}\)</span> is the unit vector in the <span class="math inline">\(z\)</span>-th direction. Results (5.24) and (5.27) show that the irrotationality criterion, associated with the occurrence of Bose-Einstein condensation, is satisfied everywhere except on the line of the vortex.</p>
+<p>Substituting (5.24) into eqn (5.18) we obtain the following equation for <span class="math inline">\(\left|\Psi_{0}\right|\)</span> :</p>
+<p><span class="math display">\[
+-\frac{\hbar^{2}}{2 m} \frac{1}{r} \frac{d}{d r}\left(r \frac{d\left|\Psi_{0}\right|}{d r}\right)+\frac{\hbar^{2} s^{2}}{2 m r^{2}}\left|\Psi_{0}\right|+g\left|\Psi_{0}\right|^{3}-\mu\left|\Psi_{0}\right|=0 .
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/05_chapter_figure_01.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 5.1 Tangential velocity field for irrotational ( <span class="math inline">\(v_{i r r}\)</span> ) and rigid rotational ( <span class="math inline">\(v_{r i g}\)</span> ) flow. The irrotational velocity field diverges like <span class="math inline">\(1 / r\)</span> as <span class="math inline">\(r \rightarrow 0\)</span>. Here <span class="math inline">\(r\)</span> and <span class="math inline">\(v\)</span> are measured in arbitrary units (a.u.).</figcaption>
+</figure>
+</div>
+<p>At large distances from the vortex line the density of the gas must approach its unperturbed uniform value <span class="math inline">\(n\)</span> and hence <span class="math inline">\(\left|\Psi_{0}\right| \rightarrow \sqrt{n}\)</span>. This suggests the introduction of the dimensionless function</p>
+<p><span class="math display">\[
+\left|\Psi_{0}\right|=\sqrt{n} f(\eta),
+\]</span></p>
+<p>where <span class="math inline">\(\eta=r / \xi\)</span> and <span class="math inline">\(\xi=\hbar / \sqrt{2 m g n}\)</span> is the healing length. The real function <span class="math inline">\(f(\eta)\)</span> satisfies the equation</p>
+<p><span class="math display">\[
+\frac{1}{\eta} \frac{d}{d \eta}\left(\eta \frac{d f}{d \eta}\right)+\left(1-\frac{s^{2}}{\eta^{2}}\right) f-f^{3}=0,
+\]</span></p>
+<p>with the constraint <span class="math inline">\(f(\infty)=1\)</span>. For <span class="math inline">\(\eta \rightarrow 0\)</span> the physical solution of (5.30) tends to zero as <span class="math inline">\(f \sim \eta^{|s|}\)</span>, so the density <span class="math inline">\(n(r)=\left|\Psi_{0}(r)\right|^{2}\)</span> of the liquid tends to zero on the axis of the vortex. From the dimensionless nature of eqn (5.30) one sees that the core of the vortex line, i.e.&nbsp;the region near the axis where the density is perturbed in a significant way, is of the order of the healing length <span class="math inline">\(\xi\)</span>. In Figure 5.2 the function <span class="math inline">\(f(\eta)\)</span> is shown for the values <span class="math inline">\(s=1\)</span> and <span class="math inline">\(s=2\)</span>.</p>
+<p>The energy of the vortex is calculated by evaluating the integral (5.8) with the wave function (5.24) and subtracting from this expression the ground state energy of the uniform gas occupying the volume <span class="math inline">\(V=L \pi R^{2}\)</span> of the cylinder. This subtraction, however, should be made at fixed <span class="math inline">\(N\)</span> and should hence take into account the changes of the density of the gas at large distances, due to the presence of the vortical line. We can avoid this problem by carrying out the calculation at fixed chemical potential <span class="math inline">\(\mu\)</span> and using the grand canonical energy (5.19). In other words the energy of the vortex line is calculated as <span class="math inline">\(E_{v}=E^{\prime}-E_{g}^{\prime}\)</span>, where <span class="math inline">\(E_{g}^{\prime}=V g n^{2} / 2-\mu V n\)</span>. Now we can safely</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/05_chapter_figure_02.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 5.2 Vortical solutions ( <span class="math inline">\(s=1\)</span>, solid line; <span class="math inline">\(s=2\)</span>, dashed line) of the Gross-Pitaevskii equation as a function of the radial coordinate <span class="math inline">\(r / \xi\)</span>. The density of the gas is given by <span class="math inline">\(n(\mathbf{r})= n f^{2}\)</span>, where <span class="math inline">\(n\)</span> is the density of the uniform gas.</figcaption>
+</figure>
+</div>
+<p>introduce the chemical potential <span class="math inline">\(\mu=g n\)</span> into <span class="math inline">\(E_{v}\)</span>, because corrections to <span class="math inline">\(\mu\)</span>, due to the presence of the vortical line, are negligible. In terms of the dimensionless function <span class="math inline">\(f\)</span> we have</p>
+<p><span class="math display">\[
+E_{v}=\frac{L \pi \hbar^{2} n}{m} \int_{0}^{R / \xi}\left[\left(\frac{d f}{d \eta}\right)^{2}+\frac{s^{2}}{\eta^{2}} f^{2}+\frac{1}{2}\left(f^{2}-1\right)^{2}\right] \eta d \eta
+\]</span></p>
+<p>Integration of (5.31) with proper accuracy yields the result (Pitaevskii, 1961)</p>
+<p><span class="math display">\[
+E_{v}=L \pi n \frac{\hbar^{2}}{m} \ln \left(\frac{1.46 R}{\xi}\right)
+\]</span></p>
+<p>for the excitation energy of the <span class="math inline">\(s=1\)</span> vortex, holding for <span class="math inline">\(R \gg \xi\)</span>. The main contribution to <span class="math inline">\(E_{v}\)</span> comes from the kinetic energy which provides the leading term arising from the large <span class="math inline">\(r\)</span> behaviour of the velocity field (5.25). The energy <span class="math inline">\(E_{v}\)</span> is macroscopically large since it increases with the size the sample as <span class="math inline">\(L \ln R\)</span>. The relative change <span class="math inline">\(E_{v} / E_{g}\)</span> with respect to the ground state energy is, however, vanishingly small in the thermodynamic limit. This is consistent with the fact that the chemical potential of the gas has not changed in the same limit.</p>
+<p>Result (5.32) has been derived in the laboratory frame. In a frame rotating with angular velocity <span class="math inline">\(\Omega\)</span> one should consider the Hamiltonian</p>
+<p><span class="math display">\[
+H=H_{0}-\Omega L_{z}
+\]</span></p>
+<p>where <span class="math inline">\(H_{0}\)</span> ad <span class="math inline">\(L_{z}\)</span> are, respectively, the Hamiltonian and the angular momentum in the laboratory frame. It is then easy to see that in the rotating frame the vortex solution, which carries angular momentum <span class="math inline">\(L_{z}=N \hbar\)</span>, becomes energetically favourable with respect to the ground state solution of <span class="math inline">\(H_{0}\)</span> if <span class="math inline">\(\Omega\)</span> is sufficiently high. This happens for angular velocities larger than the critical value</p>
+<p><span class="math display">\[
+\Omega_{c}=\frac{E_{v}}{N \hbar}=\frac{\hbar}{m R^{2}} \ln \left(\frac{1.46 R}{\xi}\right)
+\]</span></p>
+</section>
+<section id="vortex-rings" class="level3">
+<h3 class="anchored" data-anchor-id="vortex-rings">5.4 Vortex rings</h3>
+<p>In addition to the vortex configuration discussed in the preceding section one can also study solutions corresponding to vortex lines of more complicated form. In this section we consider the so-called vortex rings, i.e.&nbsp;closed vortex lines of circular form with radius <span class="math inline">\(R_{0}\)</span> (see Figure 5.3). These solutions are associated with a localized perturbation of the density profile moving with respect to the fluid at constant velocity. They consequently correspond to stationary solutions of the Gross-Pitaevskii equation in the frame moving with the velocity of the ring.</p>
+<p>For large rings, such that <span class="math inline">\(R_{0} \gg \xi\)</span>, the energy of the vortex can be easily calculated starting from the results discussed in the preceding section. In fact, in this case it is possible to introduce a cut-off distance <span class="math inline">\(R_{c}\)</span> which separates the region near the vortex line ( <span class="math inline">\(r_{\perp} \ll R_{c}\)</span> ) from the region far from the line ( <span class="math inline">\(r_{\perp} \gg R_{c}\)</span> ). Here <span class="math inline">\(r_{\perp}\)</span> is the distance</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/05_chapter_figure_03.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 5.3 For large vortex rings the phase <span class="math inline">\(S\)</span> exhibits a discontinuity on the surface enclosed by the ring.</figcaption>
+</figure>
+</div>
+<p>from the vortex line and <span class="math inline">\(R_{c}\)</span> should satisfy the condition <span class="math inline">\(\xi \ll R_{c} \ll R_{0}\)</span>. In the first region one can consider the vortex as a straight line and its energy can be calculated directly by employing eqn (5.32). In the second region the gas can be treated as an incompressible fluid whose excitation energy arises from the kinetic energy term. The sum of the two contributions does not depend on <span class="math inline">\(R_{c}\)</span> and one obtains the simple result (Amit and Gross, 1966; Roberts and Grant, 1971)</p>
+<p><span class="math display">\[
+\epsilon\left(R_{0}\right)=2 \pi^{2} R_{0} \frac{\hbar^{2}}{m} n \ln \left(\frac{1.59 R}{\xi}\right) .
+\]</span></p>
+<p>A peculiar feature of the vortex ring is that the corresponding velocity flow generates a net momentum <span class="math inline">\(\mathbf{p}=m \int d \mathbf{r} n \mathbf{v}_{s}\)</span>. This can easily be calculated for large rings. In fact, if <span class="math inline">\(\xi \ll R_{0}\)</span> one can neglect the density inhomogeneity produced by the vortex line and write <span class="math inline">\(\mathbf{p}=m n \int d \mathbf{r} \nabla S\)</span>. This integral can be transformed into the surface integral <span class="math inline">\(m n \int d \mathbf{s} S\)</span>, where the surface should include a cut characterized by the <span class="math inline">\(2 \pi\)</span> discontinuity of the phase <span class="math inline">\(S\)</span>. The integral finally yields the result</p>
+<p><span class="math display">\[
+\mathbf{p}=2 \pi^{2} \hbar n R_{0}^{2} \mathbf{n},
+\]</span></p>
+<p>where <span class="math inline">\(\mathbf{n}\)</span> is the unit vector perpendicular to the ring. One should, however, recall that the velocity <span class="math inline">\(\mathbf{v}_{s}\)</span> decreases at large distances like <span class="math inline">\(1 / r^{3}\)</span> so that the contribution from the remote surface containing the ring cannot be ignored without further considerations. We can always consider a nonstationary configuration corresponding to the creation of the ring at some initial time. Then for large, but finite times, the velocity <span class="math inline">\(v_{s}\)</span> is equal to zero at infinity and the integral over the remote surface vanishes (see also Pitaevskii, 2014).</p>
+<p>In contrast to the straight vortex line, the vortex ring is not at rest, but moves with velocity</p>
+<p><span class="math display">\[
+v=\frac{d \epsilon}{d p}=\frac{d \epsilon / d R_{0}}{d p / d R_{0}}
+\]</span></p>
+<p>and explicit differentiation yields the result</p>
+<p><span class="math display">\[
+v=\frac{\hbar}{2 m R_{0}} \ln \left(\frac{4.32 R}{\xi}\right)
+\]</span></p>
+<p>which holds for large rings satisfying the condition <span class="math inline">\(R_{0} \gg \xi\)</span>. Equation (5.38) shows that the velocity becomes smaller and smaller as the size of the ring increases.</p>
+<p>Starting from the Gross-Pitaevskii equation it is also possible to obtain solutions for rings with size comparable to the healing length and for which results (5.35)-(5.38) do not apply. Let us consider a ring with its centre on the <span class="math inline">\(z\)</span>-axis and moving in the <span class="math inline">\(z\)</span>-direction. One can look for a solution of the equations of motion in the form</p>
+<p><span class="math display">\[
+\Psi(\mathbf{r}, t)=\Psi_{0}(r, z-v t) e^{-i \mu t / \hbar}
+\]</span></p>
+<p>where the velocity <span class="math inline">\(v\)</span> is a constant parameter. Let us introduce the dimensionless cylindrical variables <span class="math inline">\(\eta=r / \xi\)</span> and <span class="math inline">\(\zeta=(z-v t) / \xi\)</span> and write the order parameter as</p>
+<p><span class="math display">\[
+\Psi_{0}(r, z-v t)=\sqrt{n} f(\eta, \zeta)
+\]</span></p>
+<p>Substituting eqn (5.40) into (5.2), we find the following equation for the wave function <span class="math inline">\(f\)</span> :</p>
+<p><span class="math display">\[
+2 i U \frac{\partial f}{\partial \zeta}=\frac{1}{\eta} \frac{\partial}{\partial \eta}\left(\eta \frac{\partial f}{\partial \eta}\right)+\frac{\partial^{2} f}{\partial \zeta^{2}}+f\left(1-|f|^{2}\right)
+\]</span></p>
+<p>where the dimensionless velocity <span class="math inline">\(U\)</span> is defined by</p>
+<p><span class="math display">\[
+U=\frac{m v \xi}{\hbar}=\frac{v}{c \sqrt{2}}
+\]</span></p>
+<p>where <span class="math inline">\(c\)</span> is the usual velocity of sound and we have set <span class="math inline">\(\mu=g n\)</span>. Equation (5.41) should be solved subject to the boundary conditions <span class="math inline">\(f \rightarrow 1\)</span> when <span class="math inline">\(\eta, \zeta \rightarrow \infty\)</span>. This problem was solved by Jones and Roberts (1982). The important quantities to calculate are the energy and the momentum of the ring. The excitation energy <span class="math inline">\(\epsilon\)</span> can be calculated by subtracting the energy of a uniform gas from (5.8). Similar to the calculation of the vortex energy it is convenient to use the grand canonical energy <span class="math inline">\(E^{\prime}\)</span>. In terms of the dimensionless variables one can write</p>
+<p><span class="math display">\[
+\epsilon=E^{\prime}-E_{g}^{\prime}=\frac{\hbar^{2}}{m} \xi n \widetilde{\epsilon},
+\]</span></p>
+<p>with</p>
+<p><span class="math display">\[
+\widetilde{\epsilon}=\frac{1}{2} \int\left[\left|\frac{\partial f}{\partial \eta}\right|^{2}+\left|\frac{\partial f}{\partial \zeta}\right|^{2}+\frac{1}{2}\left(1-|f|^{2}\right)^{2}\right] 2 \pi \eta d \eta d \zeta
+\]</span></p>
+<p>For the momentum of the vortex ring one instead finds the result</p>
+<p><span class="math display">\[
+p=\hbar n \xi^{2} \widetilde{p}
+\]</span></p>
+<p>with</p>
+<p><span class="math display">\[
+\widetilde{p}=\frac{i}{2} \int\left[(f-1) \frac{\partial f^{*}}{\partial \zeta}-\left(f^{*}-1\right) \frac{\partial f}{\partial \zeta}\right] 2 \pi \eta d \eta d \zeta
+\]</span></p>
+<p>In deriving result (5.46) we have subtracted from the total momentum <span class="math inline">\(m \int d \mathbf{r} n \nabla S\)</span> the quantity <span class="math inline">\((i n \hbar \xi) \int\left(\partial f^{*} / \partial \zeta-\partial f / \partial \zeta\right) \pi \eta d \eta d \zeta\)</span>, which can be transformed into an integral on the remote surface and, according to the arguments discussed after eqn (5.36), can be safely set equal to zero. This ensures the convergency of the integral (5.46). A remarkable feature of the above formalism is that the velocity <span class="math inline">\(v\)</span> of the ring, entering the ansatz (5.39) for the solution of the Gross-Pitaevskii equation, exactly satisfies the relationship <span class="math inline">\(v=d \epsilon / d p\)</span> or, in dimensionless units, <span class="math inline">\(U=d \widetilde{\epsilon} / d \widetilde{p}\)</span>. This can be formally proven using eqn (5.41) and results (5.44) and (5.46). The calculation of <span class="math inline">\(\epsilon\)</span> and <span class="math inline">\(p\)</span> reveals interesting features. At small velocities <span class="math inline">\(U\)</span>, corresponding to large rings, the energy and the momentum approach the results (5.35) and (5.36) and the phase of <span class="math inline">\(f\)</span> acquires the value <span class="math inline">\(2 \pi\)</span> around the vortical line. The radius of the ring decreases as <span class="math inline">\(U\)</span> increases and for <span class="math inline">\(U=U_{1}=0.62\)</span>, corresponding to <span class="math inline">\(v=0.88 c\)</span>, it becomes equal to zero. For <span class="math inline">\(U&gt;U_{1}\)</span> the phase of the order parameter becomes single valued. Furthermore, both <span class="math inline">\(\widetilde{\epsilon}\)</span> and <span class="math inline">\(\widetilde{p}\)</span> have a minimum at <span class="math inline">\(U=U_{2}=0.66\)</span>. This means that in the <span class="math inline">\(\epsilon-p\)</span> plane there are two branches of solutions, with a bifurcation at <span class="math inline">\(U=U_{2}\)</span> (see Figure 5.4). The upper branch is unstable. Since the value <span class="math inline">\(U=1 / \sqrt{2}=0.71\)</span> corresponds to <span class="math inline">\(v=c\)</span>, the velocity <span class="math inline">\(U_{2}\)</span> of the excitation with the minimal energy is of the order, but smaller than, the velocity of sound. The velocity of the ring approaches the sound velocity for the excitations of the upper branch in the asymptotic limit <span class="math inline">\(p, \epsilon \rightarrow \infty\)</span>. It is also worth noticing that the minimum value of the energy scales (see eqn (5.43)) like <span class="math inline">\(\hbar^{2} \xi n / m \sim \mu /\left(n a^{3}\right)^{1 / 2}\)</span> and is consequently much larger than the typical energies of the elementary excitations, fixed by the chemical potential.</p>
+<p>Another interesting problem is the one of vortex pairs, corresponding to two parallel vortices of opposite circulation and separated by a distance <span class="math inline">\(d\)</span>. The problem can be easily solved if <span class="math inline">\(d \gg \xi\)</span>. In this case the energy and momentum are calculated using the same procedure yielding eqns (5.35) and (5.36). Within logarithmic accuracy one finds the results</p>
+<p><span class="math display">\[
+\epsilon=2 \pi \frac{n \hbar^{2}}{m} \ln \left(\frac{d}{\xi}\right)
+\]</span></p>
+<p>for the energy per unit length, and</p>
+<p><span class="math display">\[
+p=2 \pi n \hbar d
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/05_chapter_figure_04.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 5.4 Energy-momentum diagram for a vortex ring in reduced units (see text). The lower branch is stable, and for <span class="math inline">\(\tilde{p} \gg \tilde{p}_{1}\)</span> the circulation of the velocity field around the vortical line is different from zero. The upper branch is unstable. Its velocity approaches the sound velocity <span class="math inline">\((U=1 / \sqrt{2})\)</span> for <span class="math inline">\(\tilde{p} \gg 1\)</span>.</figcaption>
+</figure>
+</div>
+<p>for the momentum per unit length. Similar to the ring, a vortex pair is not at rest, but moves with velocity <span class="math inline">\(v=d \epsilon / d p=\hbar / m d\)</span>.</p>
+<p>Vortex pairs can also be investigated in the more microscopic regime where <span class="math inline">\(d\)</span> is of the order of the healing length or smaller. In this case it is convenient to rewrite eqn (5.41) in terms of the dimensionless Cartesian coordinates <span class="math inline">\(x / \xi\)</span> and <span class="math inline">\(y / \xi\)</span> (vortices are aligned along the <span class="math inline">\(z\)</span>-th axis), and to express the energy and momentum per unit of length in the form <span class="math inline">\(\epsilon=\left(\hbar^{2} / m\right) n \widetilde{\epsilon}\)</span> and <span class="math inline">\(p=\hbar n \xi \widetilde{p}\)</span>, respectively, where <span class="math inline">\(\widetilde{\epsilon}\)</span> and <span class="math inline">\(\widetilde{p}\)</span> are dimensionless quantities. The solutions can again be discussed as a function of the reduced velocity <span class="math inline">\(U=m v \xi / \hbar\)</span> (see eqn (5.42)). The properties of the new solutions are, however, different with respect to those found in the rings. There is again a critical value of the velocity taking place at <span class="math inline">\(U=U_{1}=0.5\)</span>. If <span class="math inline">\(U&lt;U_{1}\)</span> there are two points where the order parameter vanishes, corresponding to a vortex pair. However, the separation <span class="math inline">\(d\)</span> between the two vortices tends to zero when <span class="math inline">\(U \rightarrow U_{1}\)</span>. For <span class="math inline">\(U&gt;U_{1}\)</span> the solution no longer corresponds to a vortex pair, but rather to a localized density perturbation without any singularity. Such a solution also exists in the limit <span class="math inline">\(\widetilde{p} \rightarrow 0\)</span> where <span class="math inline">\(U \rightarrow 1 / \sqrt{2}\)</span> and <span class="math inline">\(v \rightarrow c\)</span> (Jones and Roberts, 1982). The dispersion law of the vortex pair excitation is shown in Figure 5.5.</p>
+</section>
+<section id="solitons" class="level3">
+<h3 class="anchored" data-anchor-id="solitons">5.5 Solitons</h3>
+<p>In this section we will consider special solutions of the time-dependent Gross-Pitaevskii eqns (5.2) called solitons. In the case of repulsive forces these solutions correspond to a localized modulation of the density profile moving in the medium at constant velocity, in such a way that the intrinsic shape of the system is preserved in time. The profile</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/05_chapter_figure_05.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 5.5 Energy-momentum diagram for a vortex-antivortex pair in reduced units. For small momenta the slope approaches the sound velocity.</figcaption>
+</figure>
+</div>
+<p>in the perturbed region is characterized by a suppression of the density with respect to the bulk value (grey soliton).</p>
+<p>The existence of grey solitons is directly related to the nonlinearity of the GP equations, whose effect is compensated by the quantum pressure term arising from the kinetic energy. The typical length characterizing the extension of the density modulation is then fixed by the healing length. In the present section we will consider one-dimensional solutions, where the order parameter <span class="math inline">\(\Psi_{0}\)</span> depends only on the coordinate <span class="math inline">\(z\)</span>, through the combination <span class="math inline">\(z-v t\)</span>. Introducing the dimensionless variables as in eqn (5.40), one can write <span class="math inline">\(\Psi(z, t)=\Psi_{0}(z-v t) e^{-i \mu t / \hbar} \equiv \sqrt{n} f(\zeta) e^{-i \mu t / \hbar}\)</span> obtaining, by analogy with (5.41), the equation</p>
+<p><span class="math display">\[
+2 i U \frac{\mathrm{~d} f}{\mathrm{~d} \zeta}=\frac{\mathrm{d}^{2} f}{\mathrm{~d} \zeta^{2}}+f\left(1-|f|^{2}\right),
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\zeta=\frac{(z-v t)}{\xi}
+\]</span></p>
+<p>and now the wave function does not depend on the ‘radial’ variable <span class="math inline">\(\eta\)</span>. Our goal is to construct a ‘localized’ solution satisfying the boundary conditions</p>
+<p><span class="math display">\[
+|f| \rightarrow 1, \frac{d f}{d \zeta} \rightarrow 0
+\]</span></p>
+<p>as <span class="math inline">\(\zeta \rightarrow \pm \infty\)</span>. By multiplying eqn (5.49) by <span class="math inline">\(f^{*}\)</span> and subtracting the complex-conjugated equation one finds, after a simple integration,</p>
+<p><span class="math display">\[
+U\left(1-|f|^{2}\right)+f_{1} \frac{d f_{2}}{d \zeta}-f_{2} \frac{d f_{1}}{d \zeta}=0
+\]</span></p>
+<p>which is consistent with the boundary conditions (5.51), where <span class="math inline">\(f_{1}\)</span> and <span class="math inline">\(f_{2}\)</span> are, respectively, the real and imaginary part of the complex function <span class="math inline">\(f=f_{1}+i f_{2}\)</span>. Equation (5.52) is actually the continuity eqn (5.9) expressed in the new variables. A second equation for the function <span class="math inline">\(f\)</span> can be derived by taking the imaginary part of (5.49). One finds:</p>
+<p><span class="math display">\[
+2 U \frac{\mathrm{~d} f_{1}}{\mathrm{~d} \zeta}=\frac{\mathrm{d}^{2} f_{2}}{\mathrm{~d} \zeta^{2}}+f_{2}\left(1-|f|^{2}\right)
+\]</span></p>
+<p>Exclusion of <span class="math inline">\(d f_{1} / d \zeta\)</span> from the last two equations gives:</p>
+<p><span class="math display">\[
+f_{2} \frac{\mathrm{~d}^{2} f_{2}}{\mathrm{~d} \zeta^{2}}-2 U f_{1} \frac{\mathrm{~d} f_{2}}{\mathrm{~d} \zeta}+\left(f_{2}^{2}-2 U^{2}\right)\left(1-|f|^{2}\right)=0
+\]</span></p>
+<p>This equation has an obvious solution <span class="math inline">\(f_{2}=\sqrt{2} U=v / c\)</span>, satisfying the second boundary condition (5.51). Substitution into (5.52) yields the equation</p>
+<p><span class="math display">\[
+\sqrt{2} \frac{d f_{1}}{d \zeta}=\left(1-\frac{v^{2}}{c^{2}}-f_{1}^{2}\right)
+\]</span></p>
+<p>for the real part <span class="math inline">\(f_{1}\)</span>. Integration of (5.55) is straightforward and yields the nontrivial result (Tsuzuki, 1971)</p>
+<p><span class="math display">\[
+\Psi_{0}(z-v t)=\sqrt{n}\left(i \frac{v}{c}+\sqrt{1-\frac{v^{2}}{c^{2}}} \tanh \left[\frac{z-v t}{\sqrt{2} \xi} \sqrt{1-\frac{v^{2}}{c^{2}}}\right]\right)
+\]</span></p>
+<p>for the time and space evolution of the order parameter, where we have reintroduced the initial physical variables. The density profile takes the form <span class="math inline">\(n(z-v t)=\left|\Psi_{0}\right|^{2}= n+\delta n(z-v t)\)</span>, with</p>
+<p><span class="math display">\[
+\delta n(z-v t)=-n\left(1-\frac{v^{2}}{c^{2}}\right) \cosh ^{-2}\left(\frac{z-v t}{\sqrt{2} \xi} \sqrt{1-\frac{v^{2}}{c^{2}}}\right)
+\]</span></p>
+<p>Thus the density has a minimum in the centre of the soliton corresponding to <span class="math inline">\(n(0)= n v^{2} / c^{2}\)</span> (see Figure 5.6). This value is equal to zero for a soliton propagating with zero velocity (dark soliton). It is also worth noticing that the width of the soliton is fixed by the healing length <span class="math inline">\(\xi\)</span>, but is amplified by the factor <span class="math inline">\(1 / \sqrt{1-v^{2} / c^{2}}\)</span>, which becomes increasingly large as <span class="math inline">\(v \rightarrow c\)</span>. Notice also that the phase of the wave function undergoes a finite change</p>
+<p><span class="math display">\[
+\Delta S \equiv S(+\infty)-S(-\infty)=-2 \arccos \left(\frac{v}{c}\right)
+\]</span></p>
+<p>as <span class="math inline">\(z\)</span> varies from <span class="math inline">\(-\infty\)</span> to <span class="math inline">\(+\infty\)</span>. For a dark soliton the function <span class="math inline">\(\Psi_{0}\)</span> is real and odd and the phase change is given by <span class="math inline">\(\Delta S=-\pi\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/05_chapter_figure_06.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 5.6 Density profile of a ‘grey’ soliton. The width of the soliton is proportional to the healing length <span class="math inline">\(\xi\)</span> and becomes increasingly large as the velocity of the soliton approaches the sound velocity.</figcaption>
+</figure>
+</div>
+<p>The energy <span class="math inline">\(\epsilon\)</span> of the soliton per unit surface can be evaluated by taking the difference between the grand canonical energies in the presence ( <span class="math inline">\(E^{\prime}\)</span> ) and in the absence ( <span class="math inline">\(E_{g}^{\prime}\)</span> ) of the soliton. The resulting expression</p>
+<p><span class="math display">\[
+\epsilon=\int_{-\infty}^{\infty}\left[\frac{\hbar^{2}}{2 m}\left|\frac{d \Psi_{0}}{d z}\right|^{2}+\frac{g}{2}\left(\left|\Psi_{0}\right|^{2}-n\right)^{2}\right] d z
+\]</span></p>
+<p>can be easily calculated by changing the integration variable from <span class="math inline">\(z\)</span> to <span class="math inline">\(f_{1}\)</span> and evaluating <span class="math inline">\(d f_{1} / d z\)</span> with the help of (5.55). The final result is</p>
+<p><span class="math display">\[
+\epsilon=\frac{4}{3} \hbar c n\left(1-\frac{v^{2}}{c^{2}}\right)^{3 / 2}=\frac{4}{3} \frac{\hbar}{\sqrt{m} g} \mu^{3 / 2}\left(1-\frac{m v^{2}}{\mu}\right)^{3 / 2},
+\]</span></p>
+<p>where, in the second identity, we have expressed the energy of the soliton per unit surface in terms of the velocity and of the chemical potential. The solitonic solution derived above exhibits some intriguing features which are worth discussing. First one notes that for small values of <span class="math inline">\(v\)</span> the soliton, according to eqn (5.60), behaves like a particle with negative mass <span class="math inline">\(m_{s}=-4 \hbar n / c\)</span> in accordance with the fact that the density perturbation (5.57) actually corresponds to a hole rather than to a particle. Another nontrivial feature of solitons concerns their momentum. In fact, while according to eqn (5.57) the velocity <span class="math inline">\(v\)</span> determines in an explicit way the time evolution of the density profile, the identification of the momentum of the soliton requires a more careful discussion. One can easily calculate the momentum <span class="math inline">\(p=m \int d z j_{z}\)</span> associated with the current <span class="math inline">\(j_{z}=\hbar n(z) \partial_{z} S\)</span> carried by the wave function (5.56). The result is</p>
+<p><span class="math display">\[
+p=-2 \hbar n \frac{v}{c} \sqrt{1-\frac{v^{2}}{c^{2}}}
+\]</span></p>
+<p>We will call this quantity the ‘local momentum’, as the main contribution to the current is produced in a region of space of the order of the width of the soliton. However, <span class="math inline">\(p\)</span> is not the full momentum of the soliton because of the occurrence of a counterflow taking place at large distances, which should compensate the asymptotic phase change (5.58). The counterflow carries momentum <span class="math inline">\(\Delta p=-n \hbar \int \partial_{z} S d z=-\hbar n \Delta S\)</span>, but does not contribute to the energy, due to the large extension occupied by the counterflow. This effect is well understood if one considers a soliton built in a torus with a very large radius. Since the wave function should be single valued and at large distances from the soliton the phase difference is given by eqn (5.58), then the extra contribution <span class="math inline">\(\Delta p\)</span> to the momentum should arise from the remaining region of the torus where the density is uniform. In conclusion, the total momentum of the soliton is <span class="math inline">\(p_{c}=p+\Delta p\)</span>, that is</p>
+<p><span class="math display">\[
+p_{c}=p-\hbar n \Delta S=2 \hbar n\left[\arccos \left(\frac{v}{c}\right)-\frac{v}{c} \sqrt{1-\frac{v^{2}}{c^{2}}}\right]
+\]</span></p>
+<p>It is not difficult to check that the momentum (5.62) satisfies the canonical relationship <span class="math inline">\(v=\left(\partial \epsilon / \partial p_{c}\right)=(\partial \epsilon / \partial v)\left(\partial v / \partial p_{c}\right)\)</span>. Thus the momentum <span class="math inline">\(p_{c}\)</span> is the canonical momentum of the soliton. Notice also that <span class="math inline">\(p_{c}\)</span> is just the momentum, which should be transferred to the fluid to create the soliton and is the quantity which should be conserved, for example, in decay processes. For more detailed discussions see Jones and Roberts (1982), Shevchenko (1988), and Scott et al.&nbsp;(2011).</p>
+<p>For small velocities the local momentum tends to zero. The canonical momentum instead approaches the finite value <span class="math inline">\(\pi \hbar n\)</span>, due to contribution of the counterflow. As <span class="math inline">\(v \rightarrow c\)</span>, eqn (5.62) gives</p>
+<p><span class="math display">\[
+p_{c} \approx \frac{4 \hbar n}{3}\left(1-\frac{v^{2}}{c^{2}}\right)^{3 / 2}=\frac{\epsilon}{c}
+\]</span></p>
+<p>expressing the phonon-like nature of the perturbation in this limit. The solution discussed above is actually unstable with respect to fluctuations of the density profile along the transverse <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> directions (Kuznetsov and Turitsyn, 1988). Experimentally the instability can be suppressed by working with suitable geometries of confinement, for example using cigar-shaped traps (Burger et al., 1999, Denschlag et al., 2000). It is finally worth noting that the velocity of the soliton increases when its energy decreases. This implies that dissipative effects, due, for example, to collisions with thermal excitations, will result in an acceleration of the soliton which will eventually disappear when <span class="math inline">\(v \rightarrow c\)</span>.</p>
+<p>If the interaction is attractive ( <span class="math inline">\(a&lt;0\)</span> ) the GP equation admits another kind of solitonic solution which corresponds to a localized wave packet in the <span class="math inline">\(z\)</span>-th direction (bright soliton). It is actually easy to check that the time-independent GP equation (5.18) is solved by the wave function</p>
+<p><span class="math display">\[
+\Psi_{0}(z)=\Psi_{0}(0) \frac{1}{\cosh [z / \sqrt{2} \xi]}
+\]</span></p>
+<p>where <span class="math inline">\(n_{0}=\left|\Psi_{0}(0)\right|^{2}\)</span> is the central density and we have defined <span class="math inline">\(\xi=\hbar / \sqrt{2 m|g| n_{0}}\)</span>. The chemical potential corresponding to this solution is given by</p>
+<p><span class="math display">\[
+\mu=-\frac{1}{2}|g| n_{0}
+\]</span></p>
+<p>and is negative. This wave packet can move freely in space along the <span class="math inline">\(z\)</span>-th direction like an ordinary particle. Bright solitons are not, however, stable configurations. They can be produced in traps with tight radial confinement where the mechanism of destabilization is reduced (Khaykovich et al., 2002; Strecker et al., 2002).</p>
+</section>
+<section id="small-amplitude-oscillations" class="level3">
+<h3 class="anchored" data-anchor-id="small-amplitude-oscillations">5.6 Small-amplitude oscillations</h3>
+<p>An important class of time-dependent solutions of the GP equation is small-amplitude oscillations, where the changes in space and time of the order parameter with respect to the stationary configuration are small. In many cases these solutions emphasize the collective behaviour exhibited by interacting Bose gases. In this section we present the general formalism of these oscillations, based on the classical GP theory. The smallamplitude oscillations can also be interpreted in terms of the elementary excitations of the system and they admit a natural quantum description which will be discussed later in this section. Many examples will be illustrated in the following chapters. In addition to the small-amplitude oscillations one can also explore large-amplitude solutions, including the most important problem of the expansion of the gas after releasing the trap. This problem will be addressed directly in Section 12.7.</p>
+<p>The small oscillations of the system around equilibrium can be investigated by writing the order parameter in the form</p>
+<p><span class="math display">\[
+\Psi(\mathbf{r}, t)=\Psi^{\prime}(\mathbf{r}, t) e^{-i \mu t / \hbar}=\left[\Psi_{0}(\mathbf{r})+\vartheta(\mathbf{r}, t)\right] e^{-i \mu t / \hbar}
+\]</span></p>
+<p>where <span class="math inline">\(\vartheta\)</span> is a small quantity for which we look for solutions of the form</p>
+<p><span class="math display">\[
+\vartheta(\mathbf{r}, t)=\sum_{i}\left[u_{i}(\mathbf{r}) e^{-i \omega_{i} t}+v_{i}^{*}(\mathbf{r}) e^{+i \omega_{i} t}\right]
+\]</span></p>
+<p>where <span class="math inline">\(\omega_{i}\)</span> is the frequency of the oscillation. Note that, using eqn (5.7), the GP equation for <span class="math inline">\(\Psi^{\prime}(\mathbf{r}, t)\)</span> can be written as</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial \Psi^{\prime}(\mathbf{r}, t)}{\partial t}=\frac{\delta E^{\prime}}{\delta \Psi_{0}^{\prime *}(\mathbf{r}, t)}
+\]</span></p>
+<p>where <span class="math inline">\(E^{\prime}\)</span> is the grand canonical energy (5.19). The functions <span class="math inline">\(u_{i}(\mathbf{r})\)</span> and <span class="math inline">\(v_{i}(\mathbf{r})\)</span> are determined by solving the Gross-Pitaevskii equation in the linear limit. By collecting all the terms evolving in time like <span class="math inline">\(e^{-i \omega_{i} t / \hbar}\)</span> and <span class="math inline">\(e^{i \omega_{i} t / \hbar}\)</span> one obtains the following pair of differential equations (Bogoliubov equations).</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hbar \omega_{i} u_{i}(\mathbf{r}) &amp; =\left(\hat{H}_{0}-\mu+2 g n(\mathbf{r})\right) u_{i}(\mathbf{r})+g\left(\Psi_{0}(\mathbf{r})\right)^{2} v_{i}(\mathbf{r}), \\
+-\hbar \omega_{i} v_{i}(\mathbf{r}) &amp; =\left(\hat{H}_{0}-\mu+2 g n(\mathbf{r})\right) v_{i}(\mathbf{r})+g\left(\Psi_{0}^{*}(\mathbf{r})\right)^{2} u_{i}(\mathbf{r}),
+\end{aligned}
+\]</span></p>
+<p>where <span class="math inline">\(\hat{H}_{0}=-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{\text {ext }}(\mathbf{r})\)</span> and the index <span class="math inline">\(i\)</span> labels the <span class="math inline">\(i\)</span>-th solution. The formalism of eqns (5.69) was developed by Pitaevskii (1961) to describe the oscillations of a vortex line.</p>
+<p>Equations (5.69) provide the eigenfrequencies and the amplitudes <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> of the normal modes of the system. In general they must be solved numerically. An analytically soluble example is provided by the collective oscillations around the ground state of a uniform gas <span class="math inline">\(\left(V_{\text {ext }}=0\right)\)</span>, where <span class="math inline">\(\mu=g n\)</span> and <span class="math inline">\(\Psi_{0}\)</span> is independent of <span class="math inline">\(\mathbf{r}\)</span> and can be chosen to be real ( <span class="math inline">\(\Psi_{0}=\sqrt{n}\)</span> ). In this case one finds the solutions <span class="math inline">\(u(\mathbf{r})=u e^{i \mathbf{k} \cdot \mathbf{r}}\)</span> and <span class="math inline">\(v(\mathbf{r})=v e^{i \mathbf{k} \cdot \mathbf{r}}\)</span>, and eqn (5.69) reduces to</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hbar \omega u &amp; =\frac{\hbar^{2} k^{2}}{2 m} u+g n(u+v), \\
+-\hbar \omega v &amp; =\frac{\hbar^{2} k^{2}}{2 m} v+g n(u+v) .
+\end{aligned}
+\]</span></p>
+<p>Equations (5.70) admit the analytic solution</p>
+<p><span class="math display">\[
+(\hbar \omega)^{2}=\left(\frac{\hbar^{2} k^{2}}{2 m}\right)^{2}+\frac{\hbar^{2} k^{2}}{m} g n
+\]</span></p>
+<p>for the frequency as a function of the wave vector <span class="math inline">\(k\)</span>. Equation (5.71) coincides with the Bogoliubov dispersion law (4.31) after setting <span class="math inline">\(p=\hbar k\)</span> and <span class="math inline">\(\epsilon=\hbar \omega\)</span>.</p>
+<p>The solutions of (5.69) exhibit important properties that are worth discussing. First, by taking suitable combinations of these equations one easily finds the result</p>
+<p><span class="math display">\[
+\left(\omega_{i}-\omega_{i}^{*}\right) \int d \mathbf{r}\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right)=0
+\]</span></p>
+<p>which shows that, unless <span class="math inline">\(\int d \mathbf{r}\left|u_{i}\right|^{2}=\int d \mathbf{r}\left|u_{i}\right|^{2}\)</span>, the Bogoliubov equations (5.69) only admit solutions with a real frequency. The occurrence of a complex frequency is associated with a dynamic instability of the system. In the following we will only consider dynamically stable configurations. A second important property is that two solutions with frequencies <span class="math inline">\(\omega_{i} \neq \omega_{j}\)</span> satisfy the orthogonality relation</p>
+<p><span class="math display">\[
+\int\left(u_{i}^{*} u_{j}-v_{i}^{*} v_{j}\right) d \mathbf{r}=0 .
+\]</span></p>
+<p>Furthermore, for each solution <span class="math inline">\(u_{i}\)</span> and <span class="math inline">\(v_{i}\)</span> with frequency <span class="math inline">\(\omega_{i}\)</span> there exists another solution <span class="math inline">\(v_{i}^{*}\)</span> and <span class="math inline">\(u_{i}^{*}\)</span> with frequency <span class="math inline">\(-\omega_{i}\)</span>. The two solutions represent the same physical oscillation as one can easily see by looking at eqn (5.67). It is also worth noticing that <span class="math inline">\(\omega_{i}=0\)</span> is always a solution of (5.69) with <span class="math inline">\(u=\alpha \Psi_{0}\)</span> and <span class="math inline">\(v=-\alpha \Psi_{0}^{*}\)</span>. In this case the order parameter (5.66) takes the form <span class="math inline">\(\Psi_{0}(\mathbf{r}, t)=\Psi_{0}(\mathbf{r})\left(1+\left(\alpha-\alpha^{*}\right)\right) \exp [-i \mu t / \hbar]\)</span>, corresponding to a gauge transformation in which the phase of the order parameter is modified by the quantity <span class="math inline">\(\left(\alpha-\alpha^{*}\right) / i\)</span>. This transformation does not result in any physical excitation of the system.</p>
+<p>A useful quantity is the energy change associated with the small oscillations (5.66) around equilibrium. Since the definition of <span class="math inline">\(\vartheta(5.66)\)</span> contains the chemical potential <span class="math inline">\(\mu\)</span> explicitly, it is convenient to start from the calculation of the grand canonical energy <span class="math inline">\(E^{\prime}\)</span> defined in (5.19). The potential <span class="math inline">\(E^{\prime}\)</span> has the property that its value, for a given choice of <span class="math inline">\(\mu\)</span>, is stationary when <span class="math inline">\(\Psi^{\prime}=\Psi_{0}\)</span>. This implies that in <span class="math inline">\(E^{\prime}\)</span> the terms which are linear in <span class="math inline">\(\vartheta, \vartheta^{*}\)</span> vanish and that consequently, up to terms quadratic in <span class="math inline">\(\vartheta\)</span> and <span class="math inline">\(\vartheta^{*}\)</span>, we can write</p>
+<p><span class="math display">\[
+E^{\prime}=E_{0}^{\prime}+E^{(2)}
+\]</span></p>
+<p>where the equilibrium value <span class="math inline">\(E_{0}^{\prime}\)</span> is simply obtained by inserting the stationary solution <span class="math inline">\(\Psi_{0}(\mathbf{r})\)</span> into eqns (5.8) and (5.19). The term <span class="math inline">\(E^{(2)}\)</span>, being quadratic in <span class="math inline">\(\vartheta, \vartheta^{*}\)</span>, satisfies the Euler identity</p>
+<p><span class="math display">\[
+\int\left[\vartheta(\mathbf{r}) \frac{\delta E^{(2)}}{\delta \vartheta(\mathbf{r})}+\vartheta^{*}(\mathbf{r}) \frac{\delta E^{(2)}}{\delta \vartheta^{*}(\mathbf{r})}\right] d \mathbf{r}=2 E^{(2)}
+\]</span></p>
+<p>On the other hand, from the variational eqn (5.68) it follows that the function <span class="math inline">\(\vartheta\)</span> satisfies the equation</p>
+<p><span class="math display">\[
+i \hbar \frac{\partial \vartheta(\mathbf{r})}{\partial t}=\frac{\delta E^{(2)}}{\delta \vartheta *(\mathbf{r})}
+\]</span></p>
+<p>which, inserted into eqn (5.75), yields the result</p>
+<p><span class="math display">\[
+E^{(2)}=\frac{i \hbar}{2} \int\left[\vartheta^{*}(\mathbf{r}) \frac{\partial \vartheta(\mathbf{r})}{\partial t}-\frac{\partial \vartheta^{*}(\mathbf{r})}{\partial t} \vartheta(\mathbf{r})\right] d \mathbf{r}
+\]</span></p>
+<p>Substituting expression (5.67) for <span class="math inline">\(\vartheta\)</span> and using the orthogonality relations (5.73), one finally finds the expression</p>
+<p><span class="math display">\[
+E^{(2)}=\sum_{i} \int d \mathbf{r}\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right) \hbar \omega_{i}
+\]</span></p>
+<p>for the energy change. One can now use the theorem of ‘small increments’ (Landau and Lifshitz, 1980, Section 24) according to which the perturbative corrections to <span class="math inline">\(E\)</span> and <span class="math inline">\(E^{\prime}\)</span> coincide if calculated at fixed <span class="math inline">\(N\)</span> and <span class="math inline">\(\mu\)</span> respectively. This implies that the energy relative to the time-dependent solution is given by</p>
+<p><span class="math display">\[
+E=E_{0}+E^{(2)}
+\]</span></p>
+<p>with the same value <span class="math inline">\(E^{(2)}\)</span> entering the grand canonical energy. Equation (5.78) explicitly shows that the quantity <span class="math inline">\(\int d \mathbf{r}\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right) \hbar \omega_{i}\)</span> must be positive for each mode in order to ensure the stability of the system. The occurrence of solutions for which the above quantity is negative is a direct signature of an energetic instability and reveals that the stationary solution <span class="math inline">\(\Psi_{0}\)</span> does not correspond to a minimum of the energy functional (5.8). The energetic instability should not be confused with the dynamic instability associated with the appearance of an imaginary component in the value of <span class="math inline">\(\omega_{i}\)</span>. In contrast to the dynamic instability, the energetic instability can destabilize the system in the presence of dissipative terms which drive it towards configurations with lower energy. Important examples of such instabilities are found in the study of quantized vortices and will be discussed in the Part II of this volume (see Chapter 14).</p>
+<p>Finally, it is useful to express the integral <span class="math inline">\(\int d \mathbf{r}\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right)\)</span> entering the energy (5.78) in terms of the variations <span class="math inline">\(\delta n_{i}\)</span> and <span class="math inline">\(\delta S_{i}\)</span> of the density and of the phase, respectively, of the order parameter (5.11) associated with the corresponding solution. The comparison with eqns (5.66) and (5.67) shows that <span class="math inline">\(u_{i}=\left(\delta n_{i}^{+} /\left(2 n_{0}\right)+i \delta S_{i}^{+}\right) \Psi_{0}\)</span> and <span class="math inline">\(v_{i}=\left(\delta n_{i}^{+} /\left(2 n_{0}\right)-i \delta S_{i}^{+}\right) \Psi_{0}\)</span>, where <span class="math inline">\(\delta n_{i}^{+}\)</span>and <span class="math inline">\(\delta S_{i}^{+}\)</span>are defined by</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp; \delta n_{i}(\mathbf{r}, t)=\delta n_{i}^{+}(\mathbf{r}) e^{-i \omega_{i} t}+\delta n_{i}^{-}(\mathbf{r}) e^{+i \omega_{i} t} \\
+&amp; \delta S_{i}(\mathbf{r}, t)=\delta S_{i}^{+}(\mathbf{r}) e^{-i \omega_{i} t}+\delta S_{i}^{-}(\mathbf{r}) e^{+i \omega_{i} t}
+\end{aligned}
+\]</span></p>
+<p>This yields the identity</p>
+<p><span class="math display">\[
+\int d \mathbf{r}\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right)=-i \int d \mathbf{r}\left(\delta n_{i}^{+} \delta S_{i}^{-}-\text {c.c. }\right)
+\]</span></p>
+<p>Results (5.78) and (5.82) can be used to explore the conditions of stability employing the formalism of hydrodynamics where the normal modes are naturally described in terms of small oscillations of the density and of the phase <span class="math inline">\(S\)</span> (see Section 5.2), rather than in terms of the amplitudes <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span>.</p>
+<p>The solutions of the linearized Gross-Pitaevskii equations provide the eigenfrequencies corresponding to the small oscillations of the system. The interpretation of these solutions in terms of the eigenstates of the many-body Hamiltonian requires a procedure of quantization (Fetter, 1972). In the formalism of second quantization the Hamiltonian can be obtained from eqn (5.8) by replacing the classical field <span class="math inline">\(\Psi\)</span> with the corresponding field operator <span class="math inline">\(\hat{\Psi}\)</span>, and takes the form</p>
+<p><span class="math display">\[
+\hat{H}=\int d \mathbf{r} \hat{\Psi}^{\dagger}(\mathbf{r})\left(-\frac{\hbar^{2} \nabla^{2}}{2 m}+V_{e x t}\right) \hat{\Psi}(\mathbf{r})+\frac{g}{2} \int d \mathbf{r} d \mathbf{r}^{\prime} \hat{\Psi}^{\dagger}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}^{\dagger}(\mathbf{r}) \hat{\Psi}\left(\mathbf{r}^{\prime}\right) \hat{\Psi}(\mathbf{r})
+\]</span></p>
+<p>where we have properly taken into account the order of the field operators. It is useful to work in the Heisenberg representation and write the Bose-field operator in the form</p>
+<p><span class="math display">\[
+\hat{\Psi}(\mathbf{r}, t)=\left[\Psi_{0}(\mathbf{r})+\hat{\vartheta}(\mathbf{r}, t)\right] e^{-i \mu t / \hbar}
+\]</span></p>
+<p>where the operator <span class="math inline">\(\hat{\vartheta}\)</span>, in analogy with the classical field (5.67), is</p>
+<p><span class="math display">\[
+\hat{\vartheta}(\mathbf{r}, t)=\sum_{i}\left[u_{i}(\mathbf{r}) \hat{b}_{i} e^{-i \omega_{i} t}+v_{i}^{*}(\mathbf{r}) \hat{b}_{i}^{\dagger} e^{i \omega_{i} t}\right] .
+\]</span></p>
+<p>Here <span class="math inline">\(u_{i}, v_{i}\)</span>, and <span class="math inline">\(\omega_{i}\)</span> are the solutions of the Bogoliubov equations (5.69) and <span class="math inline">\(\hat{b}_{i}\)</span> and <span class="math inline">\(\hat{b}_{i}^{\dagger}\)</span> are, respectively, the annihilation and creation operators of the <span class="math inline">\(i\)</span>-th elementary excitation, satisfying the usual Bose commutation rule <span class="math inline">\(\left[b_{i}, b_{j}^{\dagger}\right]=\delta_{i j}\)</span> and zero otherwise.</p>
+<p>Then, substituting (5.85) into (5.83) and using the orthogonality property (5.73) holding for the solutions of the linearized time-dependent Gross-Pitaevskii eqns (5.69), we obtain the expression</p>
+<p><span class="math display">\[
+H^{(2)}=\sum_{i} \int d \mathbf{r} \hbar \omega_{i}\left[\left(\left|u_{i}\right|^{2}-\left|v_{i}\right|^{2}\right) \hat{b}_{i}^{\dagger} \hat{b}_{i}\right]
+\]</span></p>
+<p>which replaces the classical term (5.78) and where we have omitted a constant term arising from the commutation between the operators <span class="math inline">\(\hat{b}_{i}\)</span> and <span class="math inline">\(\hat{b}_{i}^{\dagger}\)</span>. The proper calculation of this constant term, which contributes to the ground state energy, requires the renormalization of the scattering length, as discussed in the uniform case. The operator (5.86) takes the form</p>
+<p><span class="math display">\[
+H^{(2)}=\sum_{i} \hbar \omega_{i} \hat{b}_{i}^{\dagger} \hat{b}_{i}
+\]</span></p>
+<p>of the Hamiltonian of a gas of independent quasi-particles if the solutions of (5.69) are normalized to unity, i.e.&nbsp;if they satisfy the ortho-normalization conditions</p>
+<p><span class="math display">\[
+\int\left[u_{i}^{*}(\mathbf{r}) u_{j}(\mathbf{r})-v_{i}^{*}(\mathbf{r}) v_{j}(\mathbf{r})\right] d \mathbf{r}=\delta_{i j}
+\]</span></p>
+<p>With such a choice for the normalization the frequencies <span class="math inline">\(\omega_{i}\)</span> of the elementary excitations will be positive if the <span class="math inline">\(i\)</span>-th solution is energetically stable, while they will be negative in the opposite case. The condition of normalization concludes the procedure of quantization, which generalizes to the case of nonuniform gases the Bogoliubov results presented in the previous chapter.</p>
+<p>Finally, it is worth pointing out that the ground state of the Hamiltonian (5.87) differs from the Hartree-Fock many-body wave function (5.5). In fact, it corresponds to the vacuum of quasi-particles ( <span class="math inline">\(\hat{b}_{i} \mid 0&gt;=0\)</span> ) and is characterized by the occurrence of quantum correlations, which give rise to the quantum depletion of the condensate and to important changes in the correlation functions, as has already been discussed in the case of the uniform interacting gas in Chapter 3.</p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

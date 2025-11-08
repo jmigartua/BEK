@@ -1,0 +1,285 @@
+---
+bibliography: 25_chapter.bib
+csl: ../csl/apa.csl
+nocite: |
+  @*
+---
+
+## 25
+
+## Dipolar Gases
+
+The previous chapters of this volume have been devoted to the study of quantum gases interacting with short-range forces where interaction effects in the low-energy regime can be accounted for by $s$-wave scattering (or $p$-wave scattering in the case of polarized Fermi gases). The possibility of realizing atomic gases interacting with long-range forces of dipolar type has opened new directions of research, with new perspectives from both the experimental and theoretical point of view. Gases interacting with dipolar forces of magnetic nature have already been realized and experimentally investigated in the quantum degeneracy regime. A major effort is presently under way to produce polar molecules and Rydberg atoms interacting with electric dipolar forces and bring them to degeneracy. Due to the fast developments of research activity in this area of physics we will summarize only a few basic ideas underlying this new field, addressing the reader to more specialized papers (see, for example, Baranov (2008), Lahaye et al. (2009), Baranov et al. (2012), Santos (2014), and Balewski and Pfau (2014)).
+
+### 25.1 The dipole-dipole force
+
+The dipolar interaction is characterized by the following dependence of the two-body potential on the relative coordinate $\mathbf{r}$ :
+
+$$
+V_{d d}(\mathbf{r})=\frac{C_{d d}}{4 \pi} \frac{\mathbf{e}_{1} \cdot \mathbf{e}_{2} r^{2}-3\left(\mathbf{e}_{1} \cdot \mathbf{r}\right)\left(\mathbf{e}_{2} \cdot \mathbf{r}\right)}{r^{5}},
+$$
+
+where $\mathbf{e}_{1}$ and $\mathbf{e}_{2}$ are the unit vectors giving the directions of the two dipoles. The coupling constant $C_{d d}$ characterizes the nature and the intensity of the force. In the following we will assume that the dipole moments are oriented along the same direction, fixed by an external field so that the dipole force takes the simpler form
+
+$$
+V_{d d}(r, \theta)=\frac{C_{d d}}{4 \pi} \frac{1-3 \cos ^{2} \theta}{r^{3}},
+$$
+
+where $\theta$ is the angle between the dipoles and the vector $\mathbf{r}$ joins the two particles. By comparing the dipolar force with the zero-range interaction
+
+$$
+V=\frac{4 \pi \hbar^{2} a}{m} \delta(\mathbf{r})
+$$
+
+systematically employed in this book, one immediately realizes the existence of two important qualitative differences: the long-range nature of the dipolar force, and its
+anisotropy. Both differences are at the origin of novel features exhibited by dipolar gases as we will discuss in what follows.
+
+Dipolar forces of the form (25.1) can be realized either with atoms possessing a permanent magnetic moment or with polar molecules possessing an electric dipole moment. In the first case $C_{d d}=\mu_{0} \mu_{M}^{2}$ where $\mu_{M}$ is the permanent magnetic dipole moment and $\mu_{0}$ is the vacuum permittivity, while in the latter case $C_{d d}=\langle d\rangle^{2} / \epsilon_{0}$ where $\langle d\rangle$ is the average electric dipole moment and $\epsilon_{0}$ is the vacuum permeability. Dipolar forces are also provided by Rydberg atoms, which have a short lifetime but can give rise to very large effects due to their high polarizability (for a recent review see, for example, Balewski and Pfau, 2014). Dipolar interactions can also play an important role in spinor gases, as proven by the experiment of Vengalatorre et al. (2008).
+
+The value of the coupling constant $C_{d d}$ depends in a crucial way on the magnetic vs electric nature of the force as well as on the atomic/molecular species considered. Magnetic moments are of the order of the Bohr magneton $\mu_{B}$, while the electric moment of polar molecules is typically of the order of $e a_{0}$, where $e$ is the electron charge and $a_{0}$ is the Bohr radius (the electric dipole moment is often expressed in units of Debyes: $1 D \sim 0.39 e a_{0}$ ). It follows that the ratio between the coupling constants $C_{d d}$ evaluated for electric and magnetic dipoles scales like $\left(e a_{0} /\left(\epsilon_{0} \mu_{0} \mu_{B}\right)\right)^{2}=4 / \alpha^{2} \gg 1$, where $\alpha=1 / 137$ is the fine structure constant. Typical values for the dipole coupling constant in several atomic and molecular species are shown in Table 25.1. Even larger values can be obtained with Rydberg atoms. Alkali atoms have a very small value of the magnetic moment ( $\mu_{M}<1 \mu_{B}$, with $\mu_{B}$ the Bohr magneton), and consequently are not well suited to investigating dipolar effects, although the role of the dipolar interaction can also be revealed in these atoms if one tunes the scattering length to vanishing values via Feshbach resonances (Fattori et al., 2008b). Most of experiments on magnetic dipolar configurations have therefore been focused on other types of atoms, like, for example, ${ }^{52} \mathrm{Cr}$ (Griesmaier et al., 2005), Dysprosium (Lu et al., 2011), and Erbium (Aikawa et al., 2012), all of which possess larger magnetic moments, of the order of $5-10 \mu_{B}$. Fermionic isotopes of Dysprosium and Erbium have also recently been produced in a quantum degenerate regime. Thanks to the long-range nature of the dipolar force it was actually possible to cool the fermionic isotope ${ }^{167}$ Er by employing only
+
+Table 25.1 Dipolar moments of different atomic and molecular species.
+| Species | dipole | $r_{d d}$ |
+| :--- | :---: | :--- |
+| ${ }^{87} \mathrm{Rb}$ | $1.0 \mu_{B}$ | 0.037 nm |
+| ${ }^{52} \mathrm{Cr}$ | $6.0 \mu_{B}$ | 0.80 nm |
+| ${ }^{168} \mathrm{Er}$ | $7.0 \mu_{B}$ | 3.7 nm |
+| ${ }^{164} \mathrm{Dy}$ | $10 \mu_{B}$ | 7.0 nm |
+| ${ }^{40} \mathrm{~K}^{87} \mathrm{Rb}$ | 0.57 D | $0.21 \mu \mathrm{~m}$ |
+| ${ }^{23} \mathrm{Na}^{40} \mathrm{~K}$ | 2.72 D | $2.3 \mu \mathrm{~m}$ |
+
+
+evaporative cooling techniques, profiting from the fact that elastic scattering between identical atoms also survives at zero energy (Aikawa et al., 2014a).
+
+Hetheronuclear polar molecules are very promising from the perspective of generating strongly interacting dipolar gases, due to their large dipole moment. So far, direct cooling techniques applied to molecules have not proven successful. Experimental efforts have consequently been devoted to alternative approaches, based on the preparation of ultracold atomic gases of two different species which are first associated into weakly bound configurations (Feshbach molecules), thanks to the occurrence of a Feshbach resonance. These weakly bound states are then brought into the rovibrational ground state by means of two-photon coherent stimulated Raman adiabatic passage (STIRAP) techniques. The first experimental realization of a gas of cold polar molecules of ${ }^{40} \mathrm{~K}-{ }^{87} \mathrm{Rb}$ atoms was obtained by Ni et al. (2008). Despite these first important achievements, the experimental realization of highly degenerate configurations of polar molecules remains unrealized due to a series of difficulties, such as the tendency of these gases to become unstable because of the attractive nature of the force and because of their chemical reactivity. This is actually the case of two $\mathrm{Rb}-\mathrm{K}$ molecules which decay into $\mathrm{Rb}-\mathrm{Rb}+\mathrm{K}-\mathrm{K}$ configurations. Other molecules, like $\mathrm{Na}-\mathrm{K}$, are predicted to be chemically stable and consequently represent promising perspectives for future experiments. Feshbach molecules of ${ }^{23} \mathrm{Na}-{ }^{40} \mathrm{~K}$ have already been realized in the experiment of Wu et al. (2012).
+
+In contrast to the value of the magnetic dipole moment, the size of the electric dipole moment entering the dipole-dipole force depends explicitly on the strength of the applied external field. Such a dependence can be understood by calculating the ground state of the Hamiltonian
+
+$$
+H=H_{r o t}-\mathbf{d} \cdot \mathbf{E}=H_{r o t}-d E \cos \theta
+$$
+
+where $H_{\text {rot }}=B \mathbf{J}^{2}$ is the Hamiltonian of a rigid rotor with $B$ the rotational constant, $d$ is the permanent dipole moment in the molecular frame, and, $\mathbf{E}$ is the electric field here assumed oriented along the $z$-axis. The rotational ground state, corresponding to the state $\left|J=0, J_{z}=0\right\rangle$, will mix with states of higher angular momentum and the corresponding average dipole moment $\left\langle d_{z}\right\rangle$ will saturate to the permanent dipole value $d$ only for large values of the electric field. In Figure 25.1 we show the value of the dipole moment determined through diagonalization of the Hamiltonian (25.4) as a function of the electric field (Lahaye et al., 2009) (see also Ni et al., 2010).
+
+A useful quantity which characterizes the intensity of the dipole force is its effective range, given by
+
+$$
+r_{d d}=\frac{C_{d d} m}{12 \pi \hbar^{2}}
+$$
+
+(the dipolar length $r^{*}=C_{d d} m / 4 \pi \hbar^{2}=3 r_{d d}$ is also extensively used in the literature). The effective range can vary by order of magnitudes when one moves from magnetic to polar molecules (see Table 25.1). It is useful to compare the value of $r_{d d}$ with the
+
+![Figure 25.1 Ground state average dipole moment $\left\langle d_{z}\right\rangle$ in the laboratory frame as a function of the applied field $\mathcal{E}$. From Lahaye et al. (2009). Reprinted with permission from Rep. Prog. Phys. 72, 126401; © 2009, 10P Publishing.](figures/25_chapter_figure_01.jpg){#fig-25-01 fig-cap-location="margin"}
+
+$s$-wave scattering length characterizing the zero-range interaction (25.3) and arising from short-range effects. The ratio
+
+$$
+\epsilon_{d d}=\frac{r_{d d}}{a}=\frac{C_{d d} m}{12 \pi \hbar^{2} a}
+$$
+
+between the two interaction lengths can then be used as an indicator of the relative importance of the dipolar force.
+
+Long-range nature of the force. The $1 / r^{3}$ decay law of the dipole force makes it long-range, as compared to the typical decay $1 / r^{6}$ exhibited by van der Waals forces at large distances. The existence of a dipole moment is actually responsible for the $1 / r^{3}$ decay of the interaction potential, which is at the origin of non trivial quantum scattering properties at low energy. For central potentials decaying at large distances like $1 / r^{p}$, the phase shifts $\delta_{\ell}(k)$ characterizing the two-body scattering problem (see Chapter 9) behave, in three dimensions and for $k \rightarrow 0$, like $k^{2 \ell+1}$ if $\ell<(p-3) / 2$ and like $k^{p-2}$ if $\ell \geq(p-3) / 2$. It follows that for van der Waals forces $(p=6)$ the $\ell=0$ scattering channel is the dominant one and the force can be safely replaced with a zerorange potential whose strength is fixed by the $s$-wave scattering length (eqn (25.3)). In the case of the dipole force ( $p=3$ ), all partial waves with different multipolarity contribute to the low-energy scattering properties and cannot consequently be replaced with an effective zero-range potential. For this reason, dipole forces can also play a crucial role in the case of spin-polarized Fermi gases (Aikawa et al., 2014a), where zerorange forces are uneffective due the antisymmetrization requirement of the many-body wave function. Furthermore, the actual value of the $s$-wave scattering length depends on the strength of the dipole force. A theoretical investigation of such a dependence was given by Bortolotti et al. (2006) by comparing the predictions of a diffusive Monte Carlo calculation with those of Gross-Pitaevskii theory.
+
+Anisotropy of the dipole force. Anisotropy is another crucial feature exhibited by the dipole force. Equation (25.2) clearly shows that the sign of the force depends on the angle $\theta$. The force actually vanishes if $\theta=\theta_{c r}=\arccos (1 / \sqrt{3})=54.7^{0}$, has a repulsive character for $\theta>\theta_{c r}$, and has an attractive nature in the opposite case. The anisotropy of the force has crucial effects on the stability of the dipolar gas (Santos et al., 2000) as we will discuss in the next section. A peculiar property caused by the anisotropic nature of the dipole force is exhibited by its three-dimensional Fourier transform
+
+$$
+\tilde{V}_{d d}^{3 D}(\mathbf{q})=\int d \mathbf{r} e^{i \mathbf{q} \cdot \mathbf{r}} V_{D D}(\mathbf{r})=C_{d d}\left(\cos ^{2} \alpha-\frac{1}{3}\right)
+$$
+
+which turns out to be independent of the modulus of $\mathbf{q}$, similar to the Fourier transform of the zero-range potential (25.3). However, the Fourier transform (25.7) depends on the angle $\alpha$ between $\mathbf{q}$ and the direction of the dipoles. Such a dependence is responsible, for example, for the anisotropy of the sound velocity (see Section 25.3).
+
+An optimal geometry to favour the stability of the gas is the pancake geometry, with the dipoles oriented along the direction orthogonal to the plane. In this case, the repulsive nature of the force becomes dominant. In the limit of tight axial trapping, where only the lowest oscillator state is available, the force becomes repulsive at all distances $r_{\perp}>0$ and approaches the form $C_{d d} / 4 \pi r_{\perp}^{3}$ for $r_{\perp} \gg a_{z}$, where $a_{z}$ is the oscillator length of the axial harmonic potential (Cremon et al., 2010). In this twodimensional limit, the Fourier transform of the dipolar interaction takes the form
+
+$$
+\hat{V}_{d d}^{2 D}(q)=\frac{2}{3} \frac{C_{d d}}{\sqrt{2 \pi} a_{z}}\left[1-F\left(\frac{q a_{z}}{\sqrt{2}}\right)\right]
+$$
+
+with $F(x)=(3 \sqrt{3} / 2)|x| \exp \left(x^{2}\right) \operatorname{erfc}(x)$, erfc $(x)$ being the complementary error function. This will be used in Section 25.3 to calculate the dispersion of the elementary excitations in two dimensions. When $q \rightarrow 0$, the function $\hat{V}_{d d}^{2 D}(q)$ approaches the value $\left(2 C_{d d} / 3\right) /\left(\sqrt{2 \pi} a_{z}\right)$.
+
+### 25.2 Harmonic trapping and stability of dipolar BEC gases
+
+The equilibrium properties of Bose-Einstein condensed gases interacting with dipolar forces can be investigated starting from the extension of the Gross-Pitaevskii energy functional to include the finite-range dipolar force:
+
+$$
+E=\int d \mathbf{r}\left[\frac{\hbar^{2}}{2 m}|\nabla \Phi(\mathbf{r})|^{2}+V_{h o}(\mathbf{r})|\Phi(\mathbf{r})|^{2}+\frac{g}{2}|\Phi(\mathbf{r})|^{4}+\frac{1}{2}|\Phi|^{2} \int d \mathbf{r}^{\prime} V_{d d}\left(\left|\mathbf{r}-\mathbf{r}^{\prime}\right|\right)\left|\Phi\left(\mathbf{r}^{\prime}\right)\right|^{2}\right]
+$$
+
+In the above equation $g=4 \pi \hbar^{2} a / m$ is the usual coupling constant of the contact force, fixed by the three-dimensional $s$-wave scattering length. The lowest-energy
+configuration can be obtained by imposing the usual energy variational principle $\delta(E-\mu N)=0$. This yields the generalized Gross-Pitaevskii equation
+
+$$
+\left(-\frac{\hbar^{2}}{2 m} \nabla^{2}+V_{h o}+g|\Phi|^{2}+V_{d d}^{m f}\right) \phi=\mu \phi,
+$$
+
+where
+
+$$
+V_{d d}^{m f}=\int d \mathbf{r}^{\prime} V_{d d}\left(\left|\mathbf{r}-\mathbf{r}^{\prime}\right|\right) \mid \Phi\left(\left.\mathbf{r}^{\prime}\right|^{2}\right.
+$$
+
+is the mean-field potential generated by the dipolar interaction. An analytic solution of the Gross-Pitaevskii equation can be obtained in the Thomas-Fermi limit where one neglects the kinetic energy term (quantum pressure) and the Gross-Pitaevskii equation (25.10) reduces to
+
+$$
+V_{h o}+g n+V_{d d}^{m f}=\mu .
+$$
+
+In the presence of harmonic trapping, here assumed for simplicity of axial form ( $\omega_{x}=\omega_{y}$ ), and assuming the dipole moments to be oriented along the $z$ th axial direction, the solution for the TF equilibrium profile still admits a quadratic dependence on the spatial coordinates
+
+$$
+n(\mathbf{r})=n(0)\left(1-\frac{r_{\perp}^{2}}{R_{\perp}^{2}}-\frac{z^{2}}{Z^{2}}\right),
+$$
+
+as in the case of the simpler contact potential. In eqn (25.13) $R_{\perp}$ and $Z$ are the Thomas-Fermi radii in the radial and axial directions, respectively, and $n(0)$ is the central density related to the total number of particles $N$ by the normalization condition $N=(8 \pi / 15) n(0) R_{\perp}^{2} Z$. Result (25.13) follows from the remarkable fact that the dipole contribution to the mean-field potential in the Gross-Pitaevskii equation, when calculated with the density profile (25.13), still keeps a quadratic dependence on $r_{\perp}$ and $z$, given by (Eberlein et al., 2005)
+
+$$
+V_{d d}^{m f}=\frac{n_{0} C_{d d}}{3}\left[\frac{r_{\perp}^{2}}{R_{\perp}^{2}}-2 \frac{z^{2}}{Z^{2}}-f(\kappa)\left(1-\frac{3}{2} \frac{r_{\perp}^{2}-2 z^{2}}{R_{\perp}^{2}-Z^{2}}\right)\right]
+$$
+
+where $\kappa=R_{\perp} / R_{z}$ is the aspect ratio of the condensate and $f(\kappa)$ is given by
+
+$$
+f(\kappa)=\frac{1+2 \kappa^{2}}{1-\kappa^{2}}-\frac{3 \kappa^{2}}{\left(1-\kappa^{2}\right)^{3 / 2}} \tanh ^{-1} \sqrt{1-\kappa^{2}} .
+$$
+
+The function $f(\kappa)$ is a monotonically decreasing function and is characterized by the asymptotic values $f(0)=1$ and $f(\infty)=-2$. It vanishes for $\kappa=1$, corresponding to an isotropic density distribution. Using result (25.14) for the mean-field potential and setting $\mathbf{r}=0$ in the Thomas-Fermi equation (25.12), one finds the useful expression
+
+$$
+\mu=g n(0)\left(1-\epsilon_{d d} f(\kappa)\right)
+$$
+
+for the chemical potential, with $\epsilon_{d d}$ given by eqn (25.6). The Thomas-Fermi radii are instead given by
+
+$$
+R_{\perp}=\left(\frac{15 g N \kappa}{4 \pi m \omega_{\perp}^{2}}\left[1+\epsilon_{d d}\left(\frac{3}{2} \frac{\kappa^{2} f}{1-\kappa^{2}}-1\right)\right]\right)^{1 / 5}
+$$
+
+and $Z=R_{\perp} / \kappa$. One should notice that, as a consequence of the anisotropy of the dipole force, the aspect ratio $\kappa$ of the trapped gas does not coincide with the aspect ratio $\lambda=\omega_{z} / \omega_{\perp}$ of the external trap. The relation between $\kappa$ and $\lambda$ can be obtained by inserting result (25.14) for $V_{d d}^{m f}$ into the Thomas-Fermi equation (25.12), yielding the self-consistency relationship
+
+$$
+3 \kappa^{2} \epsilon_{d d}\left[\left(\frac{\lambda^{2}}{2}+1\right) \frac{f(\kappa)}{1-\kappa^{2}}-1\right]+\left(\epsilon_{d d}-1\right)\left(\kappa^{2}-\lambda^{2}\right)=0
+$$
+
+In the absence of the dipole force ( $\epsilon_{d d}=0$ ) one recovers the usual result $\kappa=\lambda$, holding for the Thomas-Fermi profile in the case of short-range interactions (see Chapter 11). The dipole force modifies this behaviour and its effect is to reduce the aspect ratio $\kappa$ of the gas as compared to the aspect ratio $\lambda$ of the external potential. For example, for an oblate trap $(\lambda>1)$ the condensate becomes exactly spherical $(\kappa=1)$ for $\epsilon_{d d}=5 / 2\left(\lambda^{2}-1\right) /\left(\lambda^{2}+2\right)$.
+
+The Thomas-Fermi energy, given by the sum of the oscillator, contact interaction, and dipolar terms, associated with the density distribution (25.13), takes the following form:
+
+$$
+\frac{E}{N}=\frac{1}{14} m \omega_{\perp}^{2} R_{\perp}^{2}\left(2+\frac{\lambda^{2}}{\kappa^{2}}\right)+\frac{15}{28 \pi} \frac{N}{R_{\perp}^{2} Z} g\left(1-\epsilon_{d d} f(\kappa)\right),
+$$
+
+with $\epsilon_{d d}$ given by eqn (25.6). Equation (25.19) permits us to explore the conditions of stability of the system (Eberlein et al., 2005; Koch et al., 2008). It actually shows that, if $a>r_{d d}$ (i.e. if $0<\epsilon_{d d}<1$ ), the second term on the right-hand side of (25.19) is always positive and the energy exhibits a global minimum for any value of the trap deformation parameter $\lambda$, corresponding to finite values of $R_{\perp}$ and $Z$. For smaller values of $a$, corresponding to $\epsilon_{d d}>1$ or $\epsilon_{d d}<0$, the ground state energy will correspond to a collapsed configuration with infinitely negative energy and $R_{\perp} \rightarrow 0$. In fact, in this case the quantity $g\left(1-\epsilon_{d d} f(\kappa)\right)$, characterizing the interaction contribution to $E$, becomes negative for sufficiently small values of $\kappa$. However, if the scattering length is larger than the critical value
+
+$$
+a_{c r i t}=r_{d d} f(\kappa(\lambda))
+$$
+
+with $\kappa$ calculated by solving eqn (25.18), the energy exhibits a local minimum. It is worth noting that the occurrence of a local minimum is also ensured for negative values of $a$, the repulsive effect of the dipolar force providing the local stability. The corresponding metastable solution shares some analogies with the case of zero-range attractive forces, where local minima in the presence of harmonic trapping are, however, possible only for small values of $N$ (see Section 11.6). In the case of dipolar interactions, the existence of a local minimum is ensured if $a \geq-2 r_{d d}$, the right-hand
+side of eqn (25.20) being always larger than $-2 r_{d d}$. If $a \leq-2 r_{d d}$ the BEC is indeed unstable for all values of $\lambda$. The stability condition is exactly equivalent to imposing that the chemical potential (25.16) of the trapped configuration is positive. However, the positivity of the chemical potential is not a sufficient condition for the stability of the system, as other destabilization mechanisms can arise as a consequence of the roton instability (see next section). The thin curve shown in Figure 25.2 corresponds to the critical line (25.20) in the experimental conditions of Koch et al. (2008), while the bold line corresponds to a calculation which also includes the quantum pressure effect originating from the kinetic energy term in the GP equation. The experimental results nicely confirm the predictions of theory.
+
+The stability conditions discussed above are significantly modified by the presence of an additional optical lattice. In general, external periodic potentials are expected to affect the physical behaviour of dipolar gases in an even more profound way than in the case of gases interacting with short range interactions. In fact, in the case of short-range interactions the range of the force is significantly smaller than the typical lattice spacing and different lattice sites are completely disconnected in the absence of tunnelling. Instead, in the case of dipolar forces, intersite couplings can be large even
+
+![Figure 25.2 Stability diagram of a dipolar BEC. Experimental (squares) and theoretical (bold line) values of the critical scattering length $a_{\text {crit }}$ are plotted as a function of the trap aspect ratio. The theory curve is obtained for 20,000 atoms and an average trap frequency $\bar{\omega}=2 \pi \times 700 \mathrm{~Hz}$. The almost horizontal thin line (magnified in the inset) marks the stability threshold for a BEC with pure contact interactions using the same parameters. The thin continuous line shows the asymptotic ( $N \rightarrow \infty$ ) stability boundary which, for $\lambda \rightarrow 0(\lambda \rightarrow \infty)$, converges to $a_{\mathrm{dd}}\left(-2 a_{\mathrm{dd}}\right)$. From Koch et al. (2008). Reprinted by permission from Nature Physics, 4, 218; © 2008, Macmillan Publishers Ltd.](figures/25_chapter_figure_02.jpg){#fig-25-02 fig-cap-location="margin"}
+
+in the absence of tunnelling, due to the long-range nature of the force. This opens new perspectives for the quantum manipulation of cold gases and for the investigation of novel many-body configurations (Baranov et al., 2012). At the mean-field level, major consequences of the presence of optical lattices were experimentally explored by Müller et al. (2011), who explicitly showed that the presence of a one-dimensional optical lattice changes the stability conditions of a dipolar gas dramatically. For example, let us consider an atomic gas trapped by a spherical or prolate harmonic trap. In this condition the dipolar force will provide a negative contribution to the energy, and only for sufficiently positive values of the $s$-wave scattering length will the system be stable. For negative values of the scattering length, the system will instead undergo collapse. The situation changes dramatically if one adds a one-dimensional optical lattice forming many parallel discs, the corresponding planes being orthogonal to the orientation of the dipoles. The resulting geometry actually favours the stability of the gas since it reinforces the repulsive nature of the dipole force within each disc. As a result, for sufficiently tight optical potentials, the dipolar gas can become stable even for negative values of the scattering length. This effect is shown in Figure 25.3, which
+
+![Figure 25.3 Stability diagram of the dipolar condensate in the one-dimensional optical lattice. The critical scattering length $a_{d d}\left(a_{0}\right)$ is plotted versus the lattice depth $U\left(E_{\mathrm{R}}\right)$. The lines are results of the numerical simulations for different atom numbers. The full crossover from a dipolar destabilized ( $a_{d d}>0$ ) to a dipolar stabilized ( $a_{d d}<0$ ) regime is observed. At $U \approx 10 E_{\mathrm{R}}$ a purely dipolar interacting BEC ( $a_{d d}=0$ ) can be stabilized. The horizontal dot-dash line shows the simulated critical scattering length disregarding dipolar interaction. From Müller et al. (2011). Reprinted with permission from Physical Review A, 84, 053601; (C) 2011, American Physical Society.](figures/25_chapter_figure_03.jpg){#fig-25-03 fig-cap-location="margin"}
+
+reports the measured critical values of the lattice depth for the onset of stability, in good agreement with the predictions of mean-field theory. The comparison between experiment and theory explicitly reveals that in these configurations the stability of the gas is the result of an energy balance between the on-site (contact and dipole forces) and the intersite dipole interactions.
+
+### 25.3 Dynamic behaviour of dipolar gases
+
+The investigation of the equilibrium properties carried out in the previous section can be extended to the dynamic behaviour of the dipolar gas. Unless one is interested in the excitations carrying high momenta, where the quantum pressure term plays an important role (see discussion in the second part of this volume), a useful approximation is provided by the hydrodynamic picture extensively employed in this book. This corresponds to neglecting the quantum pressure term in the equation for the velocity field (see Section 12.2). In the presence of the dipole mean-field interaction, the hydrodynamic equations read
+
+$$
+\frac{\partial}{\partial t} n+\nabla \cdot(n \mathbf{v})=0
+$$
+
+and
+
+$$
+m \frac{\partial}{\partial t} \mathbf{v}+\nabla\left(\frac{1}{2} m \mathbf{v}^{2}+V_{h o}+g n+V_{d d}^{m f}(n)\right)=0
+$$
+
+Notice that the equilibrium condition (obtained setting $\mathbf{v}=0$ ) exactly coincides with the Thomas-Fermi approximation for the density profile discussed in the previous section (see eqn (25.12).
+
+In Section 12.6 we showed that, in the absence of the dipole force, it is possible to identify an important class of solutions of the hydrodynamic equations in the form (25.13) for the density, where $n_{0}, R_{\perp}$, and $Z$ are now functions of time, and in the form
+
+$$
+\mathbf{v}(\mathbf{r}, t)=\frac{1}{2}\left[\alpha_{\perp}(t) r_{\perp}^{2}+\alpha_{z}(t) z^{2}\right]
+$$
+
+for the velocity field. The same ansatz also corresponds to an exact solution of the hydrodynamic equations in the presence of the dipole-dipole interaction, as a consequence of the peculiar property (25.14) exhibited by the mean-field dipole potential. The corresponding coupled equations for the time-dependent parameters were derived and solved by O'Dell et al. (2004). The predictions of hydrodynamic theory for the expansion of the gas after release of the trap were employed to provide first experimental evidence of the anisotropy of the dipole interaction. In Figure 25.4 we show the first experimental results for the aspect ratio of an expanding atomic cloud of ${ }^{52} \mathrm{Cr}$ atoms for two initial configurations corresponding, respectively, to the dipole vectors parallel and orthogonal to the symmetry axis of the trap (Stuhler et al., 2005). In the latter case, due to the breaking of axial symmetry caused by the dipole force, the ansatz discussed above for the velocity and for density should be generalized to
+
+![Figure 25.4 Aspect ratio of a freely expanding Chromium Bose-Einstein condensate for two different directions of magnetization, induced by a homogeneous magnetic field ( $\vec{B}$ ). Experimental data (circles) and theoretical prediction (upper solid line) for transversal magnetization (atomic dipoles $\vec{\mu}$ aligned orthogonal to the weak trap axis). Experimental data (diamonds) and theory curve (lower solid line) for longitudinal magnetization ( $\vec{\mu}$ parallel to the weak trap axis). Dotted line: theory curve without dipole-dipole interaction. The inset (upper-left corner) sketches the in-trap BEC. From Stuhler et al. (2005). Reprinted with permission from Physical Review Letters, 95, 150406; © 2005, American Physical Society.](figures/25_chapter_figure_04.jpg){#fig-25-04 fig-cap-location="margin"}
+
+include triaxial deformations (Giovanazzi et al., 2006). Although small, the effects of the different orientation of the dipoles are clearly visible in the experiment and agree well with the optical predictions. Much larger effects were later measured by Lahaye et al. (2007), using Feshbach resonances. The same hydrodynamic equations have also been employed to predict the frequencies of small-amplitude oscillations (Giovanazzi et al., 2007).
+
+The dynamic behaviour discussed so far corresponds to a macroscopic motion of the gas. More local properties can be investigated considering elementary excitations carrying wave vectors larger than the inverse of the size of the system. In this case, we can use a local density description and calculate the excitation spectrum for a uniform gas at the corresponding density. The Bogoliubov excitation spectrum can easily be calculated in uniform matter in the presence of the dipolar force, and takes the form
+
+$$
+\epsilon^{2}(q)=\frac{1}{2 m} \hbar^{2} q^{2}\left[\frac{1}{2 m} \hbar^{2} q^{2}+2 g n\left(1+\epsilon_{d d}\left(3 \cos ^{2} \alpha-1\right)\right)\right]
+$$
+
+where $\alpha$ is the angle between the vector $\mathbf{q}$ and the orientation of the dipoles and we have made explicit use of the Fourier transform (25.7) of the dipole-dipole potential.
+
+A remarkable feature pointed out by eqn (25.24) is the anisotropy of the dispersion. In particular, in the long-wavelength limit $q \rightarrow 0$, the dispersion takes the form of anisotropic phonons with velocity equal to $c_{| |}=c_{0}\left(1+2 \epsilon_{d d}\right)^{1 / 2}$ and $c_{\perp}=c_{0}\left(1-\epsilon_{d d}\right)^{1 / 2}$ for sound waves propagating parallel or orthogonal to the direction of the dipoles. Here $c_{0}=\sqrt{g n / m}$ is the Bogoliubov sound velocity in the absence of the dipole-dipole interaction. The anisotropy of the excitation spectrum was experimentally confirmed by Bismut et al. (2012), through the excitation of a ${ }^{52} \mathrm{Cr}$ atomic gas via two-photon Bragg spectroscopy (see Section 12.9), in agreement with the predictions of theory.
+
+The stability of the system requires that the velocity of sound is real. In the absence of the dipole force, this corresponds to requiring that the coupling constant $g$ (and hence the scattering length) is positive. In the presence of the dipole force, the requirement is that $a>r_{d d}$, a more restrictive condition, which is not in contradiction with the apparently less critical stability condition $a>-2 r_{d d}$ derived in Section 25.2 in the presence of harmonic trapping. In fact, result (25.24), when applied to a harmonically trapped gas, is valid only if $q$ is much larger than the inverse of both the axial and radial size of the condensate.
+
+An interesting application of Bogoliubov theory for the excitation spectrum concerns the case of two-dimensional-like configurations which are uniform in the $x-y$ plane and confined along the $z$-direction. In this case, one cannot use result (25.24) for investigating the excitations propagating in the $x-y$ plane with momenta smaller than or of the order of the inverse axial size. This problem was investigated by Santos, Shlyapnikov, and Lewenstein (2003) in the three-dimensional disk geometry where the gas, in its ground state configuration, is effectively three-dimensional and the Thomas-Fermi approximation applies to the axial direction, and by Klawunn and Santos (2009) in the case of a two-dimensional gas where the chemical potential is instead much smaller than the axial oscillator energy. In both cases, it is possible to find suitable choices for the $s$-wave scattering length and the axial trapping such that the velocity of sound in the two-dimensional plane is real (phonon stability), but at the same time the excitation spectrum exhibits a roton minimum at wave vectors of the order of the inverse axial size. The emergence of the roton is the consequence of the attractive part of the dipole force. By a proper choice of the parameters, one can even reach the condition $\epsilon^{2}(q)<0$ for some values of $q$, corresponding to the onset of a modulation instability (Jona-Lasinio et al., 2013). In the two-dimensional case, the motion is frozen along the axial direction and the Bogoliubov dispersion can be obtained by integrating the energy functional (25.9) along $z$ with the ansatz
+
+$$
+\Psi\left(\mathbf{r}_{\perp}, z, t\right)=\Psi_{0}(z) \Psi_{\perp}\left(\mathbf{r}_{\perp}, t\right),
+$$
+
+where $\Psi_{0}(z)=e^{-z^{2} / 2 a_{z}^{2}} / \pi^{1 / 4} a_{z}^{1 / 2}$. By solving the corresponding two-dimensional timedependent Gross-Pitaevskii equation in the linearized limit of small-amplitude oscillations, one finds the following result for the dispersion relation of the two-dimensional dipolar gas (Klawunn and Santos, 2009):
+
+$$
+\epsilon(q)=\sqrt{\frac{1}{2 m} \hbar^{2} q^{2}\left[\frac{1}{2 m} \hbar^{2} q^{2}+2 n_{2 D}\left(g_{2 D}+\tilde{V}_{d d}^{2 D}(q)\right)\right]},
+$$
+
+where $n_{2 D}$ is the two-dimensional density, $g_{2 D}=g /\left(\sqrt{2 \pi} a_{z}\right)$ is the two-dimensional coupling constant (23.6) of the contact force, and $V_{d d}^{2 D}(q)$ is the Fourier transform (25.8) of the two-dimensional dipolar potential. Result (25.26) assumes that the gas is realized in a two-dimensional configuration, i.e. that the condition
+
+$$
+\mu=\left(g+\frac{2}{3} C_{d d}\right) \frac{n_{2 D}}{\sqrt{2 \pi} a_{z}} \ll \hbar \omega_{z}
+$$
+
+for the two-dimensional chemical potential is satisfied. Without the dipolar interaction ( $C_{d d}=0$ ), eqn ( 25.26 ) reproduces the usual Bogoliubov spectrum for a two-dimensional BEC interacting with a contact force. In particular, if $a<0$ and $C_{d d}=0, \epsilon^{2}(q)<0$ for $q \rightarrow 0$, recovering the well-known phonon instability (and subsequent collapse) of a homogeneous BEC. If the dipolar force is sufficiently large, such that $\mu>0$, then the dipole interaction prevents the instability at $q \rightarrow 0$. However, due to the $q$-dependence of the force, the dispersion $\epsilon(q)$ may show a roton-like minimum at a finite value of $q a_{z}$. Figure 25.5 shows a typical prediction for the excitation spectrum, revealing the emergence of a characteristic roton minimum at $q a_{z} \sim 2.5$. The figure also shows that the condition $\epsilon(q) \ll \omega_{z}$, needed to apply result (25.26), is reasonably well satisfied in the most relevant roton region.
+
+The presence of an optical lattice applied to a dipolar gas also causes interesting effects at the dynamic level. An instructive example is obtained by considering two parallel discs, created by a tight one-dimensional optical lattice, hosting two wellseparated atomic clouds, interacting with a dipolar force. Assuming that the radial confinement is harmonic, the system exhibits two different dipole oscillations along the radial direction. A first mode involves the in phase motion of the whole system oscillating with the radial oscillator frequency $\omega_{\perp}$. Another (more interesting) mode
+
+![Figure 25.5 Roton minimum in the dispersion relation $\epsilon / \hbar \omega_{z}$ of a single two-dimensional BEC with $a=-2 \mathrm{~nm},(2 / 3) C_{d d}=-1.07 g, a_{z}=0.09 \mu \mathrm{~m}$, and a three-dimensional density $n_{2 D} / \sqrt{2 \pi} a_{z}=10^{14} \mathrm{~cm}^{-3}$. From Klawunn and Santos (2009). Reprinted with permission from Physical Review A, 80, 013611; © 2009, American Physical Society.](figures/25_chapter_figure_05.jpg){#fig-25-05 fig-cap-location="margin"}
+
+involves the out of phase oscillation of the two atomic clouds. The problem was investigated theoretically by Huang and Wu (2010) and by Matveeva et al. (2011). If the potential barrier separating the two cloud is high, tunnelling effects can be ignored and the drag effect between the two clouds is caused by the long-range nature of the force. This is the analogue of the well-known Coulomb drag exhibited by electrons in uniform bilayer systems (see, for example, Rojo et al., 1999). In the case of uniform bilayer systems interacting with dipolar forces, the problem was addressed theoretically by Li et al. (2010). In the presence of radial confinement, the frequency shift between the two dipole modes is easily calculated by assuming that in the out of phase oscillation the time dependence of the two densities obeys the scaling law $n_{1}(x, y, z, t)=n_{1}(x+\epsilon(t), y, z)$ and $n_{2}(x, y, z, t)=n_{2}(x-\epsilon(t), y, z)$. This yields the result (Matveeva et al., 2011)
+
+$$
+\omega_{o u t}^{2}-\omega_{\perp}^{2}=-\frac{2}{m N} \int d \mathbf{r}_{1} d \mathbf{r}_{2} V_{d d}\left(\mathbf{r}_{1}-\mathbf{r}_{2}\right) \frac{\partial n_{1}\left(\mathbf{r}_{1}\right)}{\partial x} \frac{\partial n_{2}\left(\mathbf{r}_{2}\right)}{\partial x}
+$$
+
+for the frequency shift, where $N$ is the total atom/molecule number. Result (25.28) holds for both fermionic and bosonic dipolar gases. The observation of this shift would provide a direct proof of the long-range nature of the dipole force.
+
+### 25.4 Dipolar Fermi gases
+
+The study of dipolar Fermi gases has attracted much attention in recent years from both theoretical and experimental points of view (for a recent review see Baranov et al., 2012). These studies are strongly motivated by the perspective of realizing Fermi dipolar molecules with large permanent dipolar moments; would allow for the observation of huge quantum many-body effects. Fermionic magnetic atoms are of easier experimental manipulation, although the value of the dipole force is in general smaller than in the case of dipolar molecules. First important achievements concerning dipolar Fermi gases in the quantum degenerate regime have recently been obtained by Aikawa et al. (2014a), who were able to cool a spin-polarized gas of ${ }^{167}$ Er atoms to temperatures as low as 0.2 times the Fermi temperature. The strong magnetic dipole-dipole interaction enables elastic collisions between identical fermions, even in the zero-energy limit.
+
+A peculiar effect associated with the fermionic nature of these dipolar gases is the occurrence of deformations in the Fermi surface caused by the anisotropy of the dipolar force. This effect was investigated theoretically by Miyakawa et al. (2008) and also by Sogo et al. (2009), who developed a Hartree-Fock approach in terms of the Wigner function $f(\mathbf{R}, \mathbf{k})$ defined by the transformation
+
+$$
+n\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\frac{1}{(2 \pi)^{3}} \int d \mathbf{k} e^{i \mathbf{k} \cdot\left(\mathbf{r}-\mathbf{r}^{\prime}\right)} f\left(\frac{\mathbf{r}+\mathbf{r}^{\prime}}{2}, \mathbf{k}\right)
+$$
+
+where the one-body density matrix $n\left(\mathbf{r}, \mathbf{r}^{\prime}\right)=\sum_{i} \psi_{i}(\mathbf{r}) \psi_{i}^{*}(\mathbf{r})$ is defined in terms of a complete set of single-particle wave functions $\psi_{i}$. In this work the Hartree-Fock energy was calculated employing a semi-classical approach, based on the ThomasFermi approximation, which assumes that the local Fermi surface, at each spatial
+point, has the same form as that in the homogeneous case. An interesting prediction of this calculation is that the momentum distribution of the Fermi gas will exhibit a deformation caused by the anisotropy of the dipolar force. This is in contrast with the isotropy of the momentum distribution exhibited by Fermi gases interacting with zerorange forces (see Chapter 16). In the case of a homogeneous system, the deformation in momentum space is clearly described by the simple number-conserving ansatz
+
+$$
+f(\mathbf{k})=\Theta\left(k_{F}^{2}-\frac{1}{\alpha} k_{\perp}^{2}-\alpha^{2} k_{z}^{2}\right)
+$$
+
+which assumes a quadrupole shape of the distribution in momentum space, with $\alpha$ a variational parameter. Energy minimization is then provided by the competition between the kinetic energy, which favours a spherical momentum distribution ( $\alpha=1$ ), and the exchange term of the dipole force, which favours deformation. First experimental evidence for the deformation of the Fermi surface of a dipolar Fermi gas has recently been reported by Aikawa et al. (2014b) in a gas of ${ }^{137} \mathrm{Er}$ atoms, through a careful analysis of the shape of the atomic cloud, measured after expansion.
+
+
+## References
+
+::: {#refs}
+:::
